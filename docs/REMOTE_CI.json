@@ -1,195 +1,207 @@
 {
   "conclusion": "success",
-  "createdAt": "2026-11-30T10:47:43Z",
-  "headSha": "19510b54d443ef7b61c0cf0d4fc0aca2d8cf3d21",
+  "createdAt": "2026-11-30T11:05:02Z",
+  "headSha": "a375d4edb9edceb85a6d57389bffe5e07011821d",
   "jobs": [
     {
-      "completedAt": "2026-11-30T10:49:14Z",
+      "completedAt": "2026-11-30T11:06:23Z",
       "conclusion": "success",
-      "databaseId": 141795083312,
+      "databaseId": 141804219247,
       "name": "moonbit",
-      "startedAt": "2026-11-30T10:47:46Z",
+      "startedAt": "2026-11-30T11:05:05Z",
       "status": "completed",
       "steps": [
         {
-          "completedAt": "2026-11-30T10:47:49Z",
+          "completedAt": "2026-11-30T11:05:07Z",
           "conclusion": "success",
           "name": "Set up job",
           "number": 1,
-          "startedAt": "2026-11-30T10:47:47Z",
+          "startedAt": "2026-11-30T11:05:06Z",
           "status": "completed"
         },
         {
-          "completedAt": "2026-11-30T10:47:53Z",
+          "completedAt": "2026-11-30T11:05:09Z",
           "conclusion": "success",
           "name": "Run actions/checkout@v4",
           "number": 2,
-          "startedAt": "2026-11-30T10:47:49Z",
+          "startedAt": "2026-11-30T11:05:07Z",
           "status": "completed"
         },
         {
-          "completedAt": "2026-11-30T10:48:00Z",
+          "completedAt": "2026-11-30T11:05:18Z",
           "conclusion": "success",
           "name": "Run hustcer/setup-moonbit@v1",
           "number": 3,
-          "startedAt": "2026-11-30T10:47:53Z",
+          "startedAt": "2026-11-30T11:05:09Z",
           "status": "completed"
         },
         {
-          "completedAt": "2026-11-30T10:48:00Z",
+          "completedAt": "2026-11-30T11:05:18Z",
           "conclusion": "success",
           "name": "Run moon version --all",
           "number": 4,
-          "startedAt": "2026-11-30T10:48:00Z",
+          "startedAt": "2026-11-30T11:05:18Z",
           "status": "completed"
         },
         {
-          "completedAt": "2026-11-30T10:48:03Z",
+          "completedAt": "2026-11-30T11:05:21Z",
           "conclusion": "success",
           "name": "Run actions/setup-node@v4",
           "number": 5,
-          "startedAt": "2026-11-30T10:48:00Z",
+          "startedAt": "2026-11-30T11:05:18Z",
           "status": "completed"
         },
         {
-          "completedAt": "2026-11-30T10:48:04Z",
+          "completedAt": "2026-11-30T11:05:21Z",
           "conclusion": "success",
           "name": "Run actions/setup-python@v5",
           "number": 6,
-          "startedAt": "2026-11-30T10:48:03Z",
+          "startedAt": "2026-11-30T11:05:21Z",
           "status": "completed"
         },
         {
-          "completedAt": "2026-11-30T10:48:04Z",
+          "completedAt": "2026-11-30T11:05:21Z",
           "conclusion": "success",
           "name": "Run moon fmt --check",
           "number": 7,
-          "startedAt": "2026-11-30T10:48:04Z",
+          "startedAt": "2026-11-30T11:05:21Z",
           "status": "completed"
         },
         {
-          "completedAt": "2026-11-30T10:48:04Z",
+          "completedAt": "2026-11-30T11:05:22Z",
           "conclusion": "success",
           "name": "Run moon check --target all --deny-warn",
           "number": 8,
-          "startedAt": "2026-11-30T10:48:04Z",
+          "startedAt": "2026-11-30T11:05:21Z",
           "status": "completed"
         },
         {
-          "completedAt": "2026-11-30T10:48:17Z",
+          "completedAt": "2026-11-30T11:05:32Z",
           "conclusion": "success",
           "name": "Run moon test --target all --deny-warn",
           "number": 9,
-          "startedAt": "2026-11-30T10:48:04Z",
+          "startedAt": "2026-11-30T11:05:22Z",
           "status": "completed"
         },
         {
-          "completedAt": "2026-11-30T10:48:17Z",
+          "completedAt": "2026-11-30T11:05:32Z",
           "conclusion": "success",
           "name": "Run moon run cmd/demo --target js --deny-warn",
           "number": 10,
-          "startedAt": "2026-11-30T10:48:17Z",
+          "startedAt": "2026-11-30T11:05:32Z",
           "status": "completed"
         },
         {
-          "completedAt": "2026-11-30T10:48:18Z",
+          "completedAt": "2026-11-30T11:05:33Z",
           "conclusion": "success",
           "name": "Run python scripts/count_loc.py --minimum 4000",
           "number": 11,
-          "startedAt": "2026-11-30T10:48:17Z",
+          "startedAt": "2026-11-30T11:05:32Z",
           "status": "completed"
         },
         {
-          "completedAt": "2026-11-30T10:48:18Z",
+          "completedAt": "2026-11-30T11:05:33Z",
           "conclusion": "success",
           "name": "Distribution licenses and provenance",
           "number": 12,
-          "startedAt": "2026-11-30T10:48:18Z",
+          "startedAt": "2026-11-30T11:05:33Z",
           "status": "completed"
         },
         {
-          "completedAt": "2026-11-30T10:48:24Z",
+          "completedAt": "2026-11-30T11:05:33Z",
+          "conclusion": "success",
+          "name": "Distribution regression tests and GitHub archive",
+          "number": 13,
+          "startedAt": "2026-11-30T11:05:33Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-30T11:05:37Z",
           "conclusion": "success",
           "name": "Run python -m pip install --target work/pydeps -r scripts/requirements-dev.txt",
-          "number": 13,
-          "startedAt": "2026-11-30T10:48:18Z",
+          "number": 14,
+          "startedAt": "2026-11-30T11:05:33Z",
           "status": "completed"
         },
         {
-          "completedAt": "2026-11-30T10:49:02Z",
+          "completedAt": "2026-11-30T11:06:12Z",
           "conclusion": "success",
           "name": "Run python scripts/interop.py",
-          "number": 14,
-          "startedAt": "2026-11-30T10:48:24Z",
+          "number": 15,
+          "startedAt": "2026-11-30T11:05:37Z",
           "status": "completed"
         },
         {
-          "completedAt": "2026-11-30T10:49:07Z",
+          "completedAt": "2026-11-30T11:06:17Z",
           "conclusion": "success",
           "name": "Official reference golden inputs (live Windows decoder is separate)",
-          "number": 15,
-          "startedAt": "2026-11-30T10:49:02Z",
+          "number": 16,
+          "startedAt": "2026-11-30T11:06:12Z",
           "status": "completed"
         },
         {
-          "completedAt": "2026-11-30T10:49:10Z",
+          "completedAt": "2026-11-30T11:06:19Z",
           "conclusion": "success",
           "name": "Run python scripts/test_file_cli.py",
-          "number": 16,
-          "startedAt": "2026-11-30T10:49:07Z",
+          "number": 17,
+          "startedAt": "2026-11-30T11:06:17Z",
           "status": "completed"
         },
         {
-          "completedAt": "2026-11-30T10:49:10Z",
+          "completedAt": "2026-11-30T11:06:20Z",
           "conclusion": "success",
           "name": "Generated interface drift",
-          "number": 17,
-          "startedAt": "2026-11-30T10:49:10Z",
+          "number": 18,
+          "startedAt": "2026-11-30T11:06:19Z",
           "status": "completed"
         },
         {
-          "completedAt": "2026-11-30T10:49:10Z",
+          "completedAt": "2026-11-30T11:06:20Z",
           "conclusion": "success",
           "name": "Post Run actions/setup-python@v5",
-          "number": 32,
-          "startedAt": "2026-11-30T10:49:10Z",
+          "number": 34,
+          "startedAt": "2026-11-30T11:06:20Z",
           "status": "completed"
         },
         {
-          "completedAt": "2026-11-30T10:49:10Z",
+          "completedAt": "2026-11-30T11:06:20Z",
           "conclusion": "success",
           "name": "Post Run actions/setup-node@v4",
-          "number": 33,
-          "startedAt": "2026-11-30T10:49:10Z",
+          "number": 35,
+          "startedAt": "2026-11-30T11:06:20Z",
           "status": "completed"
         },
         {
-          "completedAt": "2026-11-30T10:49:10Z",
+          "completedAt": "2026-11-30T11:06:20Z",
           "conclusion": "success",
           "name": "Post Run actions/checkout@v4",
-          "number": 34,
-          "startedAt": "2026-11-30T10:49:10Z",
+          "number": 36,
+          "startedAt": "2026-11-30T11:06:20Z",
           "status": "completed"
         },
         {
-          "completedAt": "2026-11-30T10:49:10Z",
+          "completedAt": "2026-11-30T11:06:20Z",
           "conclusion": "success",
           "name": "Complete job",
-          "number": 35,
-          "startedAt": "2026-11-30T10:49:10Z",
+          "number": 37,
+          "startedAt": "2026-11-30T11:06:20Z",
           "status": "completed"
         }
       ],
-      "url": "https://github.com/SUNhuixin-2007/MoonJLS/actions/runs/46403310966/job/141795083312"
+      "url": "https://github.com/SUNhuixin-2007/MoonJLS/actions/runs/46405951676/job/141804219247"
     }
   ],
   "status": "completed",
-  "url": "https://github.com/SUNhuixin-2007/MoonJLS/actions/runs/46403310966",
+  "url": "https://github.com/SUNhuixin-2007/MoonJLS/actions/runs/46405951676",
   "test_summary_lines": [
-    "moonbit\tRun moon test --target all --deny-warn\t2026-11-30T10:48:16.0989167Z Total tests: 50, passed: 50, failed: 0. [wasm]",
-    "moonbit\tRun moon test --target all --deny-warn\t2026-11-30T10:48:16.4246654Z Total tests: 50, passed: 50, failed: 0. [wasm-gc]",
-    "moonbit\tRun moon test --target all --deny-warn\t2026-11-30T10:48:16.9790934Z Total tests: 50, passed: 50, failed: 0. [js]",
-    "moonbit\tRun moon test --target all --deny-warn\t2026-11-30T10:48:17.5172247Z Total tests: 50, passed: 50, failed: 0. [native]",
-    "moonbit\tDistribution licenses and provenance\t2026-11-30T10:48:18.7310896Z PASS: distribution notices checked in /home/runner/work/MoonJLS/MoonJLS"
+    "moonbit\tRun moon test --target all --deny-warn\t2026-11-30T11:05:31.3442108Z Total tests: 50, passed: 50, failed: 0. [wasm]",
+    "moonbit\tRun moon test --target all --deny-warn\t2026-11-30T11:05:31.6188131Z Total tests: 50, passed: 50, failed: 0. [wasm-gc]",
+    "moonbit\tRun moon test --target all --deny-warn\t2026-11-30T11:05:32.0856587Z Total tests: 50, passed: 50, failed: 0. [js]",
+    "moonbit\tRun moon test --target all --deny-warn\t2026-11-30T11:05:32.5368894Z Total tests: 50, passed: 50, failed: 0. [native]",
+    "moonbit\tDistribution licenses and provenance\t2026-11-30T11:05:33.3361701Z PASS: distribution notices checked in /home/runner/work/MoonJLS/MoonJLS",
+    "moonbit\tDistribution regression tests and GitHub archive\t2026-11-30T11:05:33.6036681Z Ran 13 tests in 0.029s",
+    "moonbit\tDistribution regression tests and GitHub archive\t2026-11-30T11:05:33.6783025Z PASS: distribution notices checked in work/distribution-source.zip",
+    "moonbit\tOfficial reference golden inputs (live Windows decoder is separate)\t2026-11-30T11:06:17.0675893Z PASS_GOLDEN_INPUT_ONLY: 144 independent incoming vectors; live outgoing reference unavailable (not claimed)",
+    "moonbit\tRun python scripts/test_file_cli.py\t2026-11-30T11:06:19.8697124Z PASS: 14 real-file scenarios including overwrite protection and failed-output cleanup"
   ]
 }

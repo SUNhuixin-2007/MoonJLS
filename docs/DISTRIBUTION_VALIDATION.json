@@ -58,5 +58,16 @@
     "scripts/test_distribution.py": "56f424386696834da4d08d5e3b138c021ed8b3534260a62bbe040fe4faf15344",
     ".github/workflows/check.yml": "58c441a3cc7c7b82bca640bc670fb10d7c739262f661cee8fcdf6fb9f1e12a5a"
   },
-  "remote_ci": null
+  "remote_ci": {
+    "url": "https://github.com/SUNhuixin-2007/MoonJLS/actions/runs/46405951676",
+    "headSha": "a375d4edb9edceb85a6d57389bffe5e07011821d",
+    "conclusion": "success",
+    "regression_tests": 13,
+    "codec_tests_per_backend": 50
+  },
+  "source_commit_tested": "a375d4edb9edceb85a6d57389bffe5e07011821d",
+  "source_archive_checks": {
+    "flat": "PASS",
+    "github_single_directory": "PASS"
+  }
 }
