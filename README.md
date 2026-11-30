@@ -63,7 +63,7 @@ let options = { ..@jls.EncodeOptions::default(), near: 3 }
 let packed = @jls.encode(original, options~)
 ```
 
-在自己的 `moon.pkg` 中导入 `"SHX-ai-nb/moonjls" @jls`；安装命令为 `moon add SHX-ai-nb/moonjls@0.2.1`。
+在自己的 `moon.pkg` 中导入 `"SHX-ai-nb/moonjls" @jls`；安装命令为 `moon add SHX-ai-nb/moonjls@0.2.1`。本次许可修订的实际包核验见 [发布记录](docs/LICENSE_REPAIR_VERIFICATION.json)。
 
 ## 独立验证
 

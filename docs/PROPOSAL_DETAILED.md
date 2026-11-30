@@ -2,7 +2,7 @@
 
 申请人：孙卉欣；GitHub：SUNhuixin-2007；Mooncakes：SHX-ai-nb（GitHub 改名前的注册名，属于同一账号）。
 
-申报项目为 MoonJLS，本次许可修订版本为 0.2.1。下文中的“已实现”和测试结果依据仓库中 2026 年 11 月 26 日的验证记录，后续工作以完整 JPEG-LS 基线符合性为验收目标。
+申报项目为 MoonJLS，本次许可修订版本为 0.2.1。下文中的“已实现”和测试结果依据仓库中 2026 年 11 月 26 日与 11 月 30 日的验证记录，后续工作以完整 JPEG-LS 基线符合性为验收目标。
 
 **1、项目名称**
 
@@ -128,11 +128,11 @@ SPIFF 包装和 HP1/HP2/HP3 保留为附加兼容能力，按各自已验证的�
 | 官方 MAXVAL 互操作 | 灰度矩阵 144 组输入解码通过，144 组本库输出经官方程序解码通过 |
 | 官方附件 | 12 个 JLS 文件已逐一检查解码，10 个通过，2 个异采样缺口，汇总状态 PARTIAL |
 | 真实文件 | 14 类场景通过，包含精度、非满 MAXVAL、中文路径、近无损和失败输出处理 |
-| 包发布与消费 | Mooncakes 0.2.0 的公开注册表安装记录中，，16 位整数、MAXVAL=1000 无损和近无损三个消费方测试通过 |
+| 包发布与消费 | Mooncakes 0.2.1 已发布，从公开注册表重新安装后，16 位整数、MAXVAL=1000 无损和近无损三个消费方测试通过 |
 
 官方附件的 10 个解码通过记录仍属于阶段进展。编码器符合性过程待执行，第 7/8 组异采样待实现。附件中的两幅非默认参数图像存在说明与实际文件不一致、原始 PGM 缺失的来源问题，目前按独立解码重建值比较，后续验收继续核查该资料差异。[附件状态与来源说明](https://github.com/SUNhuixin-2007/MoonJLS/blob/main/docs/ANNEX_E_STATUS.md)
 
-上述记录分别保存本地执行、云端 CI、独立参考和注册表消费结果。审查时可从固定输入、工具版本、样本摘要及命令退出码追溯到相应检查。[验证说明](https://github.com/SUNhuixin-2007/MoonJLS/blob/main/docs/VALIDATION.md) · [云端 CI](https://github.com/SUNhuixin-2007/MoonJLS/actions/runs/45801454784) · [发布记录](https://github.com/SUNhuixin-2007/MoonJLS/blob/main/docs/RELEASE_VERIFICATION.json)
+上述记录分别保存本地执行、云端 CI、独立参考和注册表消费结果。审查时可从固定输入、工具版本、样本摘要及命令退出码追溯到相应检查。[验证说明](https://github.com/SUNhuixin-2007/MoonJLS/blob/main/docs/VALIDATION.md) · [云端 CI](https://github.com/SUNhuixin-2007/MoonJLS/actions/runs/46403310966) · [发布记录](https://github.com/SUNhuixin-2007/MoonJLS/blob/main/docs/RELEASE_VERIFICATION.json)
 
 ### 5.6 阶段交付与技术难点应对
 
@@ -164,7 +164,7 @@ SPIFF 包装和 HP1/HP2/HP3 保留为附加兼容能力，按各自已验证的�
 
 本次复审另外补齐 MoonDLT 衍生脚本的 Apache-2.0 分发材料。适用文件为 `scripts/count_loc.py`、`scripts/validate.py`、`scripts/moonjls.mjs`，来源固定到公开提交 `62a43f95125f39ed752f205c87a57d213f0d671c`。0.2.1 随包附上完整 Apache-2.0 文本、根 NOTICE、逐文件来源及修改说明。模块元数据为 `BSD-3-Clause AND Apache-2.0`，具体适用范围按文件声明确定。[Apache 许可副本](https://github.com/SUNhuixin-2007/MoonJLS/blob/main/LICENSES/Apache-2.0.txt) · [归属说明](https://github.com/SUNhuixin-2007/MoonJLS/blob/main/NOTICE) · [许可核查与来源链接](https://github.com/SUNhuixin-2007/MoonJLS/blob/main/docs/LICENSING.md)
 
-此前分发材料确实漏附了该许可副本，0.2.1 通过新增修订补齐。许可证文件的逐字节摘要与原文对应，并对源码 ZIP 和实际 Mooncakes 包检查许可、归属、修改告知及开发目录排除情况，检查入口加入 CI。[本次修复说明](https://github.com/SUNhuixin-2007/MoonJLS/blob/main/docs/LICENSE_REPAIR.md)
+此前分发材料确实漏附了该许可副本，0.2.1 通过新增修订补齐。许可证文件的逐字节摘要与原文对应，源码与分发 ZIP 使用新增检查器核对许可、归属、修改告知及开发目录排除情况，检查入口加入 CI。Mooncakes 0.2.1 已发布，实际发布包及公开下载安装后的许可材料均通过核验。[本次修复说明](https://github.com/SUNhuixin-2007/MoonJLS/blob/main/docs/LICENSE_REPAIR.md)
 
 **8、GitHub 仓库链接及不少于十个有效提交的核查**
 

@@ -6,7 +6,7 @@
 2. 为 [count_loc.py](../scripts/count_loc.py)、[validate.py](../scripts/validate.py)、[moonjls.mjs](../scripts/moonjls.mjs) 添加 Apache-2.0 标识、固定上游链接及具体修改告知。
 3. 增加根 [NOTICE](../NOTICE)，保留 CharLS 版权与许可材料，并逐项记录 MoonDLT 来源和改动。源版本没有独立 NOTICE，本工程据实际复用编制归属说明。
 4. 更新 LICENSE、THIRD_PARTY.md、README 和模块许可元数据。编解码核心适用 BSD-3-Clause，三份 MoonDLT 衍生脚本适用 Apache-2.0，分发元数据采用 `BSD-3-Clause AND Apache-2.0`。
-5. 对实际源码分发包和 Mooncakes 0.2.1 包检查许可文件、脚本头、来源定位及开发目录排除情况，并将检查加入 CI。
+5. 对源码目录和实际源码分发 ZIP 检查许可文件、脚本头、来源定位及开发目录排除情况，并将检查加入 CI。Mooncakes 0.2.1 已用原命名空间发布，实际包和公开下载内容通过同样检查。
 
 来源固定为 MoonDLT 提交 `62a43f95125f39ed752f205c87a57d213f0d671c`。原仓库地址为 HYF-ai2006/MoonDLT，GitHub 当前解析到 Bzdsrw-05/MoonDLT。[固定上游许可](https://github.com/Bzdsrw-05/MoonDLT/blob/62a43f95125f39ed752f205c87a57d213f0d671c/LICENSE)
 

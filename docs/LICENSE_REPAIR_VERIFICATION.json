@@ -1,5 +1,5 @@
 {
-  "verified_at": "2026-11-30T18:47:18.609045+08:00",
+  "verified_at": "2026-11-30T18:51:41.891617+08:00",
   "version": "0.2.1",
   "scope": "Distribution license repair; prior codec features and conformance gaps remain as documented",
   "apache_upstream": {
@@ -20,14 +20,31 @@
   },
   "local_validation": "PASS_WITH_LIMITATIONS",
   "archive_verification": {
-    "status": "PENDING_ARCHIVE"
+    "status": "PASS",
+    "source_archive_name": "MoonJLS-source.zip",
+    "source_check": "python scripts/check_distribution.py --archive work/license-source/MoonJLS-license-check.zip",
+    "published_package_name": "SHX-ai-nb-moonjls-0.2.1.zip",
+    "published_package_sha256": "6b91cdb582308fef8ca82edb924ab0da6948a1f831b7c4fe8ffbccc35812547c",
+    "registry_checksum_matches": true,
+    "public_dependency_check": "PASS",
+    "public_license_copy_matches_upstream": true
   },
   "registry_publication": {
-    "status": "WAITING_FOR_ACCOUNT_AUTH",
-    "required_namespace": "SHX-ai-nb/moonjls",
-    "current_global_login": "CJR-zhang"
+    "status": "PUBLISHED",
+    "namespace": "SHX-ai-nb/moonjls",
+    "version": "0.2.1",
+    "publish_response": "200 OK",
+    "metadata_license": "BSD-3-Clause AND Apache-2.0",
+    "manifest": "https://mooncakes.io/api/v0/manifest/SHX-ai-nb/moonjls",
+    "consumer_tests": {
+      "target": "js",
+      "total": 3,
+      "passed": 3
+    }
   },
   "remote_ci": {
-    "status": "PENDING_PUSH"
+    "url": "https://github.com/SUNhuixin-2007/MoonJLS/actions/runs/46403310966",
+    "headSha": "19510b54d443ef7b61c0cf0d4fc0aca2d8cf3d21",
+    "conclusion": "success"
   }
 }
