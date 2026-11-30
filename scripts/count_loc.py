@@ -1,4 +1,9 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+# Portions derived from MoonDLT, distributed under Apache-2.0.
+# Source: https://github.com/Bzdsrw-05/MoonDLT/blob/62a43f95125f39ed752f205c87a57d213f0d671c/scripts/count_loc.py
+# Modifications for MoonJLS: added provenance/license notices; upstream executable code retained.
+# License: ../LICENSES/Apache-2.0.txt; attribution: ../NOTICE.
 """Report source scale transparently; never count tests or examples as core LOC.
 
 Strict effective = nonblank handwritten core MoonBit lines after stripping line

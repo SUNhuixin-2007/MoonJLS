@@ -4,7 +4,7 @@
 
 本工程不是“全部原创算法”，也不是 libcharls 包装器。JPEG-LS 编码核心基于 [CharLS](https://github.com/team-charls/charls) **2.4.2** 的公开实现进行范围移植，固定上游提交为 `36dd3307e070d8fbc765c3ba890b7e681046fa39`。
 
-CharLS 采用 BSD-3-Clause。原始版权与完整许可保存在 [docs/CHARLS-LICENSE.md](docs/CHARLS-LICENSE.md)，项目根 [LICENSE](LICENSE) 保留上游版权并为本项目新增工作使用相同许可。各移植文件头应标注 CharLS 来源与 SPDX；不能删除上游版权或宣称得到其作者背书。
+CharLS 采用 BSD-3-Clause。原始版权与完整许可保存在 [docs/CHARLS-LICENSE.md](docs/CHARLS-LICENSE.md)，项目根 [LICENSE](LICENSE) 保留上游版权，并为 MoonJLS 核心与其 BSD 覆盖的新增工作使用相同许可。MoonDLT 衍生脚本按下节的 Apache-2.0 分发。各移植文件头应标注 CharLS 来源与 SPDX；不能删除上游版权或宣称得到其作者背书。
 
 | 上游职责 | MoonBit 适配范围 |
 | --- | --- |
@@ -20,6 +20,18 @@ MoonBit 的数据类型、错误模型、受限位流、容器解析与写出、
 
 原仓库克隆在忽略目录 `work/charls`，不作为本项目源代码分发，不计入核心行数。若后续引入更多上游文件或改变移植范围，应更新本表和相应文件版权。
 
+## MoonDLT 衍生脚本（Apache-2.0）
+
+复用来源为 MoonDLT 公开提交 `62a43f95125f39ed752f205c87a57d213f0d671c`。原来源仓库 `HYF-ai2006/MoonDLT` 目前由 GitHub 解析为 [Bzdsrw-05/MoonDLT](https://github.com/Bzdsrw-05/MoonDLT)。三份分发脚本的具体范围如下。
+
+| 本库文件 | 上游文件 | 修改说明 |
+| --- | --- | --- |
+| scripts/count_loc.py | scripts/count_loc.py | 保留可执行代码，新增来源与许可头 |
+| scripts/validate.py | scripts/validate.py | 适配目标、检查命令、来源指纹和 MoonJLS 验证记录 |
+| scripts/moonjls.mjs | scripts/moondlt.mjs | 适配参数、MoonBit 调用及 JPEG-LS 输出处理 |
+
+上述材料适用 **Apache-2.0**。分发附上 [原许可全文](LICENSES/Apache-2.0.txt)、[归属与修改告知](NOTICE) 及每份脚本文件头。[许可范围与固定源码链接](docs/LICENSING.md) 给出原文摘要和核查方法。上游固定快照未提供独立 NOTICE，现有 NOTICE 由本项目编制以记录归属。2026-11-30 的 0.2.1 修订补齐了此前漏附的许可材料。
+
 ## 标准与验证依赖
 
 - [ITU-T T.87](https://www.itu.int/rec/T-REC-T.87/en)，对应 ISO/IEC 14495-1:1999：用于核对 JPEG-LS baseline 的标记、预测和编码语义。仅引用链接，不把标准全文作为项目自有文档分发。
@@ -27,7 +39,7 @@ MoonBit 的数据类型、错误模型、受限位流、容器解析与写出、
 - [imagecodecs](https://github.com/cgohlke/imagecodecs) **2026.11.11**：BSD-3-Clause，独立验证依赖；其 JPEG-LS 模块调用所附 CharLS。实际 CharLS 和 NumPy 版本由运行记录获取，不从版本名称猜测。
 - NumPy：BSD-3-Clause，用于在独立验证脚本中构造和比较整数图像。
 - MoonBit 标准库：Apache-2.0，以工具链随附版本及 `moon.pkg` 实际导入为准。
-- `scripts/count_loc.py`、`scripts/validate.py` 与 Node 文件宿主的 I/O/安全创建结构：复用并适配本地 MoonDLT 工程的通用工程代码；未复用 DLT 领域实现，辅助脚本不计核心代码量。
+- MoonDLT 衍生脚本：Apache-2.0，适用文件、修改告知与分发副本见上节；辅助脚本单列于规模统计。
 
 Python 与原生 CharLS 仅用于开发验证，不是编译后 MoonBit 核心的运行时依赖。安装内容位于忽略的 `work/pydeps`，不与核心源代码混计。
 

@@ -1,0 +1,30 @@
+MoonJLS third-party attribution
+===============================
+
+This distribution includes JPEG-LS algorithms adapted from CharLS 2.4.2.
+Copyright (c) 2007, Jan de Vaan and Victor Derks.
+The original BSD-3-Clause notice and license are in docs/CHARLS-LICENSE.md.
+The MoonJLS core license is in LICENSE.
+
+This distribution also includes material from MoonDLT (Apache-2.0).
+Original source repository: https://github.com/HYF-ai2006/MoonDLT
+Currently resolved repository: https://github.com/Bzdsrw-05/MoonDLT
+Source revision: 62a43f95125f39ed752f205c87a57d213f0d671c
+Applicable license: LICENSES/Apache-2.0.txt (complete upstream LICENSE copy).
+
+Derived files and modifications:
+- scripts/count_loc.py from scripts/count_loc.py: executable code retained;
+  provenance and license notices added.
+- scripts/validate.py from scripts/validate.py: adapted MoonBit targets,
+  verification commands, source fingerprints and evidence for MoonJLS;
+  provenance and license notices added.
+- scripts/moonjls.mjs from scripts/moondlt.mjs: adapted CLI options,
+  MoonBit adapter calls and JPEG-LS output handling; provenance and
+  license notices added.
+
+At this pinned revision the upstream distribution contains no separate
+NOTICE file, and these source scripts contain no individual copyright
+headers. The complete upstream LICENSE, including its appendix, is
+retained unchanged. This NOTICE records source attribution and changes.
+
+See docs/LICENSING.md for file scope, source links and verification.

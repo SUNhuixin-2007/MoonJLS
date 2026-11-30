@@ -1,0 +1,33 @@
+{
+  "verified_at": "2026-11-30T18:47:18.609045+08:00",
+  "version": "0.2.1",
+  "scope": "Distribution license repair; prior codec features and conformance gaps remain as documented",
+  "apache_upstream": {
+    "repository": "https://github.com/Bzdsrw-05/MoonDLT",
+    "original_repository": "https://github.com/HYF-ai2006/MoonDLT",
+    "revision": "62a43f95125f39ed752f205c87a57d213f0d671c",
+    "license_bytes": 11358,
+    "license_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "upstream_notice_file": false
+  },
+  "source_notices": {
+    "result": "PASS",
+    "command": "python scripts/check_distribution.py"
+  },
+  "pre_fix_0_2_0_archive": {
+    "result": "EXPECTED_FAIL",
+    "reason": "FAIL: cannot inspect distribution: \"There is no item named 'LICENSES/Apache-2.0.txt' in the archive\""
+  },
+  "local_validation": "PASS_WITH_LIMITATIONS",
+  "archive_verification": {
+    "status": "PENDING_ARCHIVE"
+  },
+  "registry_publication": {
+    "status": "WAITING_FOR_ACCOUNT_AUTH",
+    "required_namespace": "SHX-ai-nb/moonjls",
+    "current_global_login": "CJR-zhang"
+  },
+  "remote_ci": {
+    "status": "PENDING_PUSH"
+  }
+}

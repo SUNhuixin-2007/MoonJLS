@@ -1,5 +1,5 @@
 {
-  "recorded_at": "2026-11-26T18:25:57.829181+08:00",
+  "recorded_at": "2026-11-30T18:46:04.371112+08:00",
   "scope": "Local validation only; remote CI, registry publication and contest status are recorded separately",
   "platform": "Windows",
   "node": "v24.22.3",
@@ -107,6 +107,15 @@
         "scripts/count_loc.py",
         "--minimum",
         "4000"
+      ],
+      "exit_code": 0,
+      "status": "PASS"
+    },
+    {
+      "name": "distribution_license",
+      "command": [
+        "C:\\Users\\11619\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "scripts/check_distribution.py"
       ],
       "exit_code": 0,
       "status": "PASS"
@@ -389,9 +398,9 @@
     }
   },
   "source_fingerprint": {
-    "sha256": "4db4af703eaf2fe7cabd80660582331bbf9beb97159008b68fc06660842a1a36",
+    "sha256": "43f88bc95bbe1fe977b477d3fd592bce01f2a5b5c25a5ceca76f6172696383ea",
     "files": {
-      ".github/workflows/check.yml": "9ba6e5aca204d9f6c6ed943bf3f161760a0bfdddf7cde35fd61b3b4161aae3d1",
+      ".github/workflows/check.yml": "042e6a42ccddcaad83ba558d40329e69dbf7701fda0cd06f3165785f249cb05f",
       "bits.mbt": "6b14047ad59deb84d0de3fdd233c5e6da0e3eb4a53ee5932435f930fae6a16b3",
       "bits_wbtest.mbt": "ff0b4da30a9449c4058f46b629730e8cf43c32f8412ebaac1530d01bad559a75",
       "budgets.mbt": "4bf2347eb15182b471c4e69a577a61fa1157a9d2b15eeb93c4a3d378ef48ed7f",
@@ -432,7 +441,7 @@
       "maxval_wbtest.mbt": "b2e98b47e81cee73017c05aadd05a2b0de5c0a496957bacec01ddebe2ce505be",
       "metadata.mbt": "cf9d2b5f891036c692168b7ce8ab2d1cb7b7024a9afda75be18aa7700106e80b",
       "metadata_bounds_wbtest.mbt": "af9d42e9931a1df1c7539306f82f3804d7ffec99a4edd99dd0a43e4284c352ff",
-      "moon.mod": "f81a8f0858788c1e9981c2ecbe621a19a8ef7145507f247603f23a5c8484b776",
+      "moon.mod": "41fa302ee7d37db56556215b23f8d5df8c9c3b9f31bf32624882095d860d3e14",
       "moon.pkg": "0c821463a2c851988325605fcb25d1601ab896502ce1f646dd4cb2664393d14a",
       "package.json": "bc893019cfc417ddb8797f03f4cb7b8c0478035a4daa094feb92dcef586fc497",
       "pam.mbt": "cbbf916277a763ea214a644e8266ac212aebec47d866732a3956c40ece01ebbe",
@@ -447,13 +456,14 @@
       "rows.mbt": "29cbe19512149fef42d975060509b7acfa97b7b6fa0b73cdbf4a83cbef8744df",
       "scan.mbt": "7e27ada0c34d92c597f15ac2e68b7b519f7683f5033f3ec381f525b397314390",
       "scan_wbtest.mbt": "a346cfd8b240ebd1b64c475b4bad2cc25be9d77e1aa8b288517eaf2727639838",
-      "scripts/count_loc.py": "9ec90e847f12e17f43090064e5aed513b980f8ac64815f56f8218b4487294dcf",
+      "scripts/check_distribution.py": "ac17197407bf9b68821a738c3f281dc0b1c98e8c1e7cbebe69e63479c14dc574",
+      "scripts/count_loc.py": "96bf9584b26158dba4f6306e0713ea588b342ec6a8e2413b8c3f7421e922f5f3",
       "scripts/interop.py": "465d8acb62a85a9862fa1696d41669f4f6a74e41bedb423ee111fd1b3d549101",
-      "scripts/moonjls.mjs": "95696d4bce342fcc0e1d83e2469c6b79408311bbd4249d41a0c7fb0b92f78112",
+      "scripts/moonjls.mjs": "a5978d3bf34dc6088d3a0e062a244ac028aadb49de8e91bf7fef268d0d1c3fea",
       "scripts/requirements-dev.txt": "845cc708c594c6f2887200d0a71eec5ee0671ff99e5e9ef3c080c17a5be00d07",
       "scripts/t87_interop.py": "3c76ad889b1dcce23b9cdf6723cfcc718d62eb8004b3b2c6c8c6fc728190b802",
       "scripts/test_file_cli.py": "55b3b2930ccd36f9b3160d6eed7cf211b486f6c504bb462f2a1ad07a3e970587",
-      "scripts/validate.py": "49ae07f8eafbf8d89396b948a91ae0026317417240c09d4ca11008e8be854872",
+      "scripts/validate.py": "fed9dbc2e73c66de01c7d17856e1c8f28ee8b4444a3f004c8715beee1c24e505",
       "types.mbt": "18678ecc7000e89898c40e7453c87ff51a585228ddf266661380cc26abb30bd0"
     },
     "scope": "Core/tests, compiler configuration, scripts and fixtures; excludes docs, generated interfaces and build output"
@@ -522,7 +532,7 @@
         "For MAXVAL<128 with NEAR>0 these vectors use explicit legal thresholds/RESET. The legacy reference implicit threshold defaults differ from final T.87 C.5; they are not treated as standard-default evidence."
       ]
     },
-    "recorded_at": "2026-11-26T18:25:26.243032+08:00",
+    "recorded_at": "2026-11-30T18:45:32.979309+08:00",
     "result": "PASS",
     "mode": "live-bidirectional",
     "cases": 144,

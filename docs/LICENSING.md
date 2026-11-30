@@ -1,0 +1,40 @@
+# 许可范围、来源与分发修订
+
+## 本轮遗漏与修复
+
+2026 年 11 月 30 日收到的初审意见指出：分发包包含 MoonDLT 的 Apache-2.0 脚本副本，但缺少 Apache 许可全文。核对确认，原工程虽在 THIRD_PARTY.md 写明了复用来源，仍漏附分发所需的许可副本。这一遗漏在 0.2.1 中补齐。
+
+修订内容包括完整许可副本、文件级来源及修改告知、根 NOTICE、明确的许可适用范围，以及实际 ZIP 内容核验。依据 Apache-2.0 第 4 节整理对应材料。[Apache 官方许可](https://www.apache.org/licenses/LICENSE-2.0)
+
+## 许可适用范围
+
+| 分发内容 | 适用许可 | 随包材料 |
+| --- | --- | --- |
+| MoonJLS 编解码核心与其 BSD 覆盖的新增工作 | BSD-3-Clause | [LICENSE](../LICENSE) |
+| CharLS 2.4.2 移植算法及来源声明 | BSD-3-Clause | [原许可](CHARLS-LICENSE.md)、源文件声明 |
+| scripts/count_loc.py、scripts/validate.py、scripts/moonjls.mjs 中来自 MoonDLT 的材料 | Apache-2.0 | [完整许可副本](../LICENSES/Apache-2.0.txt)、[NOTICE](../NOTICE)、脚本文件头 |
+
+模块元数据标为 `BSD-3-Clause AND Apache-2.0`，反映分发物中的两类许可。具体文件适用范围按上表和源文件声明确定。
+
+## MoonDLT 可核实来源
+
+原开发目录记录的远程地址为 `https://github.com/HYF-ai2006/MoonDLT`。2026 年 11 月 30 日通过 GitHub API 核验，其仓库地址解析为 `https://github.com/Bzdsrw-05/MoonDLT`。下面均固定到公开提交 `62a43f95125f39ed752f205c87a57d213f0d671c`。
+
+| MoonJLS 文件 | 上游固定源码 | 保留与修改 |
+| --- | --- | --- |
+| scripts/count_loc.py | [原文件](https://github.com/Bzdsrw-05/MoonDLT/blob/62a43f95125f39ed752f205c87a57d213f0d671c/scripts/count_loc.py) | 可执行代码保留，新增来源及许可声明 |
+| scripts/validate.py | [原文件](https://github.com/Bzdsrw-05/MoonDLT/blob/62a43f95125f39ed752f205c87a57d213f0d671c/scripts/validate.py) | 适配 MoonJLS 目标、检查命令、来源指纹和验证记录，新增声明 |
+| scripts/moonjls.mjs | [原 moondlt.mjs](https://github.com/Bzdsrw-05/MoonDLT/blob/62a43f95125f39ed752f205c87a57d213f0d671c/scripts/moondlt.mjs) | 适配 CLI 参数、MoonBit 调用与 JPEG-LS 文件输出，新增声明 |
+
+该提交的 [LICENSE 原文](https://github.com/Bzdsrw-05/MoonDLT/blob/62a43f95125f39ed752f205c87a57d213f0d671c/LICENSE) 为 Apache-2.0，11358 字节。随包副本逐字节保留，SHA-256 为 `cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30`。上游该快照未提供独立 NOTICE，三个脚本也未含单独版权头；本工程保留原许可全文及附录，并在本项目 NOTICE 记录归属和改动。
+
+## 实际分发检查
+
+以下命令检查源码目录和给定 ZIP 是否包含许可、归属和修改告知，保留根 BSD 与 CharLS 许可，并检查开发私有目录的排除情况。
+
+```sh
+python scripts/check_distribution.py
+python scripts/check_distribution.py --archive _build/publish/SHX-ai-nb-moonjls-0.2.1.zip
+```
+
+本次修订保留旧公开历史和旧版本的实际状态。复审使用新增许可修复提交、0.2.1 分发包与对应检查记录。已发布的 0.2.0 及更早版本曾缺少本次许可材料，后续分发采用 0.2.1。检查证据见 [LICENSE_REPAIR_VERIFICATION.json](LICENSE_REPAIR_VERIFICATION.json)。

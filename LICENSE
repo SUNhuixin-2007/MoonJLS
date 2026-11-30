@@ -28,3 +28,14 @@ SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
 CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
 OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+
+Licensing scope
+===============
+The MoonJLS core and its BSD-covered additions are licensed under the BSD
+3-Clause terms above. The files scripts/count_loc.py, scripts/validate.py,
+and scripts/moonjls.mjs contain material derived from MoonDLT and are
+distributed under Apache-2.0. Their applicable license is included in
+LICENSES/Apache-2.0.txt. See NOTICE and docs/LICENSING.md for provenance
+and modification details. This distribution includes both BSD-3-Clause
+and Apache-2.0 components.

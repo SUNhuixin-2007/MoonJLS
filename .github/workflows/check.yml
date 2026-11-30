@@ -26,6 +26,8 @@ jobs:
       - run: moon test --target all --deny-warn
       - run: moon run cmd/demo --target js --deny-warn
       - run: python scripts/count_loc.py --minimum 4000
+      - name: Distribution licenses and provenance
+        run: python scripts/check_distribution.py
       - run: python -m pip install --target work/pydeps -r scripts/requirements-dev.txt
       - run: python scripts/interop.py
       - name: Official reference golden inputs (live Windows decoder is separate)

@@ -1,4 +1,9 @@
 #!/usr/bin/env node
+// SPDX-License-Identifier: Apache-2.0
+// Portions derived from MoonDLT, distributed under Apache-2.0.
+// Source: https://github.com/Bzdsrw-05/MoonDLT/blob/62a43f95125f39ed752f205c87a57d213f0d671c/scripts/moondlt.mjs
+// Modifications for MoonJLS: adapted CLI options, MoonBit adapter calls and JPEG-LS output handling.
+// License: ../LICENSES/Apache-2.0.txt; attribution: ../NOTICE.
 // File I/O adapter only. JPEG-LS compression and decompression run in MoonBit.
 import fs from 'node:fs';
 import path from 'node:path';

@@ -1,4 +1,9 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+# Portions derived from MoonDLT, distributed under Apache-2.0.
+# Source: https://github.com/Bzdsrw-05/MoonDLT/blob/62a43f95125f39ed752f205c87a57d213f0d671c/scripts/validate.py
+# Modifications for MoonJLS: adapted targets, checks, fingerprints and evidence for MoonJLS.
+# License: ../LICENSES/Apache-2.0.txt; attribution: ../NOTICE.
 """Reproduce local checks and save evidence, without publishing or network writes."""
 from __future__ import annotations
 
@@ -81,6 +86,7 @@ def main() -> None:
         ("demo", ["moon", "run", "cmd/demo", "--target", "js", "--deny-warn"]),
         ("interfaces", ["moon", "info"]),
         ("source_scale", [sys.executable, "scripts/count_loc.py", "--minimum", "4000"]),
+        ("distribution_license", [sys.executable, "scripts/check_distribution.py"]),
         ("independent_interop", [sys.executable, "scripts/interop.py"]),
         ("t87_maxval", [sys.executable, "scripts/t87_interop.py"]),
         ("file_cli", [sys.executable, "scripts/test_file_cli.py"]),

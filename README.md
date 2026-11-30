@@ -63,7 +63,7 @@ let options = { ..@jls.EncodeOptions::default(), near: 3 }
 let packed = @jls.encode(original, options~)
 ```
 
-在自己的 `moon.pkg` 中导入 `"SHX-ai-nb/moonjls" @jls`；安装命令为 `moon add SHX-ai-nb/moonjls@0.2.0`。
+在自己的 `moon.pkg` 中导入 `"SHX-ai-nb/moonjls" @jls`；安装命令为 `moon add SHX-ai-nb/moonjls@0.2.1`。
 
 ## 独立验证
 
@@ -98,8 +98,10 @@ python scripts/count_loc.py --minimum 4000
 - [完整基线目标](docs/BASELINE_PLAN.md) 与 [MAXVAL 输入输出证据](docs/MAXVAL_EVIDENCE.md)：说明首版限制、最终范围和阶段验收。
 - [功能与限制](docs/COMPATIBILITY.md)：明确支持项与不支持项。
 - [来源与移植范围](THIRD_PARTY.md)：上游版本、版权及依赖。
-- [BSD-3-Clause](LICENSE)：项目许可；保留的 CharLS 原许可见 [docs/CHARLS-LICENSE.md](docs/CHARLS-LICENSE.md)。
+- 编解码核心适用 [BSD-3-Clause](LICENSE)，保留 [CharLS 原许可](docs/CHARLS-LICENSE.md)。三份 MoonDLT 衍生脚本适用 [Apache-2.0](LICENSES/Apache-2.0.txt)，分发附 [NOTICE](NOTICE) 和 [许可范围](docs/LICENSING.md)。模块元数据为 `BSD-3-Clause AND Apache-2.0`。
 
 本地实现和测试不代表获得 ITU、ISO、AUTOSAR 或医学用途认证。比赛报名表仍需按官方要求提交；仓库公开和模块发布不等于已经报名或通过审核。
 
 本轮本地代码检查与修复明细见 [LOCAL_REVIEW.md](docs/LOCAL_REVIEW.md)。大尺寸 PNM 文件交换、预算边界和异常输入均有回归测试。
+
+0.2.1 补齐 MoonDLT 衍生脚本的 Apache-2.0 分发材料。运行 `python scripts/check_distribution.py` 核对源码，增加 `--archive ZIP路径` 核对实际分发包。复审修订见 [许可修复说明](docs/LICENSE_REPAIR.md)。

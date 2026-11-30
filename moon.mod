@@ -1,8 +1,8 @@
 name = "SHX-ai-nb/moonjls"
 
-version = "0.2.0"
+version = "0.2.1"
 
-license = "BSD-3-Clause"
+license = "BSD-3-Clause AND Apache-2.0"
 
 repository = "https://github.com/SUNhuixin-2007/MoonJLS"
 
