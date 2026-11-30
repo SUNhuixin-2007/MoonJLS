@@ -61,7 +61,8 @@
     "audited_baseline": 10,
     "empty": 0,
     "duplicate_trees": 0,
-    "details": "docs/COMMIT_AUDIT.md"
+    "details": "docs/COMMIT_AUDIT.md",
+    "selection": "Ten nonconsecutive implementation, executable-test, build/configuration and distribution-repair commits; see updated audit for exact sample"
   },
   "distribution_license": {
     "expression": "BSD-3-Clause AND Apache-2.0",

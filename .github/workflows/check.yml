@@ -28,6 +28,12 @@ jobs:
       - run: python scripts/count_loc.py --minimum 4000
       - name: Distribution licenses and provenance
         run: python scripts/check_distribution.py
+      - name: Distribution regression tests and GitHub archive
+        run: |
+          python scripts/test_distribution.py
+          mkdir -p work
+          git archive --format=zip --prefix=MoonJLS-source/ --output=work/distribution-source.zip HEAD
+          python scripts/check_distribution.py --archive work/distribution-source.zip
       - run: python -m pip install --target work/pydeps -r scripts/requirements-dev.txt
       - run: python scripts/interop.py
       - name: Official reference golden inputs (live Windows decoder is separate)

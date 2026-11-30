@@ -105,3 +105,5 @@ python scripts/count_loc.py --minimum 4000
 本轮本地代码检查与修复明细见 [LOCAL_REVIEW.md](docs/LOCAL_REVIEW.md)。大尺寸 PNM 文件交换、预算边界和异常输入均有回归测试。
 
 0.2.1 补齐 MoonDLT 衍生脚本的 Apache-2.0 分发材料。运行 `python scripts/check_distribution.py` 核对源码，增加 `--archive ZIP路径` 核对实际分发包。复审修订见 [许可修复说明](docs/LICENSE_REPAIR.md)。
+
+分发检查增加 13 项回归测试，可运行 `python scripts/test_distribution.py`。检查器支持 Mooncakes 的根目录 ZIP 及 GitHub 单一顶层目录 ZIP，按固定来源核对完整许可和修改声明。[最新分发核验](docs/DISTRIBUTION_VALIDATION.json) · [统一复审入口](docs/RESUBMISSION.md)

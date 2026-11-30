@@ -134,6 +134,8 @@ SPIFF 包装和 HP1/HP2/HP3 保留为附加兼容能力，按各自已验证的�
 
 上述记录分别保存本地执行、云端 CI、独立参考和注册表消费结果。审查时可从固定输入、工具版本、样本摘要及命令退出码追溯到相应检查。[验证说明](https://github.com/SUNhuixin-2007/MoonJLS/blob/main/docs/VALIDATION.md) · [云端 CI](https://github.com/SUNhuixin-2007/MoonJLS/actions/runs/46403310966) · [发布记录](https://github.com/SUNhuixin-2007/MoonJLS/blob/main/docs/RELEASE_VERIFICATION.json)
 
+分发核验另增加 13 项独立回归测试，检查缺少许可、删去 BSD 条款、截短 Apache 文本、错误来源版本或 URL、缺少修改告知等情况，也覆盖直接根目录和 GitHub 单一顶层目录的 ZIP。归档中的重复路径、开发目录及非法路径会产生错误。新版检查器已重新核对 0.2.1 实际发布包与公开下载内容。[分发回归与归档验证](https://github.com/SUNhuixin-2007/MoonJLS/blob/main/docs/DISTRIBUTION_VALIDATION.json)
+
 ### 5.6 阶段交付与技术难点应对
 
 第一阶段巩固数值域和基础互操作。当前已解除满范围守卫、实现实际 MAXVAL 参数贯穿，并建立官方参考的双向矩阵。后续针对合法边界、扫描参数切换和交织组合继续补齐独立证据，完成条件是参数、码流字段与重建值均可复核。
@@ -170,19 +172,19 @@ SPIFF 包装和 HP1/HP2/HP3 保留为附加兼容能力，按各自已验证的�
 
 项目公开仓库为 [SUNhuixin-2007/MoonJLS](https://github.com/SUNhuixin-2007/MoonJLS)，默认分支为 main。Mooncakes 模块为 [SHX-ai-nb/moonjls](https://mooncakes.io/docs/SHX-ai-nb/moonjls)，保留账号改名前的命名空间。
 
-已逐条核查十次实质开发或工程提交，每次均有实际变更，并具有不同的提交树。核查结合文件差异、功能职责、回归用例和对应工程结果，具体贡献如下。
+本次从完整历史中选取十次非连续的实质工程提交，逐项核对实现、可执行测试、构建配置和分发修复。每项均有实际变更与不同的提交树，相关内容可由文件差异和证据文件定位。具体贡献如下。
 
-| 提交 | 核查到的实际贡献 |
-| --- | --- |
-| [9b4d188b](https://github.com/SUNhuixin-2007/MoonJLS/commit/9b4d188b8db1116cf193c0ac01517039d40aeca6) | 建立样本模型、预设参数和 JPEG-LS 填充/Golomb 位流基础 |
-| [ecd5016c](https://github.com/SUNhuixin-2007/MoonJLS/commit/ecd5016c06d3e605499f37f5856af85c46b4dee1) | 实现常规/游程编解码、扫描组织、行接口和原始图像适配 |
-| [7a382b10](https://github.com/SUNhuixin-2007/MoonJLS/commit/7a382b1055276c5c04af2dd70c5e9de929ba7992) | 加入固定 CharLS 黄金语料、双向互操作和真实文件验证 |
-| [cfa179f3](https://github.com/SUNhuixin-2007/MoonJLS/commit/cfa179f382b2e5468e93f5bab1060ed96d08ca49) | 补齐移植来源、技术路线、生态差异和兼容性材料 |
-| [c7a735a8](https://github.com/SUNhuixin-2007/MoonJLS/commit/c7a735a864b49629b0f923bcd7ed326818ce41f3) | 修复尺寸溢出、预算、超宽 PNM 和参数贯穿问题并加入回归 |
-| [beebbecf](https://github.com/SUNhuixin-2007/MoonJLS/commit/beebbecf5225d8580be6b3e88e4b8513bf623f09) | 确认账号改名后的发布命名空间、仓库和导入配置 |
-| [7fff375e](https://github.com/SUNhuixin-2007/MoonJLS/commit/7fff375e3f5cb931fc3d5af03ec06d036069e7b8) | 针对实际云端格式失败固定已验证的编译器和标准库版本 |
-| [821d465d](https://github.com/SUNhuixin-2007/MoonJLS/commit/821d465da59e51930b2cb1f278a61873054393cb) | 记录云端 CI、注册表发布和新项目安装验证结果 |
-| [830c598e](https://github.com/SUNhuixin-2007/MoonJLS/commit/830c598e0bb043a5112f26a798b6b1e418af2342) | 修复 SPIFF/EOD 的扫描位置校验，提供失败复现和正例 |
-| [ae9d7f76](https://github.com/SUNhuixin-2007/MoonJLS/commit/ae9d7f76259fe72239cd961833020490c6451a36) | 拒绝行输出回调递归调用导致的状态重入，并提供独立回归 |
+| 提交 | 实际贡献 | 修改文件数 |
+| --- | --- | --- |
+| [9b4d188b](https://github.com/SUNhuixin-2007/MoonJLS/commit/9b4d188b8db1116cf193c0ac01517039d40aeca6) | 实现样本模型、预设参数及 JPEG-LS 零位填充/Golomb 位流基础 | 8 |
+| [ecd5016c](https://github.com/SUNhuixin-2007/MoonJLS/commit/ecd5016c06d3e605499f37f5856af85c46b4dee1) | 实现常规/游程编解码、扫描组织、按行接口及整数图像适配 | 38 |
+| [7a382b10](https://github.com/SUNhuixin-2007/MoonJLS/commit/7a382b1055276c5c04af2dd70c5e9de929ba7992) | 加入可执行的 CharLS 双向互操作与真实文件验证，以及固定黄金语料 | 11 |
+| [c7a735a8](https://github.com/SUNhuixin-2007/MoonJLS/commit/c7a735a864b49629b0f923bcd7ed326818ce41f3) | 修复尺寸溢出、预算贯穿和超宽 PNM 边界，并补充回归测试 | 20 |
+| [beebbecf](https://github.com/SUNhuixin-2007/MoonJLS/commit/beebbecf5225d8580be6b3e88e4b8513bf623f09) | 将模块从本地命名空间迁移到实际发布命名空间，并同步三个消费者导入 | 15 |
+| [7fff375e](https://github.com/SUNhuixin-2007/MoonJLS/commit/7fff375e3f5cb931fc3d5af03ec06d036069e7b8) | 针对真实云端构建失败固定编译器和标准库版本，并增加版本输出 | 2 |
+| [830c598e](https://github.com/SUNhuixin-2007/MoonJLS/commit/830c598e0bb043a5112f26a798b6b1e418af2342) | 修复扫描后 SPIFF/EOD 被接受的问题，并加入失败复现和正例 | 2 |
+| [ae9d7f76](https://github.com/SUNhuixin-2007/MoonJLS/commit/ae9d7f76259fe72239cd961833020490c6451a36) | 拒绝行输出回调重入导致的状态修改，并加入独立回归 | 2 |
+| [85830daa](https://github.com/SUNhuixin-2007/MoonJLS/commit/85830daab25208d9c55664a5a8b02d4b7e335012) | 解除 MAXVAL 满范围守卫，补充参数边界、官方参考互操作和文件用例 | 36 |
+| [19510b54](https://github.com/SUNhuixin-2007/MoonJLS/commit/19510b54d443ef7b61c0cf0d4fc0aca2d8cf3d21) | 补齐 Apache-2.0 分发材料、来源与改动声明，并实现可执行分发检查及 CI 入口 | 17 |
 
-两项边界修复各自保留了修改前失败、修改后通过的回归过程。本轮 MAXVAL 功能与独立证据也已作为实质功能变更提交。申报材料和发布记录更新另有明确职责，前述十次贡献的核查口径保持一致。完整 SHA、文件清单、作者日期和实际贡献可由公开历史继续追溯。[提交历史](https://github.com/SUNhuixin-2007/MoonJLS/commits/main/) · [核查说明](https://github.com/SUNhuixin-2007/MoonJLS/blob/main/docs/COMMIT_AUDIT.md) · [机器可读核查](https://github.com/SUNhuixin-2007/MoonJLS/blob/main/docs/COMMIT_AUDIT.json)
+两项边界修复各自保留了修改前失败、修改后通过的回归过程。本轮 MAXVAL 功能与独立证据也已作为实质功能变更提交。仅更新申报书或发布状态的提交另列，未纳入本组选取的十次样本。完整 SHA、文件清单、作者日期和实际贡献可由公开历史继续追溯。[提交历史](https://github.com/SUNhuixin-2007/MoonJLS/commits/main/) · [核查说明](https://github.com/SUNhuixin-2007/MoonJLS/blob/main/docs/COMMIT_AUDIT.md) · [机器可读核查](https://github.com/SUNhuixin-2007/MoonJLS/blob/main/docs/COMMIT_AUDIT.json)

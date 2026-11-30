@@ -87,6 +87,7 @@ def main() -> None:
         ("interfaces", ["moon", "info"]),
         ("source_scale", [sys.executable, "scripts/count_loc.py", "--minimum", "4000"]),
         ("distribution_license", [sys.executable, "scripts/check_distribution.py"]),
+        ("distribution_regressions", [sys.executable, "scripts/test_distribution.py"]),
         ("independent_interop", [sys.executable, "scripts/interop.py"]),
         ("t87_maxval", [sys.executable, "scripts/t87_interop.py"]),
         ("file_cli", [sys.executable, "scripts/test_file_cli.py"]),

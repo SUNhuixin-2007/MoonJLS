@@ -1,0 +1,62 @@
+{
+  "verified_at": "2026-11-30T19:04:37.118494+08:00",
+  "scope": "Development distribution-check refinements and review-evidence consistency; existing registry release 0.2.1 rechecked",
+  "checks": [
+    {
+      "name": "regression_tests",
+      "command": [
+        "python",
+        "scripts/test_distribution.py"
+      ],
+      "result": "PASS",
+      "total": 13,
+      "passed": 13
+    },
+    {
+      "name": "source_notices",
+      "command": [
+        "python",
+        "scripts/check_distribution.py"
+      ],
+      "result": "PASS"
+    },
+    {
+      "name": "published_archive",
+      "command": [
+        "python",
+        "scripts/check_distribution.py",
+        "--archive",
+        "_build/publish/SHX-ai-nb-moonjls-0.2.1.zip"
+      ],
+      "result": "PASS"
+    },
+    {
+      "name": "public_download",
+      "command": [
+        "python",
+        "scripts/check_distribution.py",
+        "--root",
+        "work/install-smoke/.mooncakes/SHX-ai-nb/moonjls"
+      ],
+      "result": "PASS"
+    }
+  ],
+  "archive_layouts": [
+    "root-level package",
+    "GitHub single-root archive"
+  ],
+  "upstream_revision": "62a43f95125f39ed752f205c87a57d213f0d671c",
+  "existing_registry_release": {
+    "version": "0.2.1",
+    "checksum": "6b91cdb582308fef8ca82edb924ab0da6948a1f831b7c4fe8ffbccc35812547c",
+    "public_manifest_checksum_matches": true,
+    "license": "BSD-3-Clause AND Apache-2.0"
+  },
+  "codec_source_changed": false,
+  "source_file_sha256": {
+    "scripts/check_distribution.py": "f83ac8be48e740604b4fd026aa34617f4acfc15166ffaa4e460fe26057258db9",
+    "scripts/test_distribution.py": "56f424386696834da4d08d5e3b138c021ed8b3534260a62bbe040fe4faf15344",
+    ".github/workflows/check.yml": "58c441a3cc7c7b82bca640bc670fb10d7c739262f661cee8fcdf6fb9f1e12a5a"
+  },
+  "remote_ci": null
+}

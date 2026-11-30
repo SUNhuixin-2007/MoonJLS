@@ -30,11 +30,14 @@
 
 ## 实际分发检查
 
-以下命令检查源码目录和给定 ZIP 是否包含许可、归属和修改告知，保留根 BSD 与 CharLS 许可，并检查开发私有目录的排除情况。
+以下命令检查源码目录和给定 ZIP 中的完整许可、固定上游来源和修改告知。检查器支持文件直接位于根目录的发布包，也支持 GitHub 源码 ZIP 的单一顶层目录。根 BSD 许可、Apache 许可和 CharLS 许可逐项核对，ZIP 中的开发目录、重复文件和非法路径会产生错误。
 
 ```sh
 python scripts/check_distribution.py
+python scripts/test_distribution.py
 python scripts/check_distribution.py --archive _build/publish/SHX-ai-nb-moonjls-0.2.1.zip
 ```
 
 本次修订保留旧公开历史和旧版本的实际状态。复审使用新增许可修复提交、0.2.1 分发包与对应检查记录。已发布的 0.2.0 及更早版本曾缺少本次许可材料，后续分发采用 0.2.1。检查证据见 [LICENSE_REPAIR_VERIFICATION.json](LICENSE_REPAIR_VERIFICATION.json)。
+
+后续完善增加了 13 项分发回归测试，覆盖缺少许可、删去 BSD 条款、截短 Apache 文本、错误来源版本与 URL、移除修改告知、不同 ZIP 布局及非法路径。该检查也用于重新核对既有 0.2.1 发布包。新增验证的具体对象和结果见 [DISTRIBUTION_VALIDATION.json](DISTRIBUTION_VALIDATION.json)。

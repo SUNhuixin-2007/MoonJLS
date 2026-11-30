@@ -31,9 +31,9 @@ MoonJLS——面向 MoonBit/Wasm 的 JPEG-LS 无损与近无损图像编解码�
 - **分量与扫描**：含尺寸与 Hi/Vi 的分量 Plane、同尺寸与异采样、none/line/sample 三种交织、多扫描分组。
 - **控制与接口**：按 MCU 计数的重启；16/24/32 位 DRI/DNL 字段；按行推送与整帧接口；PNM/PAM 交换；资源预算与错误分类；核心不含 C++ 或 FFI 依赖。
 
-**（2）v0.2.0 已交付**
+**（2）已交付的编码能力与当前发布**
 
-上述编解码核心、LSE1/LSE4、同尺寸分量多扫描与交织、16 位 DRI/RST、按行接口、PNM/PAM、预算与错误保护已实现。生产核心 5,793 行 MoonBit（严格有效代码 4,115 行，口径见 [验证方法](https://github.com/SUNhuixin-2007/MoonJLS/blob/a2e461c3135ff57db58ebfcaabbe1dcc2e9b20d2/docs/VALIDATION.md)）。云端 CI 对 Wasm、Wasm-GC、JS、native 四个目标各 50 项测试通过（[run 45801454784](https://github.com/SUNhuixin-2007/MoonJLS/actions/runs/45801454784)），另有 CharLS 双向 282 组、扩展 80 组、官方参考 144 组、14 类真实文件场景；Mooncakes 已发布 `SHX-ai-nb/moonjls@0.2.0`。
+上述编解码核心、LSE1/LSE4、同尺寸分量多扫描与交织、16 位 DRI/RST、按行接口、PNM/PAM、预算与错误保护已实现。生产核心 5,793 行 MoonBit（严格有效代码 4,115 行，口径见 [验证方法](https://github.com/SUNhuixin-2007/MoonJLS/blob/a2e461c3135ff57db58ebfcaabbe1dcc2e9b20d2/docs/VALIDATION.md)）。云端 CI 对 Wasm、Wasm-GC、JS、native 四个目标各 50 项测试通过（[run 45801454784](https://github.com/SUNhuixin-2007/MoonJLS/actions/runs/45801454784)），另有 CharLS 双向 282 组、扩展 80 组、官方参考 144 组、14 类真实文件场景；当前 Mooncakes 发布为 `SHX-ai-nb/moonjls@0.2.1`，补齐 Apache-2.0 分发材料；既有编码能力自 0.2.0 起提供。
 
 **（3）待补齐**
 
@@ -57,6 +57,6 @@ MoonJLS——面向 MoonBit/Wasm 的 JPEG-LS 无损与近无损图像编解码�
 
 **8、GitHub 仓库链接（不少于 10 个有效 commits）**
 
-仓库：[https://github.com/SUNhuixin-2007/MoonJLS](https://github.com/SUNhuixin-2007/MoonJLS)，公开，默认分支 main。公开历史保留完整提交；已逐条核查前 **10 次**实质开发或工程提交，每次均有实际文件变更、提交树互不相同，无空提交、无重复提交树；SPIFF 位置校验与行回调重入两项修复各自附带复现与回归测试，未把同一修改拆分凑数；申报书、发布记录与验证记录更新不计入该 10 次门槛。逐条 SHA、改动文件数与贡献见 [提交核查表](https://github.com/SUNhuixin-2007/MoonJLS/blob/a2e461c3135ff57db58ebfcaabbe1dcc2e9b20d2/docs/COMMIT_AUDIT.md)，提交历史见 [commits/main](https://github.com/SUNhuixin-2007/MoonJLS/commits/main/)。
+仓库：[https://github.com/SUNhuixin-2007/MoonJLS](https://github.com/SUNhuixin-2007/MoonJLS)，公开，默认分支 main。公开历史保留完整提交；已选取并逐条核查 **10 次非连续**实质工程提交，每次均有实际文件变更、提交树互不相同，无空提交、无重复提交树；SPIFF 位置校验与行回调重入两项修复各自附带复现与回归测试，未把同一修改拆分凑数；仅更新申报书或发布状态的提交未纳入这组样本。逐条 SHA、改动文件数与贡献见 [提交核查表](https://github.com/SUNhuixin-2007/MoonJLS/blob/main/docs/COMMIT_AUDIT.md)，提交历史见 [commits/main](https://github.com/SUNhuixin-2007/MoonJLS/commits/main/)。
 
 许可补充（2026-11-30）：MoonJLS 编解码核心及 CharLS 移植适用 BSD-3-Clause。`scripts/count_loc.py`、`scripts/validate.py`、`scripts/moonjls.mjs` 含 MoonDLT 来源材料，按 Apache-2.0 分发。0.2.1 补齐 [许可全文](LICENSES/Apache-2.0.txt)、[NOTICE](NOTICE)、文件级来源与修改告知，固定来源和实际包检查见 [许可范围](docs/LICENSING.md)。模块元数据为 `BSD-3-Clause AND Apache-2.0`。

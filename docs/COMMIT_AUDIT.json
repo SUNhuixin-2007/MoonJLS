@@ -1,18 +1,29 @@
 {
-  "checked_at": "2026-11-24T18:45:50.178408+08:00",
+  "checked_at": "2026-11-30T19:00:33.847363+08:00",
   "checked_branch": "main",
+  "checked_head": "aec1d8c14a383374257de5a913fa2b588719886c",
   "baseline_count": 10,
   "empty_commits": 0,
   "duplicate_trees": 0,
-  "scope": "First ten substantive changes; proposal/audit update itself is excluded from this count",
-  "qualification_note": "Content inspection supports meaningful engineering work; nonempty/tree uniqueness alone cannot guarantee organizer acceptance",
+  "scope": "Ten selected nonconsecutive commits containing implementation, executable tests, build/publication configuration or distribution repairs. Proposal-only and release/status-record-only updates are excluded from this selected sample.",
+  "selection": "Selected substantive engineering sample, not the first ten chronological commits",
+  "qualification_note": "Each contribution was checked against its actual changed files. Nonempty commits and distinct trees are supporting checks; final contest qualification remains with the organizer.",
+  "historical_audit": "https://github.com/SUNhuixin-2007/MoonJLS/blob/a2e461c3135ff57db58ebfcaabbe1dcc2e9b20d2/docs/COMMIT_AUDIT.md",
+  "commands": [
+    "git show -s --format=%s%x00%an%x00%aI%x00%T%x00%P <sha>",
+    "git diff-tree --root --no-commit-id --name-only -r <sha>",
+    "git diff-tree --root --no-commit-id --numstat -r <sha>",
+    "git merge-base --is-ancestor <sha> <checked_head>"
+  ],
   "commits": [
     {
       "sha": "9b4d188b8db1116cf193c0ac01517039d40aeca6",
       "title": "Establish JPEG-LS sample model, coding presets and stuffed Golomb bitstream",
       "author": "SUNhuixin-2007",
       "date": "2026-11-24T00:04:07Z",
+      "parents": [],
       "tree": "22fba43d73e49c0184d3c57b318e0f659a0d8775",
+      "file_count": 8,
       "files": [
         ".gitattributes",
         ".gitignore",
@@ -23,7 +34,64 @@
         "parameters.mbt",
         "types.mbt"
       ],
-      "contribution": "建立样本模型、预设参数和 JPEG-LS 填充/Golomb 位流基础",
+      "changes": [
+        {
+          "path": ".gitattributes",
+          "additions": 4,
+          "deletions": 0,
+          "binary": false
+        },
+        {
+          "path": ".gitignore",
+          "additions": 5,
+          "deletions": 0,
+          "binary": false
+        },
+        {
+          "path": "bits.mbt",
+          "additions": 294,
+          "deletions": 0,
+          "binary": false
+        },
+        {
+          "path": "bits_wbtest.mbt",
+          "additions": 72,
+          "deletions": 0,
+          "binary": false
+        },
+        {
+          "path": "moon.mod",
+          "additions": 15,
+          "deletions": 0,
+          "binary": false
+        },
+        {
+          "path": "moon.pkg",
+          "additions": 7,
+          "deletions": 0,
+          "binary": false
+        },
+        {
+          "path": "parameters.mbt",
+          "additions": 157,
+          "deletions": 0,
+          "binary": false
+        },
+        {
+          "path": "types.mbt",
+          "additions": 113,
+          "deletions": 0,
+          "binary": false
+        }
+      ],
+      "contribution_type": "implementation",
+      "contribution": "实现样本模型、预设参数及 JPEG-LS 零位填充/Golomb 位流基础",
+      "evidence_files": [
+        "bits.mbt",
+        "bits_wbtest.mbt",
+        "parameters.mbt",
+        "types.mbt"
+      ],
       "url": "https://github.com/SUNhuixin-2007/MoonJLS/commit/9b4d188b8db1116cf193c0ac01517039d40aeca6"
     },
     {
@@ -31,7 +99,11 @@
       "title": "Implement JPEG-LS codec, row streaming and integer raster adapters",
       "author": "SUNhuixin-2007",
       "date": "2026-11-24T00:37:32Z",
+      "parents": [
+        "9b4d188b8db1116cf193c0ac01517039d40aeca6"
+      ],
       "tree": "98a3552132ff590137aaa5759121d7205d2a71cc",
+      "file_count": 38,
       "files": [
         "LICENSE",
         "THIRD_PARTY.md",
@@ -72,7 +144,242 @@
         "scan.mbt",
         "scan_wbtest.mbt"
       ],
-      "contribution": "实现真实 regular/run 编解码、扫描、行接口及原始图像适配",
+      "changes": [
+        {
+          "path": "LICENSE",
+          "additions": 30,
+          "deletions": 0,
+          "binary": false
+        },
+        {
+          "path": "THIRD_PARTY.md",
+          "additions": 39,
+          "deletions": 0,
+          "binary": false
+        },
+        {
+          "path": "bits.mbt",
+          "additions": 12,
+          "deletions": 1,
+          "binary": false
+        },
+        {
+          "path": "bits_wbtest.mbt",
+          "additions": 10,
+          "deletions": 1,
+          "binary": false
+        },
+        {
+          "path": "cmd/demo/main.mbt",
+          "additions": 31,
+          "deletions": 0,
+          "binary": false
+        },
+        {
+          "path": "cmd/demo/moon.pkg",
+          "additions": 5,
+          "deletions": 0,
+          "binary": false
+        },
+        {
+          "path": "cmd/demo/pkg.generated.mbti",
+          "additions": 12,
+          "deletions": 0,
+          "binary": false
+        },
+        {
+          "path": "cmd/interop/main.mbt",
+          "additions": 175,
+          "deletions": 0,
+          "binary": false
+        },
+        {
+          "path": "cmd/interop/moon.pkg",
+          "additions": 8,
+          "deletions": 0,
+          "binary": false
+        },
+        {
+          "path": "cmd/interop/pkg.generated.mbti",
+          "additions": 12,
+          "deletions": 0,
+          "binary": false
+        },
+        {
+          "path": "cmd/node/main.mbt",
+          "additions": 198,
+          "deletions": 0,
+          "binary": false
+        },
+        {
+          "path": "cmd/node/moon.pkg",
+          "additions": 10,
+          "deletions": 0,
+          "binary": false
+        },
+        {
+          "path": "color_transform.mbt",
+          "additions": 184,
+          "deletions": 0,
+          "binary": false
+        },
+        {
+          "path": "context.mbt",
+          "additions": 290,
+          "deletions": 0,
+          "binary": false
+        },
+        {
+          "path": "dimensions.mbt",
+          "additions": 50,
+          "deletions": 0,
+          "binary": false
+        },
+        {
+          "path": "docs/CHARLS-LICENSE.md",
+          "additions": 29,
+          "deletions": 0,
+          "binary": false
+        },
+        {
+          "path": "framer.mbt",
+          "additions": 217,
+          "deletions": 0,
+          "binary": false
+        },
+        {
+          "path": "histogram.mbt",
+          "additions": 295,
+          "deletions": 0,
+          "binary": false
+        },
+        {
+          "path": "image_json.mbt",
+          "additions": 279,
+          "deletions": 0,
+          "binary": false
+        },
+        {
+          "path": "image_ops.mbt",
+          "additions": 522,
+          "deletions": 0,
+          "binary": false
+        },
+        {
+          "path": "image_wbtest.mbt",
+          "additions": 332,
+          "deletions": 0,
+          "binary": false
+        },
+        {
+          "path": "info_json.mbt",
+          "additions": 68,
+          "deletions": 0,
+          "binary": false
+        },
+        {
+          "path": "integration_wbtest.mbt",
+          "additions": 484,
+          "deletions": 0,
+          "binary": false
+        },
+        {
+          "path": "markers.mbt",
+          "additions": 505,
+          "deletions": 0,
+          "binary": false
+        },
+        {
+          "path": "metadata.mbt",
+          "additions": 298,
+          "deletions": 0,
+          "binary": false
+        },
+        {
+          "path": "moon.pkg",
+          "additions": 0,
+          "deletions": 1,
+          "binary": false
+        },
+        {
+          "path": "pam.mbt",
+          "additions": 304,
+          "deletions": 0,
+          "binary": false
+        },
+        {
+          "path": "parameters.mbt",
+          "additions": 8,
+          "deletions": 3,
+          "binary": false
+        },
+        {
+          "path": "pkg.generated.mbti",
+          "additions": 361,
+          "deletions": 0,
+          "binary": false
+        },
+        {
+          "path": "pnm.mbt",
+          "additions": 247,
+          "deletions": 0,
+          "binary": false
+        },
+        {
+          "path": "pnm_source.mbt",
+          "additions": 378,
+          "deletions": 0,
+          "binary": false
+        },
+        {
+          "path": "rate_control.mbt",
+          "additions": 161,
+          "deletions": 0,
+          "binary": false
+        },
+        {
+          "path": "region.mbt",
+          "additions": 178,
+          "deletions": 0,
+          "binary": false
+        },
+        {
+          "path": "restart.mbt",
+          "additions": 179,
+          "deletions": 0,
+          "binary": false
+        },
+        {
+          "path": "row_encoder.mbt",
+          "additions": 198,
+          "deletions": 0,
+          "binary": false
+        },
+        {
+          "path": "rows.mbt",
+          "additions": 103,
+          "deletions": 0,
+          "binary": false
+        },
+        {
+          "path": "scan.mbt",
+          "additions": 639,
+          "deletions": 0,
+          "binary": false
+        },
+        {
+          "path": "scan_wbtest.mbt",
+          "additions": 205,
+          "deletions": 0,
+          "binary": false
+        }
+      ],
+      "contribution_type": "implementation",
+      "contribution": "实现常规/游程编解码、扫描组织、按行接口及整数图像适配",
+      "evidence_files": [
+        "scan.mbt",
+        "markers.mbt"
+      ],
       "url": "https://github.com/SUNhuixin-2007/MoonJLS/commit/ecd5016c06d3e605499f37f5856af85c46b4dee1"
     },
     {
@@ -80,7 +387,11 @@
       "title": "Add fixed CharLS oracle corpus and reproducible file-level validation",
       "author": "SUNhuixin-2007",
       "date": "2026-11-24T00:40:00Z",
+      "parents": [
+        "ecd5016c06d3e605499f37f5856af85c46b4dee1"
+      ],
       "tree": "72107dd4d9b16fa4d44b950f26a8b527944e608b",
+      "file_count": 11,
       "files": [
         ".github/workflows/check.yml",
         "fixtures/README.md",
@@ -94,34 +405,92 @@
         "scripts/test_file_cli.py",
         "scripts/validate.py"
       ],
-      "contribution": "加入固定 CharLS 黄金语料、双向互操作和真实文件验证",
-      "url": "https://github.com/SUNhuixin-2007/MoonJLS/commit/7a382b1055276c5c04af2dd70c5e9de929ba7992"
-    },
-    {
-      "sha": "cfa179f382b2e5468e93f5bab1060ed96d08ca49",
-      "title": "Document proposal, ecosystem differentiation and measured compatibility limits",
-      "author": "SUNhuixin-2007",
-      "date": "2026-11-24T00:41:09Z",
-      "tree": "ceaab0e96912ae082029aa29a6d42dd4ba0b2335",
-      "files": [
-        "PROPOSAL.md",
-        "README.md",
-        "docs/COMPATIBILITY.md",
-        "docs/DIFFERENTIATION.md",
-        "docs/LOCAL_VALIDATION.json",
-        "docs/SUBMISSION_STATUS.md",
-        "docs/TECHNICAL_DESIGN.md",
-        "docs/VALIDATION.md"
+      "changes": [
+        {
+          "path": ".github/workflows/check.yml",
+          "additions": 31,
+          "deletions": 0,
+          "binary": false
+        },
+        {
+          "path": "fixtures/README.md",
+          "additions": 11,
+          "deletions": 0,
+          "binary": false
+        },
+        {
+          "path": "fixtures/charls-golden.json",
+          "additions": 1,
+          "deletions": 0,
+          "binary": false
+        },
+        {
+          "path": "fixtures/gray8.jls",
+          "additions": null,
+          "deletions": null,
+          "binary": true
+        },
+        {
+          "path": "package.json",
+          "additions": 11,
+          "deletions": 0,
+          "binary": false
+        },
+        {
+          "path": "scripts/count_loc.py",
+          "additions": 118,
+          "deletions": 0,
+          "binary": false
+        },
+        {
+          "path": "scripts/interop.py",
+          "additions": 211,
+          "deletions": 0,
+          "binary": false
+        },
+        {
+          "path": "scripts/moonjls.mjs",
+          "additions": 125,
+          "deletions": 0,
+          "binary": false
+        },
+        {
+          "path": "scripts/requirements-dev.txt",
+          "additions": 2,
+          "deletions": 0,
+          "binary": false
+        },
+        {
+          "path": "scripts/test_file_cli.py",
+          "additions": 105,
+          "deletions": 0,
+          "binary": false
+        },
+        {
+          "path": "scripts/validate.py",
+          "additions": 94,
+          "deletions": 0,
+          "binary": false
+        }
       ],
-      "contribution": "补齐移植来源、技术路线、生态差异和兼容性证据",
-      "url": "https://github.com/SUNhuixin-2007/MoonJLS/commit/cfa179f382b2e5468e93f5bab1060ed96d08ca49"
+      "contribution_type": "test_infrastructure",
+      "contribution": "加入可执行的 CharLS 双向互操作与真实文件验证，以及固定黄金语料",
+      "evidence_files": [
+        "scripts/interop.py",
+        "scripts/test_file_cli.py"
+      ],
+      "url": "https://github.com/SUNhuixin-2007/MoonJLS/commit/7a382b1055276c5c04af2dd70c5e9de929ba7992"
     },
     {
       "sha": "c7a735a864b49629b0f923bcd7ed326818ce41f3",
       "title": "Fix codec budget checks, wide PNM boundaries and limit propagation",
       "author": "SUNhuixin-2007",
       "date": "2026-11-24T05:12:12Z",
+      "parents": [
+        "cfa179f382b2e5468e93f5bab1060ed96d08ca49"
+      ],
       "tree": "c2f3b0644f045c7a4c459533ef8fecdcc53c5142",
+      "file_count": 20,
       "files": [
         "PROPOSAL.md",
         "README.md",
@@ -144,7 +513,133 @@
         "scripts/test_file_cli.py",
         "scripts/validate.py"
       ],
-      "contribution": "修复尺寸溢出、预算漏检、超宽 PNM 和参数贯穿，并补回归",
+      "changes": [
+        {
+          "path": "PROPOSAL.md",
+          "additions": 1,
+          "deletions": 1,
+          "binary": false
+        },
+        {
+          "path": "README.md",
+          "additions": 4,
+          "deletions": 2,
+          "binary": false
+        },
+        {
+          "path": "budgets.mbt",
+          "additions": 34,
+          "deletions": 0,
+          "binary": false
+        },
+        {
+          "path": "color_transform.mbt",
+          "additions": 8,
+          "deletions": 0,
+          "binary": false
+        },
+        {
+          "path": "docs/COMPATIBILITY.md",
+          "additions": 4,
+          "deletions": 2,
+          "binary": false
+        },
+        {
+          "path": "docs/LOCAL_REVIEW.md",
+          "additions": 38,
+          "deletions": 0,
+          "binary": false
+        },
+        {
+          "path": "docs/LOCAL_VALIDATION.json",
+          "additions": 111,
+          "deletions": 40,
+          "binary": false
+        },
+        {
+          "path": "docs/VALIDATION.md",
+          "additions": 11,
+          "deletions": 3,
+          "binary": false
+        },
+        {
+          "path": "hardening_wbtest.mbt",
+          "additions": 300,
+          "deletions": 0,
+          "binary": false
+        },
+        {
+          "path": "image_ops.mbt",
+          "additions": 5,
+          "deletions": 1,
+          "binary": false
+        },
+        {
+          "path": "info_json.mbt",
+          "additions": 2,
+          "deletions": 1,
+          "binary": false
+        },
+        {
+          "path": "markers.mbt",
+          "additions": 16,
+          "deletions": 3,
+          "binary": false
+        },
+        {
+          "path": "pkg.generated.mbti",
+          "additions": 1,
+          "deletions": 1,
+          "binary": false
+        },
+        {
+          "path": "pnm.mbt",
+          "additions": 35,
+          "deletions": 20,
+          "binary": false
+        },
+        {
+          "path": "pnm_source.mbt",
+          "additions": 15,
+          "deletions": 3,
+          "binary": false
+        },
+        {
+          "path": "restart.mbt",
+          "additions": 7,
+          "deletions": 0,
+          "binary": false
+        },
+        {
+          "path": "row_encoder.mbt",
+          "additions": 1,
+          "deletions": 0,
+          "binary": false
+        },
+        {
+          "path": "rows.mbt",
+          "additions": 1,
+          "deletions": 0,
+          "binary": false
+        },
+        {
+          "path": "scripts/test_file_cli.py",
+          "additions": 18,
+          "deletions": 0,
+          "binary": false
+        },
+        {
+          "path": "scripts/validate.py",
+          "additions": 39,
+          "deletions": 3,
+          "binary": false
+        }
+      ],
+      "contribution_type": "correctness_fix",
+      "contribution": "修复尺寸溢出、预算贯穿和超宽 PNM 边界，并补充回归测试",
+      "evidence_files": [
+        "hardening_wbtest.mbt"
+      ],
       "url": "https://github.com/SUNhuixin-2007/MoonJLS/commit/c7a735a864b49629b0f923bcd7ed326818ce41f3"
     },
     {
@@ -152,7 +647,11 @@
       "title": "Prepare verified account ownership and Mooncakes publication metadata",
       "author": "SUNhuixin-2007",
       "date": "2026-11-24T10:22:51Z",
+      "parents": [
+        "c7a735a864b49629b0f923bcd7ed326818ce41f3"
+      ],
       "tree": "1a1057a03e17c788f729f93fbe5278f9370238ed",
+      "file_count": 15,
       "files": [
         "PROPOSAL.md",
         "README.md",
@@ -170,7 +669,106 @@
         "pkg.generated.mbti",
         "scripts/validate.py"
       ],
-      "contribution": "确认账号改名后正确的发布命名空间、仓库及导入配置",
+      "changes": [
+        {
+          "path": "PROPOSAL.md",
+          "additions": 3,
+          "deletions": 3,
+          "binary": false
+        },
+        {
+          "path": "README.md",
+          "additions": 4,
+          "deletions": 4,
+          "binary": false
+        },
+        {
+          "path": "cmd/demo/moon.pkg",
+          "additions": 1,
+          "deletions": 1,
+          "binary": false
+        },
+        {
+          "path": "cmd/demo/pkg.generated.mbti",
+          "additions": 1,
+          "deletions": 1,
+          "binary": false
+        },
+        {
+          "path": "cmd/interop/moon.pkg",
+          "additions": 1,
+          "deletions": 1,
+          "binary": false
+        },
+        {
+          "path": "cmd/interop/pkg.generated.mbti",
+          "additions": 1,
+          "deletions": 1,
+          "binary": false
+        },
+        {
+          "path": "cmd/node/moon.pkg",
+          "additions": 1,
+          "deletions": 1,
+          "binary": false
+        },
+        {
+          "path": "docs/COMPATIBILITY.md",
+          "additions": 1,
+          "deletions": 1,
+          "binary": false
+        },
+        {
+          "path": "docs/LOCAL_REVIEW.md",
+          "additions": 2,
+          "deletions": 2,
+          "binary": false
+        },
+        {
+          "path": "docs/LOCAL_VALIDATION.json",
+          "additions": 9,
+          "deletions": 9,
+          "binary": false
+        },
+        {
+          "path": "docs/SUBMISSION_STATUS.md",
+          "additions": 15,
+          "deletions": 6,
+          "binary": false
+        },
+        {
+          "path": "docs/VALIDATION.md",
+          "additions": 2,
+          "deletions": 2,
+          "binary": false
+        },
+        {
+          "path": "moon.mod",
+          "additions": 3,
+          "deletions": 1,
+          "binary": false
+        },
+        {
+          "path": "pkg.generated.mbti",
+          "additions": 1,
+          "deletions": 1,
+          "binary": false
+        },
+        {
+          "path": "scripts/validate.py",
+          "additions": 2,
+          "deletions": 2,
+          "binary": false
+        }
+      ],
+      "contribution_type": "publication_configuration",
+      "contribution": "将模块从本地命名空间迁移到实际发布命名空间，并同步三个消费者导入",
+      "evidence_files": [
+        "moon.mod",
+        "cmd/demo/moon.pkg",
+        "cmd/interop/moon.pkg",
+        "cmd/node/moon.pkg"
+      ],
       "url": "https://github.com/SUNhuixin-2007/MoonJLS/commit/beebbecf5225d8580be6b3e88e4b8513bf623f09"
     },
     {
@@ -178,43 +776,70 @@
       "title": "Pin CI compiler and core to the validated MoonBit release",
       "author": "SUNhuixin-2007",
       "date": "2026-11-24T10:30:33Z",
+      "parents": [
+        "beebbecf5225d8580be6b3e88e4b8513bf623f09"
+      ],
       "tree": "3499d6cc24e527cf8cd187127e2e3856f9873960",
+      "file_count": 2,
       "files": [
         ".github/workflows/check.yml",
         "README.md"
       ],
-      "contribution": "修复已发生的云端格式检查失败，固定验证过的编译器/core",
-      "url": "https://github.com/SUNhuixin-2007/MoonJLS/commit/7fff375e3f5cb931fc3d5af03ec06d036069e7b8"
-    },
-    {
-      "sha": "821d465da59e51930b2cb1f278a61873054393cb",
-      "title": "Record verified GitHub CI and Mooncakes 0.1.0 release [skip ci]",
-      "author": "SUNhuixin-2007",
-      "date": "2026-11-24T10:35:00Z",
-      "tree": "d4ce08b1a52c3afa82edfc2ecf1251a330e80259",
-      "files": [
-        "README.md",
-        "docs/COMPATIBILITY.md",
-        "docs/LOCAL_REVIEW.md",
-        "docs/LOCAL_VALIDATION.json",
-        "docs/RELEASE_VERIFICATION.json",
-        "docs/REMOTE_CI.json",
-        "docs/SUBMISSION_STATUS.md"
+      "changes": [
+        {
+          "path": ".github/workflows/check.yml",
+          "additions": 4,
+          "deletions": 0,
+          "binary": false
+        },
+        {
+          "path": "README.md",
+          "additions": 1,
+          "deletions": 1,
+          "binary": false
+        }
       ],
-      "contribution": "记录实际通过的云端 CI、注册表发布与新项目安装验证",
-      "url": "https://github.com/SUNhuixin-2007/MoonJLS/commit/821d465da59e51930b2cb1f278a61873054393cb"
+      "contribution_type": "build_reproducibility",
+      "contribution": "针对真实云端构建失败固定编译器和标准库版本，并增加版本输出",
+      "evidence_files": [
+        ".github/workflows/check.yml"
+      ],
+      "url": "https://github.com/SUNhuixin-2007/MoonJLS/commit/7fff375e3f5cb931fc3d5af03ec06d036069e7b8"
     },
     {
       "sha": "830c598e0bb043a5112f26a798b6b1e418af2342",
       "title": "Reject SPIFF wrappers placed after image scans before row delivery",
       "author": "SUNhuixin-2007",
       "date": "2026-11-24T10:41:54Z",
+      "parents": [
+        "821d465da59e51930b2cb1f278a61873054393cb"
+      ],
       "tree": "a10297d5a99a901c18115170cfb858199a6cbb42",
+      "file_count": 2,
       "files": [
         "metadata.mbt",
         "metadata_bounds_wbtest.mbt"
       ],
-      "contribution": "修复 SPIFF/EOD 出现在扫描之后仍被接受的问题；带失败复现及正例",
+      "changes": [
+        {
+          "path": "metadata.mbt",
+          "additions": 9,
+          "deletions": 0,
+          "binary": false
+        },
+        {
+          "path": "metadata_bounds_wbtest.mbt",
+          "additions": 43,
+          "deletions": 0,
+          "binary": false
+        }
+      ],
+      "contribution_type": "correctness_fix",
+      "contribution": "修复扫描后 SPIFF/EOD 被接受的问题，并加入失败复现和正例",
+      "evidence_files": [
+        "metadata.mbt",
+        "metadata_bounds_wbtest.mbt"
+      ],
       "url": "https://github.com/SUNhuixin-2007/MoonJLS/commit/830c598e0bb043a5112f26a798b6b1e418af2342"
     },
     {
@@ -222,13 +847,455 @@
       "title": "Prevent recursive row sink calls from mutating encoder state",
       "author": "SUNhuixin-2007",
       "date": "2026-11-24T10:42:42Z",
+      "parents": [
+        "830c598e0bb043a5112f26a798b6b1e418af2342"
+      ],
       "tree": "fa5ec1f69d7688ba4fc5c3b1cba0bea2bbf7c101",
+      "file_count": 2,
       "files": [
         "row_encoder.mbt",
         "row_reentry_wbtest.mbt"
       ],
-      "contribution": "拒绝输出回调递归 push/finish 导致的状态重入；带独立回归",
+      "changes": [
+        {
+          "path": "row_encoder.mbt",
+          "additions": 22,
+          "deletions": 4,
+          "binary": false
+        },
+        {
+          "path": "row_reentry_wbtest.mbt",
+          "additions": 65,
+          "deletions": 0,
+          "binary": false
+        }
+      ],
+      "contribution_type": "correctness_fix",
+      "contribution": "拒绝行输出回调重入导致的状态修改，并加入独立回归",
+      "evidence_files": [
+        "row_encoder.mbt",
+        "row_reentry_wbtest.mbt"
+      ],
       "url": "https://github.com/SUNhuixin-2007/MoonJLS/commit/ae9d7f76259fe72239cd961833020490c6451a36"
+    },
+    {
+      "sha": "85830daab25208d9c55664a5a8b02d4b7e335012",
+      "title": "Support arbitrary MAXVAL and define complete T.87 baseline milestones",
+      "author": "SUNhuixin-2007",
+      "date": "2026-11-26T10:26:22Z",
+      "parents": [
+        "c2d945392939a80eca71379665a718e36ea5b4f7"
+      ],
+      "tree": "38cdbbbf3d2ceb2b8d041a4313f4c301ebc79585",
+      "file_count": 36,
+      "files": [
+        ".github/workflows/check.yml",
+        "PROPOSAL.md",
+        "README.md",
+        "THIRD_PARTY.md",
+        "docs/ANNEX_E_STATUS.md",
+        "docs/BASELINE_PLAN.md",
+        "docs/COMPATIBILITY.md",
+        "docs/LOCAL_REVIEW.md",
+        "docs/LOCAL_VALIDATION.json",
+        "docs/MAXVAL_EVIDENCE.md",
+        "docs/RESUBMISSION.md",
+        "docs/T87_ANNEX_E_VALIDATION.json",
+        "docs/T87_MAXVAL_VALIDATION.json",
+        "docs/TECHNICAL_DESIGN.md",
+        "docs/VALIDATION.md",
+        "fixtures/t87-maxval/README.md",
+        "fixtures/t87-maxval/examples/max1000-near0-input.pgm",
+        "fixtures/t87-maxval/examples/max1000-near0-moonjls-reference-decoded.pgm",
+        "fixtures/t87-maxval/examples/max1000-near0-moonjls.jls",
+        "fixtures/t87-maxval/examples/max1000-near0-reference-decoded.pgm",
+        "fixtures/t87-maxval/examples/max1000-near0-reference.jls",
+        "fixtures/t87-maxval/examples/max1000-near3-input.pgm",
+        "fixtures/t87-maxval/examples/max1000-near3-moonjls-reference-decoded.pgm",
+        "fixtures/t87-maxval/examples/max1000-near3-moonjls.jls",
+        "fixtures/t87-maxval/examples/max1000-near3-reference-decoded.pgm",
+        "fixtures/t87-maxval/examples/max1000-near3-reference.jls",
+        "fixtures/t87-maxval/examples/output-verification.json",
+        "fixtures/t87-maxval/golden.json",
+        "integration_wbtest.mbt",
+        "maxval_wbtest.mbt",
+        "moon.mod",
+        "parameters.mbt",
+        "scripts/interop.py",
+        "scripts/t87_interop.py",
+        "scripts/test_file_cli.py",
+        "scripts/validate.py"
+      ],
+      "changes": [
+        {
+          "path": ".github/workflows/check.yml",
+          "additions": 2,
+          "deletions": 0,
+          "binary": false
+        },
+        {
+          "path": "PROPOSAL.md",
+          "additions": 5,
+          "deletions": 5,
+          "binary": false
+        },
+        {
+          "path": "README.md",
+          "additions": 8,
+          "deletions": 6,
+          "binary": false
+        },
+        {
+          "path": "THIRD_PARTY.md",
+          "additions": 2,
+          "deletions": 1,
+          "binary": false
+        },
+        {
+          "path": "docs/ANNEX_E_STATUS.md",
+          "additions": 20,
+          "deletions": 0,
+          "binary": false
+        },
+        {
+          "path": "docs/BASELINE_PLAN.md",
+          "additions": 46,
+          "deletions": 0,
+          "binary": false
+        },
+        {
+          "path": "docs/COMPATIBILITY.md",
+          "additions": 13,
+          "deletions": 9,
+          "binary": false
+        },
+        {
+          "path": "docs/LOCAL_REVIEW.md",
+          "additions": 25,
+          "deletions": 7,
+          "binary": false
+        },
+        {
+          "path": "docs/LOCAL_VALIDATION.json",
+          "additions": 1547,
+          "deletions": 30,
+          "binary": false
+        },
+        {
+          "path": "docs/MAXVAL_EVIDENCE.md",
+          "additions": 66,
+          "deletions": 0,
+          "binary": false
+        },
+        {
+          "path": "docs/RESUBMISSION.md",
+          "additions": 22,
+          "deletions": 0,
+          "binary": false
+        },
+        {
+          "path": "docs/T87_ANNEX_E_VALIDATION.json",
+          "additions": 172,
+          "deletions": 0,
+          "binary": false
+        },
+        {
+          "path": "docs/T87_MAXVAL_VALIDATION.json",
+          "additions": 1482,
+          "deletions": 0,
+          "binary": false
+        },
+        {
+          "path": "docs/TECHNICAL_DESIGN.md",
+          "additions": 16,
+          "deletions": 6,
+          "binary": false
+        },
+        {
+          "path": "docs/VALIDATION.md",
+          "additions": 14,
+          "deletions": 6,
+          "binary": false
+        },
+        {
+          "path": "fixtures/t87-maxval/README.md",
+          "additions": 31,
+          "deletions": 0,
+          "binary": false
+        },
+        {
+          "path": "fixtures/t87-maxval/examples/max1000-near0-input.pgm",
+          "additions": null,
+          "deletions": null,
+          "binary": true
+        },
+        {
+          "path": "fixtures/t87-maxval/examples/max1000-near0-moonjls-reference-decoded.pgm",
+          "additions": null,
+          "deletions": null,
+          "binary": true
+        },
+        {
+          "path": "fixtures/t87-maxval/examples/max1000-near0-moonjls.jls",
+          "additions": null,
+          "deletions": null,
+          "binary": true
+        },
+        {
+          "path": "fixtures/t87-maxval/examples/max1000-near0-reference-decoded.pgm",
+          "additions": null,
+          "deletions": null,
+          "binary": true
+        },
+        {
+          "path": "fixtures/t87-maxval/examples/max1000-near0-reference.jls",
+          "additions": null,
+          "deletions": null,
+          "binary": true
+        },
+        {
+          "path": "fixtures/t87-maxval/examples/max1000-near3-input.pgm",
+          "additions": null,
+          "deletions": null,
+          "binary": true
+        },
+        {
+          "path": "fixtures/t87-maxval/examples/max1000-near3-moonjls-reference-decoded.pgm",
+          "additions": null,
+          "deletions": null,
+          "binary": true
+        },
+        {
+          "path": "fixtures/t87-maxval/examples/max1000-near3-moonjls.jls",
+          "additions": null,
+          "deletions": null,
+          "binary": true
+        },
+        {
+          "path": "fixtures/t87-maxval/examples/max1000-near3-reference-decoded.pgm",
+          "additions": null,
+          "deletions": null,
+          "binary": true
+        },
+        {
+          "path": "fixtures/t87-maxval/examples/max1000-near3-reference.jls",
+          "additions": null,
+          "deletions": null,
+          "binary": true
+        },
+        {
+          "path": "fixtures/t87-maxval/examples/output-verification.json",
+          "additions": 62,
+          "deletions": 0,
+          "binary": false
+        },
+        {
+          "path": "fixtures/t87-maxval/golden.json",
+          "additions": 1,
+          "deletions": 0,
+          "binary": false
+        },
+        {
+          "path": "integration_wbtest.mbt",
+          "additions": 13,
+          "deletions": 10,
+          "binary": false
+        },
+        {
+          "path": "maxval_wbtest.mbt",
+          "additions": 144,
+          "deletions": 0,
+          "binary": false
+        },
+        {
+          "path": "moon.mod",
+          "additions": 1,
+          "deletions": 1,
+          "binary": false
+        },
+        {
+          "path": "parameters.mbt",
+          "additions": 0,
+          "deletions": 5,
+          "binary": false
+        },
+        {
+          "path": "scripts/interop.py",
+          "additions": 1,
+          "deletions": 1,
+          "binary": false
+        },
+        {
+          "path": "scripts/t87_interop.py",
+          "additions": 337,
+          "deletions": 0,
+          "binary": false
+        },
+        {
+          "path": "scripts/test_file_cli.py",
+          "additions": 17,
+          "deletions": 2,
+          "binary": false
+        },
+        {
+          "path": "scripts/validate.py",
+          "additions": 5,
+          "deletions": 2,
+          "binary": false
+        }
+      ],
+      "contribution_type": "feature_and_interop",
+      "contribution": "解除 MAXVAL 满范围守卫，补充参数边界、官方参考互操作和文件用例",
+      "evidence_files": [
+        "parameters.mbt",
+        "maxval_wbtest.mbt",
+        "scripts/t87_interop.py",
+        "scripts/test_file_cli.py"
+      ],
+      "url": "https://github.com/SUNhuixin-2007/MoonJLS/commit/85830daab25208d9c55664a5a8b02d4b7e335012"
+    },
+    {
+      "sha": "19510b54d443ef7b61c0cf0d4fc0aca2d8cf3d21",
+      "title": "Restore Apache-2.0 distribution terms and expand review proposal",
+      "author": "SUNhuixin-2007",
+      "date": "2026-11-30T10:47:18Z",
+      "parents": [
+        "a2e461c3135ff57db58ebfcaabbe1dcc2e9b20d2"
+      ],
+      "tree": "62d9e83696a03fe3f11f03559dda9bc39d16d6fe",
+      "file_count": 17,
+      "files": [
+        ".github/workflows/check.yml",
+        "LICENSE",
+        "LICENSES/Apache-2.0.txt",
+        "NOTICE",
+        "PROPOSAL.md",
+        "README.md",
+        "THIRD_PARTY.md",
+        "docs/LICENSE_REPAIR.md",
+        "docs/LICENSE_REPAIR_VERIFICATION.json",
+        "docs/LICENSING.md",
+        "docs/LOCAL_VALIDATION.json",
+        "docs/PROPOSAL_DETAILED.md",
+        "moon.mod",
+        "scripts/check_distribution.py",
+        "scripts/count_loc.py",
+        "scripts/moonjls.mjs",
+        "scripts/validate.py"
+      ],
+      "changes": [
+        {
+          "path": ".github/workflows/check.yml",
+          "additions": 2,
+          "deletions": 0,
+          "binary": false
+        },
+        {
+          "path": "LICENSE",
+          "additions": 11,
+          "deletions": 0,
+          "binary": false
+        },
+        {
+          "path": "LICENSES/Apache-2.0.txt",
+          "additions": 202,
+          "deletions": 0,
+          "binary": false
+        },
+        {
+          "path": "NOTICE",
+          "additions": 30,
+          "deletions": 0,
+          "binary": false
+        },
+        {
+          "path": "PROPOSAL.md",
+          "additions": 50,
+          "deletions": 13,
+          "binary": false
+        },
+        {
+          "path": "README.md",
+          "additions": 4,
+          "deletions": 2,
+          "binary": false
+        },
+        {
+          "path": "THIRD_PARTY.md",
+          "additions": 14,
+          "deletions": 2,
+          "binary": false
+        },
+        {
+          "path": "docs/LICENSE_REPAIR.md",
+          "additions": 15,
+          "deletions": 0,
+          "binary": false
+        },
+        {
+          "path": "docs/LICENSE_REPAIR_VERIFICATION.json",
+          "additions": 33,
+          "deletions": 0,
+          "binary": false
+        },
+        {
+          "path": "docs/LICENSING.md",
+          "additions": 40,
+          "deletions": 0,
+          "binary": false
+        },
+        {
+          "path": "docs/LOCAL_VALIDATION.json",
+          "additions": 18,
+          "deletions": 8,
+          "binary": false
+        },
+        {
+          "path": "docs/PROPOSAL_DETAILED.md",
+          "additions": 188,
+          "deletions": 0,
+          "binary": false
+        },
+        {
+          "path": "moon.mod",
+          "additions": 2,
+          "deletions": 2,
+          "binary": false
+        },
+        {
+          "path": "scripts/check_distribution.py",
+          "additions": 124,
+          "deletions": 0,
+          "binary": false
+        },
+        {
+          "path": "scripts/count_loc.py",
+          "additions": 5,
+          "deletions": 0,
+          "binary": false
+        },
+        {
+          "path": "scripts/moonjls.mjs",
+          "additions": 5,
+          "deletions": 0,
+          "binary": false
+        },
+        {
+          "path": "scripts/validate.py",
+          "additions": 6,
+          "deletions": 0,
+          "binary": false
+        }
+      ],
+      "contribution_type": "distribution_fix",
+      "contribution": "补齐 Apache-2.0 分发材料、来源与改动声明，并实现可执行分发检查及 CI 入口",
+      "evidence_files": [
+        "LICENSES/Apache-2.0.txt",
+        "NOTICE",
+        "scripts/check_distribution.py",
+        ".github/workflows/check.yml"
+      ],
+      "url": "https://github.com/SUNhuixin-2007/MoonJLS/commit/19510b54d443ef7b61c0cf0d4fc0aca2d8cf3d21"
     }
   ]
 }
