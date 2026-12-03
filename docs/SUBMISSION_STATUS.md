@@ -10,7 +10,7 @@
 
 根目录通用 JPEG-LS 基线实现完成了此前的本地补齐，保留为兼容接口和独立参考，完整矩阵见 [BASELINE_PLAN.md](BASELINE_PLAN.md)。这部分与现有生态重合的职责不作为新增归档层独有贡献。代码规模和归档净贡献分列于 [ARCHIVE_SCOPE.json](ARCHIVE_SCOPE.json)，不计外部依赖、测试和生成副本。
 
-本机 Windows 缺 MSVC C++ 工具链与 SDK，本地 native 记录仍为 NOT_RUN。[首轮云端记录](https://github.com/SUNhuixin-2007/MoonJLS/actions/runs/47060505531)已通过根工程全目标测试，包含 Linux native；实际上游适配器另在 Wasm-GC、JS 运行，native 尚未执行，经典 wasm 被原始依赖清单排除。首轮云端整体失败在固定 Linux 工具链解包后缺少可执行权限，尚未运行归档依赖场景，不记为整轮通过。安装步骤修复与后续验证以[最新工作流状态](https://github.com/SUNhuixin-2007/MoonJLS/actions/workflows/check.yml)为准；旧 CI 和部分步骤成功不能替代最终整轮结果。
+本机 Windows 缺 MSVC C++ 工具链与 SDK，本地 native 记录仍为 NOT_RUN。[首轮云端记录](https://github.com/SUNhuixin-2007/MoonJLS/actions/runs/47060505531)已通过根工程全目标测试，包含 Linux native；实际上游适配器另在 Wasm-GC、JS 运行，native 尚未执行，经典 wasm 被原始依赖清单排除。首轮云端整体失败在固定 Linux 工具链解包后缺少可执行权限，尚未运行归档依赖场景，不记为整轮通过。第二轮已通过 SDK 权限修复后的安装，却暴露 moon update 只刷新索引、首次构建前尚无完整依赖的问题。准备步骤现前置首次构建，并加入全新消费目录的严格来源核验，详见 [CI_BOOTSTRAP_FIX.md](CI_BOOTSTRAP_FIX.md)。最终安装修复与验证以[最新工作流状态](https://github.com/SUNhuixin-2007/MoonJLS/actions/workflows/check.yml)为准；旧 CI 和部分步骤成功不能替代最终整轮结果。
 
 ## 报名与范围调整
 

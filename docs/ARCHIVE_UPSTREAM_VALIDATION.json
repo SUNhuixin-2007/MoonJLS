@@ -1,5 +1,5 @@
 {
-  "recorded_at": "2026-12-03T15:53:24.827482+08:00",
+  "recorded_at": "2026-12-03T16:03:44.760233+08:00",
   "result": "PASS",
   "reuse": {
     "module": "ZSY2221/moon_jpegls",
@@ -49,6 +49,15 @@
     },
     "toolchain": "0.10.22+124d61d05",
     "node": "v24.22.3"
+  },
+  "cold_consumer": {
+    "result": "PASS",
+    "initially_empty_dependency_directory": true,
+    "production_core_files_verified": 9,
+    "driver_built": true,
+    "module": "ZSY2221/moon_jpegls",
+    "version": "0.10.1",
+    "scope": "Fresh consumer directory; registry/package download caches may already exist"
   },
   "backend_tests": [
     {

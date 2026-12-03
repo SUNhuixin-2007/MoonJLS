@@ -138,6 +138,10 @@ def prepare(moon_home: Path | None = None) -> dict:
     if not package_cache.is_file() and previous_cache.is_file() and sha(previous_cache.read_bytes()) == PACKAGE_SHA:
         shutil.copyfile(previous_cache, package_cache)
     data = download(package_url, package_cache, PACKAGE_SHA)
+    # In this CLI version update refreshes the index; the first build installs
+    # module files. Compile first, then verify installed sources before running
+    # any codec or smoke test. This also repairs manifest-only partial caches.
+    subprocess.run([str(moon), "build", "cmd/driver", "--target", "js", "--deny-warn"], cwd=CONSUMER, env=env, check=True)
     dependency_hashes = {}
     with zipfile.ZipFile(io.BytesIO(data)) as archive:
         for path in sorted((installed / "core").glob("*.mbt")):
@@ -148,10 +152,9 @@ def prepare(moon_home: Path | None = None) -> dict:
             assert len(names) == 1, name
             assert path.read_bytes() == archive.read(names[0]), "Installed dependency differs from published package: " + name
             dependency_hashes[name] = sha(path.read_bytes())
-    assert len(dependency_hashes) >= 9
+    assert len(dependency_hashes) == 9, "Pinned dependency must have all nine verified production core files"
     for directory in (CONSUMER / "core", CONSUMER / "reference"):
         assert not directory.exists(), "A copied reference codec must not replace the registry dependency"
-    subprocess.run([str(moon), "build", "cmd/driver", "--target", "js", "--deny-warn"], cwd=CONSUMER, env=env, check=True)
     current = {}
     observed = WORK / "current-upstream.json"
     if observed.is_file():
@@ -165,6 +168,27 @@ def prepare(moon_home: Path | None = None) -> dict:
                    toolchain=TOOLCHAIN_VERSION, node=subprocess.check_output(["node", "--version"], text=True).strip())
     (WORK / "reuse-receipt.json").write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
     return receipt
+
+
+def cold_consumer(moon_home: Path | None) -> dict:
+    """Prove installation in a new module directory, independent of warm state."""
+    global CONSUMER, DRIVER
+    WORK.mkdir(parents=True, exist_ok=True)
+    previous_consumer, previous_driver = CONSUMER, DRIVER
+    directory = Path(tempfile.mkdtemp(prefix="cold-consumer-", dir=WORK))
+    assert directory.resolve().is_relative_to(WORK.resolve())
+    try:
+        CONSUMER = directory
+        DRIVER = directory / "_build/js/debug/build/cmd/driver/driver.js"
+        assert not (directory / ".mooncakes").exists()
+        receipt = prepare(moon_home)
+        assert len(receipt["dependency_files"]) == 9
+        return dict(result="PASS", initially_empty_dependency_directory=True,
+                    production_core_files_verified=9, driver_built=True,
+                    module=MODULE, version=VERSION,
+                    scope="Fresh consumer directory; registry/package download caches may already exist")
+    finally:
+        CONSUMER, DRIVER = previous_consumer, previous_driver
 
 
 NODE_HOST = r"""
@@ -488,10 +512,13 @@ def main() -> None:
     parser.add_argument("--prepare-only", action="store_true")
     parser.add_argument("--moon-home", type=Path)
     args = parser.parse_args()
-    receipt = prepare(args.moon_home)
     if args.prepare_only:
+        prepare(args.moon_home)
         print("Prepared real published upstream dependency and byte-identical local archive sources")
         return
+    cold = cold_consumer(args.moon_home)
+    print("PASS: cold consumer installation and all nine source hashes", flush=True)
+    receipt = prepare(args.moon_home)
     moon, env = toolchain(args.moon_home)
     subprocess.run([str(moon), "bundle", "--target", "wasm-gc"],
                    cwd=Path(env["MOON_HOME"]) / "lib/core", env=env, check=True)
@@ -528,7 +555,7 @@ def main() -> None:
         results.append(result);independent.append(independent_tiles(label,spec,entries))
     virtual=virtual_large_source()
     report=dict(recorded_at=datetime.now(timezone(timedelta(hours=8))).isoformat(),result="PASS",reuse=receipt,
-                backend_tests=backends,scenarios=results,independent_tiles=independent,failure_isolation=isolation,virtual_large_source=virtual,scope="Archive composition with actual published ecosystem codec; no claims of new JPEG-LS algorithm")
+                cold_consumer=cold,backend_tests=backends,scenarios=results,independent_tiles=independent,failure_isolation=isolation,virtual_large_source=virtual,scope="Archive composition with actual published ecosystem codec; no claims of new JPEG-LS algorithm")
     REPORT.write_text(json.dumps(report,indent=2)+"\n",encoding="utf-8")
     print("PASS: real upstream archive scenarios;",REPORT)
 

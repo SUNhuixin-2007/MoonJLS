@@ -1,5 +1,5 @@
 {
-  "recorded_at": "2026-12-03T15:52:10.262867+08:00",
+  "recorded_at": "2026-12-03T16:02:24.765865+08:00",
   "result": "PASS_LIVE_BIDIRECTIONAL",
   "source": {
     "production_source_sha256": "d37322c03ce2ce413ee41190905fab1682730d0849e68d3a75d3579a512fa941",
@@ -38,7 +38,7 @@
       "cmd/interop/main.mbt": "20c74f1aad4fc964ea1ae9a4eadf2295d137f5b56d800c72fbd404b2c54c4e39",
       "cmd/interop/moon.pkg": "098cc2ccedac974995a03b38b8a5834afd59c9cb94508d206e3c9ea86827c21e"
     },
-    "git_head": "a2e7d12adcdaa6d0e09c9eef4afcae9c509113bb",
+    "git_head": "f53107b3adc5888ccb18705f60aafaeba5074d36",
     "note": "File hashes include local uncommitted baseline implementation; git HEAD alone is not the tested revision."
   },
   "source_unchanged_during_run": true,

@@ -1,5 +1,5 @@
 {
-  "recorded_at": "2026-12-03T15:53:36.895317+08:00",
+  "recorded_at": "2026-12-03T16:03:56.218512+08:00",
   "result": "PASS_ALL_12",
   "standard": "ITU-T T.87 clauses 8.2 and 8.3; normative Table E.2 order",
   "scope": "The minimum 12-case conformance image set does not exhaust baseline mechanisms; mapping, point transform, restart and syntax tests are separately required.",
@@ -40,7 +40,7 @@
       "cmd/interop/main.mbt": "20c74f1aad4fc964ea1ae9a4eadf2295d137f5b56d800c72fbd404b2c54c4e39",
       "cmd/interop/moon.pkg": "098cc2ccedac974995a03b38b8a5834afd59c9cb94508d206e3c9ea86827c21e"
     },
-    "git_head": "a2e7d12adcdaa6d0e09c9eef4afcae9c509113bb",
+    "git_head": "f53107b3adc5888ccb18705f60aafaeba5074d36",
     "note": "File hashes include local uncommitted baseline implementation; git HEAD alone is not the tested revision."
   },
   "source_unchanged_during_run": true,
