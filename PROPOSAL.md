@@ -2,7 +2,7 @@
 
 申请人：孙卉欣；GitHub：SUNhuixin-2007；Mooncakes 命名空间：SHX-ai-nb/moonjls（同一账号改名前的命名空间）。材料日期：2026 年 12 月 3 日。
 
-本稿依据本地新增归档实现调整项目范围。当前新代码、新申报范围和本地验证尚未推送或发布，不能认为公开的 0.2.1 已包含新增接口。11 月 30 日已提交文件保留原样；逾期补充和范围调整是否获准，以组委会答复为准。
+本稿依据新增归档实现调整项目范围。源码、材料和验证脚本已随[首次公开提交 a2e7d12](https://github.com/SUNhuixin-2007/MoonJLS/commit/a2e7d12adcdaa6d0e09c9eef4afcae9c509113bb)公开至 GitHub；0.3.0 仍为源码候选版，尚未发布到 Mooncakes，公开的 0.2.1 不包含新增接口。11 月 30 日已提交文件保留原样；逾期补充和范围调整是否获准，以组委会答复为准。
 
 **1、项目名称**
 
@@ -36,7 +36,7 @@ Writer 按帧、瓦片行列顺序接收独立数组，屏蔽缺失像素，调�
 
 NoData 使用全有效/全缺失省略、位图或交替游程，按实际大小选择；validity 为每像素一个布尔值，各通道共享。全缺失块不调用 codec。数值域为 `P=2…16`、`1≤MAXVAL<2^P`、`0≤NEAR≤min(255,⌊MAXVAL/2⌋)`；无效位置统一恢复声明值，不承诺其原始无意义填充字节。
 
-验收包含归档核心跨后端测试、独立 struct/zlib 字节黄金、真实上游注册表依赖、同输入单幅 JLS 对照、真实瓦片独立解码、文件工具和错误清理。最终结果与源码、依赖、输入摘要见 `docs/ARCHIVE_UPSTREAM_VALIDATION.json` 和本地统一记录；当前不以未执行的 native 运行或旧 CI 代替新增功能证据。格式与调用方式见 `docs/ARCHIVE_FORMAT.md`、`docs/ARCHIVE_API.md`。
+验收包含归档核心跨后端测试、独立 struct/zlib 字节黄金、真实上游注册表依赖、同输入单幅 JLS 对照、真实瓦片独立解码、文件工具和错误清理。本地结果与源码、依赖、输入摘要见 `docs/ARCHIVE_UPSTREAM_VALIDATION.json` 和统一记录；本机、云端根工程与实际适配器的后端证据分别记录，不以旧 CI 或未执行的适配器 native 运行代替新增功能证据。格式与调用方式见 `docs/ARCHIVE_FORMAT.md`、`docs/ARCHIVE_API.md`。
 
 同输入实测使用同一发布 codec，对普通单帧 JLS 做完整解码后裁剪，对归档做区域读；下列首次成本包含整个索引打开，单位为字节。
 
@@ -48,9 +48,9 @@ NoData 使用全有效/全缺失省略、位图或交替游程，按实际大小
 
 另有两通道和四通道小图用例，归档首次读取分别为2,896和4,800字节，高于单幅JLS的1,976和3,907字节，说明分块及索引并非总有收益。近无损的不同分块布局不要求重建数组相同，分别对原输入核对误差；同一抽取瓦片由不同解码器核对时则要求重建完全一致。五组输入的十个抽取瓦片已由历史参考核心和官方程序独立解码。三组主场景各五项错误/隔离测试、七组真实文件工具用例，以及跨4GiB虚拟Source偏移测试均有可重放脚本和逐项记录。虚拟Source未物化4GiB实盘文件，不视为大文件吞吐量测试。
 
-平台证据分层记录：通用归档核心在经典Wasm、Wasm-GC、JS各21/21；未修改的真实上游0.10.1依赖消费者在Wasm-GC、JS的smoke各2/2。该依赖只声明 `+native+wasm-gc+js`，经典Wasm依赖图拒绝构建，记为 `NOT_SUPPORTED_BY_DEPENDENCY`，因此不把通用核心的Wasm结果当成真实JPEG-LS适配通过。native没有本轮运行结果。
+平台证据分层记录：通用归档核心在经典Wasm、Wasm-GC、JS各21/21；未修改的真实上游0.10.1依赖消费者在Wasm-GC、JS的smoke各2/2。该依赖只声明 `+native+wasm-gc+js`，经典Wasm依赖图拒绝构建，记为 `NOT_SUPPORTED_BY_DEPENDENCY`，因此不把通用核心的Wasm结果当成真实JPEG-LS适配通过。实际适配器的native尚未运行；本机Windows native未运行。首轮云端根工程全目标测试已通过，包含Linux native，但该结果不替代实际适配器native。
 
-上述是本地已测范围。归档核心的三后端检查、全工程源指纹和Windows native未执行原因以统一验收记录为准；当前没有新增远程CI、浏览器网络产品或真实工业设备集成结果。可直接运行 `python examples/archive/make_demo.py` 生成输入，再使用 `scripts/archive.mjs` 完成归档、区域读取与全量核验。
+上述本地范围与全工程源指纹以统一验收记录为准。新增[首轮云端记录](https://github.com/SUNhuixin-2007/MoonJLS/actions/runs/47060505531)已通过根工程全目标测试，但整体在Linux隔离工具链缺少执行权限时失败；安装步骤修复后的结果以[最新工作流状态](https://github.com/SUNhuixin-2007/MoonJLS/actions/workflows/check.yml)为准，不能把首轮部分成功写成整轮通过。尚无浏览器网络产品或真实工业设备集成结果。可直接运行 `python examples/archive/make_demo.py` 生成输入，再使用 `scripts/archive.mjs` 完成归档、区域读取与全量核验。
 
 **6、是否为原创、移植或参考已有开源项目**
 
@@ -68,7 +68,7 @@ NoData 使用全有效/全缺失省略、位图或交替游程，按实际大小
 
 仓库：[SUNhuixin-2007/MoonJLS](https://github.com/SUNhuixin-2007/MoonJLS)，公开默认分支 main；[提交历史](https://github.com/SUNhuixin-2007/MoonJLS/commits/main/)。已核查十次具有实际实现、可执行测试、构建或分发贡献的历史提交，完整 SHA 与职责见 `docs/COMMIT_AUDIT.md` 和 JSON 记录，没有用空提交或重复提交树凑数。
 
-这些提交包含旧 codec 和工程基础，不能冒称全部是新增 archive 的贡献。新增归档实现、适配器、场景验证和材料目前在本地，尚未进入公开提交或注册表发布；推送时应保留与实质功能相符的提交，并重新核对主办方要求。总代码规模和独立新增归档代码分别统计，测试、依赖和生成物另计，不用重合核心或依赖体量替代净贡献证据。最终有效性和项目范围认可由主办方判断。
+这些历史提交包含旧 codec 和工程基础，不能冒称全部是新增 archive 的贡献。新增归档实现、适配器、场景验证和材料已进入[首次公开提交 a2e7d12](https://github.com/SUNhuixin-2007/MoonJLS/commit/a2e7d12adcdaa6d0e09c9eef4afcae9c509113bb)；后续提交保留实际修复及对应验证，不通过无意义拆分凑数。0.3.0 尚未发布到注册表，GitHub 源码公开与包发布分别核验。总代码规模和独立新增归档代码分别统计，测试、依赖和生成物另计，不用重合核心或依赖体量替代净贡献证据。最终有效性和项目范围认可由主办方判断。
 
 
 代码规模按 `scripts/archive_scope.py` 分列：新增归档核心982严格有效MoonBit行、上游适配90行、消费者桥150行，新增MoonBit合计1,222行；保留旧codec为5,814行，直接`.mbt`生产核心合计6,796行，适配/桥模板240行另列。测试、依赖、生成物不计生产代码。工程规模超过4k，但旧核心不冒充新增净贡献，归档独立职责以可运行行为和同输入证据验收。

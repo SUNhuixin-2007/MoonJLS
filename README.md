@@ -4,7 +4,7 @@
 
 新增的归档层位于 [`archive/`](archive/)，不实现第二套 JPEG-LS 算法。实际集成通过 [`integrations/zsy_archive/`](integrations/zsy_archive/) 使用注册表中固定的 **`ZSY2221/moon_jpegls@0.10.1`**。该版本并非“最新版本”的断言；固定依赖和测试输入是为了复现。对方库承担预测、上下文、熵编码与标准码流处理，本项目承担多帧瓦片寻址、区域计划、有效性掩码、校验、资源预算及文件交换。
 
-本地候选版本为 **0.3.0，尚未发布**。此前公开的 `SHX-ai-nb/moonjls@0.2.1` 是原编解码库，不能用来调用本文新增接口。GitHub 账号已由 SHX-ai-nb 改名为 [SUNhuixin-2007](https://github.com/SUNhuixin-2007)，Mooncakes 保留原命名空间。当前仅本地开发与验证，发布和远程状态见 [SUBMISSION_STATUS.md](docs/SUBMISSION_STATUS.md)。
+**0.3.0 为源码候选版，归档实现已推送 GitHub，尚未发布到 Mooncakes。** 新增源码可追溯至[首次公开提交 a2e7d12](https://github.com/SUNhuixin-2007/MoonJLS/commit/a2e7d12adcdaa6d0e09c9eef4afcae9c509113bb)。此前公开的 `SHX-ai-nb/moonjls@0.2.1` 是原编解码库，不能用来调用本文新增接口。GitHub 账号已由 SHX-ai-nb 改名为 [SUNhuixin-2007](https://github.com/SUNhuixin-2007)，Mooncakes 保留原命名空间。发布和远程检查状态见 [SUBMISSION_STATUS.md](docs/SUBMISSION_STATUS.md)。
 
 ## 为什么增加归档层
 
@@ -26,9 +26,9 @@ moon test archive --target wasm-gc --deny-warn
 python scripts/test_archive_upstream.py
 ```
 
-归档核心三后端均有21/21用例通过。真实上游适配另有不修改依赖的 MoonBit smoke：Wasm-GC 与 JS 各2/2通过；固定依赖0.10.1仅声明 `+native+wasm-gc+js`，经典 Wasm 的依赖图拒绝构建，记为 `NOT_SUPPORTED_BY_DEPENDENCY`。因此经典 Wasm 的通过范围仅为通用归档核心，不能理解为实际 JPEG-LS 适配已支持该目标；native 没有本轮运行结果。
+归档核心三后端均有21/21用例通过。真实上游适配另有不修改依赖的 MoonBit smoke：Wasm-GC 与 JS 各2/2通过；固定依赖0.10.1仅声明 `+native+wasm-gc+js`，经典 Wasm 的依赖图拒绝构建，记为 `NOT_SUPPORTED_BY_DEPENDENCY`。因此经典 Wasm 的通过范围仅为通用归档核心，不能理解为实际 JPEG-LS 适配已支持该目标。实际上游适配器的 native 尚未运行；本机 Windows native 也未运行。首轮云端已通过根工程全目标测试（含 Linux native），该结果与适配器测试分开记录。
 
-第一轮准备需要读取固定工具链和注册表依赖。运行结果、受测源摘要、依赖版本、实际读取字节及样本比较见 [ARCHIVE_UPSTREAM_VALIDATION.json](docs/ARCHIVE_UPSTREAM_VALIDATION.json)。最终本地统一检查另见 [LOCAL_VALIDATION.json](docs/LOCAL_VALIDATION.json)。报告属于对应源码和环境，不等于远程 CI 或新版本已经发布。
+第一轮准备需要读取固定工具链和注册表依赖。运行结果、受测源摘要、依赖版本、实际读取字节及样本比较见 [ARCHIVE_UPSTREAM_VALIDATION.json](docs/ARCHIVE_UPSTREAM_VALIDATION.json)。最终本地统一检查另见 [LOCAL_VALIDATION.json](docs/LOCAL_VALIDATION.json)。本地报告属于其所列源码和环境，不能代替远程检查。[首轮云端记录](https://github.com/SUNhuixin-2007/MoonJLS/actions/runs/47060505531)中根工程全目标测试通过，但整体在 Linux 隔离工具链缺少执行权限时失败；安装步骤修复后的结果以[最新工作流状态](https://github.com/SUNhuixin-2007/MoonJLS/actions/workflows/check.yml)为准，不将该首轮记录写成整体通过。
 
 ## 用真实文件归档和裁剪
 

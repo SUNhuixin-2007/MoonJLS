@@ -17,6 +17,7 @@ from pathlib import Path
 import platform
 import re
 import shutil
+import stat
 import struct
 import subprocess
 import sys
@@ -83,6 +84,19 @@ def toolchain(moon_home: Path | None) -> tuple[Path, dict]:
         (home / "lib").mkdir(exist_ok=True)
         with tarfile.open(fileobj=io.BytesIO(core)) as archive:
             archive.extractall(home / "lib", filter="data")
+    if platform.system() == "Linux":
+        # The pinned official Linux tar stores its ELF tools as mode 0664,
+        # including bin/internal/tcc. Repair first installs and existing caches
+        # without adding execute bits to data files or following symlinks.
+        bin_root = (home / "bin").resolve()
+        for binary in bin_root.rglob("*"):
+            if binary.is_symlink() or not binary.is_file():
+                continue
+            assert binary.resolve().is_relative_to(bin_root)
+            with binary.open("rb") as stream:
+                magic = stream.read(4)
+            if (magic == b"\x7fELF" or magic.startswith(b"#!")) and not os.access(binary, os.X_OK):
+                binary.chmod(binary.stat().st_mode | stat.S_IXUSR)
     env = dict(os.environ, MOON_HOME=str(home))
     env["PATH"] = str(home / "bin") + os.pathsep + env.get("PATH", "")
     result = subprocess.run([str(executable), "version", "--all"], env=env, capture_output=True, text=True, check=True)

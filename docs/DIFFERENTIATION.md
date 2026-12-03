@@ -1,6 +1,6 @@
 # 真实复用、同输入能力对照与独立净贡献
 
-材料日期：2026 年 12 月 3 日。比较对象为 [ZSY2221/moon_jpegls](https://github.com/ZSY2221/moon_jpegls)，本项目为 [SUNhuixin-2007/MoonJLS](https://github.com/SUNhuixin-2007/MoonJLS)。
+材料日期：2026 年 12 月 3 日。比较对象为 [ZSY2221/moon_jpegls](https://github.com/ZSY2221/moon_jpegls)，本项目为 [SUNhuixin-2007/MoonJLS](https://github.com/SUNhuixin-2007/MoonJLS)。新增归档实现已随[首次公开提交 a2e7d12](https://github.com/SUNhuixin-2007/MoonJLS/commit/a2e7d12adcdaa6d0e09c9eef4afcae9c509113bb)公开；0.3.0 仍为未发布到 Mooncakes 的源码候选版，当前云端检查见[最新工作流状态](https://github.com/SUNhuixin-2007/MoonJLS/actions/workflows/check.yml)。
 
 ## 对审核意见的处理
 

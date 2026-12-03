@@ -1,16 +1,16 @@
-# 本地候选版、公开版本与申报状态
+# 源码候选版、注册表版本与申报状态
 
 材料日期：2026 年 12 月 3 日。
 
-## 本轮本地候选版
+## 本轮源码候选版
 
-本地 `moon.mod` 为 0.3.0 候选版，项目范围调整为 **MoonJLS Archive：复用 JPEG-LS 的多帧分块归档与区域读取库**。新增归档层实际调用注册表 `ZSY2221/moon_jpegls@0.10.1`；固定版本用于复现，不代表当前最新版。净新增职责、同输入对照和最新上游公开职责核查见 [DIFFERENTIATION.md](DIFFERENTIATION.md)。
+当前 `moon.mod` 为 0.3.0 源码候选版，项目范围调整为 **MoonJLS Archive：复用 JPEG-LS 的多帧分块归档与区域读取库**。新增归档层实际调用注册表 `ZSY2221/moon_jpegls@0.10.1`；固定版本用于复现，不代表当前最新版。净新增职责、同输入对照和最新上游公开职责核查见 [DIFFERENTIATION.md](DIFFERENTIATION.md)。
 
-新增源码、申报范围、CI 配置和材料目前仅保存在本地。**本轮没有推送、发布 Mooncakes 包或向组委会发送材料。** 最终运行结果以 [LOCAL_VALIDATION.json](LOCAL_VALIDATION.json) 的状态、时间与源码指纹为准；归档证据另见 [ARCHIVE_UPSTREAM_VALIDATION.json](ARCHIVE_UPSTREAM_VALIDATION.json)、[ARCHIVE_FILE_VALIDATION.json](ARCHIVE_FILE_VALIDATION.json) 和 [ARCHIVE_REVIEW.md](ARCHIVE_REVIEW.md)。
+新增归档源码、CI 配置和材料已随[首次公开提交 a2e7d12](https://github.com/SUNhuixin-2007/MoonJLS/commit/a2e7d12adcdaa6d0e09c9eef4afcae9c509113bb)推送到 GitHub main，远端提交 SHA 与本地原始提交一致。**0.3.0 尚未发布到 Mooncakes，本次推送也不代表向组委会提交或获准范围调整。** 最终运行结果以 [LOCAL_VALIDATION.json](LOCAL_VALIDATION.json) 的状态、时间与源码指纹为准；归档证据另见 [ARCHIVE_UPSTREAM_VALIDATION.json](ARCHIVE_UPSTREAM_VALIDATION.json)、[ARCHIVE_FILE_VALIDATION.json](ARCHIVE_FILE_VALIDATION.json) 和 [ARCHIVE_REVIEW.md](ARCHIVE_REVIEW.md)。
 
 根目录通用 JPEG-LS 基线实现完成了此前的本地补齐，保留为兼容接口和独立参考，完整矩阵见 [BASELINE_PLAN.md](BASELINE_PLAN.md)。这部分与现有生态重合的职责不作为新增归档层独有贡献。代码规模和归档净贡献分列于 [ARCHIVE_SCOPE.json](ARCHIVE_SCOPE.json)，不计外部依赖、测试和生成副本。
 
-本机 Windows 缺 MSVC C++ 工具链与 SDK，新增代码的 native 运行记录为 NOT_RUN。全目标静态检查和 Wasm、Wasm-GC、JS 实际运行不能替代新增 native 运行；旧远程 CI 也不能替代本轮 CI。新 CI 配置等待用户推送后执行。
+本机 Windows 缺 MSVC C++ 工具链与 SDK，本地 native 记录仍为 NOT_RUN。[首轮云端记录](https://github.com/SUNhuixin-2007/MoonJLS/actions/runs/47060505531)已通过根工程全目标测试，包含 Linux native；实际上游适配器另在 Wasm-GC、JS 运行，native 尚未执行，经典 wasm 被原始依赖清单排除。首轮云端整体失败在固定 Linux 工具链解包后缺少可执行权限，尚未运行归档依赖场景，不记为整轮通过。安装步骤修复与后续验证以[最新工作流状态](https://github.com/SUNhuixin-2007/MoonJLS/actions/workflows/check.yml)为准；旧 CI 和部分步骤成功不能替代最终整轮结果。
 
 ## 报名与范围调整
 

@@ -1,5 +1,5 @@
 {
-  "recorded_at": "2026-12-03T15:26:14.547445+08:00",
+  "recorded_at": "2026-12-03T15:51:48.962055+08:00",
   "result": "PASS",
   "cases": 82,
   "fixture_sha256": "67265266fdf8c3e6be07b57a5789608234f9cf7f63494661df4e8255bb61408b",
@@ -40,7 +40,7 @@
       "cmd/interop/main.mbt": "20c74f1aad4fc964ea1ae9a4eadf2295d137f5b56d800c72fbd404b2c54c4e39",
       "cmd/interop/moon.pkg": "098cc2ccedac974995a03b38b8a5834afd59c9cb94508d206e3c9ea86827c21e"
     },
-    "git_head": "0f5cf1e2a39d9fe34a41692053f4c42a988da72d",
+    "git_head": "a2e7d12adcdaa6d0e09c9eef4afcae9c509113bb",
     "note": "File hashes include local uncommitted baseline implementation; git HEAD alone is not the tested revision."
   },
   "source_unchanged_during_run": true,

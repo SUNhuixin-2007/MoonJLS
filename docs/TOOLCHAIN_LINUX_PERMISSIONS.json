@@ -1,0 +1,217 @@
+{
+  "recorded_at": "2026-12-03T15:49:41.450755+08:00",
+  "url": "https://cli.moonbitlang.com/binaries/0.10.22%2B124d61d05/moonbit-linux-x86_64.tar.gz",
+  "sha256": "aeb78ded1d5e25185ed788328cacef5e843a9ab923145523b7652e8d082f74fb",
+  "entries": [
+    {
+      "path": "bin",
+      "mode": "0o775",
+      "directory": true,
+      "regular": false,
+      "symlink": false,
+      "header_hex": "",
+      "elf": false,
+      "script": false
+    },
+    {
+      "path": "bin/moonlex.wasm",
+      "mode": "0o664",
+      "directory": false,
+      "regular": true,
+      "symlink": false,
+      "header_hex": "0061736d01000000",
+      "elf": false,
+      "script": false
+    },
+    {
+      "path": "bin/moonyacc.wasm",
+      "mode": "0o664",
+      "directory": false,
+      "regular": true,
+      "symlink": false,
+      "header_hex": "0061736d01000000",
+      "elf": false,
+      "script": false
+    },
+    {
+      "path": "bin/moonfmt",
+      "mode": "0o664",
+      "directory": false,
+      "regular": true,
+      "symlink": false,
+      "header_hex": "7f454c4602010100",
+      "elf": true,
+      "script": false
+    },
+    {
+      "path": "bin/mooninfo",
+      "mode": "0o664",
+      "directory": false,
+      "regular": true,
+      "symlink": false,
+      "header_hex": "7f454c4602010100",
+      "elf": true,
+      "script": false
+    },
+    {
+      "path": "bin/mooncake",
+      "mode": "0o664",
+      "directory": false,
+      "regular": true,
+      "symlink": false,
+      "header_hex": "7f454c4602010100",
+      "elf": true,
+      "script": false
+    },
+    {
+      "path": "bin/moon",
+      "mode": "0o664",
+      "directory": false,
+      "regular": true,
+      "symlink": false,
+      "header_hex": "7f454c4602010100",
+      "elf": true,
+      "script": false
+    },
+    {
+      "path": "bin/moon-lsp",
+      "mode": "0o664",
+      "directory": false,
+      "regular": true,
+      "symlink": false,
+      "header_hex": "7f454c4602010100",
+      "elf": true,
+      "script": false
+    },
+    {
+      "path": "bin/moon_cove_report",
+      "mode": "0o664",
+      "directory": false,
+      "regular": true,
+      "symlink": false,
+      "header_hex": "7f454c4602010100",
+      "elf": true,
+      "script": false
+    },
+    {
+      "path": "bin/moon-wasm-opt",
+      "mode": "0o664",
+      "directory": false,
+      "regular": true,
+      "symlink": false,
+      "header_hex": "7f454c4602010100",
+      "elf": true,
+      "script": false
+    },
+    {
+      "path": "bin/moonc-prove",
+      "mode": "0o664",
+      "directory": false,
+      "regular": true,
+      "symlink": false,
+      "header_hex": "7f454c4602010100",
+      "elf": true,
+      "script": false
+    },
+    {
+      "path": "bin/moonrun",
+      "mode": "0o664",
+      "directory": false,
+      "regular": true,
+      "symlink": false,
+      "header_hex": "7f454c4602010100",
+      "elf": true,
+      "script": false
+    },
+    {
+      "path": "bin/moon-ide",
+      "mode": "0o664",
+      "directory": false,
+      "regular": true,
+      "symlink": false,
+      "header_hex": "7f454c4602010100",
+      "elf": true,
+      "script": false
+    },
+    {
+      "path": "bin/moonc",
+      "mode": "0o664",
+      "directory": false,
+      "regular": true,
+      "symlink": false,
+      "header_hex": "7f454c4602010100",
+      "elf": true,
+      "script": false
+    },
+    {
+      "path": "bin/moon_cove.wasm",
+      "mode": "0o664",
+      "directory": false,
+      "regular": true,
+      "symlink": false,
+      "header_hex": "0061736d01000000",
+      "elf": false,
+      "script": false
+    },
+    {
+      "path": "bin/moon_new.wasm",
+      "mode": "0o664",
+      "directory": false,
+      "regular": true,
+      "symlink": false,
+      "header_hex": "0061736d01000000",
+      "elf": false,
+      "script": false
+    },
+    {
+      "path": "bin/mooncram.wasm",
+      "mode": "0o664",
+      "directory": false,
+      "regular": true,
+      "symlink": false,
+      "header_hex": "0061736d01000000",
+      "elf": false,
+      "script": false
+    },
+    {
+      "path": "bin/moon-cram",
+      "mode": "0o664",
+      "directory": false,
+      "regular": true,
+      "symlink": false,
+      "header_hex": "7f454c4602010100",
+      "elf": true,
+      "script": false
+    },
+    {
+      "path": "bin/moondoc",
+      "mode": "0o664",
+      "directory": false,
+      "regular": true,
+      "symlink": false,
+      "header_hex": "7f454c4602010100",
+      "elf": true,
+      "script": false
+    },
+    {
+      "path": "bin/internal",
+      "mode": "0o775",
+      "directory": true,
+      "regular": false,
+      "symlink": false,
+      "header_hex": "",
+      "elf": false,
+      "script": false
+    },
+    {
+      "path": "bin/internal/tcc",
+      "mode": "0o664",
+      "directory": false,
+      "regular": true,
+      "symlink": false,
+      "header_hex": "7f454c4602010100",
+      "elf": true,
+      "script": false
+    }
+  ]
+}

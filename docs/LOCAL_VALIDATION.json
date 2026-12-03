@@ -1,5 +1,5 @@
 {
-  "recorded_at": "2026-12-03T15:28:02.956742+08:00",
+  "recorded_at": "2026-12-03T15:53:37.967083+08:00",
   "scope": "Local validation only; remote CI, registry publication and contest status are recorded separately",
   "project_scope": "Indexed multi-frame archive extension using the actual published ZSY2221/moon_jpegls dependency; root codec retained as compatibility and independent reference",
   "platform": "Windows",
@@ -625,7 +625,7 @@
     }
   },
   "source_fingerprint": {
-    "sha256": "2cc42bfaf696c37e07e7cd84bd375f1f5167c2a62339fd0a497194cc9aacfc4d",
+    "sha256": "f58d16ccce5ef258d2c952b06807fb90ac0123ccb5b65c8e3569f452fffa8e41",
     "files": {
       ".github/workflows/check.yml": "3bf214c2c03e9230f93de4f209f48f91c2ab88c0b67927a0e896ac4d6a2503fd",
       "LICENSE": "4afc00ee4ce74c0e75896b3a94b21e8612d84e0cbe3f0c62bc6062c06c53320c",
@@ -742,7 +742,7 @@
       "scripts/t87_partial_defaults.py": "82c4a9ab38659ab002cba8676718d860b3b51b6c219d8e2ed433b88d32b4332f",
       "scripts/t87_syntax_vectors.py": "194f7ff14bd34b248e64da4a4ab90df10fb267be0876b86a9219bf1b449a09f9",
       "scripts/test_archive_file_cli.py": "8fa59674abcedfd901f6f9c6f3d922a0562592ed4c9c267d197fe42416956ac0",
-      "scripts/test_archive_upstream.py": "7f508f9510b03b2ba56d4bfc6c68fe69970e6435ebf3e672509bbf841537d690",
+      "scripts/test_archive_upstream.py": "e1434dd443a10119eae17aceae2d5d4140163d7c4e4a6b8e1569ee3a2b7b1f6e",
       "scripts/test_baseline_cli.py": "3a93f5cc14ab3d01f3879406c46b278fe3755d00aef116a8c8752e5ebd5180cf",
       "scripts/test_distribution.py": "e5950c742ac4ca8169c582adb4a397a753a53cf4b15a79763835095dea297e3d",
       "scripts/test_file_cli.py": "55b3b2930ccd36f9b3160d6eed7cf211b486f6c504bb462f2a1ad07a3e970587",
@@ -819,7 +819,7 @@
         "For MAXVAL<128 with NEAR>0 these vectors use explicit legal thresholds/RESET. The legacy reference implicit threshold defaults differ from final T.87 C.5; they are not treated as standard-default evidence."
       ]
     },
-    "recorded_at": "2026-12-03T15:26:02.398074+08:00",
+    "recorded_at": "2026-12-03T15:51:37.397367+08:00",
     "result": "PASS",
     "mode": "live-bidirectional",
     "cases": 144,
@@ -2302,7 +2302,7 @@
   },
   "baseline_evidence": {
     "T87_BASELINE_CONFORMANCE.json": {
-      "recorded_at": "2026-12-03T15:28:01.874531+08:00",
+      "recorded_at": "2026-12-03T15:53:36.895317+08:00",
       "result": "PASS_ALL_12",
       "standard": "ITU-T T.87 clauses 8.2 and 8.3; normative Table E.2 order",
       "scope": "The minimum 12-case conformance image set does not exhaust baseline mechanisms; mapping, point transform, restart and syntax tests are separately required.",
@@ -2343,7 +2343,7 @@
           "cmd/interop/main.mbt": "20c74f1aad4fc964ea1ae9a4eadf2295d137f5b56d800c72fbd404b2c54c4e39",
           "cmd/interop/moon.pkg": "098cc2ccedac974995a03b38b8a5834afd59c9cb94508d206e3c9ea86827c21e"
         },
-        "git_head": "0f5cf1e2a39d9fe34a41692053f4c42a988da72d",
+        "git_head": "a2e7d12adcdaa6d0e09c9eef4afcae9c509113bb",
         "note": "File hashes include local uncommitted baseline implementation; git HEAD alone is not the tested revision."
       },
       "source_unchanged_during_run": true,
@@ -2555,7 +2555,7 @@
       ]
     },
     "T87_SYNTAX_VALIDATION.json": {
-      "recorded_at": "2026-12-03T15:26:14.547445+08:00",
+      "recorded_at": "2026-12-03T15:51:48.962055+08:00",
       "result": "PASS",
       "cases": 82,
       "fixture_sha256": "67265266fdf8c3e6be07b57a5789608234f9cf7f63494661df4e8255bb61408b",
@@ -2596,7 +2596,7 @@
           "cmd/interop/main.mbt": "20c74f1aad4fc964ea1ae9a4eadf2295d137f5b56d800c72fbd404b2c54c4e39",
           "cmd/interop/moon.pkg": "098cc2ccedac974995a03b38b8a5834afd59c9cb94508d206e3c9ea86827c21e"
         },
-        "git_head": "0f5cf1e2a39d9fe34a41692053f4c42a988da72d",
+        "git_head": "a2e7d12adcdaa6d0e09c9eef4afcae9c509113bb",
         "note": "File hashes include local uncommitted baseline implementation; git HEAD alone is not the tested revision."
       },
       "source_unchanged_during_run": true,
@@ -3459,7 +3459,7 @@
       ]
     },
     "T87_PARAMETER_VALIDATION.json": {
-      "recorded_at": "2026-12-03T15:26:33.009859+08:00",
+      "recorded_at": "2026-12-03T15:52:07.404357+08:00",
       "result": "PASS_LIVE_BIDIRECTIONAL",
       "reference": {
         "name": "ITU-T T.87 accompanying JPEG-LS Reference Software V1.00X (1999-03-04)",
@@ -3519,7 +3519,7 @@
           "cmd/interop/main.mbt": "20c74f1aad4fc964ea1ae9a4eadf2295d137f5b56d800c72fbd404b2c54c4e39",
           "cmd/interop/moon.pkg": "098cc2ccedac974995a03b38b8a5834afd59c9cb94508d206e3c9ea86827c21e"
         },
-        "git_head": "0f5cf1e2a39d9fe34a41692053f4c42a988da72d",
+        "git_head": "a2e7d12adcdaa6d0e09c9eef4afcae9c509113bb",
         "note": "File hashes include local uncommitted baseline implementation; git HEAD alone is not the tested revision."
       },
       "source_unchanged_during_run": true,
@@ -4968,7 +4968,7 @@
       ]
     },
     "T87_PARTIAL_DEFAULTS_VALIDATION.json": {
-      "recorded_at": "2026-12-03T15:26:36.103916+08:00",
+      "recorded_at": "2026-12-03T15:52:10.262867+08:00",
       "result": "PASS_LIVE_BIDIRECTIONAL",
       "source": {
         "production_source_sha256": "d37322c03ce2ce413ee41190905fab1682730d0849e68d3a75d3579a512fa941",
@@ -5007,7 +5007,7 @@
           "cmd/interop/main.mbt": "20c74f1aad4fc964ea1ae9a4eadf2295d137f5b56d800c72fbd404b2c54c4e39",
           "cmd/interop/moon.pkg": "098cc2ccedac974995a03b38b8a5834afd59c9cb94508d206e3c9ea86827c21e"
         },
-        "git_head": "0f5cf1e2a39d9fe34a41692053f4c42a988da72d",
+        "git_head": "a2e7d12adcdaa6d0e09c9eef4afcae9c509113bb",
         "note": "File hashes include local uncommitted baseline implementation; git HEAD alone is not the tested revision."
       },
       "source_unchanged_during_run": true,
@@ -5154,7 +5154,7 @@
       ]
     },
     "BASELINE_FILE_VALIDATION.json": {
-      "recorded_at": "2026-12-03T15:27:37.145351+08:00",
+      "recorded_at": "2026-12-03T15:53:10.961955+08:00",
       "result": "PASS",
       "cases": 7,
       "results": [
@@ -5192,7 +5192,7 @@
   },
   "archive_evidence": {
     "ARCHIVE_UPSTREAM_VALIDATION.json": {
-      "recorded_at": "2026-12-03T15:27:50.796322+08:00",
+      "recorded_at": "2026-12-03T15:53:24.827482+08:00",
       "result": "PASS",
       "reuse": {
         "module": "ZSY2221/moon_jpegls",
@@ -5878,7 +5878,7 @@
       "scope": "Archive composition with actual published ecosystem codec; no claims of new JPEG-LS algorithm"
     },
     "ARCHIVE_FILE_VALIDATION.json": {
-      "recorded_at": "2026-12-03T15:27:57.063130+08:00",
+      "recorded_at": "2026-12-03T15:53:31.813918+08:00",
       "result": "PASS",
       "cases": 7,
       "results": [

@@ -1,16 +1,16 @@
 # MoonJLS 邮件整改逐项本地验收记录
 
-材料日期：2026 年 12 月 3 日。工程目录：D:/CodexProjects/MoonJLS。候选版本：0.3.0，尚未推送或发布。
+材料日期：2026 年 12 月 3 日。工程目录：D:/CodexProjects/MoonJLS。候选版本：0.3.0，源码已推送 GitHub，尚未发布 Mooncakes。
 
 ## 本地结论与实际交付范围
 
-本地实现、统一回归、实际上游组合、独立解码和申报材料核对已完成。统一记录状态为 **PASS_WITH_LIMITATIONS**，执行完成时间为 2026-12-03T15:28:02.956742+08:00。该状态保留 Windows native 未运行及固定依赖不支持经典 wasm 的部署边界，不能简写成所有平台全部验证。
+本地实现、统一回归、实际上游组合、独立解码和申报材料核对已完成。统一记录状态为 **PASS_WITH_LIMITATIONS**，执行完成时间为 2026-12-03T15:53:37.967083+08:00。该状态保留 Windows native 未运行及固定依赖不支持经典 wasm 的部署边界，不能简写成所有平台全部验证。
 
 本次新增主职责是 **MoonJLS Archive：复用 JPEG-LS 的多帧分块归档与区域读取库**。实际消费者使用未修改的 ZSY2221/moon_jpegls@0.10.1；新增层负责瓦片组织、UInt64 索引、区域查询、NoData、CRC 和预算。根目录旧 codec 保留兼容和独立参考，不把重合算法再次当作新增项目价值。新稿不是只给旧 codec 改名：代码依赖、归档格式、读取行为和错误边界都有可运行证据。
 
 本轮受验源码指纹：
 
-    2cc42bfaf696c37e07e7cd84bd375f1f5167c2a62339fd0a497194cc9aacfc4d
+    f58d16ccce5ef258d2c952b06807fb90ac0123ccb5b65c8e3569f452fffa8e41
 
 指纹范围包含生产代码、测试、配置、集成模板、脚本、固定语料和许可告知；排除报告、生成接口、构建与工作目录。报告产生时尚有未提交工作，内部记录的旧 git HEAD 是基准提交，不能替代文件指纹。执行后由导出脚本重新比较当前指纹，拒绝导出未经复验的改动。
 
@@ -45,7 +45,7 @@
 
 原生 Windows 因缺少 MSVC C++ 工具链和 SDK 未运行。固定上游原清单不支持经典 wasm，实际适配器该项记录 NOT_SUPPORTED_BY_DEPENDENCY，未绕过清单。归档泛型核心可在经典 wasm 运行，不意味着固定上游组合也支持它。默认部署选择已调整为 wasm-gc。旧远程 CI 的 native 成功仅对应旧源码；本轮新 CI 等待用户推送后执行。
 
-最低符合性图集与专项矩阵不等于全参数穷举或官方认证。旧官方程序不支持某些映射/Pt 机制，对应报告分开标记规范黄金、编码域重建与输出变换，不把移去头部后解码说成参考程序支持被移去的机制。
+最小符合性图集与专项矩阵不等于全参数穷举或官方认证。旧官方程序不支持某些映射/Pt 机制，对应报告分开标记规范黄金、编码域重建与输出变换，不把移去头部后解码说成参考程序支持被移去的机制。
 
 ## 读取收益、代价和证据边界
 
@@ -65,7 +65,7 @@ NoData 由显式有效性保留，合法值恰等于 NoData 时仍可区分；�
 
     d8b9e5d5f77f948f76d8e5f9dd3f7eba78312e8bab7943733c28b37485bcc29b
 
-新增八项申报书见 [PROPOSAL.md](../PROPOSAL.md)，扩充稿见 [PROPOSAL_DETAILED.md](PROPOSAL_DETAILED.md)。本轮不推送、不发布、不联系组委会。材料形成于12月3日，逾期补充、范围调整和生态差异是否获得认可，须由组委会决定，本地验收不能保证通过。
+新增八项申报书见 [PROPOSAL.md](../PROPOSAL.md)，扩充稿见 [PROPOSAL_DETAILED.md](PROPOSAL_DETAILED.md)。本轮已按用户授权推送 GitHub；未发布 Mooncakes 或联系组委会。材料形成于12月3日，逾期补充、范围调整和生态差异是否获得认可，须由组委会决定，本地验收不能保证通过。
 
 ## 复验和本地导出
 
@@ -104,3 +104,7 @@ python scripts/check_distribution.py --archive out/MoonJLS-Archive-本地完整�
 | t87_conformance | PASS |
 | test_native | NOT_RUN |
 | source_unchanged_during_validation | PASS |
+
+## 推送后的 Linux 安装整改
+
+首次源码提交已公开。首轮云端根工程测试（含 Linux native）通过，但整轮因固定 SDK 原始 ELF 权限0664而失败；实际适配器 native 仍未运行。已按真实包的目录、模式和 ELF/wasm 文件头补齐限定安装修复，见 [CI_BOOTSTRAP_FIX.md](CI_BOOTSTRAP_FIX.md)。本页本地完整复验已覆盖修复后源码；修复提交的云端最终状态见 [最新工作流](https://github.com/SUNhuixin-2007/MoonJLS/actions/workflows/check.yml)，不把首轮部分成功当作整轮通过。
