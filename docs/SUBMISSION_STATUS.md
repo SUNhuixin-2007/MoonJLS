@@ -1,6 +1,6 @@
 # 源码候选版、注册表版本与申报状态
 
-材料日期：2026 年 12 月 3 日。
+材料复核日期：2026 年 12 月 4 日。
 
 ## 本轮源码候选版
 
@@ -10,7 +10,9 @@
 
 根目录通用 JPEG-LS 基线实现完成了此前的本地补齐，保留为兼容接口和独立参考，完整矩阵见 [BASELINE_PLAN.md](BASELINE_PLAN.md)。这部分与现有生态重合的职责不作为新增归档层独有贡献。代码规模和归档净贡献分列于 [ARCHIVE_SCOPE.json](ARCHIVE_SCOPE.json)，不计外部依赖、测试和生成副本。
 
-本机 Windows 缺 MSVC C++ 工具链与 SDK，本地 native 记录仍为 NOT_RUN。[首轮云端记录](https://github.com/SUNhuixin-2007/MoonJLS/actions/runs/47060505531)已通过根工程全目标测试，包含 Linux native；实际上游适配器另在 Wasm-GC、JS 运行，native 尚未执行，经典 wasm 被原始依赖清单排除。首轮云端整体失败在固定 Linux 工具链解包后缺少可执行权限，尚未运行归档依赖场景，不记为整轮通过。第二轮已通过 SDK 权限修复后的安装，却暴露 moon update 只刷新索引、首次构建前尚无完整依赖的问题。准备步骤现前置首次构建，并加入全新消费目录的严格来源核验，详见 [CI_BOOTSTRAP_FIX.md](CI_BOOTSTRAP_FIX.md)。最终安装修复与验证以[最新工作流状态](https://github.com/SUNhuixin-2007/MoonJLS/actions/workflows/check.yml)为准；旧 CI 和部分步骤成功不能替代最终整轮结果。
+当前固定成功记录为工程提交 [dec5079](https://github.com/SUNhuixin-2007/MoonJLS/commit/dec5079130bbd753eb3b903acbc95aadc0e23b3a) 的 [run 47063331616](https://github.com/SUNhuixin-2007/MoonJLS/actions/runs/47063331616)，整轮结论为 success，涵盖根工程全目标测试（含 Linux native）、实际依赖归档、文件工具、分发及接口核对。早期两轮 Linux 权限和首次依赖安装顺序问题均已修复，并加入全新消费目录来源核验；历史保留在 [CI_BOOTSTRAP_FIX.md](CI_BOOTSTRAP_FIX.md)。
+
+本机 Windows 缺 MSVC/SDK，本地 native 仍为 NOT_RUN；真实上游适配器在 Wasm-GC、JS 各运行2/2，适配器 native 尚未执行，经典 wasm 被原始依赖清单排除。根工程 native 通过不替代适配器的 native 运行。本次申报完善只更新文档，工程来源指纹与上述受验源码一致；后续状态可查[工作流页面](https://github.com/SUNhuixin-2007/MoonJLS/actions/workflows/check.yml)。
 
 ## 报名与范围调整
 

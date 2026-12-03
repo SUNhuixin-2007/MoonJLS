@@ -1,0 +1,39 @@
+{
+  "reviewed_at": "2026-12-04T00:18:13.158285+08:00",
+  "code_baseline": "dec5079130bbd753eb3b903acbc95aadc0e23b3a",
+  "code_fingerprint_unchanged": true,
+  "source_fingerprint": "f37d4430dfe05176533f07f9661054c319b91be2d7f253b447429768a9943844",
+  "ci": {
+    "conclusion": "success",
+    "headSha": "dec5079130bbd753eb3b903acbc95aadc0e23b3a",
+    "status": "completed",
+    "url": "https://github.com/SUNhuixin-2007/MoonJLS/actions/runs/47063331616"
+  },
+  "mooncakes": {
+    "source": "https://mooncakes.io/api/v0/manifest/SHX-ai-nb/moonjls",
+    "version": "0.2.1",
+    "archive_candidate": "0.3.0",
+    "candidate_published": false
+  },
+  "rechecked": {
+    "format": "PASS",
+    "strict_all_target_check": "PASS",
+    "wasm_tests": 105,
+    "wasm_gc_tests": 105,
+    "js_tests": 105,
+    "distribution_check": "PASS",
+    "distribution_regressions": 15,
+    "historical_commits": 10,
+    "original_proposal_unchanged": true,
+    "markdown_local_links": "PASS"
+  },
+  "scale": {
+    "direct_core_moonbit": 6796,
+    "retained_codec": 5814,
+    "new_archive_core": 982,
+    "adapter_template": 90,
+    "bridge_template": 150,
+    "new_archive_moonbit_total": 1222
+  },
+  "interpretation": "Evidence for baseline/MAXVAL and licensing repairs; actual codec reuse and archive extension demonstrated. Organizer acceptance, scope changes and net contribution qualification remain external decisions."
+}

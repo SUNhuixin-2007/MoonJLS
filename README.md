@@ -26,9 +26,9 @@ moon test archive --target wasm-gc --deny-warn
 python scripts/test_archive_upstream.py
 ```
 
-归档核心三后端均有21/21用例通过。真实上游适配另有不修改依赖的 MoonBit smoke：Wasm-GC 与 JS 各2/2通过；固定依赖0.10.1仅声明 `+native+wasm-gc+js`，经典 Wasm 的依赖图拒绝构建，记为 `NOT_SUPPORTED_BY_DEPENDENCY`。因此经典 Wasm 的通过范围仅为通用归档核心，不能理解为实际 JPEG-LS 适配已支持该目标。实际上游适配器的 native 尚未运行；本机 Windows native 也未运行。首轮云端已通过根工程全目标测试（含 Linux native），该结果与适配器测试分开记录。
+归档核心三后端均有21/21用例通过。真实上游适配另有不修改依赖的 MoonBit smoke：Wasm-GC 与 JS 各2/2通过；固定依赖0.10.1仅声明 `+native+wasm-gc+js`，经典 Wasm 的依赖图拒绝构建，记为 `NOT_SUPPORTED_BY_DEPENDENCY`。因此经典 Wasm 的通过范围仅为通用归档核心，不能理解为实际 JPEG-LS 适配已支持该目标。实际上游适配器的 native 尚未运行；本机 Windows native 也未运行。工程基准 dec5079 的[完整云端检查](https://github.com/SUNhuixin-2007/MoonJLS/actions/runs/47063331616)已通过根工程全目标测试（含 Linux native），该结果与适配器测试分开记录。
 
-第一轮准备需要读取固定工具链和注册表依赖。运行结果、受测源摘要、依赖版本、实际读取字节及样本比较见 [ARCHIVE_UPSTREAM_VALIDATION.json](docs/ARCHIVE_UPSTREAM_VALIDATION.json)。最终本地统一检查另见 [LOCAL_VALIDATION.json](docs/LOCAL_VALIDATION.json)。本地报告属于其所列源码和环境，不能代替远程检查。[首轮云端记录](https://github.com/SUNhuixin-2007/MoonJLS/actions/runs/47060505531)中根工程全目标测试通过，但整体在 Linux 隔离工具链缺少执行权限时失败；安装步骤修复后的结果以[最新工作流状态](https://github.com/SUNhuixin-2007/MoonJLS/actions/workflows/check.yml)为准，不将该首轮记录写成整体通过。
+首次准备需要读取固定工具链和注册表依赖。运行结果、受测源摘要、依赖版本、实际读取字节及样本比较见 [ARCHIVE_UPSTREAM_VALIDATION.json](docs/ARCHIVE_UPSTREAM_VALIDATION.json)。本地统一检查见 [LOCAL_VALIDATION.json](docs/LOCAL_VALIDATION.json)，远程完整成功记录固定到 [dec5079 / run 47063331616](https://github.com/SUNhuixin-2007/MoonJLS/actions/runs/47063331616)。早期 Linux 工具链权限及依赖安装顺序问题已修复，空消费目录回归用于防止已有缓存掩盖安装缺陷，历史经过保留在 [CI_BOOTSTRAP_FIX.md](docs/CI_BOOTSTRAP_FIX.md)。12月4日的申报完善与三轮意见核对见 [PROPOSAL.md](PROPOSAL.md) 和 [整改附件](docs/SCREENSHOT_REMEDIATION_2026-12-04.md)。
 
 ## 用真实文件归档和裁剪
 
