@@ -1,0 +1,1038 @@
+{
+  "recorded_at": "2026-12-02T13:32:35.741167+08:00",
+  "repository": "https://github.com/ZSY2221/moon_jpegls",
+  "upstream_sha": "dfdfaa9e05ecef1a77bdb8e80ac04f0880c97b25",
+  "upstream_module_version": "0.10.1",
+  "upstream_compiler": "moonc v0.10.22+124d61d05",
+  "local_source": {
+    "production_source_sha256": "80040600a7fd06b534be192edf2ff2a0e5d534f1124ea234f441e7e5aefe47c8",
+    "files": {
+      "baseline_compat.mbt": "0193bccf5e6297f98873cd17e85463fd8beeb951d6979fa64aecd445c4fa70f3",
+      "baseline_container.mbt": "f9799b4d8d1fbb3e84fd28b515722bb2d0bd2f173ce249e1b97d9cbbcda8f13e",
+      "baseline_encode.mbt": "934d856bc9ed60d5ae9e4ea37ff5a65bd14e53aaadc0f3a15a23a1439f27cfdb",
+      "baseline_json.mbt": "3260a0808de1aeab4e6035842852f4bb5ec20613bd94798eb695bdda98f18cd6",
+      "baseline_mapping.mbt": "02457e10aa26dc5d6645f256ac0fb08cfb2512d9c9e9691f9ef2a9c9dadc2748",
+      "baseline_planes.mbt": "8e07151f1f6939ecd13b050475cd2a0f85ccdb997c9a7a895cdd14cd7c58ded1",
+      "bits.mbt": "6b14047ad59deb84d0de3fdd233c5e6da0e3eb4a53ee5932435f930fae6a16b3",
+      "budgets.mbt": "4bf2347eb15182b471c4e69a577a61fa1157a9d2b15eeb93c4a3d378ef48ed7f",
+      "color_transform.mbt": "23ab8f11291148bad67589c9eaedcb09c3235ee8d5aabf1bf62a440cfeeb1e3c",
+      "context.mbt": "f1e9dd469c5ef155a8c98f640edca51fa512ed01562ce4fb6f53b7082b7e8f9c",
+      "dimensions.mbt": "ff3121f0b1a5e0db621ef232d32bdfd42f43b59f0ebdd82ceb48bedb2e60d8e0",
+      "framer.mbt": "2b31b18b6bb4c78de91852326968741d4bd78e21b188af44924619d9686ef8b2",
+      "histogram.mbt": "59802ab3e6eb33dd1844290598e42d25e4a8d50b04a874242939e5d1f6c27901",
+      "image_json.mbt": "01156719329bd0077afb98d8f66ec2d341ba3be87803e3f6e967e37f0477748f",
+      "image_ops.mbt": "521eca25834e182792526e5980c06d8183e59928ba76beffd0cacbbed1b9c464",
+      "info_json.mbt": "66013ff2eec2b322695a6da9d21a33f8fea17ecdf8c6884d30c204869b0723b2",
+      "markers.mbt": "a2fd74f3601dda7853010d2211dbbbda05641c3d501b11219e8da3aec616378f",
+      "metadata.mbt": "072e13c1a3913621559ae0280a486fed4cc6714e0406815df259a977e193ef6e",
+      "pam.mbt": "dd856c292227ec69467c61a11ae2329cbf44307d387583b65ff3b9b9e0f44808",
+      "parameters.mbt": "d08aef9e36c1e64cb0df91747d8d368d56b73c63098ec47c8520cd3b26dbaa57",
+      "pnm.mbt": "2fdb02d98ed1e9a1cfdb1c8c95123c2a9b747cfc0751b1e6bca1e160742e1709",
+      "pnm_source.mbt": "f7c972535c8343e61481570229be10b088f054a19cba475fb324385c0bbccac2",
+      "rate_control.mbt": "dcd2e1a65bd6b2074a6bb4bad789195a3f4f4ee59417a51bc880bdd928b19b56",
+      "region.mbt": "110e9f870c73e5911ee2074f5956d301972a0aef3bc71a6285d67d8a1e0acb5d",
+      "restart.mbt": "599aebffdec1c82be0e807701faa92e576f6dbd87d06d7a2a024c0748432ef69",
+      "row_encoder.mbt": "ec2a68166e02e5e5d1eb9163742c163d59cb285d82910dd7484a3752ded171a7",
+      "rows.mbt": "29cbe19512149fef42d975060509b7acfa97b7b6fa0b73cdbf4a83cbef8744df",
+      "scan.mbt": "7e27ada0c34d92c597f15ac2e68b7b519f7683f5033f3ec381f525b397314390",
+      "types.mbt": "18678ecc7000e89898c40e7453c87ff51a585228ddf266661380cc26abb30bd0",
+      "moon.mod": "41fa302ee7d37db56556215b23f8d5df8c9c3b9f31bf32624882095d860d3e14",
+      "moon.pkg": "0c821463a2c851988325605fcb25d1601ab896502ce1f646dd4cb2664393d14a",
+      "cmd/interop/main.mbt": "20c74f1aad4fc964ea1ae9a4eadf2295d137f5b56d800c72fbd404b2c54c4e39",
+      "cmd/interop/moon.pkg": "098cc2ccedac974995a03b38b8a5834afd59c9cb94508d206e3c9ea86827c21e"
+    },
+    "git_head": "0f5cf1e2a39d9fe34a41692053f4c42a988da72d",
+    "note": "File hashes include local uncommitted baseline implementation; git HEAD alone is not the tested revision."
+  },
+  "local_compiler": {
+    "platform": "Windows-11-10.0.26200-SP0",
+    "python": "3.13.7",
+    "moon": "moon 0.1.20261021 (a4f8933 2026-10-21) ~\\.moon\\bin\\moon.exe\nmoonc v0.10.17+093cb8f9c (2026-10-21) \\\\?\\C:\\Users\\11619\\.moon\\bin\\moonc.exe\nmoonrun 0.1.20261021 (a4f8933 2026-10-21) \\\\?\\C:\\Users\\11619\\.moon\\bin\\moonrun.exe\n\nFeature flags enabled: rr_moon_mod,rr_moon_pkg",
+    "node": "v24.22.3"
+  },
+  "target": "js",
+  "adapter": "Original upstream production core files copied byte-for-byte to an isolated module; custom JSON bytes adapter only; allow_height_redefinition=true enabled; no upstream codec source edits",
+  "source_hash_receipt": "consumer-source-hashes.json",
+  "patched_source_hash_receipt": "patch/patched-source-hashes.json",
+  "toolchain_downloads": [
+    {
+      "name": "windows.zip",
+      "url": "https://cli.moonbitlang.com/binaries/0.10.22%2B124d61d05/moonbit-windows-x86_64.zip",
+      "bytes": 94334795,
+      "sha256": "8e552848a5c06dcce6bab725687562a689397948b7144e9087e9ffa4c1d38be4"
+    },
+    {
+      "name": "core.tar.gz",
+      "url": "https://cli.moonbitlang.com/cores/core-0.10.22%2B124d61d05.tar.gz",
+      "bytes": 2943845,
+      "sha256": "a22977f3d346e4a189fe521b2d265b2fbb6c00e3ff80342246fb6f8f26c9f156"
+    }
+  ],
+  "cases": 19,
+  "results": [
+    {
+      "label": "max100-near0-zero-threshold2",
+      "input_sha256": "b3ab13a127dce657b5482f2ed98ca4c24d9b3192d59c1798e84bb35afa20addf",
+      "input_bytes": 264,
+      "sample_count": 133,
+      "expected_samples_sha256": "9e1d0fc0ae024567f9d7fb11ec71db68ff64a24795e00208e2bafb7409d952a5",
+      "source": "independent-official-entropy-with-zero-LSE-field",
+      "requested_parameters": {
+        "label": "max100-near0-zero-threshold2",
+        "width": 19,
+        "height": 7,
+        "bits": 7,
+        "components": 1,
+        "interleave": 0,
+        "near": 0,
+        "preset": {
+          "maximum": 100,
+          "threshold1": 33,
+          "threshold2": 0,
+          "threshold3": 50,
+          "reset": 31
+        },
+        "default_field": "threshold2"
+      },
+      "MoonJLS-local": {
+        "result": "PASS",
+        "samples_sha256": "9e1d0fc0ae024567f9d7fb11ec71db68ff64a24795e00208e2bafb7409d952a5",
+        "sample_count": 133,
+        "elapsed_seconds": 0.05621419999806676
+      },
+      "ZSY2221-current-source": {
+        "result": "REJECTED",
+        "error": "LSE thresholds must satisfy NEAR < T1 <= T2 <= T3 <= MAXVAL",
+        "category": "InvalidData",
+        "elapsed_seconds": 0.052130900003248826
+      },
+      "ZSY2221-minimal-patch": {
+        "result": "PASS",
+        "samples_sha256": "9e1d0fc0ae024567f9d7fb11ec71db68ff64a24795e00208e2bafb7409d952a5",
+        "sample_count": 133,
+        "elapsed_seconds": 0.05787009999039583
+      }
+    },
+    {
+      "label": "max100-near0-zero-threshold3",
+      "input_sha256": "b5e35dd7d07ede98ab95113d4af0c65ed29e0476bd193ebbad8a72b43f8d30f1",
+      "input_bytes": 220,
+      "sample_count": 133,
+      "expected_samples_sha256": "9e1d0fc0ae024567f9d7fb11ec71db68ff64a24795e00208e2bafb7409d952a5",
+      "source": "independent-official-entropy-with-zero-LSE-field",
+      "requested_parameters": {
+        "label": "max100-near0-zero-threshold3",
+        "width": 19,
+        "height": 7,
+        "bits": 7,
+        "components": 1,
+        "interleave": 0,
+        "near": 0,
+        "preset": {
+          "maximum": 100,
+          "threshold1": 1,
+          "threshold2": 50,
+          "threshold3": 0,
+          "reset": 31
+        },
+        "default_field": "threshold3"
+      },
+      "MoonJLS-local": {
+        "result": "PASS",
+        "samples_sha256": "9e1d0fc0ae024567f9d7fb11ec71db68ff64a24795e00208e2bafb7409d952a5",
+        "sample_count": 133,
+        "elapsed_seconds": 0.05381529999431223
+      },
+      "ZSY2221-current-source": {
+        "result": "REJECTED",
+        "error": "LSE thresholds must satisfy NEAR < T1 <= T2 <= T3 <= MAXVAL",
+        "category": "InvalidData",
+        "elapsed_seconds": 0.051509999990230426
+      },
+      "ZSY2221-minimal-patch": {
+        "result": "PASS",
+        "samples_sha256": "9e1d0fc0ae024567f9d7fb11ec71db68ff64a24795e00208e2bafb7409d952a5",
+        "sample_count": 133,
+        "elapsed_seconds": 0.0539926000055857
+      }
+    },
+    {
+      "label": "max100-near3-zero-threshold2",
+      "input_sha256": "70226e92512a726a3c54911d4aff53a491335626e7b239251efe1a8722cdeebd",
+      "input_bytes": 125,
+      "sample_count": 133,
+      "expected_samples_sha256": "e91a7d86e828dd42f9cbb0811fc92ae3bdb6bdb6d57966a70936c67522083416",
+      "source": "independent-official-entropy-with-zero-LSE-field",
+      "requested_parameters": {
+        "label": "max100-near3-zero-threshold2",
+        "width": 19,
+        "height": 7,
+        "bits": 7,
+        "components": 1,
+        "interleave": 0,
+        "near": 3,
+        "preset": {
+          "maximum": 100,
+          "threshold1": 33,
+          "threshold2": 0,
+          "threshold3": 50,
+          "reset": 31
+        },
+        "default_field": "threshold2"
+      },
+      "MoonJLS-local": {
+        "result": "PASS",
+        "samples_sha256": "e91a7d86e828dd42f9cbb0811fc92ae3bdb6bdb6d57966a70936c67522083416",
+        "sample_count": 133,
+        "elapsed_seconds": 0.05353760000434704
+      },
+      "ZSY2221-current-source": {
+        "result": "REJECTED",
+        "error": "LSE thresholds must satisfy NEAR < T1 <= T2 <= T3 <= MAXVAL",
+        "category": "InvalidData",
+        "elapsed_seconds": 0.05172800000582356
+      },
+      "ZSY2221-minimal-patch": {
+        "result": "PASS",
+        "samples_sha256": "e91a7d86e828dd42f9cbb0811fc92ae3bdb6bdb6d57966a70936c67522083416",
+        "sample_count": 133,
+        "elapsed_seconds": 0.0646305999980541
+      }
+    },
+    {
+      "label": "max100-near3-zero-threshold3",
+      "input_sha256": "42746fb41573fa1a89fa7b26115af61e977d508036fbc8a9a8d75b3da7764280",
+      "input_bytes": 121,
+      "sample_count": 133,
+      "expected_samples_sha256": "4d1658469d837d1b89e013ce1ec266bf63d9fa12d977b1a125266008afbc0ea0",
+      "source": "independent-official-entropy-with-zero-LSE-field",
+      "requested_parameters": {
+        "label": "max100-near3-zero-threshold3",
+        "width": 19,
+        "height": 7,
+        "bits": 7,
+        "components": 1,
+        "interleave": 0,
+        "near": 3,
+        "preset": {
+          "maximum": 100,
+          "threshold1": 4,
+          "threshold2": 50,
+          "threshold3": 0,
+          "reset": 31
+        },
+        "default_field": "threshold3"
+      },
+      "MoonJLS-local": {
+        "result": "PASS",
+        "samples_sha256": "4d1658469d837d1b89e013ce1ec266bf63d9fa12d977b1a125266008afbc0ea0",
+        "sample_count": 133,
+        "elapsed_seconds": 0.05234720000589732
+      },
+      "ZSY2221-current-source": {
+        "result": "REJECTED",
+        "error": "LSE thresholds must satisfy NEAR < T1 <= T2 <= T3 <= MAXVAL",
+        "category": "InvalidData",
+        "elapsed_seconds": 0.052597700007027015
+      },
+      "ZSY2221-minimal-patch": {
+        "result": "PASS",
+        "samples_sha256": "4d1658469d837d1b89e013ce1ec266bf63d9fa12d977b1a125266008afbc0ea0",
+        "sample_count": 133,
+        "elapsed_seconds": 0.054825900006107986
+      }
+    },
+    {
+      "label": "max255-near0-zero-threshold2",
+      "input_sha256": "2af6d44f58c82d778aeb3859d814cc1db43f8ac660f8f1c142bf46a49927197a",
+      "input_bytes": 304,
+      "sample_count": 133,
+      "expected_samples_sha256": "9f2f497b7723c26de4c8a2f9a657853137e15b1a216d391d92346d7b25b6252a",
+      "source": "independent-official-entropy-with-zero-LSE-field",
+      "requested_parameters": {
+        "label": "max255-near0-zero-threshold2",
+        "width": 19,
+        "height": 7,
+        "bits": 8,
+        "components": 1,
+        "interleave": 0,
+        "near": 0,
+        "preset": {
+          "maximum": 255,
+          "threshold1": 85,
+          "threshold2": 0,
+          "threshold3": 127,
+          "reset": 31
+        },
+        "default_field": "threshold2"
+      },
+      "MoonJLS-local": {
+        "result": "PASS",
+        "samples_sha256": "9f2f497b7723c26de4c8a2f9a657853137e15b1a216d391d92346d7b25b6252a",
+        "sample_count": 133,
+        "elapsed_seconds": 0.05173420000937767
+      },
+      "ZSY2221-current-source": {
+        "result": "REJECTED",
+        "error": "LSE thresholds must satisfy NEAR < T1 <= T2 <= T3 <= MAXVAL",
+        "category": "InvalidData",
+        "elapsed_seconds": 0.0546427999943262
+      },
+      "ZSY2221-minimal-patch": {
+        "result": "PASS",
+        "samples_sha256": "9f2f497b7723c26de4c8a2f9a657853137e15b1a216d391d92346d7b25b6252a",
+        "sample_count": 133,
+        "elapsed_seconds": 0.05621019999671262
+      }
+    },
+    {
+      "label": "max255-near0-zero-threshold3",
+      "input_sha256": "89a9ca6432deeb3662b255fc760e873fe30003d52bd06273527471c924d0379a",
+      "input_bytes": 247,
+      "sample_count": 133,
+      "expected_samples_sha256": "9f2f497b7723c26de4c8a2f9a657853137e15b1a216d391d92346d7b25b6252a",
+      "source": "independent-official-entropy-with-zero-LSE-field",
+      "requested_parameters": {
+        "label": "max255-near0-zero-threshold3",
+        "width": 19,
+        "height": 7,
+        "bits": 8,
+        "components": 1,
+        "interleave": 0,
+        "near": 0,
+        "preset": {
+          "maximum": 255,
+          "threshold1": 1,
+          "threshold2": 127,
+          "threshold3": 0,
+          "reset": 31
+        },
+        "default_field": "threshold3"
+      },
+      "MoonJLS-local": {
+        "result": "PASS",
+        "samples_sha256": "9f2f497b7723c26de4c8a2f9a657853137e15b1a216d391d92346d7b25b6252a",
+        "sample_count": 133,
+        "elapsed_seconds": 0.056121000001439825
+      },
+      "ZSY2221-current-source": {
+        "result": "REJECTED",
+        "error": "LSE thresholds must satisfy NEAR < T1 <= T2 <= T3 <= MAXVAL",
+        "category": "InvalidData",
+        "elapsed_seconds": 0.054396499996073544
+      },
+      "ZSY2221-minimal-patch": {
+        "result": "PASS",
+        "samples_sha256": "9f2f497b7723c26de4c8a2f9a657853137e15b1a216d391d92346d7b25b6252a",
+        "sample_count": 133,
+        "elapsed_seconds": 0.06617689999984577
+      }
+    },
+    {
+      "label": "max255-near3-zero-threshold2",
+      "input_sha256": "9a34e7baee7a7fbdab05c112eda820b1b81a465b2e2dee4f51dfe64ec15c7bd8",
+      "input_bytes": 177,
+      "sample_count": 133,
+      "expected_samples_sha256": "3db719cbb77c2a42eb4e2d3ede874b47d40646f429b25237497dee633745b94e",
+      "source": "independent-official-entropy-with-zero-LSE-field",
+      "requested_parameters": {
+        "label": "max255-near3-zero-threshold2",
+        "width": 19,
+        "height": 7,
+        "bits": 8,
+        "components": 1,
+        "interleave": 0,
+        "near": 3,
+        "preset": {
+          "maximum": 255,
+          "threshold1": 85,
+          "threshold2": 0,
+          "threshold3": 127,
+          "reset": 31
+        },
+        "default_field": "threshold2"
+      },
+      "MoonJLS-local": {
+        "result": "PASS",
+        "samples_sha256": "3db719cbb77c2a42eb4e2d3ede874b47d40646f429b25237497dee633745b94e",
+        "sample_count": 133,
+        "elapsed_seconds": 0.054570499996771105
+      },
+      "ZSY2221-current-source": {
+        "result": "REJECTED",
+        "error": "LSE thresholds must satisfy NEAR < T1 <= T2 <= T3 <= MAXVAL",
+        "category": "InvalidData",
+        "elapsed_seconds": 0.05253739999898244
+      },
+      "ZSY2221-minimal-patch": {
+        "result": "PASS",
+        "samples_sha256": "3db719cbb77c2a42eb4e2d3ede874b47d40646f429b25237497dee633745b94e",
+        "sample_count": 133,
+        "elapsed_seconds": 0.05999080000037793
+      }
+    },
+    {
+      "label": "max255-near3-zero-threshold3",
+      "input_sha256": "5737f4036d5fe4ebefb689c952994122849ac7c872c8964385f2430fb3e8397d",
+      "input_bytes": 162,
+      "sample_count": 133,
+      "expected_samples_sha256": "b04140712d26c4b6a45d3713cdee15bead7bd80600bd9c390754720ef837e610",
+      "source": "independent-official-entropy-with-zero-LSE-field",
+      "requested_parameters": {
+        "label": "max255-near3-zero-threshold3",
+        "width": 19,
+        "height": 7,
+        "bits": 8,
+        "components": 1,
+        "interleave": 0,
+        "near": 3,
+        "preset": {
+          "maximum": 255,
+          "threshold1": 4,
+          "threshold2": 127,
+          "threshold3": 0,
+          "reset": 31
+        },
+        "default_field": "threshold3"
+      },
+      "MoonJLS-local": {
+        "result": "PASS",
+        "samples_sha256": "b04140712d26c4b6a45d3713cdee15bead7bd80600bd9c390754720ef837e610",
+        "sample_count": 133,
+        "elapsed_seconds": 0.053153900007600896
+      },
+      "ZSY2221-current-source": {
+        "result": "REJECTED",
+        "error": "LSE thresholds must satisfy NEAR < T1 <= T2 <= T3 <= MAXVAL",
+        "category": "InvalidData",
+        "elapsed_seconds": 0.05379600000742357
+      },
+      "ZSY2221-minimal-patch": {
+        "result": "PASS",
+        "samples_sha256": "b04140712d26c4b6a45d3713cdee15bead7bd80600bd9c390754720ef837e610",
+        "sample_count": 133,
+        "elapsed_seconds": 0.055980999997700565
+      }
+    },
+    {
+      "label": "max65535-near0-zero-threshold2",
+      "input_sha256": "d6118363742c69f1477ea2f7ac87cd080b7fa6e207fe821fdfba4b33328f5c1f",
+      "input_bytes": 280,
+      "sample_count": 133,
+      "expected_samples_sha256": "9305b1d32f3d81e19868830155ec93397cf24decd5047ab58807cda628695c59",
+      "source": "independent-official-entropy-with-zero-LSE-field",
+      "requested_parameters": {
+        "label": "max65535-near0-zero-threshold2",
+        "width": 19,
+        "height": 7,
+        "bits": 16,
+        "components": 1,
+        "interleave": 0,
+        "near": 0,
+        "preset": {
+          "maximum": 65535,
+          "threshold1": 100,
+          "threshold2": 0,
+          "threshold3": 400,
+          "reset": 31
+        },
+        "default_field": "threshold2"
+      },
+      "MoonJLS-local": {
+        "result": "PASS",
+        "samples_sha256": "9305b1d32f3d81e19868830155ec93397cf24decd5047ab58807cda628695c59",
+        "sample_count": 133,
+        "elapsed_seconds": 0.07019440000294708
+      },
+      "ZSY2221-current-source": {
+        "result": "REJECTED",
+        "error": "LSE thresholds must satisfy NEAR < T1 <= T2 <= T3 <= MAXVAL",
+        "category": "InvalidData",
+        "elapsed_seconds": 0.05616279999958351
+      },
+      "ZSY2221-minimal-patch": {
+        "result": "PASS",
+        "samples_sha256": "9305b1d32f3d81e19868830155ec93397cf24decd5047ab58807cda628695c59",
+        "sample_count": 133,
+        "elapsed_seconds": 0.056967600001371466
+      }
+    },
+    {
+      "label": "max65535-near0-zero-threshold3",
+      "input_sha256": "91b347f7e54164300500b73b13149b1037537be56c1ed2457a7b865af9aa8190",
+      "input_bytes": 280,
+      "sample_count": 133,
+      "expected_samples_sha256": "9305b1d32f3d81e19868830155ec93397cf24decd5047ab58807cda628695c59",
+      "source": "independent-official-entropy-with-zero-LSE-field",
+      "requested_parameters": {
+        "label": "max65535-near0-zero-threshold3",
+        "width": 19,
+        "height": 7,
+        "bits": 16,
+        "components": 1,
+        "interleave": 0,
+        "near": 0,
+        "preset": {
+          "maximum": 65535,
+          "threshold1": 1,
+          "threshold2": 400,
+          "threshold3": 0,
+          "reset": 31
+        },
+        "default_field": "threshold3"
+      },
+      "MoonJLS-local": {
+        "result": "PASS",
+        "samples_sha256": "9305b1d32f3d81e19868830155ec93397cf24decd5047ab58807cda628695c59",
+        "sample_count": 133,
+        "elapsed_seconds": 0.053159899995080195
+      },
+      "ZSY2221-current-source": {
+        "result": "REJECTED",
+        "error": "LSE thresholds must satisfy NEAR < T1 <= T2 <= T3 <= MAXVAL",
+        "category": "InvalidData",
+        "elapsed_seconds": 0.05821109999669716
+      },
+      "ZSY2221-minimal-patch": {
+        "result": "PASS",
+        "samples_sha256": "9305b1d32f3d81e19868830155ec93397cf24decd5047ab58807cda628695c59",
+        "sample_count": 133,
+        "elapsed_seconds": 0.05675180000253022
+      }
+    },
+    {
+      "label": "max65535-near3-zero-threshold2",
+      "input_sha256": "e466b0b1784b68e29f2f4b31402c6e8f413558e35535961ad5466ea4ee7ec6e8",
+      "input_bytes": 231,
+      "sample_count": 133,
+      "expected_samples_sha256": "6b96fe82400c32558aa8ed7cc1259d0d00e3b91353e83bdf252df2764476d729",
+      "source": "independent-official-entropy-with-zero-LSE-field",
+      "requested_parameters": {
+        "label": "max65535-near3-zero-threshold2",
+        "width": 19,
+        "height": 7,
+        "bits": 16,
+        "components": 1,
+        "interleave": 0,
+        "near": 3,
+        "preset": {
+          "maximum": 65535,
+          "threshold1": 100,
+          "threshold2": 0,
+          "threshold3": 400,
+          "reset": 31
+        },
+        "default_field": "threshold2"
+      },
+      "MoonJLS-local": {
+        "result": "PASS",
+        "samples_sha256": "6b96fe82400c32558aa8ed7cc1259d0d00e3b91353e83bdf252df2764476d729",
+        "sample_count": 133,
+        "elapsed_seconds": 0.055892900010803714
+      },
+      "ZSY2221-current-source": {
+        "result": "REJECTED",
+        "error": "LSE thresholds must satisfy NEAR < T1 <= T2 <= T3 <= MAXVAL",
+        "category": "InvalidData",
+        "elapsed_seconds": 0.06446670000150334
+      },
+      "ZSY2221-minimal-patch": {
+        "result": "PASS",
+        "samples_sha256": "6b96fe82400c32558aa8ed7cc1259d0d00e3b91353e83bdf252df2764476d729",
+        "sample_count": 133,
+        "elapsed_seconds": 0.05229439999675378
+      }
+    },
+    {
+      "label": "max65535-near3-zero-threshold3",
+      "input_sha256": "89f55dc280f4aeb2650046d8751d3775c162921eb551c77fcc0f795eb9ea22c9",
+      "input_bytes": 231,
+      "sample_count": 133,
+      "expected_samples_sha256": "95dc9a0addfa91e54e95b2d850a53ef0b650f1c923f94ced657c1163426bf9a5",
+      "source": "independent-official-entropy-with-zero-LSE-field",
+      "requested_parameters": {
+        "label": "max65535-near3-zero-threshold3",
+        "width": 19,
+        "height": 7,
+        "bits": 16,
+        "components": 1,
+        "interleave": 0,
+        "near": 3,
+        "preset": {
+          "maximum": 65535,
+          "threshold1": 4,
+          "threshold2": 400,
+          "threshold3": 0,
+          "reset": 31
+        },
+        "default_field": "threshold3"
+      },
+      "MoonJLS-local": {
+        "result": "PASS",
+        "samples_sha256": "95dc9a0addfa91e54e95b2d850a53ef0b650f1c923f94ced657c1163426bf9a5",
+        "sample_count": 133,
+        "elapsed_seconds": 0.05226349999429658
+      },
+      "ZSY2221-current-source": {
+        "result": "REJECTED",
+        "error": "LSE thresholds must satisfy NEAR < T1 <= T2 <= T3 <= MAXVAL",
+        "category": "InvalidData",
+        "elapsed_seconds": 0.05316820000007283
+      },
+      "ZSY2221-minimal-patch": {
+        "result": "PASS",
+        "samples_sha256": "95dc9a0addfa91e54e95b2d850a53ef0b650f1c923f94ced657c1163426bf9a5",
+        "sample_count": 133,
+        "elapsed_seconds": 0.06218760000774637
+      }
+    },
+    {
+      "label": "max255-near0-noise",
+      "input_sha256": "80fba508d2ed08e8cd7b30ec70adfa279658fdd2f2d1d70023375a3cda663077",
+      "input_bytes": 275,
+      "sample_count": 153,
+      "expected_samples_sha256": "7e893c0e9669c613d0628015b578529f071feceb925c91809b86730989418213",
+      "source": "official-reference-generated",
+      "requested_parameters": {
+        "width": 17,
+        "height": 9,
+        "bits": 8,
+        "components": 1,
+        "interleave": 0,
+        "near": 0,
+        "label": "max255-near0-noise",
+        "preset": {
+          "maximum": 255,
+          "threshold1": 0,
+          "threshold2": 0,
+          "threshold3": 0,
+          "reset": 0
+        }
+      },
+      "MoonJLS-local": {
+        "result": "PASS",
+        "samples_sha256": "7e893c0e9669c613d0628015b578529f071feceb925c91809b86730989418213",
+        "sample_count": 153,
+        "elapsed_seconds": 0.05768660000467207
+      },
+      "ZSY2221-current-source": {
+        "result": "PASS",
+        "samples_sha256": "7e893c0e9669c613d0628015b578529f071feceb925c91809b86730989418213",
+        "sample_count": 153,
+        "elapsed_seconds": 0.055613299991819076
+      },
+      "ZSY2221-minimal-patch": {
+        "result": "PASS",
+        "samples_sha256": "7e893c0e9669c613d0628015b578529f071feceb925c91809b86730989418213",
+        "sample_count": 153,
+        "elapsed_seconds": 0.08164879999822006
+      }
+    },
+    {
+      "label": "max1000-near3-noise",
+      "input_sha256": "749a052c15457a3d58384dc4a27fcc99a3060bc2378d10e9b9d8219a00eee4c6",
+      "input_bytes": 309,
+      "sample_count": 153,
+      "expected_samples_sha256": "34f0ce76f5e247d0376d892501f998f59c9c7a7ad9a43e2130b972f717adfb4a",
+      "source": "official-reference-generated",
+      "requested_parameters": {
+        "width": 17,
+        "height": 9,
+        "bits": 10,
+        "components": 1,
+        "interleave": 0,
+        "near": 3,
+        "label": "max1000-near3-noise",
+        "preset": {
+          "maximum": 1000,
+          "threshold1": 0,
+          "threshold2": 0,
+          "threshold3": 0,
+          "reset": 0
+        }
+      },
+      "MoonJLS-local": {
+        "result": "PASS",
+        "samples_sha256": "34f0ce76f5e247d0376d892501f998f59c9c7a7ad9a43e2130b972f717adfb4a",
+        "sample_count": 153,
+        "elapsed_seconds": 0.055513700004667044
+      },
+      "ZSY2221-current-source": {
+        "result": "PASS",
+        "samples_sha256": "34f0ce76f5e247d0376d892501f998f59c9c7a7ad9a43e2130b972f717adfb4a",
+        "sample_count": 153,
+        "elapsed_seconds": 0.056288499996298924
+      },
+      "ZSY2221-minimal-patch": {
+        "result": "PASS",
+        "samples_sha256": "34f0ce76f5e247d0376d892501f998f59c9c7a7ad9a43e2130b972f717adfb4a",
+        "sample_count": 153,
+        "elapsed_seconds": 0.05545400000119116
+      }
+    },
+    {
+      "label": "max65535-near0-reset65535-gray-long-noise",
+      "input_sha256": "03924d12a4a36ab08daed10c6923b6253e16bfd7e565a58b7068b737a4e12eb6",
+      "input_bytes": 168711,
+      "sample_count": 81920,
+      "expected_samples_sha256": "76738d6da2b6824328da48814049274891915a22a4714be02f50584d30698fa5",
+      "source": "official-reference-generated",
+      "requested_parameters": {
+        "label": "max65535-near0-reset65535-gray-long-noise",
+        "width": 320,
+        "height": 256,
+        "bits": 16,
+        "components": 1,
+        "interleave": 0,
+        "near": 0,
+        "preset": {
+          "maximum": 65535,
+          "threshold1": 3,
+          "threshold2": 7,
+          "threshold3": 21,
+          "reset": 65535
+        }
+      },
+      "MoonJLS-local": {
+        "result": "PASS",
+        "samples_sha256": "76738d6da2b6824328da48814049274891915a22a4714be02f50584d30698fa5",
+        "sample_count": 81920,
+        "elapsed_seconds": 0.12172799999825656
+      },
+      "ZSY2221-current-source": {
+        "result": "PASS",
+        "samples_sha256": "76738d6da2b6824328da48814049274891915a22a4714be02f50584d30698fa5",
+        "sample_count": 81920,
+        "elapsed_seconds": 0.14119480000226758
+      },
+      "ZSY2221-minimal-patch": {
+        "result": "PASS",
+        "samples_sha256": "76738d6da2b6824328da48814049274891915a22a4714be02f50584d30698fa5",
+        "sample_count": 81920,
+        "elapsed_seconds": 0.14645960000052582
+      }
+    },
+    {
+      "label": "annex-e-11-T16E0",
+      "input_sha256": "0169aab6eb839925cc781016e3c3ed19d323fadee99d9747375e787b88e4d23f",
+      "input_bytes": 60077,
+      "sample_count": 65536,
+      "expected_samples_sha256": "0f977707df9d0ec70aa0ef65a26bfad34e4d71b1342632a9fa6eb9e3be3fe460",
+      "source": "licensed-official-Annex-E-private-input",
+      "requested_parameters": {
+        "width": 256,
+        "height": 256,
+        "bits": 16
+      },
+      "MoonJLS-local": {
+        "result": "PASS",
+        "samples_sha256": "0f977707df9d0ec70aa0ef65a26bfad34e4d71b1342632a9fa6eb9e3be3fe460",
+        "sample_count": 65536,
+        "elapsed_seconds": 0.13076030000229366
+      },
+      "ZSY2221-current-source": {
+        "result": "PASS",
+        "samples_sha256": "0f977707df9d0ec70aa0ef65a26bfad34e4d71b1342632a9fa6eb9e3be3fe460",
+        "sample_count": 65536,
+        "elapsed_seconds": 0.1484574999922188
+      },
+      "ZSY2221-minimal-patch": {
+        "result": "PASS",
+        "samples_sha256": "0f977707df9d0ec70aa0ef65a26bfad34e4d71b1342632a9fa6eb9e3be3fe460",
+        "sample_count": 65536,
+        "elapsed_seconds": 0.12540600000647828
+      }
+    },
+    {
+      "label": "SOI-FF-fill",
+      "input_sha256": "be69c62c3e8987efb7aaf83527d976b75cb89579580c1751ec6dddd51ff4a3c4",
+      "input_bytes": 277,
+      "sample_count": 153,
+      "expected_samples_sha256": "7e893c0e9669c613d0628015b578529f071feceb925c91809b86730989418213",
+      "source": "standard-derived-marker-fill",
+      "requested_parameters": {
+        "width": 17,
+        "height": 9,
+        "bits": 8,
+        "components": 1,
+        "interleave": 0,
+        "near": 0,
+        "label": "max255-near0-noise",
+        "preset": {
+          "maximum": 255,
+          "threshold1": 0,
+          "threshold2": 0,
+          "threshold3": 0,
+          "reset": 0
+        }
+      },
+      "MoonJLS-local": {
+        "result": "PASS",
+        "samples_sha256": "7e893c0e9669c613d0628015b578529f071feceb925c91809b86730989418213",
+        "sample_count": 153,
+        "elapsed_seconds": 0.06287300000258256
+      },
+      "ZSY2221-current-source": {
+        "result": "PASS",
+        "samples_sha256": "7e893c0e9669c613d0628015b578529f071feceb925c91809b86730989418213",
+        "sample_count": 153,
+        "elapsed_seconds": 0.05344420000619721
+      },
+      "ZSY2221-minimal-patch": {
+        "result": "PASS",
+        "samples_sha256": "7e893c0e9669c613d0628015b578529f071feceb925c91809b86730989418213",
+        "sample_count": 153,
+        "elapsed_seconds": 0.05495910000172444
+      }
+    },
+    {
+      "label": "DNL-redefine-positive-height",
+      "input_sha256": "e69366bce9f9bb350994a67435674aa0ad174c4fe58c04d3dac44da5128901c4",
+      "input_bytes": 281,
+      "sample_count": 153,
+      "expected_samples_sha256": "7e893c0e9669c613d0628015b578529f071feceb925c91809b86730989418213",
+      "source": "standard-derived-DNL-redefinition",
+      "requested_parameters": {
+        "width": 17,
+        "height": 9,
+        "bits": 8,
+        "components": 1,
+        "interleave": 0,
+        "near": 0,
+        "label": "max255-near0-noise",
+        "preset": {
+          "maximum": 255,
+          "threshold1": 0,
+          "threshold2": 0,
+          "threshold3": 0,
+          "reset": 0
+        }
+      },
+      "MoonJLS-local": {
+        "result": "PASS",
+        "samples_sha256": "7e893c0e9669c613d0628015b578529f071feceb925c91809b86730989418213",
+        "sample_count": 153,
+        "elapsed_seconds": 0.05366900000080932
+      },
+      "ZSY2221-current-source": {
+        "result": "PASS",
+        "samples_sha256": "7e893c0e9669c613d0628015b578529f071feceb925c91809b86730989418213",
+        "sample_count": 153,
+        "elapsed_seconds": 0.053974900001776405
+      },
+      "ZSY2221-minimal-patch": {
+        "result": "PASS",
+        "samples_sha256": "7e893c0e9669c613d0628015b578529f071feceb925c91809b86730989418213",
+        "sample_count": 153,
+        "elapsed_seconds": 0.05685770000854973
+      }
+    },
+    {
+      "label": "point-transform-p16-pt15-near1",
+      "input_sha256": "d4884f26e61f75eec8e36f473199048bb402b508767a2a449e72f85e2fd4cd3b",
+      "input_bytes": 28,
+      "sample_count": 9,
+      "expected_samples_sha256": "2ec39b8e5281419b8e38ee0825032600b5f9708a1c3289347a7e3507991facae",
+      "source": "official-coded-domain-entropy-plus-standard-derived-Pt",
+      "requested_parameters": {
+        "width": 9,
+        "height": 1,
+        "bits": 16
+      },
+      "MoonJLS-local": {
+        "result": "PASS",
+        "samples_sha256": "2ec39b8e5281419b8e38ee0825032600b5f9708a1c3289347a7e3507991facae",
+        "sample_count": 9,
+        "elapsed_seconds": 0.05091440000978764
+      },
+      "ZSY2221-current-source": {
+        "result": "PASS",
+        "samples_sha256": "2ec39b8e5281419b8e38ee0825032600b5f9708a1c3289347a7e3507991facae",
+        "sample_count": 9,
+        "elapsed_seconds": 0.053323600004659966
+      },
+      "ZSY2221-minimal-patch": {
+        "result": "PASS",
+        "samples_sha256": "2ec39b8e5281419b8e38ee0825032600b5f9708a1c3289347a7e3507991facae",
+        "sample_count": 9,
+        "elapsed_seconds": 0.051089399988995865
+      }
+    }
+  ],
+  "partial_default_encoding": [
+    {
+      "label": "max100-near0-zero-threshold2",
+      "ZSY2221-current-source": {
+        "result": "REJECTED",
+        "error": "LSE thresholds must satisfy NEAR < T1 <= T2 <= T3 <= MAXVAL",
+        "category": "InvalidArgument"
+      },
+      "ZSY2221-minimal-patch": {
+        "result": "PASS",
+        "output_sha256": "1812ba87e9058508dd5634d9b1b50c63f0dced2311c90f6e9d200f58d476d5c5",
+        "samples_sha256": "9e1d0fc0ae024567f9d7fb11ec71db68ff64a24795e00208e2bafb7409d952a5",
+        "maximum_error": 0
+      }
+    },
+    {
+      "label": "max100-near0-zero-threshold3",
+      "ZSY2221-current-source": {
+        "result": "REJECTED",
+        "error": "LSE thresholds must satisfy NEAR < T1 <= T2 <= T3 <= MAXVAL",
+        "category": "InvalidArgument"
+      },
+      "ZSY2221-minimal-patch": {
+        "result": "PASS",
+        "output_sha256": "56309db145d96f89437294ac4adb3ea0548a9783b2abbf0e9f7f527d3a478616",
+        "samples_sha256": "9e1d0fc0ae024567f9d7fb11ec71db68ff64a24795e00208e2bafb7409d952a5",
+        "maximum_error": 0
+      }
+    },
+    {
+      "label": "max100-near3-zero-threshold2",
+      "ZSY2221-current-source": {
+        "result": "REJECTED",
+        "error": "LSE thresholds must satisfy NEAR < T1 <= T2 <= T3 <= MAXVAL",
+        "category": "InvalidArgument"
+      },
+      "ZSY2221-minimal-patch": {
+        "result": "PASS",
+        "output_sha256": "033e0ad0e7a5581f71cc16362f586f79960c16ec90725d2b828ccf074e22cf78",
+        "samples_sha256": "e91a7d86e828dd42f9cbb0811fc92ae3bdb6bdb6d57966a70936c67522083416",
+        "maximum_error": 3
+      }
+    },
+    {
+      "label": "max100-near3-zero-threshold3",
+      "ZSY2221-current-source": {
+        "result": "REJECTED",
+        "error": "LSE thresholds must satisfy NEAR < T1 <= T2 <= T3 <= MAXVAL",
+        "category": "InvalidArgument"
+      },
+      "ZSY2221-minimal-patch": {
+        "result": "PASS",
+        "output_sha256": "0a303b4e10d4d9b95022e1fa5f4e8a69e1e5bd99ff24557a47490ea2018a947f",
+        "samples_sha256": "4d1658469d837d1b89e013ce1ec266bf63d9fa12d977b1a125266008afbc0ea0",
+        "maximum_error": 3
+      }
+    },
+    {
+      "label": "max255-near0-zero-threshold2",
+      "ZSY2221-current-source": {
+        "result": "REJECTED",
+        "error": "LSE thresholds must satisfy NEAR < T1 <= T2 <= T3 <= MAXVAL",
+        "category": "InvalidArgument"
+      },
+      "ZSY2221-minimal-patch": {
+        "result": "PASS",
+        "output_sha256": "4370a1069dc1a96508691125633c8f4eb190ab18c620a3648d70965171be6ddb",
+        "samples_sha256": "9f2f497b7723c26de4c8a2f9a657853137e15b1a216d391d92346d7b25b6252a",
+        "maximum_error": 0
+      }
+    },
+    {
+      "label": "max255-near0-zero-threshold3",
+      "ZSY2221-current-source": {
+        "result": "REJECTED",
+        "error": "LSE thresholds must satisfy NEAR < T1 <= T2 <= T3 <= MAXVAL",
+        "category": "InvalidArgument"
+      },
+      "ZSY2221-minimal-patch": {
+        "result": "PASS",
+        "output_sha256": "9cba12a3ce2a30ec0543301c13ec3ed301306b968b988eaee109f39fd2860ab2",
+        "samples_sha256": "9f2f497b7723c26de4c8a2f9a657853137e15b1a216d391d92346d7b25b6252a",
+        "maximum_error": 0
+      }
+    },
+    {
+      "label": "max255-near3-zero-threshold2",
+      "ZSY2221-current-source": {
+        "result": "REJECTED",
+        "error": "LSE thresholds must satisfy NEAR < T1 <= T2 <= T3 <= MAXVAL",
+        "category": "InvalidArgument"
+      },
+      "ZSY2221-minimal-patch": {
+        "result": "PASS",
+        "output_sha256": "e87d1e9ecf852dde7fe21ba4af818f6f0fa9a5c1dc1c5736c4a5157e3af13a3c",
+        "samples_sha256": "3db719cbb77c2a42eb4e2d3ede874b47d40646f429b25237497dee633745b94e",
+        "maximum_error": 3
+      }
+    },
+    {
+      "label": "max255-near3-zero-threshold3",
+      "ZSY2221-current-source": {
+        "result": "REJECTED",
+        "error": "LSE thresholds must satisfy NEAR < T1 <= T2 <= T3 <= MAXVAL",
+        "category": "InvalidArgument"
+      },
+      "ZSY2221-minimal-patch": {
+        "result": "PASS",
+        "output_sha256": "51c64bb8ef07d80ba5e18f0dd3b25032f2f2525fd5f458b600b490e9f76cc851",
+        "samples_sha256": "b04140712d26c4b6a45d3713cdee15bead7bd80600bd9c390754720ef837e610",
+        "maximum_error": 3
+      }
+    },
+    {
+      "label": "max65535-near0-zero-threshold2",
+      "ZSY2221-current-source": {
+        "result": "REJECTED",
+        "error": "LSE thresholds must satisfy NEAR < T1 <= T2 <= T3 <= MAXVAL",
+        "category": "InvalidArgument"
+      },
+      "ZSY2221-minimal-patch": {
+        "result": "PASS",
+        "output_sha256": "e7001805ff8ed468e044aa4fb77ee584fe3ecce55e135539cf3cc1f356b8cd4f",
+        "samples_sha256": "9305b1d32f3d81e19868830155ec93397cf24decd5047ab58807cda628695c59",
+        "maximum_error": 0
+      }
+    },
+    {
+      "label": "max65535-near0-zero-threshold3",
+      "ZSY2221-current-source": {
+        "result": "REJECTED",
+        "error": "LSE thresholds must satisfy NEAR < T1 <= T2 <= T3 <= MAXVAL",
+        "category": "InvalidArgument"
+      },
+      "ZSY2221-minimal-patch": {
+        "result": "PASS",
+        "output_sha256": "80f8de6228a3a8eeab4818acb983a8f9d2455ca1ab9683feaa87ed76adb07c26",
+        "samples_sha256": "9305b1d32f3d81e19868830155ec93397cf24decd5047ab58807cda628695c59",
+        "maximum_error": 0
+      }
+    },
+    {
+      "label": "max65535-near3-zero-threshold2",
+      "ZSY2221-current-source": {
+        "result": "REJECTED",
+        "error": "LSE thresholds must satisfy NEAR < T1 <= T2 <= T3 <= MAXVAL",
+        "category": "InvalidArgument"
+      },
+      "ZSY2221-minimal-patch": {
+        "result": "PASS",
+        "output_sha256": "d22bda66a0099fbc5aaa695c83999d53e30c2251053e52eeafc9cf1a34a0dc32",
+        "samples_sha256": "6b96fe82400c32558aa8ed7cc1259d0d00e3b91353e83bdf252df2764476d729",
+        "maximum_error": 3
+      }
+    },
+    {
+      "label": "max65535-near3-zero-threshold3",
+      "ZSY2221-current-source": {
+        "result": "REJECTED",
+        "error": "LSE thresholds must satisfy NEAR < T1 <= T2 <= T3 <= MAXVAL",
+        "category": "InvalidArgument"
+      },
+      "ZSY2221-minimal-patch": {
+        "result": "PASS",
+        "output_sha256": "e160ccde305017816590ba79315d3d7e2fc5dd92e0218d113c21c42ba1207ab9",
+        "samples_sha256": "95dc9a0addfa91e54e95b2d850a53ef0b650f1c923f94ced657c1163426bf9a5",
+        "maximum_error": 3
+      }
+    }
+  ],
+  "not_claimed": [
+    "These are representative correctness probes, not a full standard coverage ranking.",
+    "Process elapsed seconds include adapter/JSON/startup and are not codec performance benchmarks.",
+    "A partial-default rejection proves one bounded interoperability gap, not overall ecosystem independence.",
+    "Upstream streaming SDK, Worker, native CLI and physical raster workflow are acknowledged delivered capabilities; this adapter tests the core only."
+  ]
+}

@@ -1,6 +1,7 @@
 {
-  "recorded_at": "2026-11-30T18:46:04.371112+08:00",
+  "recorded_at": "2026-12-03T15:28:02.956742+08:00",
   "scope": "Local validation only; remote CI, registry publication and contest status are recorded separately",
+  "project_scope": "Indexed multi-frame archive extension using the actual published ZSY2221/moon_jpegls dependency; root codec retained as compatibility and independent reference",
   "platform": "Windows",
   "node": "v24.22.3",
   "toolchain": "moon 0.1.20261021 (a4f8933 2026-10-21) ~\\.moon\\bin\\moon.exe\nmoonc v0.10.17+093cb8f9c (2026-10-21) \\\\?\\C:\\Users\\11619\\.moon\\bin\\moonc.exe\nmoonrun 0.1.20261021 (a4f8933 2026-10-21) \\\\?\\C:\\Users\\11619\\.moon\\bin\\moonrun.exe\n\nFeature flags enabled: rr_moon_mod,rr_moon_pkg",
@@ -39,8 +40,8 @@
       "exit_code": 0,
       "status": "PASS",
       "tests": {
-        "total": 50,
-        "passed": 50,
+        "total": 105,
+        "passed": 105,
         "failed": 0
       }
     },
@@ -56,8 +57,8 @@
       "exit_code": 0,
       "status": "PASS",
       "tests": {
-        "total": 50,
-        "passed": 50,
+        "total": 105,
+        "passed": 105,
         "failed": 0
       }
     },
@@ -73,8 +74,8 @@
       "exit_code": 0,
       "status": "PASS",
       "tests": {
-        "total": 50,
-        "passed": 50,
+        "total": 105,
+        "passed": 105,
         "failed": 0
       }
     },
@@ -112,10 +113,28 @@
       "status": "PASS"
     },
     {
+      "name": "archive_contribution_scale",
+      "command": [
+        "C:\\Users\\11619\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "scripts/archive_scope.py"
+      ],
+      "exit_code": 0,
+      "status": "PASS"
+    },
+    {
       "name": "distribution_license",
       "command": [
         "C:\\Users\\11619\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
         "scripts/check_distribution.py"
+      ],
+      "exit_code": 0,
+      "status": "PASS"
+    },
+    {
+      "name": "distribution_regressions",
+      "command": [
+        "C:\\Users\\11619\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "scripts/test_distribution.py"
       ],
       "exit_code": 0,
       "status": "PASS"
@@ -139,10 +158,74 @@
       "status": "PASS"
     },
     {
+      "name": "t87_syntax",
+      "command": [
+        "C:\\Users\\11619\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "scripts/t87_syntax_vectors.py",
+        "--check"
+      ],
+      "exit_code": 0,
+      "status": "PASS"
+    },
+    {
+      "name": "t87_parameters",
+      "command": [
+        "C:\\Users\\11619\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "scripts/t87_parameter_matrix.py"
+      ],
+      "exit_code": 0,
+      "status": "PASS"
+    },
+    {
+      "name": "t87_partial_defaults",
+      "command": [
+        "C:\\Users\\11619\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "scripts/t87_partial_defaults.py"
+      ],
+      "exit_code": 0,
+      "status": "PASS"
+    },
+    {
       "name": "file_cli",
       "command": [
         "C:\\Users\\11619\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
         "scripts/test_file_cli.py"
+      ],
+      "exit_code": 0,
+      "status": "PASS"
+    },
+    {
+      "name": "baseline_file_cli",
+      "command": [
+        "C:\\Users\\11619\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "scripts/test_baseline_cli.py"
+      ],
+      "exit_code": 0,
+      "status": "PASS"
+    },
+    {
+      "name": "archive_upstream_reuse",
+      "command": [
+        "C:\\Users\\11619\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "scripts/test_archive_upstream.py"
+      ],
+      "exit_code": 0,
+      "status": "PASS"
+    },
+    {
+      "name": "archive_file_cli",
+      "command": [
+        "C:\\Users\\11619\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "scripts/test_archive_file_cli.py"
+      ],
+      "exit_code": 0,
+      "status": "PASS"
+    },
+    {
+      "name": "t87_conformance",
+      "command": [
+        "C:\\Users\\11619\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "scripts/t87_conformance.py"
       ],
       "exit_code": 0,
       "status": "PASS"
@@ -169,23 +252,89 @@
     ],
     "totals": {
       "core": {
-        "physical": 5793,
-        "code_nonblank": 5173,
-        "effective_strict": 4115
+        "physical": 9585,
+        "code_nonblank": 8560,
+        "effective_strict": 6796
       },
       "tests": {
-        "physical": 1657,
-        "code_nonblank": 1553,
-        "effective_strict": 1198
+        "physical": 3939,
+        "code_nonblank": 3643,
+        "effective_strict": 2836
       },
       "examples_and_tools": {
-        "physical": 404,
-        "code_nonblank": 371,
-        "effective_strict": 287
+        "physical": 433,
+        "code_nonblank": 395,
+        "effective_strict": 308
       }
     },
     "files": {
       "core": [
+        {
+          "path": "archive/format.mbt",
+          "physical": 293,
+          "code_nonblank": 251,
+          "effective_strict": 203
+        },
+        {
+          "path": "archive/mask.mbt",
+          "physical": 136,
+          "code_nonblank": 123,
+          "effective_strict": 96
+        },
+        {
+          "path": "archive/reader.mbt",
+          "physical": 425,
+          "code_nonblank": 379,
+          "effective_strict": 291
+        },
+        {
+          "path": "archive/types.mbt",
+          "physical": 295,
+          "code_nonblank": 248,
+          "effective_strict": 208
+        },
+        {
+          "path": "archive/writer.mbt",
+          "physical": 265,
+          "code_nonblank": 230,
+          "effective_strict": 184
+        },
+        {
+          "path": "baseline_compat.mbt",
+          "physical": 76,
+          "code_nonblank": 66,
+          "effective_strict": 51
+        },
+        {
+          "path": "baseline_container.mbt",
+          "physical": 652,
+          "code_nonblank": 599,
+          "effective_strict": 477
+        },
+        {
+          "path": "baseline_encode.mbt",
+          "physical": 347,
+          "code_nonblank": 324,
+          "effective_strict": 263
+        },
+        {
+          "path": "baseline_json.mbt",
+          "physical": 398,
+          "code_nonblank": 366,
+          "effective_strict": 268
+        },
+        {
+          "path": "baseline_mapping.mbt",
+          "physical": 369,
+          "code_nonblank": 305,
+          "effective_strict": 243
+        },
+        {
+          "path": "baseline_planes.mbt",
+          "physical": 506,
+          "code_nonblank": 475,
+          "effective_strict": 381
+        },
         {
           "path": "bits.mbt",
           "physical": 305,
@@ -206,9 +355,9 @@
         },
         {
           "path": "context.mbt",
-          "physical": 290,
-          "code_nonblank": 241,
-          "effective_strict": 190
+          "physical": 298,
+          "code_nonblank": 246,
+          "effective_strict": 194
         },
         {
           "path": "dimensions.mbt",
@@ -266,9 +415,9 @@
         },
         {
           "path": "parameters.mbt",
-          "physical": 157,
-          "code_nonblank": 139,
-          "effective_strict": 110
+          "physical": 179,
+          "code_nonblank": 155,
+          "effective_strict": 122
         },
         {
           "path": "pnm.mbt",
@@ -327,10 +476,82 @@
       ],
       "tests": [
         {
+          "path": "archive/format_wbtest.mbt",
+          "physical": 230,
+          "code_nonblank": 212,
+          "effective_strict": 166
+        },
+        {
+          "path": "archive/reader_wbtest.mbt",
+          "physical": 449,
+          "code_nonblank": 412,
+          "effective_strict": 329
+        },
+        {
+          "path": "archive/review_wbtest.mbt",
+          "physical": 125,
+          "code_nonblank": 109,
+          "effective_strict": 89
+        },
+        {
+          "path": "archive/writer_wbtest.mbt",
+          "physical": 191,
+          "code_nonblank": 176,
+          "effective_strict": 130
+        },
+        {
+          "path": "baseline_compat_wbtest.mbt",
+          "physical": 38,
+          "code_nonblank": 35,
+          "effective_strict": 28
+        },
+        {
+          "path": "baseline_container_wbtest.mbt",
+          "physical": 432,
+          "code_nonblank": 400,
+          "effective_strict": 308
+        },
+        {
+          "path": "baseline_json_wbtest.mbt",
+          "physical": 125,
+          "code_nonblank": 112,
+          "effective_strict": 78
+        },
+        {
+          "path": "baseline_limits_wbtest.mbt",
+          "physical": 72,
+          "code_nonblank": 69,
+          "effective_strict": 52
+        },
+        {
+          "path": "baseline_mapping_wbtest.mbt",
+          "physical": 220,
+          "code_nonblank": 195,
+          "effective_strict": 167
+        },
+        {
+          "path": "baseline_planes_wbtest.mbt",
+          "physical": 237,
+          "code_nonblank": 226,
+          "effective_strict": 179
+        },
+        {
+          "path": "baseline_standard_wbtest.mbt",
+          "physical": 142,
+          "code_nonblank": 126,
+          "effective_strict": 97
+        },
+        {
           "path": "bits_wbtest.mbt",
           "physical": 81,
           "code_nonblank": 76,
           "effective_strict": 60
+        },
+        {
+          "path": "context_limits_wbtest.mbt",
+          "physical": 21,
+          "code_nonblank": 18,
+          "effective_strict": 15
         },
         {
           "path": "hardening_wbtest.mbt",
@@ -377,6 +598,12 @@
       ],
       "examples_and_tools": [
         {
+          "path": "cmd/baseline/main.mbt",
+          "physical": 19,
+          "code_nonblank": 14,
+          "effective_strict": 11
+        },
+        {
           "path": "cmd/demo/main.mbt",
           "physical": 31,
           "code_nonblank": 30,
@@ -384,9 +611,9 @@
         },
         {
           "path": "cmd/interop/main.mbt",
-          "physical": 175,
-          "code_nonblank": 160,
-          "effective_strict": 118
+          "physical": 185,
+          "code_nonblank": 170,
+          "effective_strict": 128
         },
         {
           "path": "cmd/node/main.mbt",
@@ -398,24 +625,59 @@
     }
   },
   "source_fingerprint": {
-    "sha256": "43f88bc95bbe1fe977b477d3fd592bce01f2a5b5c25a5ceca76f6172696383ea",
+    "sha256": "2cc42bfaf696c37e07e7cd84bd375f1f5167c2a62339fd0a497194cc9aacfc4d",
     "files": {
-      ".github/workflows/check.yml": "042e6a42ccddcaad83ba558d40329e69dbf7701fda0cd06f3165785f249cb05f",
+      ".github/workflows/check.yml": "3bf214c2c03e9230f93de4f209f48f91c2ab88c0b67927a0e896ac4d6a2503fd",
+      "LICENSE": "4afc00ee4ce74c0e75896b3a94b21e8612d84e0cbe3f0c62bc6062c06c53320c",
+      "LICENSES/Apache-2.0.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "LICENSES/moon_jpegls-BSD-3-Clause.txt": "f2795ebf2c29aa0fdf90c747b9a32f7542c0af75f857c193afe826bf607d079f",
+      "NOTICE": "f49dd84ea4063317dc10c29b347dba9608e61682d8c58c50b44d9ce6a7c65233",
+      "THIRD_PARTY.md": "f6b7f516c447c60bf7dc0c66778f17a14bdf38958e090d89575cf3f0d5b6f75e",
+      "archive/format.mbt": "bea565d1afc7d72e565dd2ced035f3dba32f9e09cf5980852b6c1a220f7aff59",
+      "archive/format_wbtest.mbt": "455a32c52efbcb645b0220efa273a25445c3381ec2f71e3def2c3a097313d4e6",
+      "archive/mask.mbt": "731819c9ae8c96f9764481949e947fb1d326c759b4e6aaa8fe5a38dd07a04448",
+      "archive/moon.pkg": "29930297053ba123993e6ca50f823c76dfc217d99a07fddad52a037fc000268d",
+      "archive/reader.mbt": "fe2ea42370f0b93559dd867dd7f95b8a4e6c3faa76aa2a660d83e371946333ce",
+      "archive/reader_wbtest.mbt": "fd2cedd454183e1a2899c15babbd43b85ece09ad14c60556693c9d4693e67c88",
+      "archive/review_wbtest.mbt": "a321e45af32b23f3db5dfc8c8fe7917958b28853feaa10f3cd74181fde75051b",
+      "archive/types.mbt": "c5e0be5dac32c1aee5cf5136789f29e59fa9e016f6f6891db8df6c2ca3f4bf16",
+      "archive/writer.mbt": "03b4aa29928fbb4d3c9210aded7e8cfd1402187b69487aeffc1441f63fc0c3c1",
+      "archive/writer_wbtest.mbt": "0519f920fda6549c83a8c7b65406661bb3d75cb32ab8068147b9ebf8c3010854",
+      "baseline_compat.mbt": "0193bccf5e6297f98873cd17e85463fd8beeb951d6979fa64aecd445c4fa70f3",
+      "baseline_compat_wbtest.mbt": "80fa85040fc7bfb845d02fd67e9286a31c0416c59408dc41012fc982a990ea48",
+      "baseline_container.mbt": "f9799b4d8d1fbb3e84fd28b515722bb2d0bd2f173ce249e1b97d9cbbcda8f13e",
+      "baseline_container_wbtest.mbt": "c8da8822d99f136d312a7bdb3a9f022dc6ef8553cfd0b4e73d1c826bab5b8fd7",
+      "baseline_encode.mbt": "934d856bc9ed60d5ae9e4ea37ff5a65bd14e53aaadc0f3a15a23a1439f27cfdb",
+      "baseline_json.mbt": "3260a0808de1aeab4e6035842852f4bb5ec20613bd94798eb695bdda98f18cd6",
+      "baseline_json_wbtest.mbt": "d281a7b0daa78d97a492c3754a68246fd96e72ff948024b2d14502c3e10cff70",
+      "baseline_limits_wbtest.mbt": "c0a15d0a21b2e2366909d68b4f4e8061b67059123686ae6edabb938e93f4091f",
+      "baseline_mapping.mbt": "02457e10aa26dc5d6645f256ac0fb08cfb2512d9c9e9691f9ef2a9c9dadc2748",
+      "baseline_mapping_wbtest.mbt": "42aa3fb80d9a35095c9a4d0d6b154ba5d724989cf7d224934da8a4c6dab49156",
+      "baseline_planes.mbt": "8e07151f1f6939ecd13b050475cd2a0f85ccdb997c9a7a895cdd14cd7c58ded1",
+      "baseline_planes_wbtest.mbt": "bc8af9a537eb00cd44697ae6da24c34464677ec4c6cf1d5de9db61aafc3b456d",
+      "baseline_standard_wbtest.mbt": "299f20fd8d6262ef1ea819eb82abb1ef13222f1bb4230f1c34aeb82776c5f685",
       "bits.mbt": "6b14047ad59deb84d0de3fdd233c5e6da0e3eb4a53ee5932435f930fae6a16b3",
       "bits_wbtest.mbt": "ff0b4da30a9449c4058f46b629730e8cf43c32f8412ebaac1530d01bad559a75",
       "budgets.mbt": "4bf2347eb15182b471c4e69a577a61fa1157a9d2b15eeb93c4a3d378ef48ed7f",
+      "cmd/baseline/main.mbt": "44da4f3ea065b26e1c044434cfa0c32c5294c7b899400f039524f929ee1f7b23",
+      "cmd/baseline/moon.pkg": "3d80795d7f79f5175ec125d3d04f5e30062586821521b3d32303a78f08209697",
       "cmd/demo/main.mbt": "6a02bc886a295ba302d8f3cfbb445b21a22875308ee3c0439da820fc6c9b14f6",
       "cmd/demo/moon.pkg": "047659f6ed4817ecb27044e43f72efe3f96b9e3761b8c61c4637f6863af5cee8",
-      "cmd/interop/main.mbt": "186c10ed12cd7eb1d01724f27ec76797451aac874bf04c4caee6f9dfdfcb3c15",
+      "cmd/interop/main.mbt": "20c74f1aad4fc964ea1ae9a4eadf2295d137f5b56d800c72fbd404b2c54c4e39",
       "cmd/interop/moon.pkg": "098cc2ccedac974995a03b38b8a5834afd59c9cb94508d206e3c9ea86827c21e",
       "cmd/node/main.mbt": "1bbdccea2da36a307d61da454d5eb23ff51f30a4f38ba057d9351ded8387ae97",
       "cmd/node/moon.pkg": "155706a69428a408f6f64300eff929f4a95113b35e28f0f110f2701d6129a1b8",
       "color_transform.mbt": "23ab8f11291148bad67589c9eaedcb09c3235ee8d5aabf1bf62a440cfeeb1e3c",
-      "context.mbt": "bd554087df672cd768583c2a41934292010aa118d5cfa916f176ae7fd412cfb8",
+      "context.mbt": "f1e9dd469c5ef155a8c98f640edca51fa512ed01562ce4fb6f53b7082b7e8f9c",
+      "context_limits_wbtest.mbt": "26353ee4c41461413bee509062a8c4a72f8a6459758fa11c28bded232f4d2090",
       "dimensions.mbt": "ff3121f0b1a5e0db621ef232d32bdfd42f43b59f0ebdd82ceb48bedb2e60d8e0",
       "fixtures/README.md": "cfcd45ce28dc74d185e5a8d8f6b5ee3f68a25fc028897663ac4419ee7f26f484",
       "fixtures/charls-golden.json": "54e28bb1e8e04a7722073fb7c926a89aeca53b4cfd5c8808cde2677d752c3f05",
       "fixtures/gray8.jls": "975ff8aad354e5e31dad78e4bdafbddadfdb1dfa54e75a10a8c2b62d129c6ce6",
+      "fixtures/t87-baseline-parameters/README.md": "329ac52d8869be4df2047d65a0eff58501d1a336c5c49768039699bec86833ee",
+      "fixtures/t87-baseline-parameters/golden.json": "6f75db78469290bc5dc4bbdc875404234ef5cc0b8f3f036a6e22133c59650af3",
+      "fixtures/t87-baseline-parameters/large-reset-regression-before-fix.json": "884c41fa7ffed6cc0148ddb4325d2f8cbaf62e14883fe8fc08f064b2268f0668",
+      "fixtures/t87-baseline-syntax/golden.json": "1f2aff94ea30a99b3c440ff0622525832ad8055e5adba62094cdc72530e1e7f4",
       "fixtures/t87-maxval/README.md": "56c0624c62d5aa614ad4f0783c5a94adb987e318771ce7c6db7c2ef84113c107",
       "fixtures/t87-maxval/examples/max1000-near0-input.pgm": "7b275d0d7f4b43e5a5eabc81d366321db7291ec946eee0096dad8200a2168aae",
       "fixtures/t87-maxval/examples/max1000-near0-moonjls-reference-decoded.pgm": "7b275d0d7f4b43e5a5eabc81d366321db7291ec946eee0096dad8200a2168aae",
@@ -429,54 +691,79 @@
       "fixtures/t87-maxval/examples/max1000-near3-reference.jls": "749a052c15457a3d58384dc4a27fcc99a3060bc2378d10e9b9d8219a00eee4c6",
       "fixtures/t87-maxval/examples/output-verification.json": "75649a831d5a247950970518952d9161161e4ac6942c8a8243ef8b0d8ea68907",
       "fixtures/t87-maxval/golden.json": "8081851a3926b05094cf701027ca9c961019beddafe12072e1f4abb391c9a53c",
+      "fixtures/t87-partial-defaults/README.md": "bfd9ef7fa89979c8a9b72388697191768fab881760b6e879614d209485c65aa4",
+      "fixtures/t87-partial-defaults/golden.json": "446ade28e6889048866ee20c1352571e4a97daf0a227f72bea8c0b689898aee5",
       "framer.mbt": "2b31b18b6bb4c78de91852326968741d4bd78e21b188af44924619d9686ef8b2",
       "hardening_wbtest.mbt": "f18a2e7a46ed4d8871bd8f9ac8c692fba91346d0f2e8e4f115d4327a65230eb0",
       "histogram.mbt": "59802ab3e6eb33dd1844290598e42d25e4a8d50b04a874242939e5d1f6c27901",
-      "image_json.mbt": "542a2d4a8e940f252a581c4a5d577f04a1f2961bb8fb022f57e8205068eed25b",
+      "image_json.mbt": "01156719329bd0077afb98d8f66ec2d341ba3be87803e3f6e967e37f0477748f",
       "image_ops.mbt": "521eca25834e182792526e5980c06d8183e59928ba76beffd0cacbbed1b9c464",
       "image_wbtest.mbt": "24f12db89290000e286da2903cf3c0d32dc55363c9d77f8c9b21a723105bca3b",
       "info_json.mbt": "66013ff2eec2b322695a6da9d21a33f8fea17ecdf8c6884d30c204869b0723b2",
       "integration_wbtest.mbt": "75360b056d512c0d132839773d25498d670385856c2a16833fa234db17c1599e",
-      "markers.mbt": "6c01109d880eee590dc33ad258fea00fec77d3f55171ede0a2e89d4283b57200",
+      "integrations/zsy_archive/adapter/codec.mbt.template": "dffec1d46c737e35930d97e57d9cef46c382876dd04d8cac5aaabab3b546c61f",
+      "integrations/zsy_archive/adapter/moon.pkg.template": "adae2239b0a26652b7c76c4810224ac379da36116570c207c473e217aab3104e",
+      "integrations/zsy_archive/cmd/driver/main.mbt.template": "4f6be39129cc6f875dce5fe8ab802320b0f47f4610a41f66d258f27c3aa0d0a1",
+      "integrations/zsy_archive/cmd/driver/moon.pkg.template": "f648d0f872cc49a713eebe3f10d31e3d8cea1dcb76681ac69cc93776b86fbbc6",
+      "integrations/zsy_archive/moon.mod.template": "495f57e0412d868ecdfece1551dcd4038e92620f2ec5feb64459c1c7777f2e5c",
+      "integrations/zsy_archive/smoke/moon.pkg.template": "b56d825eac1bc769e2c4e09b996288643cbebb7b8157062b29a9494fba2c482c",
+      "integrations/zsy_archive/smoke/smoke_test.mbt.template": "d7cc06c8643a950f2d23277735496143220aef51419e33a8a5d9126592f8608f",
+      "markers.mbt": "a2fd74f3601dda7853010d2211dbbbda05641c3d501b11219e8da3aec616378f",
       "maxval_wbtest.mbt": "b2e98b47e81cee73017c05aadd05a2b0de5c0a496957bacec01ddebe2ce505be",
-      "metadata.mbt": "cf9d2b5f891036c692168b7ce8ab2d1cb7b7024a9afda75be18aa7700106e80b",
+      "metadata.mbt": "072e13c1a3913621559ae0280a486fed4cc6714e0406815df259a977e193ef6e",
       "metadata_bounds_wbtest.mbt": "af9d42e9931a1df1c7539306f82f3804d7ffec99a4edd99dd0a43e4284c352ff",
-      "moon.mod": "41fa302ee7d37db56556215b23f8d5df8c9c3b9f31bf32624882095d860d3e14",
+      "moon.mod": "e76e53fa98613bd488d2f2fc0efd03cf800796cdaebcc4876f98360c59e4618a",
       "moon.pkg": "0c821463a2c851988325605fcb25d1601ab896502ce1f646dd4cb2664393d14a",
       "package.json": "bc893019cfc417ddb8797f03f4cb7b8c0478035a4daa094feb92dcef586fc497",
-      "pam.mbt": "cbbf916277a763ea214a644e8266ac212aebec47d866732a3956c40ece01ebbe",
-      "parameters.mbt": "188e0383770abdfe0ab8886b72fe851d6e857cbbecc1d393fa945ac8660739fe",
-      "pnm.mbt": "b43cedc3936547fb534489b29b3ac793fe6210e37b9058a59afc25ba2bc617b3",
-      "pnm_source.mbt": "83d48de4d5f668507a4b908a2aaee6f504778cf69b3f2fc0114f51ba494bbe8b",
+      "pam.mbt": "dd856c292227ec69467c61a11ae2329cbf44307d387583b65ff3b9b9e0f44808",
+      "parameters.mbt": "d08aef9e36c1e64cb0df91747d8d368d56b73c63098ec47c8520cd3b26dbaa57",
+      "pnm.mbt": "2fdb02d98ed1e9a1cfdb1c8c95123c2a9b747cfc0751b1e6bca1e160742e1709",
+      "pnm_source.mbt": "f7c972535c8343e61481570229be10b088f054a19cba475fb324385c0bbccac2",
       "rate_control.mbt": "dcd2e1a65bd6b2074a6bb4bad789195a3f4f4ee59417a51bc880bdd928b19b56",
-      "region.mbt": "72840afad51ce2ad5a73a6ab8d9e12bced00529889ab92bbe29a98f90b436799",
+      "region.mbt": "110e9f870c73e5911ee2074f5956d301972a0aef3bc71a6285d67d8a1e0acb5d",
       "restart.mbt": "599aebffdec1c82be0e807701faa92e576f6dbd87d06d7a2a024c0748432ef69",
       "row_encoder.mbt": "ec2a68166e02e5e5d1eb9163742c163d59cb285d82910dd7484a3752ded171a7",
       "row_reentry_wbtest.mbt": "05d3cc1ac2555f9927f383c305a815844ef87bec6fde82efd804039e2e84ec33",
       "rows.mbt": "29cbe19512149fef42d975060509b7acfa97b7b6fa0b73cdbf4a83cbef8744df",
       "scan.mbt": "7e27ada0c34d92c597f15ac2e68b7b519f7683f5033f3ec381f525b397314390",
       "scan_wbtest.mbt": "a346cfd8b240ebd1b64c475b4bad2cc25be9d77e1aa8b288517eaf2727639838",
-      "scripts/check_distribution.py": "ac17197407bf9b68821a738c3f281dc0b1c98e8c1e7cbebe69e63479c14dc574",
+      "scripts/archive.mjs": "ab5ae5441941b13aca01e68acbeb4e2c4d7037802e2a84ce8764611b496243ea",
+      "scripts/archive_scope.py": "c1c7c347b422868926adac7ba8cf9a36286eabaa3d0ced19752372bb680c9249",
+      "scripts/baseline.mjs": "cccbe6fd0a24d7064f8b9db43594e5ca1d93fdbd834aeaa3cbbc4b79f3bf3145",
+      "scripts/check_distribution.py": "1d81dac68179d70f2a9800d3f10e11b732a05692047da9536791f2f667443cf3",
       "scripts/count_loc.py": "96bf9584b26158dba4f6306e0713ea588b342ec6a8e2413b8c3f7421e922f5f3",
+      "scripts/export_local.py": "09824f3763de1753c92bd371262ab8fa1995430e938491a7a593a71390c85033",
       "scripts/interop.py": "465d8acb62a85a9862fa1696d41669f4f6a74e41bedb423ee111fd1b3d549101",
       "scripts/moonjls.mjs": "a5978d3bf34dc6088d3a0e062a244ac028aadb49de8e91bf7fef268d0d1c3fea",
       "scripts/requirements-dev.txt": "845cc708c594c6f2887200d0a71eec5ee0671ff99e5e9ef3c080c17a5be00d07",
-      "scripts/t87_interop.py": "3c76ad889b1dcce23b9cdf6723cfcc718d62eb8004b3b2c6c8c6fc728190b802",
+      "scripts/t87_conformance.py": "b94d0799ad8548334007008ef37b289e5d03df2430f80edddb0514dc6671d520",
+      "scripts/t87_interop.py": "a8d4f0366d1c437b0852bc6bbde4c433e180c4eb634ef9a59433afa9d7d3fc2f",
+      "scripts/t87_parameter_matrix.py": "8288a2ce838c57b93b7d0cc205ee19765a0224963117609e035796603975d968",
+      "scripts/t87_partial_defaults.py": "82c4a9ab38659ab002cba8676718d860b3b51b6c219d8e2ed433b88d32b4332f",
+      "scripts/t87_syntax_vectors.py": "194f7ff14bd34b248e64da4a4ab90df10fb267be0876b86a9219bf1b449a09f9",
+      "scripts/test_archive_file_cli.py": "8fa59674abcedfd901f6f9c6f3d922a0562592ed4c9c267d197fe42416956ac0",
+      "scripts/test_archive_upstream.py": "7f508f9510b03b2ba56d4bfc6c68fe69970e6435ebf3e672509bbf841537d690",
+      "scripts/test_baseline_cli.py": "3a93f5cc14ab3d01f3879406c46b278fe3755d00aef116a8c8752e5ebd5180cf",
+      "scripts/test_distribution.py": "e5950c742ac4ca8169c582adb4a397a753a53cf4b15a79763835095dea297e3d",
       "scripts/test_file_cli.py": "55b3b2930ccd36f9b3160d6eed7cf211b486f6c504bb462f2a1ad07a3e970587",
-      "scripts/validate.py": "fed9dbc2e73c66de01c7d17856e1c8f28ee8b4444a3f004c8715beee1c24e505",
+      "scripts/validate.py": "8946123d9b83d4bf87ca72c400c4c1ef02707527cc9b5b12c6048ccda6c97e4b",
       "types.mbt": "18678ecc7000e89898c40e7453c87ff51a585228ddf266661380cc26abb30bd0"
     },
-    "scope": "Core/tests, compiler configuration, scripts and fixtures; excludes docs, generated interfaces and build output"
+    "scope": "Core/tests, compiler configuration, integration templates, notices/licenses, scripts and fixtures; excludes report docs, generated interfaces and build output"
   },
   "limitations": [
     "Native execution is not validated on this Windows host without MSVC C++ compiler and SDK",
-    "Interleaved two-component scans have local tests only; CharLS reference rejects them",
-    "Sample interleave with non-default RESET has local tests only; external sample cases use RESET=64",
+    "The imagecodecs/CharLS wrapper rejects two-component interleave and cannot verify sample interleave with custom RESET; separate official-reference evidence is recorded in T87_PARAMETER_VALIDATION.json",
     "Arbitrary MAXVAL live independent evidence is stratified grayscale; MAXVAL 1/2 use standard-derived vectors because the official reference rejects them",
-    "Full baseline conformance remains a final project goal; mapping tables, point transform, subsampling, DNL and wider DRI are not yet implemented",
+    "The full baseline API uses component planes, mapped bytes and inverse point outputs; legacy Image/row and PNM/PAM conveniences retain their documented representation limits",
+    "Annex E is a minimum conformance image set, not exhaustive parameter verification or third-party certification; syntax/parameter/negative tests supplement it",
+    "The old official decoder does not implement nonzero Pt or the standard mapping example; outgoing coded-domain checks do not imply that it verified removed headers or output transforms",
     "Restart/custom-threshold/push encoder cases use independent CharLS decoding; the wrapper cannot generate those exact combinations",
     "Synthetic vectors are not a complete conformance certification or a real clinical/production corpus",
-    "Remote CI execution status is recorded separately in docs/SUBMISSION_STATUS.md"
+    "Remote CI execution status is recorded separately in docs/SUBMISSION_STATUS.md",
+    "Archive framing is a documented project format; it does not add random access inside a JPEG-LS tile or constitute an international archive standard",
+    "First ROI reads include header/metadata/footer/index bytes; per-query tile metrics alone are not the whole-file I/O cost",
+    "The actual unchanged upstream 0.10.1 adapter runs on wasm-gc and js; its dependency manifest excludes classic wasm. Archive-only wasm core tests use controlled codecs and are reported separately."
   ],
   "interop": {
     "oracle": "imagecodecs==2026.11.11",
@@ -532,7 +819,7 @@
         "For MAXVAL<128 with NEAR>0 these vectors use explicit legal thresholds/RESET. The legacy reference implicit threshold defaults differ from final T.87 C.5; they are not treated as standard-default evidence."
       ]
     },
-    "recorded_at": "2026-11-30T18:45:32.979309+08:00",
+    "recorded_at": "2026-12-03T15:26:02.398074+08:00",
     "result": "PASS",
     "mode": "live-bidirectional",
     "cases": 144,
@@ -2012,6 +2299,3627 @@
     ],
     "independent": "charls 2.4.5",
     "scope": "Real temporary files, Unicode paths, compiled MoonBit codec; Node performs I/O only"
+  },
+  "baseline_evidence": {
+    "T87_BASELINE_CONFORMANCE.json": {
+      "recorded_at": "2026-12-03T15:28:01.874531+08:00",
+      "result": "PASS_ALL_12",
+      "standard": "ITU-T T.87 clauses 8.2 and 8.3; normative Table E.2 order",
+      "scope": "The minimum 12-case conformance image set does not exhaust baseline mechanisms; mapping, point transform, restart and syntax tests are separately required.",
+      "source": {
+        "production_source_sha256": "d37322c03ce2ce413ee41190905fab1682730d0849e68d3a75d3579a512fa941",
+        "files": {
+          "baseline_compat.mbt": "0193bccf5e6297f98873cd17e85463fd8beeb951d6979fa64aecd445c4fa70f3",
+          "baseline_container.mbt": "f9799b4d8d1fbb3e84fd28b515722bb2d0bd2f173ce249e1b97d9cbbcda8f13e",
+          "baseline_encode.mbt": "934d856bc9ed60d5ae9e4ea37ff5a65bd14e53aaadc0f3a15a23a1439f27cfdb",
+          "baseline_json.mbt": "3260a0808de1aeab4e6035842852f4bb5ec20613bd94798eb695bdda98f18cd6",
+          "baseline_mapping.mbt": "02457e10aa26dc5d6645f256ac0fb08cfb2512d9c9e9691f9ef2a9c9dadc2748",
+          "baseline_planes.mbt": "8e07151f1f6939ecd13b050475cd2a0f85ccdb997c9a7a895cdd14cd7c58ded1",
+          "bits.mbt": "6b14047ad59deb84d0de3fdd233c5e6da0e3eb4a53ee5932435f930fae6a16b3",
+          "budgets.mbt": "4bf2347eb15182b471c4e69a577a61fa1157a9d2b15eeb93c4a3d378ef48ed7f",
+          "color_transform.mbt": "23ab8f11291148bad67589c9eaedcb09c3235ee8d5aabf1bf62a440cfeeb1e3c",
+          "context.mbt": "f1e9dd469c5ef155a8c98f640edca51fa512ed01562ce4fb6f53b7082b7e8f9c",
+          "dimensions.mbt": "ff3121f0b1a5e0db621ef232d32bdfd42f43b59f0ebdd82ceb48bedb2e60d8e0",
+          "framer.mbt": "2b31b18b6bb4c78de91852326968741d4bd78e21b188af44924619d9686ef8b2",
+          "histogram.mbt": "59802ab3e6eb33dd1844290598e42d25e4a8d50b04a874242939e5d1f6c27901",
+          "image_json.mbt": "01156719329bd0077afb98d8f66ec2d341ba3be87803e3f6e967e37f0477748f",
+          "image_ops.mbt": "521eca25834e182792526e5980c06d8183e59928ba76beffd0cacbbed1b9c464",
+          "info_json.mbt": "66013ff2eec2b322695a6da9d21a33f8fea17ecdf8c6884d30c204869b0723b2",
+          "markers.mbt": "a2fd74f3601dda7853010d2211dbbbda05641c3d501b11219e8da3aec616378f",
+          "metadata.mbt": "072e13c1a3913621559ae0280a486fed4cc6714e0406815df259a977e193ef6e",
+          "pam.mbt": "dd856c292227ec69467c61a11ae2329cbf44307d387583b65ff3b9b9e0f44808",
+          "parameters.mbt": "d08aef9e36c1e64cb0df91747d8d368d56b73c63098ec47c8520cd3b26dbaa57",
+          "pnm.mbt": "2fdb02d98ed1e9a1cfdb1c8c95123c2a9b747cfc0751b1e6bca1e160742e1709",
+          "pnm_source.mbt": "f7c972535c8343e61481570229be10b088f054a19cba475fb324385c0bbccac2",
+          "rate_control.mbt": "dcd2e1a65bd6b2074a6bb4bad789195a3f4f4ee59417a51bc880bdd928b19b56",
+          "region.mbt": "110e9f870c73e5911ee2074f5956d301972a0aef3bc71a6285d67d8a1e0acb5d",
+          "restart.mbt": "599aebffdec1c82be0e807701faa92e576f6dbd87d06d7a2a024c0748432ef69",
+          "row_encoder.mbt": "ec2a68166e02e5e5d1eb9163742c163d59cb285d82910dd7484a3752ded171a7",
+          "rows.mbt": "29cbe19512149fef42d975060509b7acfa97b7b6fa0b73cdbf4a83cbef8744df",
+          "scan.mbt": "7e27ada0c34d92c597f15ac2e68b7b519f7683f5033f3ec381f525b397314390",
+          "types.mbt": "18678ecc7000e89898c40e7453c87ff51a585228ddf266661380cc26abb30bd0",
+          "moon.mod": "e76e53fa98613bd488d2f2fc0efd03cf800796cdaebcc4876f98360c59e4618a",
+          "moon.pkg": "0c821463a2c851988325605fcb25d1601ab896502ce1f646dd4cb2664393d14a",
+          "cmd/interop/main.mbt": "20c74f1aad4fc964ea1ae9a4eadf2295d137f5b56d800c72fbd404b2c54c4e39",
+          "cmd/interop/moon.pkg": "098cc2ccedac974995a03b38b8a5834afd59c9cb94508d206e3c9ea86827c21e"
+        },
+        "git_head": "0f5cf1e2a39d9fe34a41692053f4c42a988da72d",
+        "note": "File hashes include local uncommitted baseline implementation; git HEAD alone is not the tested revision."
+      },
+      "source_unchanged_during_run": true,
+      "tools": {
+        "platform": "Windows-11-10.0.26200-SP0",
+        "python": "3.13.7",
+        "moon": "moon 0.1.20261021 (a4f8933 2026-10-21) ~\\.moon\\bin\\moon.exe\nmoonc v0.10.17+093cb8f9c (2026-10-21) \\\\?\\C:\\Users\\11619\\.moon\\bin\\moonc.exe\nmoonrun 0.1.20261021 (a4f8933 2026-10-21) \\\\?\\C:\\Users\\11619\\.moon\\bin\\moonrun.exe\n\nFeature flags enabled: rr_moon_mod,rr_moon_pkg",
+        "node": "v24.22.3"
+      },
+      "source_archive_sha256": "b2c250453f631248bc3744bc50c935adcc94f55784f19b2fa1fa28ee8b803b70",
+      "reference": {
+        "name": "ITU-T T.87 accompanying JPEG-LS Reference Software V1.00X (1999-03-04)",
+        "source": "https://www.itu.int/rec/dologin_pub.asp?id=T-REC-T.87-199806-I!!ZPF-E&lang=e&type=items",
+        "inner_archive": "jlsrefV100.zip",
+        "inner_archive_sha256": "085285f0552ef0b6ebcf29bc5a6d3bc0d6bda0408e9f2f1c138be2e55200814f",
+        "binary_sha256": {
+          "loco16d.exe": "f080d7cd7722ffbbd4e8887a229cb023e2c7ca471a69f6730d2ac41a09a6e7f5",
+          "loco16e.exe": "a0573719d3b76d980d80c50fe51fdaf806267c54c58eacf720dc8f79fd4c2766",
+          "locod.exe": "36516cba57c7706a76d9ae3f21c4e35f2b3bd1a7a0ef7ca0f0124f18b78015c0",
+          "locoe.exe": "20c3e1f2e61464438c6e348bdb187d17d1ea25d44c5a429bca948fad0426c699",
+          "nloco16d.exe": "84682e13e6a12cd60e758cfd8d4c1c4c82d49bd415b76ae0c58a745bc71e4b00",
+          "nloco16e.exe": "516ca3ca2093e62e8c9596c5f9927933a442af1305dbea0cd7921842ad0ce32e",
+          "nlocod.exe": "7cbc4c9506c9031a53b863793ad27c6bcb90f83c7fa257c53a90e83c5a6d5e86",
+          "nlocoe.exe": "706a81309493b6a8edeb3cb1cbfce810282aa05daeca22ae58af296bcf7ee3c3"
+        },
+        "license": "HP/ISO/IEC/ITU testing-product-conformance-only; original binaries and notices remain in ignored work/ and are not redistributed",
+        "known_limits": [
+          "MAXVAL 1/2 are rejected by the reference executable",
+          "For MAXVAL<128 with NEAR>0 these vectors use explicit legal thresholds/RESET. The legacy reference implicit threshold defaults differ from final T.87 C.5; they are not treated as standard-default evidence."
+        ]
+      },
+      "source_note": "Tests 9/10 use TEST8BS2.PGM as required by Table E.2; the image README has an incorrect RGB description.",
+      "encoder_pass": 12,
+      "decoder_pass": 12,
+      "cases": 12,
+      "results": [
+        {
+          "case": 1,
+          "file": "T8C0E0.JLS",
+          "official_wire_sha256": "8c564fbd3a8667bd071cc8d994952fdfae3d62db5c359be4b6d6734e89acea6d",
+          "source_files": {
+            "TEST8.PPM": "a7ecaa841b8a7dc131a73007f0d6c07732e901029810e45ca3cc788fdf9e9593"
+          },
+          "near": 0,
+          "interleave": 0,
+          "decoder_8_3": "PASS",
+          "encoder_8_2": "PASS",
+          "output_sha256": "69ed6fa0e523a889cba58f1b429837e80888449e0a9b38f0e5e9e6a143810a17",
+          "coded_data_exact_match": true
+        },
+        {
+          "case": 2,
+          "file": "T8C1E0.JLS",
+          "official_wire_sha256": "fdd6fa22f94135f7c3db7932da2154aefc79085fec3b3f65da8a62d6964b8078",
+          "source_files": {
+            "TEST8.PPM": "a7ecaa841b8a7dc131a73007f0d6c07732e901029810e45ca3cc788fdf9e9593"
+          },
+          "near": 0,
+          "interleave": 1,
+          "decoder_8_3": "PASS",
+          "encoder_8_2": "PASS",
+          "output_sha256": "5efb4a140880bb9739e174d5c28ef240c98405d248c20c227c55169a50704f4b",
+          "coded_data_exact_match": true
+        },
+        {
+          "case": 3,
+          "file": "T8C2E0.JLS",
+          "official_wire_sha256": "2cbf1d38b9d186a06ea7b19cc74df6259d238c789f49ed7329a8e34afd6ba5ae",
+          "source_files": {
+            "TEST8.PPM": "a7ecaa841b8a7dc131a73007f0d6c07732e901029810e45ca3cc788fdf9e9593"
+          },
+          "near": 0,
+          "interleave": 2,
+          "decoder_8_3": "PASS",
+          "encoder_8_2": "PASS",
+          "output_sha256": "a2dfd364ccc70dfff4afebe238ac4f17a8e47e93a520bfa4db6ecc5062e4f7ee",
+          "coded_data_exact_match": true
+        },
+        {
+          "case": 4,
+          "file": "T8C0E3.JLS",
+          "official_wire_sha256": "6356737dbf5168000cebc5e4056e04eb687664cd15797de324fa0845eb407dc3",
+          "source_files": {
+            "TEST8.PPM": "a7ecaa841b8a7dc131a73007f0d6c07732e901029810e45ca3cc788fdf9e9593"
+          },
+          "near": 3,
+          "interleave": 0,
+          "decoder_8_3": "PASS",
+          "encoder_8_2": "PASS",
+          "output_sha256": "8dd63e9fad83dfdc0be0916195a7d45f83a7b9527fa83e7d11134f42483aec86",
+          "coded_data_exact_match": true
+        },
+        {
+          "case": 5,
+          "file": "T8C1E3.JLS",
+          "official_wire_sha256": "be41c9c2687542d452171ae629c76905b7af7073d9db56f9a549b6323df6ed1e",
+          "source_files": {
+            "TEST8.PPM": "a7ecaa841b8a7dc131a73007f0d6c07732e901029810e45ca3cc788fdf9e9593"
+          },
+          "near": 3,
+          "interleave": 1,
+          "decoder_8_3": "PASS",
+          "encoder_8_2": "PASS",
+          "output_sha256": "d39ada3da814fb2016b836d107474d089e543a729e73bcf30b5eee194362314a",
+          "coded_data_exact_match": true
+        },
+        {
+          "case": 6,
+          "file": "T8C2E3.JLS",
+          "official_wire_sha256": "df1fa8e1ac3256a2ea226996d27c8bd504a7ca08385674aedf77b6edd42be8de",
+          "source_files": {
+            "TEST8.PPM": "a7ecaa841b8a7dc131a73007f0d6c07732e901029810e45ca3cc788fdf9e9593"
+          },
+          "near": 3,
+          "interleave": 2,
+          "decoder_8_3": "PASS",
+          "encoder_8_2": "PASS",
+          "output_sha256": "b27e65ca5f58d7c7bce1ee366a615386ac28bae7e01cf841af64a8dd108f7683",
+          "coded_data_exact_match": true
+        },
+        {
+          "case": 7,
+          "file": "T8SSE0.JLS",
+          "official_wire_sha256": "bee806d92fb11dcdaf4ad1dbcc695622f95fdd4d8a7d6d77f72fc1a0d98f6d26",
+          "source_files": {
+            "TEST8R.PGM": "9474fbec2fe54221b0943f4f43014f70469a2478654d1f4ac1de05bed3ceb182",
+            "TEST8GR4.PGM": "9cb5b43912836fce8b1f40eb2ad67fed9d1c303421641e67d6759909d10e37d3",
+            "TEST8BS2.PGM": "6cf4289f0afd89d0622ff0bfc04a830770b104b969ba69e8e952b1834faf69a4"
+          },
+          "near": 0,
+          "interleave": 1,
+          "decoder_8_3": "PASS",
+          "encoder_8_2": "PASS",
+          "output_sha256": "03778b32f4b27e5ddd896995ed8b28dc5856e6de31a3e138d6baab9fa123502f",
+          "coded_data_exact_match": true
+        },
+        {
+          "case": 8,
+          "file": "T8SSE3.JLS",
+          "official_wire_sha256": "215e3e176124749917ba9676c459709725721cc26e0851b4f97c1aa5f677fb0f",
+          "source_files": {
+            "TEST8R.PGM": "9474fbec2fe54221b0943f4f43014f70469a2478654d1f4ac1de05bed3ceb182",
+            "TEST8GR4.PGM": "9cb5b43912836fce8b1f40eb2ad67fed9d1c303421641e67d6759909d10e37d3",
+            "TEST8BS2.PGM": "6cf4289f0afd89d0622ff0bfc04a830770b104b969ba69e8e952b1834faf69a4"
+          },
+          "near": 3,
+          "interleave": 1,
+          "decoder_8_3": "PASS",
+          "encoder_8_2": "PASS",
+          "output_sha256": "7d1dd7db5016c4ffaec51e529ab64cd9755b34941e82d9c5f7201a8ad163cd41",
+          "coded_data_exact_match": true
+        },
+        {
+          "case": 9,
+          "file": "T8NDE0.JLS",
+          "official_wire_sha256": "c3e1244dfc035626cbdea7a89a8120fde3ae4deb22847695928cfbd5f36884ae",
+          "source_files": {
+            "TEST8BS2.PGM": "6cf4289f0afd89d0622ff0bfc04a830770b104b969ba69e8e952b1834faf69a4"
+          },
+          "near": 0,
+          "interleave": 0,
+          "decoder_8_3": "PASS",
+          "encoder_8_2": "PASS",
+          "output_sha256": "c3e1244dfc035626cbdea7a89a8120fde3ae4deb22847695928cfbd5f36884ae",
+          "coded_data_exact_match": true
+        },
+        {
+          "case": 10,
+          "file": "T8NDE3.JLS",
+          "official_wire_sha256": "0597c16d6d60d89f0aa9e71a8fd6bbf982ef1ae22d4b8afc897dafa68efd90e8",
+          "source_files": {
+            "TEST8BS2.PGM": "6cf4289f0afd89d0622ff0bfc04a830770b104b969ba69e8e952b1834faf69a4"
+          },
+          "near": 3,
+          "interleave": 0,
+          "decoder_8_3": "PASS",
+          "encoder_8_2": "PASS",
+          "output_sha256": "0597c16d6d60d89f0aa9e71a8fd6bbf982ef1ae22d4b8afc897dafa68efd90e8",
+          "coded_data_exact_match": true
+        },
+        {
+          "case": 11,
+          "file": "T16E0.JLS",
+          "official_wire_sha256": "0169aab6eb839925cc781016e3c3ed19d323fadee99d9747375e787b88e4d23f",
+          "source_files": {
+            "TEST16.PGM": "1eb2001a0fe66c9d44776b40a35aaa3b68a4fe74cb749e6271d96523378149d2"
+          },
+          "near": 0,
+          "interleave": 0,
+          "decoder_8_3": "PASS",
+          "encoder_8_2": "PASS",
+          "output_sha256": "c226229e06d4ce86bb889917ced58c98c3b71102cd2629ea5a0de9ba2c76647d",
+          "coded_data_exact_match": true
+        },
+        {
+          "case": 12,
+          "file": "T16E3.JLS",
+          "official_wire_sha256": "e3b7327d232247949bd6aa4520d3a2627bb60c952ff23d700c92900a70863813",
+          "source_files": {
+            "TEST16.PGM": "1eb2001a0fe66c9d44776b40a35aaa3b68a4fe74cb749e6271d96523378149d2"
+          },
+          "near": 3,
+          "interleave": 0,
+          "decoder_8_3": "PASS",
+          "encoder_8_2": "PASS",
+          "output_sha256": "8f38172f7001053ec4a100c7ca7e0342537f7ddcd14de6c18ac2a683de5a0ae7",
+          "coded_data_exact_match": true
+        }
+      ]
+    },
+    "T87_SYNTAX_VALIDATION.json": {
+      "recorded_at": "2026-12-03T15:26:14.547445+08:00",
+      "result": "PASS",
+      "cases": 82,
+      "fixture_sha256": "67265266fdf8c3e6be07b57a5789608234f9cf7f63494661df4e8255bb61408b",
+      "source": {
+        "production_source_sha256": "d37322c03ce2ce413ee41190905fab1682730d0849e68d3a75d3579a512fa941",
+        "files": {
+          "baseline_compat.mbt": "0193bccf5e6297f98873cd17e85463fd8beeb951d6979fa64aecd445c4fa70f3",
+          "baseline_container.mbt": "f9799b4d8d1fbb3e84fd28b515722bb2d0bd2f173ce249e1b97d9cbbcda8f13e",
+          "baseline_encode.mbt": "934d856bc9ed60d5ae9e4ea37ff5a65bd14e53aaadc0f3a15a23a1439f27cfdb",
+          "baseline_json.mbt": "3260a0808de1aeab4e6035842852f4bb5ec20613bd94798eb695bdda98f18cd6",
+          "baseline_mapping.mbt": "02457e10aa26dc5d6645f256ac0fb08cfb2512d9c9e9691f9ef2a9c9dadc2748",
+          "baseline_planes.mbt": "8e07151f1f6939ecd13b050475cd2a0f85ccdb997c9a7a895cdd14cd7c58ded1",
+          "bits.mbt": "6b14047ad59deb84d0de3fdd233c5e6da0e3eb4a53ee5932435f930fae6a16b3",
+          "budgets.mbt": "4bf2347eb15182b471c4e69a577a61fa1157a9d2b15eeb93c4a3d378ef48ed7f",
+          "color_transform.mbt": "23ab8f11291148bad67589c9eaedcb09c3235ee8d5aabf1bf62a440cfeeb1e3c",
+          "context.mbt": "f1e9dd469c5ef155a8c98f640edca51fa512ed01562ce4fb6f53b7082b7e8f9c",
+          "dimensions.mbt": "ff3121f0b1a5e0db621ef232d32bdfd42f43b59f0ebdd82ceb48bedb2e60d8e0",
+          "framer.mbt": "2b31b18b6bb4c78de91852326968741d4bd78e21b188af44924619d9686ef8b2",
+          "histogram.mbt": "59802ab3e6eb33dd1844290598e42d25e4a8d50b04a874242939e5d1f6c27901",
+          "image_json.mbt": "01156719329bd0077afb98d8f66ec2d341ba3be87803e3f6e967e37f0477748f",
+          "image_ops.mbt": "521eca25834e182792526e5980c06d8183e59928ba76beffd0cacbbed1b9c464",
+          "info_json.mbt": "66013ff2eec2b322695a6da9d21a33f8fea17ecdf8c6884d30c204869b0723b2",
+          "markers.mbt": "a2fd74f3601dda7853010d2211dbbbda05641c3d501b11219e8da3aec616378f",
+          "metadata.mbt": "072e13c1a3913621559ae0280a486fed4cc6714e0406815df259a977e193ef6e",
+          "pam.mbt": "dd856c292227ec69467c61a11ae2329cbf44307d387583b65ff3b9b9e0f44808",
+          "parameters.mbt": "d08aef9e36c1e64cb0df91747d8d368d56b73c63098ec47c8520cd3b26dbaa57",
+          "pnm.mbt": "2fdb02d98ed1e9a1cfdb1c8c95123c2a9b747cfc0751b1e6bca1e160742e1709",
+          "pnm_source.mbt": "f7c972535c8343e61481570229be10b088f054a19cba475fb324385c0bbccac2",
+          "rate_control.mbt": "dcd2e1a65bd6b2074a6bb4bad789195a3f4f4ee59417a51bc880bdd928b19b56",
+          "region.mbt": "110e9f870c73e5911ee2074f5956d301972a0aef3bc71a6285d67d8a1e0acb5d",
+          "restart.mbt": "599aebffdec1c82be0e807701faa92e576f6dbd87d06d7a2a024c0748432ef69",
+          "row_encoder.mbt": "ec2a68166e02e5e5d1eb9163742c163d59cb285d82910dd7484a3752ded171a7",
+          "rows.mbt": "29cbe19512149fef42d975060509b7acfa97b7b6fa0b73cdbf4a83cbef8744df",
+          "scan.mbt": "7e27ada0c34d92c597f15ac2e68b7b519f7683f5033f3ec381f525b397314390",
+          "types.mbt": "18678ecc7000e89898c40e7453c87ff51a585228ddf266661380cc26abb30bd0",
+          "moon.mod": "e76e53fa98613bd488d2f2fc0efd03cf800796cdaebcc4876f98360c59e4618a",
+          "moon.pkg": "0c821463a2c851988325605fcb25d1601ab896502ce1f646dd4cb2664393d14a",
+          "cmd/interop/main.mbt": "20c74f1aad4fc964ea1ae9a4eadf2295d137f5b56d800c72fbd404b2c54c4e39",
+          "cmd/interop/moon.pkg": "098cc2ccedac974995a03b38b8a5834afd59c9cb94508d206e3c9ea86827c21e"
+        },
+        "git_head": "0f5cf1e2a39d9fe34a41692053f4c42a988da72d",
+        "note": "File hashes include local uncommitted baseline implementation; git HEAD alone is not the tested revision."
+      },
+      "source_unchanged_during_run": true,
+      "tools": {
+        "platform": "Windows-11-10.0.26200-SP0",
+        "python": "3.13.7",
+        "moon": "moon 0.1.20261021 (a4f8933 2026-10-21) ~\\.moon\\bin\\moon.exe\nmoonc v0.10.17+093cb8f9c (2026-10-21) \\\\?\\C:\\Users\\11619\\.moon\\bin\\moonc.exe\nmoonrun 0.1.20261021 (a4f8933 2026-10-21) \\\\?\\C:\\Users\\11619\\.moon\\bin\\moonrun.exe\n\nFeature flags enabled: rr_moon_mod,rr_moon_pkg",
+        "node": "v24.22.3"
+      },
+      "reference": {
+        "name": "ITU-T T.87 accompanying JPEG-LS Reference Software V1.00X (1999-03-04)",
+        "source": "https://www.itu.int/rec/dologin_pub.asp?id=T-REC-T.87-199806-I!!ZPF-E&lang=e&type=items",
+        "inner_archive": "jlsrefV100.zip",
+        "inner_archive_sha256": "085285f0552ef0b6ebcf29bc5a6d3bc0d6bda0408e9f2f1c138be2e55200814f",
+        "binary_sha256": {
+          "loco16d.exe": "f080d7cd7722ffbbd4e8887a229cb023e2c7ca471a69f6730d2ac41a09a6e7f5",
+          "loco16e.exe": "a0573719d3b76d980d80c50fe51fdaf806267c54c58eacf720dc8f79fd4c2766",
+          "locod.exe": "36516cba57c7706a76d9ae3f21c4e35f2b3bd1a7a0ef7ca0f0124f18b78015c0",
+          "locoe.exe": "20c3e1f2e61464438c6e348bdb187d17d1ea25d44c5a429bca948fad0426c699",
+          "nloco16d.exe": "84682e13e6a12cd60e758cfd8d4c1c4c82d49bd415b76ae0c58a745bc71e4b00",
+          "nloco16e.exe": "516ca3ca2093e62e8c9596c5f9927933a442af1305dbea0cd7921842ad0ce32e",
+          "nlocod.exe": "7cbc4c9506c9031a53b863793ad27c6bcb90f83c7fa257c53a90e83c5a6d5e86",
+          "nlocoe.exe": "706a81309493b6a8edeb3cb1cbfce810282aa05daeca22ae58af296bcf7ee3c3"
+        },
+        "license": "HP/ISO/IEC/ITU testing-product-conformance-only; original binaries and notices remain in ignored work/ and are not redistributed",
+        "known_limits": [
+          "MAXVAL 1/2 are rejected by the reference executable",
+          "For MAXVAL<128 with NEAR>0 these vectors use explicit legal thresholds/RESET. The legacy reference implicit threshold defaults differ from final T.87 C.5; they are not treated as standard-default evidence."
+        ]
+      },
+      "live_coded_domain_reference": true,
+      "reference_limits": [
+        "The official locod binary rejects nonzero Pt with exit 10: Got shift != 0: not implemented.",
+        "The official locod binary rejects the published H.12 mapping example with exit 10: bad marker length 17.",
+        "Official raw-entropy encoding/decoding is used only with Pt=0 and no sample mapping, followed by explicitly described standard-derived headers and expected transformations."
+      ],
+      "coverage": "Published/standard-derived incoming syntax and transformed samples, independent golden entropy and optionally live independent coded-domain decoding of outgoing images. Removing headers for the old reference does not validate those removed mechanisms in that decoder.",
+      "results": [
+        {
+          "label": "point-transform-p8-pt0-near0",
+          "source_kind": "official-entropy-plus-standard-derived-transform",
+          "input_sha256": "179f6a1936213a11f103ace84aabaa63505576e9e7b8e229908aeaea4493704f",
+          "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "6f4b693c2a8de6fb043601ae1d181110c977b74870156a952e24369db36067b2",
+          "coded_domain_live_reference": "PASS"
+        },
+        {
+          "label": "point-transform-p8-pt0-near1",
+          "source_kind": "official-entropy-plus-standard-derived-transform",
+          "input_sha256": "8c9c20d6dab63f70eb94ce2074eed35b3e93c8221a2af69b57c6154ba2c91e37",
+          "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "edd8124aac7e07d6c51f654b3bc4854d263b8c4270c44fbe69be85dda48752ae",
+          "coded_domain_live_reference": "PASS"
+        },
+        {
+          "label": "point-transform-p8-pt1-near0",
+          "source_kind": "official-entropy-plus-standard-derived-transform",
+          "input_sha256": "0a95cfeca0b52ef0e570f6f2cc4717e27556df67116fcb37ea7f7cf32a91b8de",
+          "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "efe5c0f58f44f9bd0c24f63853ae276073fae37b2b586647e20739ac155f7a97",
+          "coded_domain_live_reference": "PASS"
+        },
+        {
+          "label": "point-transform-p8-pt1-near1",
+          "source_kind": "official-entropy-plus-standard-derived-transform",
+          "input_sha256": "0b850408df99005c1e660bf12ea7976d8c94888be67ef9aa295ea4e0e8641300",
+          "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "c9d369323ca93d12a0fa10de29e5ac493df670df143843fbc3de9a5fa0e835d6",
+          "coded_domain_live_reference": "PASS"
+        },
+        {
+          "label": "point-transform-p8-pt2-near0",
+          "source_kind": "official-entropy-plus-standard-derived-transform",
+          "input_sha256": "5a6fe5cfe5c1025313cf991a7aa5ef056f7941ab3ea7946ac89e01652f0a076c",
+          "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "dc5f0713b4d180b7bd4ccb6f24d4c39bab477c6378461a71d91ff803afa36879",
+          "coded_domain_live_reference": "PASS"
+        },
+        {
+          "label": "point-transform-p8-pt2-near1",
+          "source_kind": "official-entropy-plus-standard-derived-transform",
+          "input_sha256": "57f9d6494a906905e136aa65d17355bff338778d53369a92baf68ea103f569e0",
+          "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "2a6dac813512bf36f326edfbc4b4c033f1b7ebe967254ca60111c2070a8b8b5e",
+          "coded_domain_live_reference": "PASS"
+        },
+        {
+          "label": "point-transform-p8-pt3-near0",
+          "source_kind": "official-entropy-plus-standard-derived-transform",
+          "input_sha256": "0dbf6fb828c3464c67acb6f1507be90eac15a49381925ff564427694decce5de",
+          "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "28f830b40d88dbafb703b1e03e8ec13aa91256d5bc8dd01216699a75abe0292c",
+          "coded_domain_live_reference": "PASS"
+        },
+        {
+          "label": "point-transform-p8-pt3-near1",
+          "source_kind": "official-entropy-plus-standard-derived-transform",
+          "input_sha256": "9758c5357eaa1bfcd6003dddadc267fc4ff447592b93c285b48b1c1709f7d89b",
+          "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "2d7b31c207a56108fa7191aafdface4c450814034881297fd6e07da14612c3f4",
+          "coded_domain_live_reference": "PASS"
+        },
+        {
+          "label": "point-transform-p8-pt4-near0",
+          "source_kind": "official-entropy-plus-standard-derived-transform",
+          "input_sha256": "dbc1194b6987182ece0cbb6f4a95f87d942c6ac2e7d5b9199106f2454d08a5f8",
+          "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "3c917990d95a9f5c5d95d5a0d4234526b4a84a0edcb02901ece0d4f6c090f238",
+          "coded_domain_live_reference": "PASS"
+        },
+        {
+          "label": "point-transform-p8-pt4-near1",
+          "source_kind": "official-entropy-plus-standard-derived-transform",
+          "input_sha256": "1f51a6c9c0e629c7740eafe25329be746de32b9ed6f2e47e072b2f49cd659e1c",
+          "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "cf62472321d86ffcd482676c7f68433e38b7c7d10bbed144aef66c7c058cb01f",
+          "coded_domain_live_reference": "PASS"
+        },
+        {
+          "label": "point-transform-p8-pt5-near0",
+          "source_kind": "official-entropy-plus-standard-derived-transform",
+          "input_sha256": "4177cddbd5e3ad2e5732a3894219b232942a132d3a6bc5482ddd9de709c7cc28",
+          "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "cea326f763f11c40434c7fe8ed51f1546e6bec3f30194e7d6c5a58bfb5c57601",
+          "coded_domain_live_reference": "PASS"
+        },
+        {
+          "label": "point-transform-p8-pt5-near1",
+          "source_kind": "official-entropy-plus-standard-derived-transform",
+          "input_sha256": "cbd4415e285d14a1b8b8ef0d2ea669470952897a333b5a461404f6ecdb7e81fb",
+          "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "1688288e6c04df6ad9cd93ccac73c5a71e74600afc44f4c75c3a1fe98e7bf724",
+          "coded_domain_live_reference": "PASS"
+        },
+        {
+          "label": "point-transform-p8-pt6-near0",
+          "source_kind": "official-entropy-plus-standard-derived-transform",
+          "input_sha256": "956368b160d1001a704b4ea0f618092bd73290d7476ec331b28e932e00f42633",
+          "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "fc012c15470dc75a3c5cfd5df4cd05ac88ac741f208d5f6cf96000ad993b9797",
+          "coded_domain_live_reference": "PASS"
+        },
+        {
+          "label": "point-transform-p8-pt6-near1",
+          "source_kind": "official-entropy-plus-standard-derived-transform",
+          "input_sha256": "b437a19d9382b0bbdd20cdfbdf3c606fc83dddbdf9482a479a6e21136243c928",
+          "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "242040ab5ad2fc1cde43b100630f959b17d0af0d4e065b4a5adc560c011fb3ad",
+          "coded_domain_live_reference": "PASS"
+        },
+        {
+          "label": "point-transform-p8-pt7-near0",
+          "source_kind": "official-entropy-plus-standard-derived-transform",
+          "input_sha256": "75e98b934cfa5af71389a48fe084572b63cda4db49ca244eeb3b0863fd5f67cd",
+          "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "44b4d5cfbe92dbd1f57b7e28482ad8180283800d544ea95a210b2d32f9f83b29",
+          "coded_domain_live_reference": "PASS"
+        },
+        {
+          "label": "point-transform-p8-pt7-near1",
+          "source_kind": "official-entropy-plus-standard-derived-transform",
+          "input_sha256": "2e6acf48cd0c1b51ba716bb65600c5b28e986a12849ac2b63576c22d576004d7",
+          "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "43a714094613cae9aa3bf7ffc7728c1f049f6112ea7c5111bce826de2ff65df6",
+          "coded_domain_live_reference": "PASS"
+        },
+        {
+          "label": "point-transform-p8-pt8-near0",
+          "source_kind": "official-entropy-plus-standard-derived-transform",
+          "input_sha256": "042664ad543fb80e00d66b81a6d20eab63470d29ef44477a6016b63db74c9ce3",
+          "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "b0839f1f89bdfe1c94d307047cc356477c85f3f70cd1d456ba0558ba3136ac9f",
+          "coded_domain_live_reference": "PASS"
+        },
+        {
+          "label": "point-transform-p8-pt8-near1",
+          "source_kind": "official-entropy-plus-standard-derived-transform",
+          "input_sha256": "72fec8d8289af2fd7b91bf61580a1512ba1c2efd7b3083c8ed30bbdbe5eb364a",
+          "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "63659a42cd07f4639373fc997e084f946a4c29b1d4f47054e552321e6eea89f0",
+          "coded_domain_live_reference": "PASS"
+        },
+        {
+          "label": "point-transform-p8-pt9-near0",
+          "source_kind": "official-entropy-plus-standard-derived-transform",
+          "input_sha256": "a3e030378647d35eeaac6e3cc2daa0bb7e4895bb544443666792dff602e3234f",
+          "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "ecd56f3eaa0cf5f3352663126b1484208ae4f505f320316a13963aa1d493a962",
+          "coded_domain_live_reference": "PASS"
+        },
+        {
+          "label": "point-transform-p8-pt9-near1",
+          "source_kind": "official-entropy-plus-standard-derived-transform",
+          "input_sha256": "b22d3aaa6e1f67b6837df02bb50475cfd5f65c0b71b3c432353131956027aaee",
+          "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "5564ca0ed4d4c6d0a079ec5f52e1610b28fc02217510c2cf207ed19cad44f61a",
+          "coded_domain_live_reference": "PASS"
+        },
+        {
+          "label": "point-transform-p8-pt10-near0",
+          "source_kind": "official-entropy-plus-standard-derived-transform",
+          "input_sha256": "39631a38316f68d669bf7ab7d858686a201311455886d8d534fdf6fcfcc6ad14",
+          "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "19d501c4a4f835b34ae5d63f27970404481b44758d86acdc61c064cb1a84ad77",
+          "coded_domain_live_reference": "PASS"
+        },
+        {
+          "label": "point-transform-p8-pt10-near1",
+          "source_kind": "official-entropy-plus-standard-derived-transform",
+          "input_sha256": "2a313f7c2c3ab399ca95f9d9739b3674cdfad91ee69609da1ac38e97eb06ac3a",
+          "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "09c831d77bf1bcf505da188a1612a7825df011b96c7eff8dbcee1805b550fb39",
+          "coded_domain_live_reference": "PASS"
+        },
+        {
+          "label": "point-transform-p8-pt11-near0",
+          "source_kind": "official-entropy-plus-standard-derived-transform",
+          "input_sha256": "c5cfca7feaed515c9a0b23dd9a6cfec5cf79046ec47f5d00bd52a87aa4e5781c",
+          "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "458599cff223e7619b9e95621efd545a80f58227c7e5de55c28ca1fa3b762ed4",
+          "coded_domain_live_reference": "PASS"
+        },
+        {
+          "label": "point-transform-p8-pt11-near1",
+          "source_kind": "official-entropy-plus-standard-derived-transform",
+          "input_sha256": "b0a46e5c7a3fc6ca7d554e1d5b72a200b204972655dc895a05723dca4ed7b497",
+          "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "f5fac5ea0fce19568ff4195986df6fb6cd895bae9fbd21bccbf3edf7247825a3",
+          "coded_domain_live_reference": "PASS"
+        },
+        {
+          "label": "point-transform-p8-pt12-near0",
+          "source_kind": "official-entropy-plus-standard-derived-transform",
+          "input_sha256": "7efcf59a993058e25d9471bd9f9a15368344300997a61f27d277e65e903138bb",
+          "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "6350cbb35c534442a8ea384c12b031119b2e1fbce21491e628dba8f03173e1d3",
+          "coded_domain_live_reference": "PASS"
+        },
+        {
+          "label": "point-transform-p8-pt12-near1",
+          "source_kind": "official-entropy-plus-standard-derived-transform",
+          "input_sha256": "6a7a3e99e6e548ffa8408dbe4f2d7fecbf6214b284aec3b9648457b89fe649fd",
+          "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "436681cb0767ae08ab4e5c86aca2b31653839d29cff619b203eb2f570643d427",
+          "coded_domain_live_reference": "PASS"
+        },
+        {
+          "label": "point-transform-p8-pt13-near0",
+          "source_kind": "official-entropy-plus-standard-derived-transform",
+          "input_sha256": "64d9b5cbb4dd40920fc8e18449744593d288ba07b9158a44dd3281b397e46eb7",
+          "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "bad266dc5c91feda4b1c8d7240cab805c1a2defaf548682f2a0cc9799c1be8c6",
+          "coded_domain_live_reference": "PASS"
+        },
+        {
+          "label": "point-transform-p8-pt13-near1",
+          "source_kind": "official-entropy-plus-standard-derived-transform",
+          "input_sha256": "355c9eeb47d648cf0f562b76ec2798c06c410095bec2e2b7ec06cd069dc4aed4",
+          "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "875a9318e5f2d8dbc054cacc920d038eb7716d85fa01be3a2ce180145d4ba137",
+          "coded_domain_live_reference": "PASS"
+        },
+        {
+          "label": "point-transform-p8-pt14-near0",
+          "source_kind": "official-entropy-plus-standard-derived-transform",
+          "input_sha256": "22f5fb273187ef5ea53f6b9fecf5fd6df9600e72abcd6f1299f2c01e35f6ae46",
+          "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "ac0f38aec3a92fc4426d4300cb643cfdddd2e68681f32f397c35eeb1098ce451",
+          "coded_domain_live_reference": "PASS"
+        },
+        {
+          "label": "point-transform-p8-pt14-near1",
+          "source_kind": "official-entropy-plus-standard-derived-transform",
+          "input_sha256": "5895dbb1dc90f370bc642154aabd056fe49ce981fc0c5e161845eec6a73a753a",
+          "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "6a6c9c6911d38cc410639c14e427a026d41fb050f352bdcf74a94c473113f5df",
+          "coded_domain_live_reference": "PASS"
+        },
+        {
+          "label": "point-transform-p8-pt15-near0",
+          "source_kind": "official-entropy-plus-standard-derived-transform",
+          "input_sha256": "3cd8a6519f0f2ec76bd3d12fbaefe5079037b944590296896297289d395882f4",
+          "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "0df7ae049cb722497cafdea10d8f8d5e0440a7b37ead9c358d202f3aa38d9886",
+          "coded_domain_live_reference": "PASS"
+        },
+        {
+          "label": "point-transform-p8-pt15-near1",
+          "source_kind": "official-entropy-plus-standard-derived-transform",
+          "input_sha256": "4356e93dbbaa46b5b67ab81aaa2b9f77469c2fbc00fe41e91a4bb682bf8565d7",
+          "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "7a7024ea6d820f1bb7b21615939d2141ace88650c4ff11f0ba8fa842fe5e2f05",
+          "coded_domain_live_reference": "PASS"
+        },
+        {
+          "label": "point-transform-p16-pt0-near0",
+          "source_kind": "official-entropy-plus-standard-derived-transform",
+          "input_sha256": "36e42ef65ac539b4b0651fe8caf460b4c7c80917456bb8e882b03bce77139b53",
+          "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "b38aa677e691cecdea7745972ac0dab6cf2c7e7b93121767cfc8cff0bb280168",
+          "coded_domain_live_reference": "PASS"
+        },
+        {
+          "label": "point-transform-p16-pt0-near1",
+          "source_kind": "official-entropy-plus-standard-derived-transform",
+          "input_sha256": "7045561787a1a2bc76e4e5289471b914d826405afde2de4c48dfafdd473206bf",
+          "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "1b3c8cf928ec550512605fd06ae3e7d709f97f81c7f4756aec08461c5b422108",
+          "coded_domain_live_reference": "PASS"
+        },
+        {
+          "label": "point-transform-p16-pt1-near0",
+          "source_kind": "official-entropy-plus-standard-derived-transform",
+          "input_sha256": "01a0cb3200f8f34eb2fa386b63a4ac7bcaa71d9e793baf9a90fa410580868972",
+          "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "22638cc59912405d95ff4f662e220205b62abdd790973233ab221582571e010a",
+          "coded_domain_live_reference": "PASS"
+        },
+        {
+          "label": "point-transform-p16-pt1-near1",
+          "source_kind": "official-entropy-plus-standard-derived-transform",
+          "input_sha256": "9b303a6bf3f5461eea2a9d418e57f0b73e76a831a1d6a191ce1d80655074ccce",
+          "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "bd40b4366a27d8a974ee67bb698726a6081eb2971acb3cdfa52226d6ea95deaa",
+          "coded_domain_live_reference": "PASS"
+        },
+        {
+          "label": "point-transform-p16-pt2-near0",
+          "source_kind": "official-entropy-plus-standard-derived-transform",
+          "input_sha256": "0b38fa5e17d49a858c452052f9e7d8a7cd5ef4cda99698adafa5afb1fa325e53",
+          "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "b21916d7eaea0605a671cb0618730c8f55f05debd77ed365c3a3225df5acab16",
+          "coded_domain_live_reference": "PASS"
+        },
+        {
+          "label": "point-transform-p16-pt2-near1",
+          "source_kind": "official-entropy-plus-standard-derived-transform",
+          "input_sha256": "c2ab3d40bc5ed6b46e5d41a9d0aedb0eda934eabfe56dd958b15a7e53539b7dd",
+          "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "e6af8a58ce3ec0b39f3e913a0f91089b82ac9578334e90522bfc334634021223",
+          "coded_domain_live_reference": "PASS"
+        },
+        {
+          "label": "point-transform-p16-pt3-near0",
+          "source_kind": "official-entropy-plus-standard-derived-transform",
+          "input_sha256": "aaa064bc15f0e5fec216c28dc3ab851d46c9a6f7d7b1972690a974463fc98581",
+          "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "1cbbbdf89890a0ec3b9a17bac09e22bc35a5d0c71d0b273c135eac99c00af82d",
+          "coded_domain_live_reference": "PASS"
+        },
+        {
+          "label": "point-transform-p16-pt3-near1",
+          "source_kind": "official-entropy-plus-standard-derived-transform",
+          "input_sha256": "9631bc60ece0f46f681dca31421f704557075660ddbf19c0e7283973fec071fe",
+          "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "9789a523f4215b27cd4c114f36b6b469b76991d591cd1e33c85c1a29ffad9066",
+          "coded_domain_live_reference": "PASS"
+        },
+        {
+          "label": "point-transform-p16-pt4-near0",
+          "source_kind": "official-entropy-plus-standard-derived-transform",
+          "input_sha256": "d201db13bcd342ea55fdaae1cac8af1bff27ba580ee1bf880cb7ba878629c51e",
+          "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "5e0fe8381083962b7d8b3709366847ecd4c54d1faac63b779bd1fe2645de2092",
+          "coded_domain_live_reference": "PASS"
+        },
+        {
+          "label": "point-transform-p16-pt4-near1",
+          "source_kind": "official-entropy-plus-standard-derived-transform",
+          "input_sha256": "8b00a2ec5bfd95b1b43c9695654680ea93bdb9007fec81953066d741c5231333",
+          "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "a587e2c91a1015884c0d82758afd49e915116f3d98c42f2531b08f6d0b791f50",
+          "coded_domain_live_reference": "PASS"
+        },
+        {
+          "label": "point-transform-p16-pt5-near0",
+          "source_kind": "official-entropy-plus-standard-derived-transform",
+          "input_sha256": "19b2e60fc3df8791554cc345fe0ae3e50b307d7550118bb6da037f0301b56c0b",
+          "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "5e92420f84f17465076c14a3ae0cb29dd752d95413c502931634709921214cf8",
+          "coded_domain_live_reference": "PASS"
+        },
+        {
+          "label": "point-transform-p16-pt5-near1",
+          "source_kind": "official-entropy-plus-standard-derived-transform",
+          "input_sha256": "5d460d536a79e926a88953c560ea87991e932ca6f89074b425f71bc7969a7fca",
+          "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "fcfe20ed2187804d6959477f36802ee02c2ad844e9138d1b22ca8fad9176c07e",
+          "coded_domain_live_reference": "PASS"
+        },
+        {
+          "label": "point-transform-p16-pt6-near0",
+          "source_kind": "official-entropy-plus-standard-derived-transform",
+          "input_sha256": "288287a9446558622f8506b09e3673570dbaf055913b5378f85575ea048465e3",
+          "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "37fa240e67009abe268106f6499eee3d35cd2f6817c4b85f6b5529c4b251f805",
+          "coded_domain_live_reference": "PASS"
+        },
+        {
+          "label": "point-transform-p16-pt6-near1",
+          "source_kind": "official-entropy-plus-standard-derived-transform",
+          "input_sha256": "52c6c183e8564a8ed7632dd0bc4e45b0051d4b534b0754287ac57dbf24bc297c",
+          "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "e8010fd2931755ca6b86590953c6904eabe4b868ab51613a16081387aebfd35f",
+          "coded_domain_live_reference": "PASS"
+        },
+        {
+          "label": "point-transform-p16-pt7-near0",
+          "source_kind": "official-entropy-plus-standard-derived-transform",
+          "input_sha256": "cd92ed5fd45d1c49670bdd5dffee51e736cbc9a0df2ac42c8c20853297222e4c",
+          "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "fa948d2405f109ba6d33fd8a7244449c26d99ef408f2168c0d659463a5673d40",
+          "coded_domain_live_reference": "PASS"
+        },
+        {
+          "label": "point-transform-p16-pt7-near1",
+          "source_kind": "official-entropy-plus-standard-derived-transform",
+          "input_sha256": "2d6e115375a0aa56b5c0cf087af2424d3e471bf5154bf9d5eb5fef650165c72e",
+          "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "eb1e7f41e60223c7e1f05af1fe902d003aeb93bd57693e3813ad78af235559d0",
+          "coded_domain_live_reference": "PASS"
+        },
+        {
+          "label": "point-transform-p16-pt8-near0",
+          "source_kind": "official-entropy-plus-standard-derived-transform",
+          "input_sha256": "5976a38694f32b32a1f893b20aa9a9c8c7e0114532d921e78b7836adb6c3596b",
+          "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "ba4c575237298f7097dee968af0c7e2b5794077f60e905a6ea272e4b317c709d",
+          "coded_domain_live_reference": "PASS"
+        },
+        {
+          "label": "point-transform-p16-pt8-near1",
+          "source_kind": "official-entropy-plus-standard-derived-transform",
+          "input_sha256": "b4208980b08b5f4ef37793c42fddf4a927d0d85acfcccab07b9219a21fafc6b3",
+          "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "104e283e7b03411465c9ad007b9ebed118b8ba061276c1e438eb20b56430c382",
+          "coded_domain_live_reference": "PASS"
+        },
+        {
+          "label": "point-transform-p16-pt9-near0",
+          "source_kind": "official-entropy-plus-standard-derived-transform",
+          "input_sha256": "e6c5a721181f4216a2a2334edbe427a2b85ac1f34ae998bc00528202c8682ad8",
+          "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "25e6da03c79b816a0accd8c16add8d20cf8f0bb9b16252076a9ed60b9d766817",
+          "coded_domain_live_reference": "PASS"
+        },
+        {
+          "label": "point-transform-p16-pt9-near1",
+          "source_kind": "official-entropy-plus-standard-derived-transform",
+          "input_sha256": "127c149e39c555d137ca5cfeed19d8aee10c4d14132563e754b010a4557aa5b9",
+          "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "bb12c292cb7414419ef53f8c70fe9217155aa7751ac70e8f1a6f241f8bb99853",
+          "coded_domain_live_reference": "PASS"
+        },
+        {
+          "label": "point-transform-p16-pt10-near0",
+          "source_kind": "official-entropy-plus-standard-derived-transform",
+          "input_sha256": "0b468539e646da79314dbf09e238ad320967a30d455272a24fdf4ddfcb003af8",
+          "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "73343d4a84fd653359b059f52a7a2f57ea43bb9f6efc9718c01cb55b0d8e6784",
+          "coded_domain_live_reference": "PASS"
+        },
+        {
+          "label": "point-transform-p16-pt10-near1",
+          "source_kind": "official-entropy-plus-standard-derived-transform",
+          "input_sha256": "d4f1292d083480472545c5b135ce4a984f6bde4938cc10e1a370aebf559bf21f",
+          "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "8baea6030cfc36c1c6f8efae97c30817db6040b0653dff97dc9bf48a527d9bc7",
+          "coded_domain_live_reference": "PASS"
+        },
+        {
+          "label": "point-transform-p16-pt11-near0",
+          "source_kind": "official-entropy-plus-standard-derived-transform",
+          "input_sha256": "8d5589d6484ed044e38f406dae5d54aaadf1b0164ceb18364808a4640853ac53",
+          "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "6add427e004c6929ed8ff94d14cb966c64b17bf02f22c929608fa1d508a1add5",
+          "coded_domain_live_reference": "PASS"
+        },
+        {
+          "label": "point-transform-p16-pt11-near1",
+          "source_kind": "official-entropy-plus-standard-derived-transform",
+          "input_sha256": "f5d2f7e745d0a8aace553c96484a2eb3bbe26b5c198921f556ac1b0c58c89774",
+          "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "bb22f93ffbf7d72f6389f9a5b2a1cb4d408393ef0d9ef3987ab8a819f51cc80f",
+          "coded_domain_live_reference": "PASS"
+        },
+        {
+          "label": "point-transform-p16-pt12-near0",
+          "source_kind": "official-entropy-plus-standard-derived-transform",
+          "input_sha256": "7c4f2570dbb30fef2468ffd75747be0cc52df242af3efed14a96fc36bf2f3a8f",
+          "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "3af093fa6a2c967e812ebf68d935c5bf94c058b402ed784e131717068995f924",
+          "coded_domain_live_reference": "PASS"
+        },
+        {
+          "label": "point-transform-p16-pt12-near1",
+          "source_kind": "official-entropy-plus-standard-derived-transform",
+          "input_sha256": "dc52388529002d57a57cab671f4c0406e0a511fff2598a6cd6122aedb17ff130",
+          "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "eff091e4ba7246abacff228fcc1f4fae0d6d3252c92cb3ff5f953f1a23495a36",
+          "coded_domain_live_reference": "PASS"
+        },
+        {
+          "label": "point-transform-p16-pt13-near0",
+          "source_kind": "official-entropy-plus-standard-derived-transform",
+          "input_sha256": "105319d16c34f514732e5de053e59731d993787bcb9c2d0af20a96229ea7e4b0",
+          "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "a43ab657c18d31d79a9436e54bdd4f033d52303f041603a0045cb56c1663d421",
+          "coded_domain_live_reference": "PASS"
+        },
+        {
+          "label": "point-transform-p16-pt13-near1",
+          "source_kind": "official-entropy-plus-standard-derived-transform",
+          "input_sha256": "9c419f629316ff8892d6e99dace59c7b38ba0b5855fd06ca5d08dc696372fbfc",
+          "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "d7e7093640c3e44638f178821ab85dd501c17ea29c551aaa5353409e2d270577",
+          "coded_domain_live_reference": "PASS"
+        },
+        {
+          "label": "point-transform-p16-pt14-near0",
+          "source_kind": "official-entropy-plus-standard-derived-transform",
+          "input_sha256": "7b9b2cc2f664976982ca09c7931547dc41d177ef3d0477ecec7f7c343a995977",
+          "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "0e1eee7210895d656bfbbebf4e8ca4cddcdbe36e7ae10946fe6eba974c8c7e15",
+          "coded_domain_live_reference": "PASS"
+        },
+        {
+          "label": "point-transform-p16-pt14-near1",
+          "source_kind": "official-entropy-plus-standard-derived-transform",
+          "input_sha256": "be32b0bdc82d4131163f64073505dd30d4ac08ee6514a0d05655ba640aec0976",
+          "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "7cb807b2ff9cb34457bf1cbead2f95a529c78e417e1b2f21436e42c826d3b945",
+          "coded_domain_live_reference": "PASS"
+        },
+        {
+          "label": "point-transform-p16-pt15-near0",
+          "source_kind": "official-entropy-plus-standard-derived-transform",
+          "input_sha256": "8510b2a4957619f74c580bfe96f253af1048e328167fbde6b78d5b5d0f25e535",
+          "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "a1328aeaf7e825182d260d7ab47ff4c589963a48fcea2f8115b1fe5340421efc",
+          "coded_domain_live_reference": "PASS"
+        },
+        {
+          "label": "point-transform-p16-pt15-near1",
+          "source_kind": "official-entropy-plus-standard-derived-transform",
+          "input_sha256": "d4884f26e61f75eec8e36f473199048bb402b508767a2a449e72f85e2fd4cd3b",
+          "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "a10a4b163b737597de1af300c26b63ecefa8ccfbc5f2b3b42029768dd6389b09",
+          "coded_domain_live_reference": "PASS"
+        },
+        {
+          "label": "point-transform-p2-pt0-near0",
+          "source_kind": "official-entropy-plus-standard-derived-transform",
+          "input_sha256": "266b577091952d4b17eefdc2f6b2bbac7bfb78b8184bf15e1fbbb0082ef07355",
+          "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "e11da38d7f85bed0683195fab330e9df58d93fd9dfd3ba34a6644ebc1db8bede",
+          "coded_domain_live_reference": "PASS"
+        },
+        {
+          "label": "point-transform-p2-pt1-near0",
+          "source_kind": "official-entropy-plus-standard-derived-transform",
+          "input_sha256": "7b43220244cee5a279ebdcd0816d787bba1caaa3f9ca551b53268870ecb7d6d7",
+          "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "26f4de5ad6afdf8eacd35a1a65acc513a2766f1749b2a3a788b1e72002a5fc3d",
+          "coded_domain_live_reference": "PASS"
+        },
+        {
+          "label": "point-transform-p2-pt2-near0",
+          "source_kind": "official-entropy-plus-standard-derived-transform",
+          "input_sha256": "4a3e52d3c5abf9f560f18e66a7eb0b838f359d6a2fcb9ee9f388c8df23042c6d",
+          "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "b32a10625912d3634ee421f21e3bd25964ef984c544598a2936a426fd652a8d1",
+          "coded_domain_live_reference": "PASS"
+        },
+        {
+          "label": "point-transform-p2-pt15-near0",
+          "source_kind": "official-entropy-plus-standard-derived-transform",
+          "input_sha256": "c8237ebc0806d4d195214442f8135a0f1fd528077f7ddc1c9afbeb8594bb939a",
+          "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "bad58a8d67e0bd11434a966d95fac3dbb0325b8864288b31df839f4d601373db",
+          "coded_domain_live_reference": "PASS"
+        },
+        {
+          "label": "dnl-16bit",
+          "source_kind": "official-entropy-plus-standard-derived-marker-syntax",
+          "input_sha256": "ce5bb83bcfb41019808bfee0cbc3b3bfd675d50392f936d08bb085a8ac20322d",
+          "source_clause": "T.87 C.2.2, C.2.4.1.4 and C.2.4.2",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "6113cc307d94e4a5abad67d6fc45fb0db8d82f9b5af8daacb48a962d19a913a0",
+          "coded_domain_live_reference": "PASS"
+        },
+        {
+          "label": "dri-16bit",
+          "source_kind": "official-entropy-plus-standard-derived-marker-syntax",
+          "input_sha256": "bc7385cf09a87c7abba424d9e74fcc3e4bbcbc24fc13e859e3201ece2dd81c36",
+          "source_clause": "T.87 C.2.2, C.2.4.1.4 and C.2.4.2",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "d001ca27ad7eae392baea326559137638292cbec2f073d68b7c63b0a65fb2e93",
+          "coded_domain_live_reference": "PASS"
+        },
+        {
+          "label": "lse4-before-16bit",
+          "source_kind": "official-entropy-plus-standard-derived-marker-syntax",
+          "input_sha256": "1efa072fee46df89a45cd5a169f59066dd24066fa24193298b05de9a870389e7",
+          "source_clause": "T.87 C.2.2, C.2.4.1.4 and C.2.4.2",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "7460f67e095e493192c93e8bdd3c4ce4ecef7912995c1bcd796d0add9b1ecd6d",
+          "coded_domain_live_reference": "PASS"
+        },
+        {
+          "label": "lse4-after-16bit",
+          "source_kind": "official-entropy-plus-standard-derived-marker-syntax",
+          "input_sha256": "f671aff72af9cdc78c7dcaec9dc834fc1bfb77cf7158ff4a13462d4be14828f0",
+          "source_clause": "T.87 C.2.2, C.2.4.1.4 and C.2.4.2",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "88cad9456dd766406d8a3de52e9e0978b4a9d1646d10fcb3825074dccdf2c7f4",
+          "coded_domain_live_reference": "PASS"
+        },
+        {
+          "label": "dnl-24bit",
+          "source_kind": "official-entropy-plus-standard-derived-marker-syntax",
+          "input_sha256": "1c034189ba099531c1205bd24488f5c057b3ec427299b43bcc9d01d466e3a2f1",
+          "source_clause": "T.87 C.2.2, C.2.4.1.4 and C.2.4.2",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "b5696c85adc205553db691e800b1087f5bc78141c8781b78e8e5d44e59d1da25",
+          "coded_domain_live_reference": "PASS"
+        },
+        {
+          "label": "dri-24bit",
+          "source_kind": "official-entropy-plus-standard-derived-marker-syntax",
+          "input_sha256": "433650f89ff0312201af6cc8a0a3061f2d2895a721202344c0addf81072ed7e7",
+          "source_clause": "T.87 C.2.2, C.2.4.1.4 and C.2.4.2",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "2334b9a320619c821dd1552b1ada51a5784482c2ca1ca1618161f37a2f41650d",
+          "coded_domain_live_reference": "PASS"
+        },
+        {
+          "label": "lse4-before-24bit",
+          "source_kind": "official-entropy-plus-standard-derived-marker-syntax",
+          "input_sha256": "daca684866523287905cd866278ee74925304bb9dc95e399a27604bf25ee3c39",
+          "source_clause": "T.87 C.2.2, C.2.4.1.4 and C.2.4.2",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "95cc63f5cc5e5fa9f3b64d08a876407e83736fa53c05ba25ec5bc911a902dd4e",
+          "coded_domain_live_reference": "PASS"
+        },
+        {
+          "label": "lse4-after-24bit",
+          "source_kind": "official-entropy-plus-standard-derived-marker-syntax",
+          "input_sha256": "95463c1800b2f013fdc354d96e0f069bab764bca7829bc5fd2d46198f26d53b7",
+          "source_clause": "T.87 C.2.2, C.2.4.1.4 and C.2.4.2",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "7232ebb1852fe56955e6d16d7b9f6662afcb62b96ef18d0ea408694c11e8686b",
+          "coded_domain_live_reference": "PASS"
+        },
+        {
+          "label": "dnl-32bit",
+          "source_kind": "official-entropy-plus-standard-derived-marker-syntax",
+          "input_sha256": "c72b80f2108f5fc3673321c05053824545f9c3cb9b67665f48d9e28993dc14fe",
+          "source_clause": "T.87 C.2.2, C.2.4.1.4 and C.2.4.2",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "3baef0c677a2e5234253db933cfcb88160996364e5c2826f0890f9fe26df3227",
+          "coded_domain_live_reference": "PASS"
+        },
+        {
+          "label": "dri-32bit",
+          "source_kind": "official-entropy-plus-standard-derived-marker-syntax",
+          "input_sha256": "65a9ac9ac9e0ff0b0787ce0f4ca4fa57d569c5f7b4ae87080ae8ee9be9ab9964",
+          "source_clause": "T.87 C.2.2, C.2.4.1.4 and C.2.4.2",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "cf25bd18a902cb56dd0feb258be0ae88b5f91f37e409299614572354dfa5b47e",
+          "coded_domain_live_reference": "PASS"
+        },
+        {
+          "label": "lse4-before-32bit",
+          "source_kind": "official-entropy-plus-standard-derived-marker-syntax",
+          "input_sha256": "e83c654b180428eeecf71561ff19e102f9c518bc9316358674e8d4159d676b33",
+          "source_clause": "T.87 C.2.2, C.2.4.1.4 and C.2.4.2",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "6806ec1d7b95c9bcfcea21750599c52d4e707688293f2982dbb8b3df7222ce55",
+          "coded_domain_live_reference": "PASS"
+        },
+        {
+          "label": "lse4-after-32bit",
+          "source_kind": "official-entropy-plus-standard-derived-marker-syntax",
+          "input_sha256": "d68b107bf08a9ddaaa3fbe2da1785e0101db1aa88849fbe6ca2bcb1698db9c94",
+          "source_clause": "T.87 C.2.2, C.2.4.1.4 and C.2.4.2",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "1fd87a545c38783316b1c08fd6924a76956eacea172775f4a7dea302a2321609",
+          "coded_domain_live_reference": "PASS"
+        },
+        {
+          "label": "published-palette-example-h12",
+          "source_kind": "published-standard-example",
+          "input_sha256": "fe257e0f93112d080f7ed158d6e7063d3d63c98ad21831a364b71531f4baacfc",
+          "source_clause": "T.87 informative Annex H.4.5, Figures H.10-H.13",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "f0cf2465a87fcb30b2fc03845c708dff8e0128d3e085a88335ceabcaab277c2e",
+          "coded_domain_live_reference": "PASS"
+        },
+        {
+          "label": "continued-table-and-abbreviated-image",
+          "source_kind": "official-entropy-plus-standard-derived-table",
+          "input_sha256": "fc0b40342f561d484be54af8bd9a44ba77cfc2f1e96b9bfa6716edcf2a929dbe",
+          "source_clause": "T.87 C.2.4.1.2/C.2.4.1.3 and C.3/C.4",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "59ef3659be34336000d5da7d19b5e7397bb5f9f030d2801adb04bfd1b9681b51",
+          "coded_domain_live_reference": "PASS",
+          "table_only_and_abbreviated": "PASS"
+        }
+      ]
+    },
+    "T87_PARAMETER_VALIDATION.json": {
+      "recorded_at": "2026-12-03T15:26:33.009859+08:00",
+      "result": "PASS_LIVE_BIDIRECTIONAL",
+      "reference": {
+        "name": "ITU-T T.87 accompanying JPEG-LS Reference Software V1.00X (1999-03-04)",
+        "source": "https://www.itu.int/rec/dologin_pub.asp?id=T-REC-T.87-199806-I!!ZPF-E&lang=e&type=items",
+        "inner_archive": "jlsrefV100.zip",
+        "inner_archive_sha256": "085285f0552ef0b6ebcf29bc5a6d3bc0d6bda0408e9f2f1c138be2e55200814f",
+        "binary_sha256": {
+          "loco16d.exe": "f080d7cd7722ffbbd4e8887a229cb023e2c7ca471a69f6730d2ac41a09a6e7f5",
+          "loco16e.exe": "a0573719d3b76d980d80c50fe51fdaf806267c54c58eacf720dc8f79fd4c2766",
+          "locod.exe": "36516cba57c7706a76d9ae3f21c4e35f2b3bd1a7a0ef7ca0f0124f18b78015c0",
+          "locoe.exe": "20c3e1f2e61464438c6e348bdb187d17d1ea25d44c5a429bca948fad0426c699",
+          "nloco16d.exe": "84682e13e6a12cd60e758cfd8d4c1c4c82d49bd415b76ae0c58a745bc71e4b00",
+          "nloco16e.exe": "516ca3ca2093e62e8c9596c5f9927933a442af1305dbea0cd7921842ad0ce32e",
+          "nlocod.exe": "7cbc4c9506c9031a53b863793ad27c6bcb90f83c7fa257c53a90e83c5a6d5e86",
+          "nlocoe.exe": "706a81309493b6a8edeb3cb1cbfce810282aa05daeca22ae58af296bcf7ee3c3"
+        },
+        "license": "HP/ISO/IEC/ITU testing-product-conformance-only; original binaries and notices remain in ignored work/ and are not redistributed",
+        "known_limits": [
+          "MAXVAL 1/2 are rejected by the reference executable",
+          "For MAXVAL<128 with NEAR>0 these vectors use explicit legal thresholds/RESET. The legacy reference implicit threshold defaults differ from final T.87 C.5; they are not treated as standard-default evidence."
+        ]
+      },
+      "source": {
+        "production_source_sha256": "d37322c03ce2ce413ee41190905fab1682730d0849e68d3a75d3579a512fa941",
+        "files": {
+          "baseline_compat.mbt": "0193bccf5e6297f98873cd17e85463fd8beeb951d6979fa64aecd445c4fa70f3",
+          "baseline_container.mbt": "f9799b4d8d1fbb3e84fd28b515722bb2d0bd2f173ce249e1b97d9cbbcda8f13e",
+          "baseline_encode.mbt": "934d856bc9ed60d5ae9e4ea37ff5a65bd14e53aaadc0f3a15a23a1439f27cfdb",
+          "baseline_json.mbt": "3260a0808de1aeab4e6035842852f4bb5ec20613bd94798eb695bdda98f18cd6",
+          "baseline_mapping.mbt": "02457e10aa26dc5d6645f256ac0fb08cfb2512d9c9e9691f9ef2a9c9dadc2748",
+          "baseline_planes.mbt": "8e07151f1f6939ecd13b050475cd2a0f85ccdb997c9a7a895cdd14cd7c58ded1",
+          "bits.mbt": "6b14047ad59deb84d0de3fdd233c5e6da0e3eb4a53ee5932435f930fae6a16b3",
+          "budgets.mbt": "4bf2347eb15182b471c4e69a577a61fa1157a9d2b15eeb93c4a3d378ef48ed7f",
+          "color_transform.mbt": "23ab8f11291148bad67589c9eaedcb09c3235ee8d5aabf1bf62a440cfeeb1e3c",
+          "context.mbt": "f1e9dd469c5ef155a8c98f640edca51fa512ed01562ce4fb6f53b7082b7e8f9c",
+          "dimensions.mbt": "ff3121f0b1a5e0db621ef232d32bdfd42f43b59f0ebdd82ceb48bedb2e60d8e0",
+          "framer.mbt": "2b31b18b6bb4c78de91852326968741d4bd78e21b188af44924619d9686ef8b2",
+          "histogram.mbt": "59802ab3e6eb33dd1844290598e42d25e4a8d50b04a874242939e5d1f6c27901",
+          "image_json.mbt": "01156719329bd0077afb98d8f66ec2d341ba3be87803e3f6e967e37f0477748f",
+          "image_ops.mbt": "521eca25834e182792526e5980c06d8183e59928ba76beffd0cacbbed1b9c464",
+          "info_json.mbt": "66013ff2eec2b322695a6da9d21a33f8fea17ecdf8c6884d30c204869b0723b2",
+          "markers.mbt": "a2fd74f3601dda7853010d2211dbbbda05641c3d501b11219e8da3aec616378f",
+          "metadata.mbt": "072e13c1a3913621559ae0280a486fed4cc6714e0406815df259a977e193ef6e",
+          "pam.mbt": "dd856c292227ec69467c61a11ae2329cbf44307d387583b65ff3b9b9e0f44808",
+          "parameters.mbt": "d08aef9e36c1e64cb0df91747d8d368d56b73c63098ec47c8520cd3b26dbaa57",
+          "pnm.mbt": "2fdb02d98ed1e9a1cfdb1c8c95123c2a9b747cfc0751b1e6bca1e160742e1709",
+          "pnm_source.mbt": "f7c972535c8343e61481570229be10b088f054a19cba475fb324385c0bbccac2",
+          "rate_control.mbt": "dcd2e1a65bd6b2074a6bb4bad789195a3f4f4ee59417a51bc880bdd928b19b56",
+          "region.mbt": "110e9f870c73e5911ee2074f5956d301972a0aef3bc71a6285d67d8a1e0acb5d",
+          "restart.mbt": "599aebffdec1c82be0e807701faa92e576f6dbd87d06d7a2a024c0748432ef69",
+          "row_encoder.mbt": "ec2a68166e02e5e5d1eb9163742c163d59cb285d82910dd7484a3752ded171a7",
+          "rows.mbt": "29cbe19512149fef42d975060509b7acfa97b7b6fa0b73cdbf4a83cbef8744df",
+          "scan.mbt": "7e27ada0c34d92c597f15ac2e68b7b519f7683f5033f3ec381f525b397314390",
+          "types.mbt": "18678ecc7000e89898c40e7453c87ff51a585228ddf266661380cc26abb30bd0",
+          "moon.mod": "e76e53fa98613bd488d2f2fc0efd03cf800796cdaebcc4876f98360c59e4618a",
+          "moon.pkg": "0c821463a2c851988325605fcb25d1601ab896502ce1f646dd4cb2664393d14a",
+          "cmd/interop/main.mbt": "20c74f1aad4fc964ea1ae9a4eadf2295d137f5b56d800c72fbd404b2c54c4e39",
+          "cmd/interop/moon.pkg": "098cc2ccedac974995a03b38b8a5834afd59c9cb94508d206e3c9ea86827c21e"
+        },
+        "git_head": "0f5cf1e2a39d9fe34a41692053f4c42a988da72d",
+        "note": "File hashes include local uncommitted baseline implementation; git HEAD alone is not the tested revision."
+      },
+      "source_unchanged_during_run": true,
+      "tools": {
+        "platform": "Windows-11-10.0.26200-SP0",
+        "python": "3.13.7",
+        "moon": "moon 0.1.20261021 (a4f8933 2026-10-21) ~\\.moon\\bin\\moon.exe\nmoonc v0.10.17+093cb8f9c (2026-10-21) \\\\?\\C:\\Users\\11619\\.moon\\bin\\moonc.exe\nmoonrun 0.1.20261021 (a4f8933 2026-10-21) \\\\?\\C:\\Users\\11619\\.moon\\bin\\moonrun.exe\n\nFeature flags enabled: rr_moon_mod,rr_moon_pkg",
+        "node": "v24.22.3"
+      },
+      "source_fixture_sha256": "dbef24d784d7f3b3e8144a8009dd20400ffe3518983a3a2c68816aa4581d4011",
+      "historical_failure_receipt": {
+        "path": "fixtures/t87-baseline-parameters/large-reset-regression-before-fix.json",
+        "sha256": "1a47793210cc8e828f3327c599f6b49014865aa59f2594c9b54fe4c680c06d6f",
+        "case": "max65535-near0-reset65535-gray-long-noise"
+      },
+      "cases": 79,
+      "incoming_pass": 79,
+      "outgoing_pass": 79,
+      "layout_counts": {
+        "c1-ilv0": 19,
+        "c2-ilv1": 18,
+        "c3-ilv2": 18,
+        "c4-ilv1": 18,
+        "c4-ilv2": 6
+      },
+      "independently_decoded_two_component_sample_pass": 6,
+      "failures": [],
+      "results": [
+        {
+          "label": "max100-near0-reset3-c1-ilv0-gradient",
+          "maximum": 100,
+          "near": 0,
+          "reset": 3,
+          "components": 1,
+          "interleave": 0,
+          "dimensions": [
+            1,
+            11
+          ],
+          "reference_sha256": "c1195394f7705254a55cab05d30a8c2c8bfb0efe8020473d2b34c8be2072fdc2",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "c1195394f7705254a55cab05d30a8c2c8bfb0efe8020473d2b34c8be2072fdc2",
+          "maximum_error": 0
+        },
+        {
+          "label": "max100-near0-reset3-c2-ilv1-runs",
+          "maximum": 100,
+          "near": 0,
+          "reset": 3,
+          "components": 2,
+          "interleave": 1,
+          "dimensions": [
+            17,
+            1
+          ],
+          "reference_sha256": "7583b4fb264d7bcb8e2f2ee5199355f73d8a94dea50fa76ba626ddfa98097844",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "7583b4fb264d7bcb8e2f2ee5199355f73d8a94dea50fa76ba626ddfa98097844",
+          "maximum_error": 0
+        },
+        {
+          "label": "max100-near0-reset3-c3-ilv2-noise",
+          "maximum": 100,
+          "near": 0,
+          "reset": 3,
+          "components": 3,
+          "interleave": 2,
+          "dimensions": [
+            19,
+            7
+          ],
+          "reference_sha256": "20e19547d797c21b0a241f241b9a112a7ba47b1ba1d97286a3f3926ac9858716",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "20e19547d797c21b0a241f241b9a112a7ba47b1ba1d97286a3f3926ac9858716",
+          "maximum_error": 0
+        },
+        {
+          "label": "max100-near0-reset31-c4-ilv1-gradient",
+          "maximum": 100,
+          "near": 0,
+          "reset": 31,
+          "components": 4,
+          "interleave": 1,
+          "dimensions": [
+            19,
+            7
+          ],
+          "reference_sha256": "e7936f0ab6510bf1f29af69ee1600aa55e40389190d97a73d762d402a89826a1",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "e7936f0ab6510bf1f29af69ee1600aa55e40389190d97a73d762d402a89826a1",
+          "maximum_error": 0
+        },
+        {
+          "label": "max100-near0-reset31-c1-ilv0-runs",
+          "maximum": 100,
+          "near": 0,
+          "reset": 31,
+          "components": 1,
+          "interleave": 0,
+          "dimensions": [
+            19,
+            7
+          ],
+          "reference_sha256": "65a1277cc54dc0c3d32ba80ee189829dc96c10dbeea14b06cae62f6f35f11fc1",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "65a1277cc54dc0c3d32ba80ee189829dc96c10dbeea14b06cae62f6f35f11fc1",
+          "maximum_error": 0
+        },
+        {
+          "label": "max100-near0-reset31-c2-ilv1-noise",
+          "maximum": 100,
+          "near": 0,
+          "reset": 31,
+          "components": 2,
+          "interleave": 1,
+          "dimensions": [
+            19,
+            7
+          ],
+          "reference_sha256": "be76781a3cfd187c9f0592dae67f30d443322f5a189b24294bf1ecf5b1a93a96",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "be76781a3cfd187c9f0592dae67f30d443322f5a189b24294bf1ecf5b1a93a96",
+          "maximum_error": 0
+        },
+        {
+          "label": "max100-near0-reset255-c3-ilv2-gradient",
+          "maximum": 100,
+          "near": 0,
+          "reset": 255,
+          "components": 3,
+          "interleave": 2,
+          "dimensions": [
+            1,
+            11
+          ],
+          "reference_sha256": "634b92b2d7ab72126938ab2e86e7c2db1bce711fa68b8cc956935b160cc2e654",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "634b92b2d7ab72126938ab2e86e7c2db1bce711fa68b8cc956935b160cc2e654",
+          "maximum_error": 0
+        },
+        {
+          "label": "max100-near0-reset255-c4-ilv1-runs",
+          "maximum": 100,
+          "near": 0,
+          "reset": 255,
+          "components": 4,
+          "interleave": 1,
+          "dimensions": [
+            17,
+            1
+          ],
+          "reference_sha256": "880105564002452a4cb34cbedae06e61034f6e838985cd4a3144f09471e1339e",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "880105564002452a4cb34cbedae06e61034f6e838985cd4a3144f09471e1339e",
+          "maximum_error": 0
+        },
+        {
+          "label": "max100-near0-reset255-c1-ilv0-noise",
+          "maximum": 100,
+          "near": 0,
+          "reset": 255,
+          "components": 1,
+          "interleave": 0,
+          "dimensions": [
+            19,
+            7
+          ],
+          "reference_sha256": "8cc4f50a29a148f848d0d095ead7d0cac4ce41491d4eeadb9dc52b0a980ff62c",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "8cc4f50a29a148f848d0d095ead7d0cac4ce41491d4eeadb9dc52b0a980ff62c",
+          "maximum_error": 0
+        },
+        {
+          "label": "max100-near3-reset3-c2-ilv1-gradient",
+          "maximum": 100,
+          "near": 3,
+          "reset": 3,
+          "components": 2,
+          "interleave": 1,
+          "dimensions": [
+            19,
+            7
+          ],
+          "reference_sha256": "112ff0689211e98833ffcd9e323407815a0e8df9ed5d187ca1c29fb2dd5bc156",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "112ff0689211e98833ffcd9e323407815a0e8df9ed5d187ca1c29fb2dd5bc156",
+          "maximum_error": 3
+        },
+        {
+          "label": "max100-near3-reset3-c3-ilv2-runs",
+          "maximum": 100,
+          "near": 3,
+          "reset": 3,
+          "components": 3,
+          "interleave": 2,
+          "dimensions": [
+            19,
+            7
+          ],
+          "reference_sha256": "a55968ee650967fcf31a0d9eb09dd2248ec9dd9f2154de1f3a92d1018364fad1",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "a55968ee650967fcf31a0d9eb09dd2248ec9dd9f2154de1f3a92d1018364fad1",
+          "maximum_error": 2
+        },
+        {
+          "label": "max100-near3-reset3-c4-ilv1-noise",
+          "maximum": 100,
+          "near": 3,
+          "reset": 3,
+          "components": 4,
+          "interleave": 1,
+          "dimensions": [
+            19,
+            7
+          ],
+          "reference_sha256": "c74e2309ba722e4c42473b85c8953613f4aa49fdabca52c65b76003c6a19a5a3",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "c74e2309ba722e4c42473b85c8953613f4aa49fdabca52c65b76003c6a19a5a3",
+          "maximum_error": 3
+        },
+        {
+          "label": "max100-near3-reset31-c1-ilv0-gradient",
+          "maximum": 100,
+          "near": 3,
+          "reset": 31,
+          "components": 1,
+          "interleave": 0,
+          "dimensions": [
+            1,
+            11
+          ],
+          "reference_sha256": "2dd44f192e271450005364f2d6ee787e3b4e000bd1e62a1ecea387697129fc8d",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "2dd44f192e271450005364f2d6ee787e3b4e000bd1e62a1ecea387697129fc8d",
+          "maximum_error": 3
+        },
+        {
+          "label": "max100-near3-reset31-c2-ilv1-runs",
+          "maximum": 100,
+          "near": 3,
+          "reset": 31,
+          "components": 2,
+          "interleave": 1,
+          "dimensions": [
+            17,
+            1
+          ],
+          "reference_sha256": "76f91e5c128a964e368a3d78556c8a7ab49226e4e93d720b5fde4a0ecceb9af0",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "76f91e5c128a964e368a3d78556c8a7ab49226e4e93d720b5fde4a0ecceb9af0",
+          "maximum_error": 2
+        },
+        {
+          "label": "max100-near3-reset31-c3-ilv2-noise",
+          "maximum": 100,
+          "near": 3,
+          "reset": 31,
+          "components": 3,
+          "interleave": 2,
+          "dimensions": [
+            19,
+            7
+          ],
+          "reference_sha256": "74e599b4e957884c762924d0e000bcaaa5efd093abb478d2a4e793434d9aa9d9",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "74e599b4e957884c762924d0e000bcaaa5efd093abb478d2a4e793434d9aa9d9",
+          "maximum_error": 3
+        },
+        {
+          "label": "max100-near3-reset255-c4-ilv1-gradient",
+          "maximum": 100,
+          "near": 3,
+          "reset": 255,
+          "components": 4,
+          "interleave": 1,
+          "dimensions": [
+            19,
+            7
+          ],
+          "reference_sha256": "015ff8ba66b5f5a35f92a13c26431e2afced36ac4959f1b7e164fc5f2890bea7",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "015ff8ba66b5f5a35f92a13c26431e2afced36ac4959f1b7e164fc5f2890bea7",
+          "maximum_error": 3
+        },
+        {
+          "label": "max100-near3-reset255-c1-ilv0-runs",
+          "maximum": 100,
+          "near": 3,
+          "reset": 255,
+          "components": 1,
+          "interleave": 0,
+          "dimensions": [
+            19,
+            7
+          ],
+          "reference_sha256": "832c6a1ed04bca31847c8b812999620da5e5fe3d85bf9ae2ed94de63064329ad",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "832c6a1ed04bca31847c8b812999620da5e5fe3d85bf9ae2ed94de63064329ad",
+          "maximum_error": 2
+        },
+        {
+          "label": "max100-near3-reset255-c2-ilv1-noise",
+          "maximum": 100,
+          "near": 3,
+          "reset": 255,
+          "components": 2,
+          "interleave": 1,
+          "dimensions": [
+            19,
+            7
+          ],
+          "reference_sha256": "a02e8d59ea6a884248106b70ce6c4473563bc54f24ab68da8367ef402824d1e9",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "a02e8d59ea6a884248106b70ce6c4473563bc54f24ab68da8367ef402824d1e9",
+          "maximum_error": 3
+        },
+        {
+          "label": "max255-near0-reset3-c3-ilv2-gradient",
+          "maximum": 255,
+          "near": 0,
+          "reset": 3,
+          "components": 3,
+          "interleave": 2,
+          "dimensions": [
+            1,
+            11
+          ],
+          "reference_sha256": "f2304bc7f560e9bf4f1de79c06fdf5bea7422bf7f92e6c72c75c666bef52421c",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "f2304bc7f560e9bf4f1de79c06fdf5bea7422bf7f92e6c72c75c666bef52421c",
+          "maximum_error": 0
+        },
+        {
+          "label": "max255-near0-reset3-c4-ilv1-runs",
+          "maximum": 255,
+          "near": 0,
+          "reset": 3,
+          "components": 4,
+          "interleave": 1,
+          "dimensions": [
+            17,
+            1
+          ],
+          "reference_sha256": "e4570273e36127bd9604c159c7247f4102ea84823067ca6165ecc2699f80b787",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "e4570273e36127bd9604c159c7247f4102ea84823067ca6165ecc2699f80b787",
+          "maximum_error": 0
+        },
+        {
+          "label": "max255-near0-reset3-c1-ilv0-noise",
+          "maximum": 255,
+          "near": 0,
+          "reset": 3,
+          "components": 1,
+          "interleave": 0,
+          "dimensions": [
+            19,
+            7
+          ],
+          "reference_sha256": "4c91585dd56177f0f49944cf68f447555fcdfd2ab7d655a7538a55d6afa50d0f",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "4c91585dd56177f0f49944cf68f447555fcdfd2ab7d655a7538a55d6afa50d0f",
+          "maximum_error": 0
+        },
+        {
+          "label": "max255-near0-reset31-c2-ilv1-gradient",
+          "maximum": 255,
+          "near": 0,
+          "reset": 31,
+          "components": 2,
+          "interleave": 1,
+          "dimensions": [
+            19,
+            7
+          ],
+          "reference_sha256": "0fa7d0f72b6b50e81e0348f959d03477d2de5cd7c3ace216d62a41712255ab6c",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "0fa7d0f72b6b50e81e0348f959d03477d2de5cd7c3ace216d62a41712255ab6c",
+          "maximum_error": 0
+        },
+        {
+          "label": "max255-near0-reset31-c3-ilv2-runs",
+          "maximum": 255,
+          "near": 0,
+          "reset": 31,
+          "components": 3,
+          "interleave": 2,
+          "dimensions": [
+            19,
+            7
+          ],
+          "reference_sha256": "2160e7a42e24416ffd762594b2edfe913f6c0d6c0aeef4b07f6eabffc3c9f7cc",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "2160e7a42e24416ffd762594b2edfe913f6c0d6c0aeef4b07f6eabffc3c9f7cc",
+          "maximum_error": 0
+        },
+        {
+          "label": "max255-near0-reset31-c4-ilv1-noise",
+          "maximum": 255,
+          "near": 0,
+          "reset": 31,
+          "components": 4,
+          "interleave": 1,
+          "dimensions": [
+            19,
+            7
+          ],
+          "reference_sha256": "219b6110262c3e8d8193fb1899d8e8eab6bb7df6127949c4384c9765cab978d9",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "219b6110262c3e8d8193fb1899d8e8eab6bb7df6127949c4384c9765cab978d9",
+          "maximum_error": 0
+        },
+        {
+          "label": "max255-near0-reset255-c1-ilv0-gradient",
+          "maximum": 255,
+          "near": 0,
+          "reset": 255,
+          "components": 1,
+          "interleave": 0,
+          "dimensions": [
+            1,
+            11
+          ],
+          "reference_sha256": "b543ffadde1147aea18d7ffef8fe8e869f980440aa336134b115343f2c7a1e21",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "b543ffadde1147aea18d7ffef8fe8e869f980440aa336134b115343f2c7a1e21",
+          "maximum_error": 0
+        },
+        {
+          "label": "max255-near0-reset255-c2-ilv1-runs",
+          "maximum": 255,
+          "near": 0,
+          "reset": 255,
+          "components": 2,
+          "interleave": 1,
+          "dimensions": [
+            17,
+            1
+          ],
+          "reference_sha256": "c4687b117e7c87b0d6c3598637856ee88ea8475b2e874bba31e45961dbdd0a0a",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "c4687b117e7c87b0d6c3598637856ee88ea8475b2e874bba31e45961dbdd0a0a",
+          "maximum_error": 0
+        },
+        {
+          "label": "max255-near0-reset255-c3-ilv2-noise",
+          "maximum": 255,
+          "near": 0,
+          "reset": 255,
+          "components": 3,
+          "interleave": 2,
+          "dimensions": [
+            19,
+            7
+          ],
+          "reference_sha256": "e94ebc5d82cfbf8c2d3f21d7b5e03340c451b7bd43d9cd65b9e91c4a9d976e70",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "e94ebc5d82cfbf8c2d3f21d7b5e03340c451b7bd43d9cd65b9e91c4a9d976e70",
+          "maximum_error": 0
+        },
+        {
+          "label": "max255-near3-reset3-c4-ilv1-gradient",
+          "maximum": 255,
+          "near": 3,
+          "reset": 3,
+          "components": 4,
+          "interleave": 1,
+          "dimensions": [
+            19,
+            7
+          ],
+          "reference_sha256": "420b7912f9b03b23b58c87ae8b39ffbd64eba8beaf587e43b86bf7f486e0e396",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "420b7912f9b03b23b58c87ae8b39ffbd64eba8beaf587e43b86bf7f486e0e396",
+          "maximum_error": 3
+        },
+        {
+          "label": "max255-near3-reset3-c1-ilv0-runs",
+          "maximum": 255,
+          "near": 3,
+          "reset": 3,
+          "components": 1,
+          "interleave": 0,
+          "dimensions": [
+            19,
+            7
+          ],
+          "reference_sha256": "025fbc394db7563fc98cde6a28c6de858b324a677d21fd93b1babe397b735f7a",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "025fbc394db7563fc98cde6a28c6de858b324a677d21fd93b1babe397b735f7a",
+          "maximum_error": 3
+        },
+        {
+          "label": "max255-near3-reset3-c2-ilv1-noise",
+          "maximum": 255,
+          "near": 3,
+          "reset": 3,
+          "components": 2,
+          "interleave": 1,
+          "dimensions": [
+            19,
+            7
+          ],
+          "reference_sha256": "855159c5316bbc9494d6ceee72c20cf2df2708268b87b5693da25e4c4e1353f4",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "855159c5316bbc9494d6ceee72c20cf2df2708268b87b5693da25e4c4e1353f4",
+          "maximum_error": 3
+        },
+        {
+          "label": "max255-near3-reset31-c3-ilv2-gradient",
+          "maximum": 255,
+          "near": 3,
+          "reset": 31,
+          "components": 3,
+          "interleave": 2,
+          "dimensions": [
+            1,
+            11
+          ],
+          "reference_sha256": "758e4ef21407b35f3de696812810f9c04eace7b9043a146a5f6854aa34a1cc09",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "758e4ef21407b35f3de696812810f9c04eace7b9043a146a5f6854aa34a1cc09",
+          "maximum_error": 3
+        },
+        {
+          "label": "max255-near3-reset31-c4-ilv1-runs",
+          "maximum": 255,
+          "near": 3,
+          "reset": 31,
+          "components": 4,
+          "interleave": 1,
+          "dimensions": [
+            17,
+            1
+          ],
+          "reference_sha256": "1e132a19416257b77afb4db12a4c212c917fd48a7023e33377453dbf4da8561b",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "1e132a19416257b77afb4db12a4c212c917fd48a7023e33377453dbf4da8561b",
+          "maximum_error": 3
+        },
+        {
+          "label": "max255-near3-reset31-c1-ilv0-noise",
+          "maximum": 255,
+          "near": 3,
+          "reset": 31,
+          "components": 1,
+          "interleave": 0,
+          "dimensions": [
+            19,
+            7
+          ],
+          "reference_sha256": "5fa1d1a5b9706d0b723c66caf9dbb64efcf8dc61e5ecef80ea96ccf3c9e62fff",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "5fa1d1a5b9706d0b723c66caf9dbb64efcf8dc61e5ecef80ea96ccf3c9e62fff",
+          "maximum_error": 3
+        },
+        {
+          "label": "max255-near3-reset255-c2-ilv1-gradient",
+          "maximum": 255,
+          "near": 3,
+          "reset": 255,
+          "components": 2,
+          "interleave": 1,
+          "dimensions": [
+            19,
+            7
+          ],
+          "reference_sha256": "4011e3e5cc5d0c3d94ff9e75bfe0e56818159c04139fdfc6e3bcc5e6a937fe66",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "4011e3e5cc5d0c3d94ff9e75bfe0e56818159c04139fdfc6e3bcc5e6a937fe66",
+          "maximum_error": 3
+        },
+        {
+          "label": "max255-near3-reset255-c3-ilv2-runs",
+          "maximum": 255,
+          "near": 3,
+          "reset": 255,
+          "components": 3,
+          "interleave": 2,
+          "dimensions": [
+            19,
+            7
+          ],
+          "reference_sha256": "7e7c2dcb6bdd03d7fa62434ece44eb4b66ce4a74a616e51e795ffe0312feb594",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "7e7c2dcb6bdd03d7fa62434ece44eb4b66ce4a74a616e51e795ffe0312feb594",
+          "maximum_error": 3
+        },
+        {
+          "label": "max255-near3-reset255-c4-ilv1-noise",
+          "maximum": 255,
+          "near": 3,
+          "reset": 255,
+          "components": 4,
+          "interleave": 1,
+          "dimensions": [
+            19,
+            7
+          ],
+          "reference_sha256": "95ee71bf23d2bd01ccbe95dadd972bef6f11c3af308e9da251ef161e5359ea5f",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "95ee71bf23d2bd01ccbe95dadd972bef6f11c3af308e9da251ef161e5359ea5f",
+          "maximum_error": 3
+        },
+        {
+          "label": "max1000-near0-reset3-c1-ilv0-gradient",
+          "maximum": 1000,
+          "near": 0,
+          "reset": 3,
+          "components": 1,
+          "interleave": 0,
+          "dimensions": [
+            1,
+            11
+          ],
+          "reference_sha256": "5d86a0abaa8222491bc779fd7c93932f17ba270801b0a3028ffea4892bc0997b",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "5d86a0abaa8222491bc779fd7c93932f17ba270801b0a3028ffea4892bc0997b",
+          "maximum_error": 0
+        },
+        {
+          "label": "max1000-near0-reset3-c2-ilv1-runs",
+          "maximum": 1000,
+          "near": 0,
+          "reset": 3,
+          "components": 2,
+          "interleave": 1,
+          "dimensions": [
+            17,
+            1
+          ],
+          "reference_sha256": "d16c6f9aec677e5c01fbf37766f286870d550aff87f5d84dddb4d70a3d180dda",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "d16c6f9aec677e5c01fbf37766f286870d550aff87f5d84dddb4d70a3d180dda",
+          "maximum_error": 0
+        },
+        {
+          "label": "max1000-near0-reset3-c3-ilv2-noise",
+          "maximum": 1000,
+          "near": 0,
+          "reset": 3,
+          "components": 3,
+          "interleave": 2,
+          "dimensions": [
+            19,
+            7
+          ],
+          "reference_sha256": "6f9838a3c1ff4d62ed2ae51cd846481e7b86115abf4c4a720095192c299be145",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "6f9838a3c1ff4d62ed2ae51cd846481e7b86115abf4c4a720095192c299be145",
+          "maximum_error": 0
+        },
+        {
+          "label": "max1000-near0-reset31-c4-ilv1-gradient",
+          "maximum": 1000,
+          "near": 0,
+          "reset": 31,
+          "components": 4,
+          "interleave": 1,
+          "dimensions": [
+            19,
+            7
+          ],
+          "reference_sha256": "e89012f9fe746fffb79dba6f49d6157c534ec46f02d7380ebd81b160aa39b9aa",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "e89012f9fe746fffb79dba6f49d6157c534ec46f02d7380ebd81b160aa39b9aa",
+          "maximum_error": 0
+        },
+        {
+          "label": "max1000-near0-reset31-c1-ilv0-runs",
+          "maximum": 1000,
+          "near": 0,
+          "reset": 31,
+          "components": 1,
+          "interleave": 0,
+          "dimensions": [
+            19,
+            7
+          ],
+          "reference_sha256": "c17f7919ddbdd4f4791ca92106a9decf081b4ff1ff74cb2d8b2d187c5a2f4988",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "c17f7919ddbdd4f4791ca92106a9decf081b4ff1ff74cb2d8b2d187c5a2f4988",
+          "maximum_error": 0
+        },
+        {
+          "label": "max1000-near0-reset31-c2-ilv1-noise",
+          "maximum": 1000,
+          "near": 0,
+          "reset": 31,
+          "components": 2,
+          "interleave": 1,
+          "dimensions": [
+            19,
+            7
+          ],
+          "reference_sha256": "38863b026a3e753f93a11c3881dd7bc85f1ac1f8b5cab249a9755ed97a7a7854",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "38863b026a3e753f93a11c3881dd7bc85f1ac1f8b5cab249a9755ed97a7a7854",
+          "maximum_error": 0
+        },
+        {
+          "label": "max1000-near0-reset1000-c3-ilv2-gradient",
+          "maximum": 1000,
+          "near": 0,
+          "reset": 1000,
+          "components": 3,
+          "interleave": 2,
+          "dimensions": [
+            1,
+            11
+          ],
+          "reference_sha256": "c624a1cb475d548ba27a22b472d2fe1191dcf7a661b8287617d3f480b740e481",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "c624a1cb475d548ba27a22b472d2fe1191dcf7a661b8287617d3f480b740e481",
+          "maximum_error": 0
+        },
+        {
+          "label": "max1000-near0-reset1000-c4-ilv1-runs",
+          "maximum": 1000,
+          "near": 0,
+          "reset": 1000,
+          "components": 4,
+          "interleave": 1,
+          "dimensions": [
+            17,
+            1
+          ],
+          "reference_sha256": "b0d17755ab0ce8545bb36715cfc87d4144f670605ae7922aae84271b2b1eed73",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "b0d17755ab0ce8545bb36715cfc87d4144f670605ae7922aae84271b2b1eed73",
+          "maximum_error": 0
+        },
+        {
+          "label": "max1000-near0-reset1000-c1-ilv0-noise",
+          "maximum": 1000,
+          "near": 0,
+          "reset": 1000,
+          "components": 1,
+          "interleave": 0,
+          "dimensions": [
+            19,
+            7
+          ],
+          "reference_sha256": "e3a063a89ac969933b83950cb32ee2eaaca8e83f681e514c78e19bebb7902d74",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "e3a063a89ac969933b83950cb32ee2eaaca8e83f681e514c78e19bebb7902d74",
+          "maximum_error": 0
+        },
+        {
+          "label": "max1000-near3-reset3-c2-ilv1-gradient",
+          "maximum": 1000,
+          "near": 3,
+          "reset": 3,
+          "components": 2,
+          "interleave": 1,
+          "dimensions": [
+            19,
+            7
+          ],
+          "reference_sha256": "86fd6b19fb5f9bd55283acc0a3205f382549c10d6e2488fe60e71f9dd497fe61",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "86fd6b19fb5f9bd55283acc0a3205f382549c10d6e2488fe60e71f9dd497fe61",
+          "maximum_error": 3
+        },
+        {
+          "label": "max1000-near3-reset3-c3-ilv2-runs",
+          "maximum": 1000,
+          "near": 3,
+          "reset": 3,
+          "components": 3,
+          "interleave": 2,
+          "dimensions": [
+            19,
+            7
+          ],
+          "reference_sha256": "348023ed1e528c78e527396bcbc93343c49fa353ea3fe20458d8ff5ab11da9dd",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "348023ed1e528c78e527396bcbc93343c49fa353ea3fe20458d8ff5ab11da9dd",
+          "maximum_error": 0
+        },
+        {
+          "label": "max1000-near3-reset3-c4-ilv1-noise",
+          "maximum": 1000,
+          "near": 3,
+          "reset": 3,
+          "components": 4,
+          "interleave": 1,
+          "dimensions": [
+            19,
+            7
+          ],
+          "reference_sha256": "4aa8ae8c5678d5dbd01c163486ba590043915733c7312d49c61e40ff4c4910b9",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "4aa8ae8c5678d5dbd01c163486ba590043915733c7312d49c61e40ff4c4910b9",
+          "maximum_error": 3
+        },
+        {
+          "label": "max1000-near3-reset31-c1-ilv0-gradient",
+          "maximum": 1000,
+          "near": 3,
+          "reset": 31,
+          "components": 1,
+          "interleave": 0,
+          "dimensions": [
+            1,
+            11
+          ],
+          "reference_sha256": "c125903b438f52d8338e197f26f6c289602940721c5a0f73f5e8daf695d6be4e",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "c125903b438f52d8338e197f26f6c289602940721c5a0f73f5e8daf695d6be4e",
+          "maximum_error": 3
+        },
+        {
+          "label": "max1000-near3-reset31-c2-ilv1-runs",
+          "maximum": 1000,
+          "near": 3,
+          "reset": 31,
+          "components": 2,
+          "interleave": 1,
+          "dimensions": [
+            17,
+            1
+          ],
+          "reference_sha256": "1a8e55907db68384d6c3e65fc379606c4ad87871a1fb2b250f5154f583f8a18d",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "1a8e55907db68384d6c3e65fc379606c4ad87871a1fb2b250f5154f583f8a18d",
+          "maximum_error": 0
+        },
+        {
+          "label": "max1000-near3-reset31-c3-ilv2-noise",
+          "maximum": 1000,
+          "near": 3,
+          "reset": 31,
+          "components": 3,
+          "interleave": 2,
+          "dimensions": [
+            19,
+            7
+          ],
+          "reference_sha256": "f30d6f446f81a8b5d99d698197ec2cee41b366ba431ca6b87a1033befdf50283",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "f30d6f446f81a8b5d99d698197ec2cee41b366ba431ca6b87a1033befdf50283",
+          "maximum_error": 3
+        },
+        {
+          "label": "max1000-near3-reset1000-c4-ilv1-gradient",
+          "maximum": 1000,
+          "near": 3,
+          "reset": 1000,
+          "components": 4,
+          "interleave": 1,
+          "dimensions": [
+            19,
+            7
+          ],
+          "reference_sha256": "91aa843e533b7b122e66b8eacdc523779207e3d2e2832c6820b2463b56b2e186",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "91aa843e533b7b122e66b8eacdc523779207e3d2e2832c6820b2463b56b2e186",
+          "maximum_error": 3
+        },
+        {
+          "label": "max1000-near3-reset1000-c1-ilv0-runs",
+          "maximum": 1000,
+          "near": 3,
+          "reset": 1000,
+          "components": 1,
+          "interleave": 0,
+          "dimensions": [
+            19,
+            7
+          ],
+          "reference_sha256": "474dcee171a59c505ce1ded5b7a2cbcf4c659909c1b5cc5322d042ead37fe758",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "474dcee171a59c505ce1ded5b7a2cbcf4c659909c1b5cc5322d042ead37fe758",
+          "maximum_error": 0
+        },
+        {
+          "label": "max1000-near3-reset1000-c2-ilv1-noise",
+          "maximum": 1000,
+          "near": 3,
+          "reset": 1000,
+          "components": 2,
+          "interleave": 1,
+          "dimensions": [
+            19,
+            7
+          ],
+          "reference_sha256": "94e88300d54beddb5cc4af0c23bbea29c44257bcf91d9c090d492687a865fae9",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "94e88300d54beddb5cc4af0c23bbea29c44257bcf91d9c090d492687a865fae9",
+          "maximum_error": 3
+        },
+        {
+          "label": "max65535-near0-reset3-c3-ilv2-gradient",
+          "maximum": 65535,
+          "near": 0,
+          "reset": 3,
+          "components": 3,
+          "interleave": 2,
+          "dimensions": [
+            1,
+            11
+          ],
+          "reference_sha256": "636bb1fcead9b10c6fdf263931536fa67a1052624ab5f01c3b195e496ba3d974",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "636bb1fcead9b10c6fdf263931536fa67a1052624ab5f01c3b195e496ba3d974",
+          "maximum_error": 0
+        },
+        {
+          "label": "max65535-near0-reset3-c4-ilv1-runs",
+          "maximum": 65535,
+          "near": 0,
+          "reset": 3,
+          "components": 4,
+          "interleave": 1,
+          "dimensions": [
+            17,
+            1
+          ],
+          "reference_sha256": "dfc941e193a2fb734850eae284a1b8e9ebe992785211f099492eee83eba959e1",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "dfc941e193a2fb734850eae284a1b8e9ebe992785211f099492eee83eba959e1",
+          "maximum_error": 0
+        },
+        {
+          "label": "max65535-near0-reset3-c1-ilv0-noise",
+          "maximum": 65535,
+          "near": 0,
+          "reset": 3,
+          "components": 1,
+          "interleave": 0,
+          "dimensions": [
+            19,
+            7
+          ],
+          "reference_sha256": "eb6d10178b0d3f837fd9e93e1979945eb701bf7127d061b1a6ad87c64acf6034",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "eb6d10178b0d3f837fd9e93e1979945eb701bf7127d061b1a6ad87c64acf6034",
+          "maximum_error": 0
+        },
+        {
+          "label": "max65535-near0-reset31-c2-ilv1-gradient",
+          "maximum": 65535,
+          "near": 0,
+          "reset": 31,
+          "components": 2,
+          "interleave": 1,
+          "dimensions": [
+            19,
+            7
+          ],
+          "reference_sha256": "b2d0d7606d546fd3349c9f50c52d1ff953568e7124c6cf51603c4c67b1bb9610",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "b2d0d7606d546fd3349c9f50c52d1ff953568e7124c6cf51603c4c67b1bb9610",
+          "maximum_error": 0
+        },
+        {
+          "label": "max65535-near0-reset31-c3-ilv2-runs",
+          "maximum": 65535,
+          "near": 0,
+          "reset": 31,
+          "components": 3,
+          "interleave": 2,
+          "dimensions": [
+            19,
+            7
+          ],
+          "reference_sha256": "cc0c65d934a79d79dae0868b361385adb322a1a33433003e1510d173a32b1d04",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "cc0c65d934a79d79dae0868b361385adb322a1a33433003e1510d173a32b1d04",
+          "maximum_error": 0
+        },
+        {
+          "label": "max65535-near0-reset31-c4-ilv1-noise",
+          "maximum": 65535,
+          "near": 0,
+          "reset": 31,
+          "components": 4,
+          "interleave": 1,
+          "dimensions": [
+            19,
+            7
+          ],
+          "reference_sha256": "5b5d46cd46a9458938d957a7f84c5cd8fc2397028a999badef920e7d468c0403",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "5b5d46cd46a9458938d957a7f84c5cd8fc2397028a999badef920e7d468c0403",
+          "maximum_error": 0
+        },
+        {
+          "label": "max65535-near0-reset65535-c1-ilv0-gradient",
+          "maximum": 65535,
+          "near": 0,
+          "reset": 65535,
+          "components": 1,
+          "interleave": 0,
+          "dimensions": [
+            1,
+            11
+          ],
+          "reference_sha256": "1e78c7c17ebbf17d658071e4ce98a4ce4ed174544898dd201e47b1058c79c760",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "1e78c7c17ebbf17d658071e4ce98a4ce4ed174544898dd201e47b1058c79c760",
+          "maximum_error": 0
+        },
+        {
+          "label": "max65535-near0-reset65535-c2-ilv1-runs",
+          "maximum": 65535,
+          "near": 0,
+          "reset": 65535,
+          "components": 2,
+          "interleave": 1,
+          "dimensions": [
+            17,
+            1
+          ],
+          "reference_sha256": "a9ccd72808859bb960b49aadc27b41aa2f49d6d03670a8ebb24e247bb09a825a",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "a9ccd72808859bb960b49aadc27b41aa2f49d6d03670a8ebb24e247bb09a825a",
+          "maximum_error": 0
+        },
+        {
+          "label": "max65535-near0-reset65535-c3-ilv2-noise",
+          "maximum": 65535,
+          "near": 0,
+          "reset": 65535,
+          "components": 3,
+          "interleave": 2,
+          "dimensions": [
+            19,
+            7
+          ],
+          "reference_sha256": "f7ac63421c606d9ef51d7cdc3f4efedc954a00f6f1a2b786fe146699f8b9a418",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "f7ac63421c606d9ef51d7cdc3f4efedc954a00f6f1a2b786fe146699f8b9a418",
+          "maximum_error": 0
+        },
+        {
+          "label": "max65535-near3-reset3-c4-ilv1-gradient",
+          "maximum": 65535,
+          "near": 3,
+          "reset": 3,
+          "components": 4,
+          "interleave": 1,
+          "dimensions": [
+            19,
+            7
+          ],
+          "reference_sha256": "2fbd75a3e728938bd88360fbcd6e22578646249051e4b4cd762705ad2f84ca2e",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "2fbd75a3e728938bd88360fbcd6e22578646249051e4b4cd762705ad2f84ca2e",
+          "maximum_error": 3
+        },
+        {
+          "label": "max65535-near3-reset3-c1-ilv0-runs",
+          "maximum": 65535,
+          "near": 3,
+          "reset": 3,
+          "components": 1,
+          "interleave": 0,
+          "dimensions": [
+            19,
+            7
+          ],
+          "reference_sha256": "d600e4846044a52540b87ad05eda4379371bf79c355b617ff66a745402d6049d",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "d600e4846044a52540b87ad05eda4379371bf79c355b617ff66a745402d6049d",
+          "maximum_error": 1
+        },
+        {
+          "label": "max65535-near3-reset3-c2-ilv1-noise",
+          "maximum": 65535,
+          "near": 3,
+          "reset": 3,
+          "components": 2,
+          "interleave": 1,
+          "dimensions": [
+            19,
+            7
+          ],
+          "reference_sha256": "1315b6aceb9384b4484e7c67bc94c63f38c72dda35835a7d70f6f8c742ff14e0",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "1315b6aceb9384b4484e7c67bc94c63f38c72dda35835a7d70f6f8c742ff14e0",
+          "maximum_error": 3
+        },
+        {
+          "label": "max65535-near3-reset31-c3-ilv2-gradient",
+          "maximum": 65535,
+          "near": 3,
+          "reset": 31,
+          "components": 3,
+          "interleave": 2,
+          "dimensions": [
+            1,
+            11
+          ],
+          "reference_sha256": "b0a02535f000467b3756451d67c68020e04ed2c0cc689873d499b8e162aafe36",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "b0a02535f000467b3756451d67c68020e04ed2c0cc689873d499b8e162aafe36",
+          "maximum_error": 3
+        },
+        {
+          "label": "max65535-near3-reset31-c4-ilv1-runs",
+          "maximum": 65535,
+          "near": 3,
+          "reset": 31,
+          "components": 4,
+          "interleave": 1,
+          "dimensions": [
+            17,
+            1
+          ],
+          "reference_sha256": "4ef89d5e5c8c4e174e6c35956f36dff6bc2c0539d9e1db37cb1faf669780ecce",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "4ef89d5e5c8c4e174e6c35956f36dff6bc2c0539d9e1db37cb1faf669780ecce",
+          "maximum_error": 1
+        },
+        {
+          "label": "max65535-near3-reset31-c1-ilv0-noise",
+          "maximum": 65535,
+          "near": 3,
+          "reset": 31,
+          "components": 1,
+          "interleave": 0,
+          "dimensions": [
+            19,
+            7
+          ],
+          "reference_sha256": "f1733730d9a87fba3c59e93a9632c1af4b9db8d02384dbf9bd4ea5a63daab10c",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "f1733730d9a87fba3c59e93a9632c1af4b9db8d02384dbf9bd4ea5a63daab10c",
+          "maximum_error": 3
+        },
+        {
+          "label": "max65535-near3-reset65535-c2-ilv1-gradient",
+          "maximum": 65535,
+          "near": 3,
+          "reset": 65535,
+          "components": 2,
+          "interleave": 1,
+          "dimensions": [
+            19,
+            7
+          ],
+          "reference_sha256": "534f807237b82e6c723e6cb163466ed526ebd7b23fda0c5de240df3ba340b494",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "534f807237b82e6c723e6cb163466ed526ebd7b23fda0c5de240df3ba340b494",
+          "maximum_error": 3
+        },
+        {
+          "label": "max65535-near3-reset65535-c3-ilv2-runs",
+          "maximum": 65535,
+          "near": 3,
+          "reset": 65535,
+          "components": 3,
+          "interleave": 2,
+          "dimensions": [
+            19,
+            7
+          ],
+          "reference_sha256": "46f4b8e12f9c94cd100a30c3ed2cd38d58dd5d1e12f018f35e41ee55e7393949",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "46f4b8e12f9c94cd100a30c3ed2cd38d58dd5d1e12f018f35e41ee55e7393949",
+          "maximum_error": 1
+        },
+        {
+          "label": "max65535-near3-reset65535-c4-ilv1-noise",
+          "maximum": 65535,
+          "near": 3,
+          "reset": 65535,
+          "components": 4,
+          "interleave": 1,
+          "dimensions": [
+            19,
+            7
+          ],
+          "reference_sha256": "1a7a30bdd21305771732475940ff72e8b20279570f15e87f1beb64e66f504ae0",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "1a7a30bdd21305771732475940ff72e8b20279570f15e87f1beb64e66f504ae0",
+          "maximum_error": 3
+        },
+        {
+          "label": "max65535-near0-reset65535-gray-long-noise",
+          "maximum": 65535,
+          "near": 0,
+          "reset": 65535,
+          "components": 1,
+          "interleave": 0,
+          "dimensions": [
+            320,
+            256
+          ],
+          "reference_sha256": "03924d12a4a36ab08daed10c6923b6253e16bfd7e565a58b7068b737a4e12eb6",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "03924d12a4a36ab08daed10c6923b6253e16bfd7e565a58b7068b737a4e12eb6",
+          "maximum_error": 0
+        },
+        {
+          "label": "outgoing-sample-c4-near0-reset3",
+          "maximum": 65535,
+          "near": 0,
+          "reset": 3,
+          "components": 4,
+          "interleave": 2,
+          "dimensions": [
+            13,
+            5
+          ],
+          "reference_sha256": "2faa5d9915b072bc86022f4837b2a3ff7c1772511594841efd3fdc6f0a97f35b",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "2faa5d9915b072bc86022f4837b2a3ff7c1772511594841efd3fdc6f0a97f35b",
+          "maximum_error": 0
+        },
+        {
+          "label": "outgoing-sample-c4-near0-reset31",
+          "maximum": 65535,
+          "near": 0,
+          "reset": 31,
+          "components": 4,
+          "interleave": 2,
+          "dimensions": [
+            13,
+            5
+          ],
+          "reference_sha256": "cc8b4d4f71b755e195de5c8ea615489d6c5d211a5ac7ef4a93bf3adfd883f593",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "cc8b4d4f71b755e195de5c8ea615489d6c5d211a5ac7ef4a93bf3adfd883f593",
+          "maximum_error": 0
+        },
+        {
+          "label": "outgoing-sample-c4-near0-reset65535",
+          "maximum": 65535,
+          "near": 0,
+          "reset": 65535,
+          "components": 4,
+          "interleave": 2,
+          "dimensions": [
+            13,
+            5
+          ],
+          "reference_sha256": "7906650339d88ad19a011af2b930ed483de9bdbd6ce4eeb07f674b33e7b9905d",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "7906650339d88ad19a011af2b930ed483de9bdbd6ce4eeb07f674b33e7b9905d",
+          "maximum_error": 0
+        },
+        {
+          "label": "outgoing-sample-c4-near3-reset3",
+          "maximum": 65535,
+          "near": 3,
+          "reset": 3,
+          "components": 4,
+          "interleave": 2,
+          "dimensions": [
+            13,
+            5
+          ],
+          "reference_sha256": "37022ee2614e5248ae24518bf4ca811efbbfc3f6f6878b84c0c5b0e8088008fd",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "37022ee2614e5248ae24518bf4ca811efbbfc3f6f6878b84c0c5b0e8088008fd",
+          "maximum_error": 3
+        },
+        {
+          "label": "outgoing-sample-c4-near3-reset31",
+          "maximum": 65535,
+          "near": 3,
+          "reset": 31,
+          "components": 4,
+          "interleave": 2,
+          "dimensions": [
+            13,
+            5
+          ],
+          "reference_sha256": "7f258b63dd875a1a711a68c4d2923a0a50e4bc220f260aec3ac292b8d3aba35c",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "7f258b63dd875a1a711a68c4d2923a0a50e4bc220f260aec3ac292b8d3aba35c",
+          "maximum_error": 3
+        },
+        {
+          "label": "outgoing-sample-c4-near3-reset65535",
+          "maximum": 65535,
+          "near": 3,
+          "reset": 65535,
+          "components": 4,
+          "interleave": 2,
+          "dimensions": [
+            13,
+            5
+          ],
+          "reference_sha256": "168463307af8322dd544fd961fd7433168a26262bf03f0ce01608b2db22f3d88",
+          "incoming": "PASS",
+          "outgoing": "PASS",
+          "output_sha256": "168463307af8322dd544fd961fd7433168a26262bf03f0ce01608b2db22f3d88",
+          "maximum_error": 3
+        }
+      ],
+      "additional_sample_probes": [
+        {
+          "label": "outgoing-sample-c2-near0-reset3",
+          "components": 2,
+          "near": 0,
+          "reset": 3,
+          "direction": "MoonJLS -> official reference",
+          "incoming": "NOT_AVAILABLE_REFERENCE_ENCODER_REJECTS_TWO_COMPONENT_P12",
+          "outgoing": "PASS",
+          "maximum_error": 0,
+          "output_sha256": "14a9dbeeade34cad8c3d2418954c6376393befbdcc37577ddd1e0e2c79ec54d9"
+        },
+        {
+          "label": "outgoing-sample-c2-near0-reset31",
+          "components": 2,
+          "near": 0,
+          "reset": 31,
+          "direction": "MoonJLS -> official reference",
+          "incoming": "NOT_AVAILABLE_REFERENCE_ENCODER_REJECTS_TWO_COMPONENT_P12",
+          "outgoing": "PASS",
+          "maximum_error": 0,
+          "output_sha256": "d1e3942d8793487285f0298894cb92a1a48bcc9b61213b332538b72a0548e82e"
+        },
+        {
+          "label": "outgoing-sample-c2-near0-reset65535",
+          "components": 2,
+          "near": 0,
+          "reset": 65535,
+          "direction": "MoonJLS -> official reference",
+          "incoming": "NOT_AVAILABLE_REFERENCE_ENCODER_REJECTS_TWO_COMPONENT_P12",
+          "outgoing": "PASS",
+          "maximum_error": 0,
+          "output_sha256": "052d27cda8571ac8eae30c84d1c76eceabfb28bc8ac27c5adb3255d5630d29cc"
+        },
+        {
+          "label": "outgoing-sample-c2-near3-reset3",
+          "components": 2,
+          "near": 3,
+          "reset": 3,
+          "direction": "MoonJLS -> official reference",
+          "incoming": "NOT_AVAILABLE_REFERENCE_ENCODER_REJECTS_TWO_COMPONENT_P12",
+          "outgoing": "PASS",
+          "maximum_error": 3,
+          "output_sha256": "f53c486d6b8c28ef3703ceaa711788eb05c50a980b7379810bd472f003efea85"
+        },
+        {
+          "label": "outgoing-sample-c2-near3-reset31",
+          "components": 2,
+          "near": 3,
+          "reset": 31,
+          "direction": "MoonJLS -> official reference",
+          "incoming": "NOT_AVAILABLE_REFERENCE_ENCODER_REJECTS_TWO_COMPONENT_P12",
+          "outgoing": "PASS",
+          "maximum_error": 3,
+          "output_sha256": "d4b93a4461b1f9870519a396d6f3fae9c13edd7ffb8f1e759a7a9c4b0867fa7a"
+        },
+        {
+          "label": "outgoing-sample-c2-near3-reset65535",
+          "components": 2,
+          "near": 3,
+          "reset": 65535,
+          "direction": "MoonJLS -> official reference",
+          "incoming": "NOT_AVAILABLE_REFERENCE_ENCODER_REJECTS_TWO_COMPONENT_P12",
+          "outgoing": "PASS",
+          "maximum_error": 3,
+          "output_sha256": "d4731d34fff1c04dcd55a4e19b75d27333abe724867c7b94f5239bc9dacaaf87"
+        }
+      ],
+      "limitations": [
+        "This supplements Annex E and does not independently establish complete T.87 conformance.",
+        "Linux and other golden-only runs validate official inputs; live outgoing decoding is not claimed there.",
+        "The legacy official encoder rejects its decoder's two-component P12 carrier; two-component sample results are independently decoded outgoing-only cases, not independent incoming-encoder coverage.",
+        "MAXVAL<128 uses explicit legal thresholds to avoid the old reference's differing implicit defaults."
+      ]
+    },
+    "T87_PARTIAL_DEFAULTS_VALIDATION.json": {
+      "recorded_at": "2026-12-03T15:26:36.103916+08:00",
+      "result": "PASS_LIVE_BIDIRECTIONAL",
+      "source": {
+        "production_source_sha256": "d37322c03ce2ce413ee41190905fab1682730d0849e68d3a75d3579a512fa941",
+        "files": {
+          "baseline_compat.mbt": "0193bccf5e6297f98873cd17e85463fd8beeb951d6979fa64aecd445c4fa70f3",
+          "baseline_container.mbt": "f9799b4d8d1fbb3e84fd28b515722bb2d0bd2f173ce249e1b97d9cbbcda8f13e",
+          "baseline_encode.mbt": "934d856bc9ed60d5ae9e4ea37ff5a65bd14e53aaadc0f3a15a23a1439f27cfdb",
+          "baseline_json.mbt": "3260a0808de1aeab4e6035842852f4bb5ec20613bd94798eb695bdda98f18cd6",
+          "baseline_mapping.mbt": "02457e10aa26dc5d6645f256ac0fb08cfb2512d9c9e9691f9ef2a9c9dadc2748",
+          "baseline_planes.mbt": "8e07151f1f6939ecd13b050475cd2a0f85ccdb997c9a7a895cdd14cd7c58ded1",
+          "bits.mbt": "6b14047ad59deb84d0de3fdd233c5e6da0e3eb4a53ee5932435f930fae6a16b3",
+          "budgets.mbt": "4bf2347eb15182b471c4e69a577a61fa1157a9d2b15eeb93c4a3d378ef48ed7f",
+          "color_transform.mbt": "23ab8f11291148bad67589c9eaedcb09c3235ee8d5aabf1bf62a440cfeeb1e3c",
+          "context.mbt": "f1e9dd469c5ef155a8c98f640edca51fa512ed01562ce4fb6f53b7082b7e8f9c",
+          "dimensions.mbt": "ff3121f0b1a5e0db621ef232d32bdfd42f43b59f0ebdd82ceb48bedb2e60d8e0",
+          "framer.mbt": "2b31b18b6bb4c78de91852326968741d4bd78e21b188af44924619d9686ef8b2",
+          "histogram.mbt": "59802ab3e6eb33dd1844290598e42d25e4a8d50b04a874242939e5d1f6c27901",
+          "image_json.mbt": "01156719329bd0077afb98d8f66ec2d341ba3be87803e3f6e967e37f0477748f",
+          "image_ops.mbt": "521eca25834e182792526e5980c06d8183e59928ba76beffd0cacbbed1b9c464",
+          "info_json.mbt": "66013ff2eec2b322695a6da9d21a33f8fea17ecdf8c6884d30c204869b0723b2",
+          "markers.mbt": "a2fd74f3601dda7853010d2211dbbbda05641c3d501b11219e8da3aec616378f",
+          "metadata.mbt": "072e13c1a3913621559ae0280a486fed4cc6714e0406815df259a977e193ef6e",
+          "pam.mbt": "dd856c292227ec69467c61a11ae2329cbf44307d387583b65ff3b9b9e0f44808",
+          "parameters.mbt": "d08aef9e36c1e64cb0df91747d8d368d56b73c63098ec47c8520cd3b26dbaa57",
+          "pnm.mbt": "2fdb02d98ed1e9a1cfdb1c8c95123c2a9b747cfc0751b1e6bca1e160742e1709",
+          "pnm_source.mbt": "f7c972535c8343e61481570229be10b088f054a19cba475fb324385c0bbccac2",
+          "rate_control.mbt": "dcd2e1a65bd6b2074a6bb4bad789195a3f4f4ee59417a51bc880bdd928b19b56",
+          "region.mbt": "110e9f870c73e5911ee2074f5956d301972a0aef3bc71a6285d67d8a1e0acb5d",
+          "restart.mbt": "599aebffdec1c82be0e807701faa92e576f6dbd87d06d7a2a024c0748432ef69",
+          "row_encoder.mbt": "ec2a68166e02e5e5d1eb9163742c163d59cb285d82910dd7484a3752ded171a7",
+          "rows.mbt": "29cbe19512149fef42d975060509b7acfa97b7b6fa0b73cdbf4a83cbef8744df",
+          "scan.mbt": "7e27ada0c34d92c597f15ac2e68b7b519f7683f5033f3ec381f525b397314390",
+          "types.mbt": "18678ecc7000e89898c40e7453c87ff51a585228ddf266661380cc26abb30bd0",
+          "moon.mod": "e76e53fa98613bd488d2f2fc0efd03cf800796cdaebcc4876f98360c59e4618a",
+          "moon.pkg": "0c821463a2c851988325605fcb25d1601ab896502ce1f646dd4cb2664393d14a",
+          "cmd/interop/main.mbt": "20c74f1aad4fc964ea1ae9a4eadf2295d137f5b56d800c72fbd404b2c54c4e39",
+          "cmd/interop/moon.pkg": "098cc2ccedac974995a03b38b8a5834afd59c9cb94508d206e3c9ea86827c21e"
+        },
+        "git_head": "0f5cf1e2a39d9fe34a41692053f4c42a988da72d",
+        "note": "File hashes include local uncommitted baseline implementation; git HEAD alone is not the tested revision."
+      },
+      "source_unchanged_during_run": true,
+      "tools": {
+        "platform": "Windows-11-10.0.26200-SP0",
+        "python": "3.13.7",
+        "moon": "moon 0.1.20261021 (a4f8933 2026-10-21) ~\\.moon\\bin\\moon.exe\nmoonc v0.10.17+093cb8f9c (2026-10-21) \\\\?\\C:\\Users\\11619\\.moon\\bin\\moonc.exe\nmoonrun 0.1.20261021 (a4f8933 2026-10-21) \\\\?\\C:\\Users\\11619\\.moon\\bin\\moonrun.exe\n\nFeature flags enabled: rr_moon_mod,rr_moon_pkg",
+        "node": "v24.22.3"
+      },
+      "fixture_sha256": "17d7a78919bbd62b10184cb251115fe67bd2041ac6f9d2b3df0a5c4f8d664129",
+      "reference": {
+        "name": "ITU-T T.87 accompanying JPEG-LS Reference Software V1.00X (1999-03-04)",
+        "source": "https://www.itu.int/rec/dologin_pub.asp?id=T-REC-T.87-199806-I!!ZPF-E&lang=e&type=items",
+        "inner_archive": "jlsrefV100.zip",
+        "inner_archive_sha256": "085285f0552ef0b6ebcf29bc5a6d3bc0d6bda0408e9f2f1c138be2e55200814f",
+        "binary_sha256": {
+          "loco16d.exe": "f080d7cd7722ffbbd4e8887a229cb023e2c7ca471a69f6730d2ac41a09a6e7f5",
+          "loco16e.exe": "a0573719d3b76d980d80c50fe51fdaf806267c54c58eacf720dc8f79fd4c2766",
+          "locod.exe": "36516cba57c7706a76d9ae3f21c4e35f2b3bd1a7a0ef7ca0f0124f18b78015c0",
+          "locoe.exe": "20c3e1f2e61464438c6e348bdb187d17d1ea25d44c5a429bca948fad0426c699",
+          "nloco16d.exe": "84682e13e6a12cd60e758cfd8d4c1c4c82d49bd415b76ae0c58a745bc71e4b00",
+          "nloco16e.exe": "516ca3ca2093e62e8c9596c5f9927933a442af1305dbea0cd7921842ad0ce32e",
+          "nlocod.exe": "7cbc4c9506c9031a53b863793ad27c6bcb90f83c7fa257c53a90e83c5a6d5e86",
+          "nlocoe.exe": "706a81309493b6a8edeb3cb1cbfce810282aa05daeca22ae58af296bcf7ee3c3"
+        },
+        "license": "HP/ISO/IEC/ITU testing-product-conformance-only; original binaries and notices remain in ignored work/ and are not redistributed",
+        "known_limits": [
+          "MAXVAL 1/2 are rejected by the reference executable",
+          "For MAXVAL<128 with NEAR>0 these vectors use explicit legal thresholds/RESET. The legacy reference implicit threshold defaults differ from final T.87 C.5; they are not treated as standard-default evidence."
+        ]
+      },
+      "cases": 12,
+      "incoming_pass": 12,
+      "outgoing_live_pass": 12,
+      "results": [
+        {
+          "label": "max100-near0-zero-threshold2",
+          "reference_sha256": "b3ab13a127dce657b5482f2ed98ca4c24d9b3192d59c1798e84bb35afa20addf",
+          "incoming": "PASS",
+          "outgoing_golden_entropy": "PASS",
+          "outgoing_live_reference": "PASS",
+          "output_sha256": "1812ba87e9058508dd5634d9b1b50c63f0dced2311c90f6e9d200f58d476d5c5",
+          "result": "PASS"
+        },
+        {
+          "label": "max100-near0-zero-threshold3",
+          "reference_sha256": "b5e35dd7d07ede98ab95113d4af0c65ed29e0476bd193ebbad8a72b43f8d30f1",
+          "incoming": "PASS",
+          "outgoing_golden_entropy": "PASS",
+          "outgoing_live_reference": "PASS",
+          "output_sha256": "56309db145d96f89437294ac4adb3ea0548a9783b2abbf0e9f7f527d3a478616",
+          "result": "PASS"
+        },
+        {
+          "label": "max100-near3-zero-threshold2",
+          "reference_sha256": "70226e92512a726a3c54911d4aff53a491335626e7b239251efe1a8722cdeebd",
+          "incoming": "PASS",
+          "outgoing_golden_entropy": "PASS",
+          "outgoing_live_reference": "PASS",
+          "output_sha256": "033e0ad0e7a5581f71cc16362f586f79960c16ec90725d2b828ccf074e22cf78",
+          "result": "PASS"
+        },
+        {
+          "label": "max100-near3-zero-threshold3",
+          "reference_sha256": "42746fb41573fa1a89fa7b26115af61e977d508036fbc8a9a8d75b3da7764280",
+          "incoming": "PASS",
+          "outgoing_golden_entropy": "PASS",
+          "outgoing_live_reference": "PASS",
+          "output_sha256": "0a303b4e10d4d9b95022e1fa5f4e8a69e1e5bd99ff24557a47490ea2018a947f",
+          "result": "PASS"
+        },
+        {
+          "label": "max255-near0-zero-threshold2",
+          "reference_sha256": "2af6d44f58c82d778aeb3859d814cc1db43f8ac660f8f1c142bf46a49927197a",
+          "incoming": "PASS",
+          "outgoing_golden_entropy": "PASS",
+          "outgoing_live_reference": "PASS",
+          "output_sha256": "4370a1069dc1a96508691125633c8f4eb190ab18c620a3648d70965171be6ddb",
+          "result": "PASS"
+        },
+        {
+          "label": "max255-near0-zero-threshold3",
+          "reference_sha256": "89a9ca6432deeb3662b255fc760e873fe30003d52bd06273527471c924d0379a",
+          "incoming": "PASS",
+          "outgoing_golden_entropy": "PASS",
+          "outgoing_live_reference": "PASS",
+          "output_sha256": "9cba12a3ce2a30ec0543301c13ec3ed301306b968b988eaee109f39fd2860ab2",
+          "result": "PASS"
+        },
+        {
+          "label": "max255-near3-zero-threshold2",
+          "reference_sha256": "9a34e7baee7a7fbdab05c112eda820b1b81a465b2e2dee4f51dfe64ec15c7bd8",
+          "incoming": "PASS",
+          "outgoing_golden_entropy": "PASS",
+          "outgoing_live_reference": "PASS",
+          "output_sha256": "e87d1e9ecf852dde7fe21ba4af818f6f0fa9a5c1dc1c5736c4a5157e3af13a3c",
+          "result": "PASS"
+        },
+        {
+          "label": "max255-near3-zero-threshold3",
+          "reference_sha256": "5737f4036d5fe4ebefb689c952994122849ac7c872c8964385f2430fb3e8397d",
+          "incoming": "PASS",
+          "outgoing_golden_entropy": "PASS",
+          "outgoing_live_reference": "PASS",
+          "output_sha256": "51c64bb8ef07d80ba5e18f0dd3b25032f2f2525fd5f458b600b490e9f76cc851",
+          "result": "PASS"
+        },
+        {
+          "label": "max65535-near0-zero-threshold2",
+          "reference_sha256": "d6118363742c69f1477ea2f7ac87cd080b7fa6e207fe821fdfba4b33328f5c1f",
+          "incoming": "PASS",
+          "outgoing_golden_entropy": "PASS",
+          "outgoing_live_reference": "PASS",
+          "output_sha256": "e7001805ff8ed468e044aa4fb77ee584fe3ecce55e135539cf3cc1f356b8cd4f",
+          "result": "PASS"
+        },
+        {
+          "label": "max65535-near0-zero-threshold3",
+          "reference_sha256": "91b347f7e54164300500b73b13149b1037537be56c1ed2457a7b865af9aa8190",
+          "incoming": "PASS",
+          "outgoing_golden_entropy": "PASS",
+          "outgoing_live_reference": "PASS",
+          "output_sha256": "80f8de6228a3a8eeab4818acb983a8f9d2455ca1ab9683feaa87ed76adb07c26",
+          "result": "PASS"
+        },
+        {
+          "label": "max65535-near3-zero-threshold2",
+          "reference_sha256": "e466b0b1784b68e29f2f4b31402c6e8f413558e35535961ad5466ea4ee7ec6e8",
+          "incoming": "PASS",
+          "outgoing_golden_entropy": "PASS",
+          "outgoing_live_reference": "PASS",
+          "output_sha256": "d22bda66a0099fbc5aaa695c83999d53e30c2251053e52eeafc9cf1a34a0dc32",
+          "result": "PASS"
+        },
+        {
+          "label": "max65535-near3-zero-threshold3",
+          "reference_sha256": "89f55dc280f4aeb2650046d8751d3775c162921eb551c77fcc0f795eb9ea22c9",
+          "incoming": "PASS",
+          "outgoing_golden_entropy": "PASS",
+          "outgoing_live_reference": "PASS",
+          "output_sha256": "e160ccde305017816590ba79315d3d7e2fc5dd92e0218d113c21c42ba1207ab9",
+          "result": "PASS"
+        }
+      ]
+    },
+    "BASELINE_FILE_VALIDATION.json": {
+      "recorded_at": "2026-12-03T15:27:37.145351+08:00",
+      "result": "PASS",
+      "cases": 7,
+      "results": [
+        {
+          "case": "subsampled-non-full-maxval-restarted-deferred-height",
+          "result": "PASS"
+        },
+        {
+          "case": "structural-inspection-does-not-claim-entropy-validation",
+          "result": "PASS"
+        },
+        {
+          "case": "existing-output-never-overwritten",
+          "result": "PASS"
+        },
+        {
+          "case": "truncated-input-leaves-no-partial-output",
+          "result": "PASS"
+        },
+        {
+          "case": "published-palette-example-h12",
+          "result": "PASS"
+        },
+        {
+          "case": "point-transform-p8-pt3-near1",
+          "result": "PASS"
+        },
+        {
+          "case": "continued-table-install-and-abbreviated-file",
+          "result": "PASS"
+        }
+      ],
+      "scope": "Actual filesystem/JSON adapter and public MoonBit baseline API; full-image materialization"
+    }
+  },
+  "archive_evidence": {
+    "ARCHIVE_UPSTREAM_VALIDATION.json": {
+      "recorded_at": "2026-12-03T15:27:50.796322+08:00",
+      "result": "PASS",
+      "reuse": {
+        "module": "ZSY2221/moon_jpegls",
+        "version": "0.10.1",
+        "package_url": "https://download.mooncakes.io/user/ZSY2221/moon_jpegls/0.10.1.zip",
+        "package_sha256": "1e94666b88c09654f7d2eb31bfe58962a1833a5ac745764998714dd90779ccaa",
+        "kind": "real MoonBit registry dependency; no vendored codec",
+        "dependency_files": {
+          "core/bits.mbt": "05010e5097cb50128544a002ba89f32d18898775fd475b74d1e52a3927d67775",
+          "core/decoder.mbt": "839d284f3b20c448f53ea323014a9f8505fa413c1bc30420805abf18ece301c0",
+          "core/deferred_height.mbt": "09d41cc06e3b98988ca0658ef7278ee6403a992516a9131deb326afbefa406a8",
+          "core/encoder.mbt": "89f40cc8ade8e237968258e9d1137fe99f4b9ba7bab00f59cf75a63d6b5a5bf4",
+          "core/image.mbt": "843e0576a67608dcd83435f313beb5ed1879f0933f7b6ceaf24672568db6da5d",
+          "core/markers.mbt": "20b25a60a6ae4bc5e5326b8389c2de0ea8bac6eb4e2f904e717cabab89dd9e18",
+          "core/model.mbt": "b19757e0bb15cbfc8cf706ecf0b074af85fa5efa5d59b14812caa118863e851d",
+          "core/parameters.mbt": "3f49c90aca78d20879aacf775ebad7731e1088b6a153584202295e3242c984bc",
+          "core/table_stream.mbt": "4f6d39f342757b38c99e9827e7a6764c2b8d875f167be210bd3661e74823a55f"
+        },
+        "archive_source_files": {
+          "archive/format.mbt": "bea565d1afc7d72e565dd2ced035f3dba32f9e09cf5980852b6c1a220f7aff59",
+          "archive/mask.mbt": "731819c9ae8c96f9764481949e947fb1d326c759b4e6aaa8fe5a38dd07a04448",
+          "archive/reader.mbt": "fe2ea42370f0b93559dd867dd7f95b8a4e6c3faa76aa2a660d83e371946333ce",
+          "archive/types.mbt": "c5e0be5dac32c1aee5cf5136789f29e59fa9e016f6f6891db8df6c2ca3f4bf16",
+          "archive/writer.mbt": "03b4aa29928fbb4d3c9210aded7e8cfd1402187b69487aeffc1441f63fc0c3c1",
+          "integrations/zsy_archive/adapter/codec.mbt.template": "dffec1d46c737e35930d97e57d9cef46c382876dd04d8cac5aaabab3b546c61f",
+          "integrations/zsy_archive/adapter/moon.pkg.template": "22df8d56013197c7b1375ef464dc9047ce41b407ba64be664f492c1378ae803c",
+          "integrations/zsy_archive/cmd/driver/main.mbt.template": "b78b82fec19a07bded19420f6d3fbfd4cca7869a885e18a9af8e7c3322118d86",
+          "integrations/zsy_archive/cmd/driver/moon.pkg.template": "95558bb8020b741e34a0fd41e5cfe6797d535b8248c505bfda18995cc79bb620",
+          "integrations/zsy_archive/moon.mod.template": "5146d1dbd72c0269d437be656d56ee6f25af77e272a31ef5e3e3a66bfd086342",
+          "integrations/zsy_archive/smoke/moon.pkg.template": "b56d825eac1bc769e2c4e09b996288643cbebb7b8157062b29a9494fba2c482c",
+          "integrations/zsy_archive/smoke/smoke_test.mbt.template": "d7cc06c8643a950f2d23277735496143220aef51419e33a8a5d9126592f8608f"
+        },
+        "driver_sha256": "68db8aad25d0fad4e4c88b6a0140ab33cbaab3ee3c6a46de86d608f7761387cd",
+        "current_upstream": {
+          "github_head": {
+            "url": "https://api.github.com/repos/ZSY2221/moon_jpegls/commits/main",
+            "sha": "d4a0ba28f7ee10b63895863da4cb9f20de1558f7",
+            "version": null,
+            "error": null
+          },
+          "registry_manifest": {
+            "url": "https://mooncakes.io/api/v0/manifest/ZSY2221/moon_jpegls",
+            "sha": null,
+            "version": "0.12.1",
+            "error": null
+          }
+        },
+        "toolchain": "0.10.22+124d61d05",
+        "node": "v24.22.3"
+      },
+      "backend_tests": [
+        {
+          "target": "wasm",
+          "result": "NOT_SUPPORTED_BY_DEPENDENCY",
+          "reason": "Unchanged upstream 0.10.1 declares supported_targets = +native+wasm-gc+js; archive core itself is tested separately on wasm"
+        },
+        {
+          "target": "wasm-gc",
+          "result": "PASS",
+          "total": 2,
+          "passed": 2,
+          "scope": "Pure MoonBit archive plus actual unchanged registry codec adapter; no JavaScript host"
+        },
+        {
+          "target": "js",
+          "result": "PASS",
+          "total": 2,
+          "passed": 2,
+          "scope": "Pure MoonBit archive plus actual unchanged registry codec adapter; no JavaScript host"
+        }
+      ],
+      "scenarios": [
+        {
+          "label": "scientific-stack-small-roi",
+          "result": "PASS",
+          "spec": {
+            "width": 256,
+            "height": 192,
+            "frames": 4,
+            "channels": 1,
+            "bits": 16,
+            "maximum": 65535,
+            "tile_width": 32,
+            "tile_height": 32,
+            "near": 0,
+            "nodata": 65535,
+            "metadata_hex": "736369656e6365"
+          },
+          "archive_bytes": 399917,
+          "archive_sha256": "363f48954eacd000f223b70d11f6bf974e1b9f35ac45a8911f1cd4fc51aa0e9d",
+          "frame": 2,
+          "region": {
+            "x": 70,
+            "y": 69,
+            "width": 11,
+            "height": 9
+          },
+          "index_entries": 192,
+          "open_stats": {
+            "range_reads": 5,
+            "tiles_decoded": 0,
+            "tiles_selected": 0,
+            "compressed_bytes": "10867",
+            "decoded_samples": "0"
+          },
+          "query_stats": {
+            "range_reads": 2,
+            "tiles_decoded": 1,
+            "tiles_selected": 1,
+            "compressed_bytes": "2089",
+            "decoded_samples": "1024"
+          },
+          "actual_payload_ranges": [
+            {
+              "offset": "230120",
+              "length": 2015
+            },
+            {
+              "offset": "232135",
+              "length": 74
+            }
+          ],
+          "missing_pixels_in_region": 3,
+          "maximum_valid_sample_error": 0,
+          "valid_samples_equal_nodata": 5,
+          "monolithic_upstream": {
+            "jls_bytes": 87959,
+            "decoded_samples": 49152,
+            "error_bound": 0,
+            "samples_compared": 49152,
+            "scope": "Same published codec and same source values; complete frame decode, no indexed archive query"
+          }
+        },
+        {
+          "label": "industrial-rgb-nodata-near",
+          "result": "PASS",
+          "spec": {
+            "width": 129,
+            "height": 97,
+            "frames": 3,
+            "channels": 3,
+            "bits": 12,
+            "maximum": 4095,
+            "tile_width": 32,
+            "tile_height": 24,
+            "near": 3,
+            "nodata": 1000,
+            "metadata_hex": "696e647573747279"
+          },
+          "archive_bytes": 137834,
+          "archive_sha256": "52229f41e39803412acab8581c55d99c285fffce4833ef7002083aa2bdffa0fa",
+          "frame": 1,
+          "region": {
+            "x": 27,
+            "y": 19,
+            "width": 14,
+            "height": 16
+          },
+          "index_entries": 75,
+          "open_stats": {
+            "range_reads": 5,
+            "tiles_decoded": 0,
+            "tiles_selected": 0,
+            "compressed_bytes": "4316",
+            "decoded_samples": "0"
+          },
+          "query_stats": {
+            "range_reads": 8,
+            "tiles_decoded": 4,
+            "tiles_selected": 4,
+            "compressed_bytes": "11026",
+            "decoded_samples": "9216"
+          },
+          "actual_payload_ranges": [
+            {
+              "offset": "42718",
+              "length": 2695
+            },
+            {
+              "offset": "45413",
+              "length": 54
+            },
+            {
+              "offset": "45467",
+              "length": 2698
+            },
+            {
+              "offset": "48165",
+              "length": 54
+            },
+            {
+              "offset": "53864",
+              "length": 2699
+            },
+            {
+              "offset": "56563",
+              "length": 54
+            },
+            {
+              "offset": "56617",
+              "length": 2716
+            },
+            {
+              "offset": "59333",
+              "length": 56
+            }
+          ],
+          "missing_pixels_in_region": 6,
+          "maximum_valid_sample_error": 3,
+          "valid_samples_equal_nodata": 5,
+          "monolithic_upstream": {
+            "jls_bytes": 40743,
+            "decoded_samples": 37539,
+            "error_bound": 3,
+            "samples_compared": 37539,
+            "scope": "Same published codec and same source values; complete frame decode, no indexed archive query"
+          }
+        },
+        {
+          "label": "range-read-large-stack",
+          "result": "PASS",
+          "spec": {
+            "width": 512,
+            "height": 384,
+            "frames": 6,
+            "channels": 1,
+            "bits": 16,
+            "maximum": 1000,
+            "tile_width": 64,
+            "tile_height": 48,
+            "near": 3,
+            "nodata": 65535,
+            "metadata_hex": "72616e6765"
+          },
+          "archive_bytes": 1331390,
+          "archive_sha256": "b48fb078022e80f07dc0754aba407ef63bd1ae43f8925ad80b4db34984555e33",
+          "frame": 4,
+          "region": {
+            "x": 150,
+            "y": 210,
+            "width": 19,
+            "height": 15
+          },
+          "index_entries": 384,
+          "open_stats": {
+            "range_reads": 5,
+            "tiles_decoded": 0,
+            "tiles_selected": 0,
+            "compressed_bytes": "21617",
+            "decoded_samples": "0"
+          },
+          "query_stats": {
+            "range_reads": 2,
+            "tiles_decoded": 1,
+            "tiles_selected": 1,
+            "compressed_bytes": "3362",
+            "decoded_samples": "3072"
+          },
+          "actual_payload_ranges": [
+            {
+              "offset": "988486",
+              "length": 3148
+            },
+            {
+              "offset": "991634",
+              "length": 214
+            }
+          ],
+          "missing_pixels_in_region": 8,
+          "maximum_valid_sample_error": 3,
+          "valid_samples_equal_nodata": 0,
+          "monolithic_upstream": {
+            "jls_bytes": 178394,
+            "decoded_samples": 196608,
+            "error_bound": 3,
+            "samples_compared": 196608,
+            "scope": "Same published codec and same source values; complete frame decode, no indexed archive query"
+          }
+        },
+        {
+          "label": "channel-profile-2",
+          "result": "PASS",
+          "spec": {
+            "width": 33,
+            "height": 21,
+            "frames": 2,
+            "channels": 2,
+            "bits": 16,
+            "maximum": 65535,
+            "tile_width": 16,
+            "tile_height": 12,
+            "near": 1,
+            "nodata": 65535,
+            "metadata_hex": ""
+          },
+          "archive_bytes": 4766,
+          "archive_sha256": "0903ef28c6a51f6d8dc55b98d3295cf3ac01af99e51b68711eae28dab8545673",
+          "frame": 1,
+          "region": {
+            "x": 14,
+            "y": 10,
+            "width": 7,
+            "height": 5
+          },
+          "index_entries": 12,
+          "open_stats": {
+            "range_reads": 4,
+            "tiles_decoded": 0,
+            "tiles_selected": 0,
+            "compressed_bytes": "780",
+            "decoded_samples": "0"
+          },
+          "query_stats": {
+            "range_reads": 8,
+            "tiles_decoded": 4,
+            "tiles_selected": 4,
+            "compressed_bytes": "2116",
+            "decoded_samples": "1344"
+          },
+          "actual_payload_ranges": [
+            {
+              "offset": "1779",
+              "length": 542
+            },
+            {
+              "offset": "2321",
+              "length": 12
+            },
+            {
+              "offset": "2333",
+              "length": 594
+            },
+            {
+              "offset": "2927",
+              "length": 18
+            },
+            {
+              "offset": "3027",
+              "length": 477
+            },
+            {
+              "offset": "3504",
+              "length": 14
+            },
+            {
+              "offset": "3518",
+              "length": 449
+            },
+            {
+              "offset": "3967",
+              "length": 10
+            }
+          ],
+          "missing_pixels_in_region": 2,
+          "maximum_valid_sample_error": 1,
+          "valid_samples_equal_nodata": 0,
+          "monolithic_upstream": {
+            "jls_bytes": 1976,
+            "decoded_samples": 1386,
+            "error_bound": 1,
+            "samples_compared": 1386,
+            "scope": "Same published codec and same source values; complete frame decode, no indexed archive query"
+          }
+        },
+        {
+          "label": "channel-profile-4",
+          "result": "PASS",
+          "spec": {
+            "width": 33,
+            "height": 21,
+            "frames": 2,
+            "channels": 4,
+            "bits": 16,
+            "maximum": 65535,
+            "tile_width": 16,
+            "tile_height": 12,
+            "near": 1,
+            "nodata": 65535,
+            "metadata_hex": ""
+          },
+          "archive_bytes": 8222,
+          "archive_sha256": "b4881400334c2924372a61938a2ce5f37ba68fd9e81e0f663da63834c3082d43",
+          "frame": 1,
+          "region": {
+            "x": 14,
+            "y": 10,
+            "width": 7,
+            "height": 5
+          },
+          "index_entries": 12,
+          "open_stats": {
+            "range_reads": 4,
+            "tiles_decoded": 0,
+            "tiles_selected": 0,
+            "compressed_bytes": "780",
+            "decoded_samples": "0"
+          },
+          "query_stats": {
+            "range_reads": 8,
+            "tiles_decoded": 4,
+            "tiles_selected": 4,
+            "compressed_bytes": "4020",
+            "decoded_samples": "2688"
+          },
+          "actual_payload_ranges": [
+            {
+              "offset": "3247",
+              "length": 1046
+            },
+            {
+              "offset": "4293",
+              "length": 12
+            },
+            {
+              "offset": "4305",
+              "length": 1160
+            },
+            {
+              "offset": "5465",
+              "length": 18
+            },
+            {
+              "offset": "5612",
+              "length": 899
+            },
+            {
+              "offset": "6511",
+              "length": 14
+            },
+            {
+              "offset": "6525",
+              "length": 861
+            },
+            {
+              "offset": "7386",
+              "length": 10
+            }
+          ],
+          "missing_pixels_in_region": 2,
+          "maximum_valid_sample_error": 1,
+          "valid_samples_equal_nodata": 0,
+          "monolithic_upstream": {
+            "jls_bytes": 3907,
+            "decoded_samples": 2772,
+            "error_bound": 1,
+            "samples_compared": 2772,
+            "scope": "Same published codec and same source values; complete frame decode, no indexed archive query"
+          }
+        }
+      ],
+      "independent_tiles": [
+        {
+          "label": "scientific-stack-small-roi",
+          "result": "PASS",
+          "tiles": [
+            {
+              "offset": 75,
+              "jls_sha256": "da51d3789af57c7c3a8a7ebc8ce7cfdd05b9f9f2bc2feda9c57b3091029f686e",
+              "independent_moonjls": "PASS",
+              "samples": 1024,
+              "maximum_error": 0,
+              "official_reference": "PASS"
+            },
+            {
+              "offset": 2097,
+              "jls_sha256": "37cda6f0abfafbc424258494e1aa48e5f12b28e5cf9a1320e61146678cf4ac9b",
+              "independent_moonjls": "PASS",
+              "samples": 1024,
+              "maximum_error": 0,
+              "official_reference": "PASS"
+            }
+          ]
+        },
+        {
+          "label": "industrial-rgb-nodata-near",
+          "result": "PASS",
+          "tiles": [
+            {
+              "offset": 76,
+              "jls_sha256": "ba45731511f54ba743ad07310916379b2601fcb589a0c6205ac57602d2bddcfc",
+              "independent_moonjls": "PASS",
+              "samples": 2304,
+              "maximum_error": 3,
+              "official_reference": "PASS"
+            },
+            {
+              "offset": 2819,
+              "jls_sha256": "c3bb5afe314e32becc4d2d5d1f91efbe478ab65ecf88824025210c1ad78039fa",
+              "independent_moonjls": "PASS",
+              "samples": 2304,
+              "maximum_error": 3,
+              "official_reference": "PASS"
+            }
+          ]
+        },
+        {
+          "label": "range-read-large-stack",
+          "result": "PASS",
+          "tiles": [
+            {
+              "offset": 73,
+              "jls_sha256": "d7e1077d1b2c95fba709fb08143e9c46a80565df812afae9caa78c1bc3e061c9",
+              "independent_moonjls": "PASS",
+              "samples": 3072,
+              "maximum_error": 3,
+              "official_reference": "PASS"
+            },
+            {
+              "offset": 3509,
+              "jls_sha256": "9f0419b74ec163bbfe8bdd95ee743e86b10fd1d04e63443daf7f2006f4b85119",
+              "independent_moonjls": "PASS",
+              "samples": 3072,
+              "maximum_error": 3,
+              "official_reference": "PASS"
+            }
+          ]
+        },
+        {
+          "label": "channel-profile-2",
+          "result": "PASS",
+          "tiles": [
+            {
+              "offset": 68,
+              "jls_sha256": "d8be97ec049e13a591950a966d27c9b4add59493b5d8e77ab5bba20d63df0462",
+              "independent_moonjls": "PASS",
+              "samples": 384,
+              "maximum_error": 1,
+              "official_reference": "PASS"
+            },
+            {
+              "offset": 676,
+              "jls_sha256": "71eb26fc9efe5fe43dbae2261ef1f666ee9fb13fa779fb5d0877486be70ff068",
+              "independent_moonjls": "PASS",
+              "samples": 24,
+              "maximum_error": 1,
+              "official_reference": "PASS"
+            }
+          ]
+        },
+        {
+          "label": "channel-profile-4",
+          "result": "PASS",
+          "tiles": [
+            {
+              "offset": 68,
+              "jls_sha256": "5c31a2ed8cb64cb9f8c65c3c1b232a732c8d90eff808cd1d61616481a73555c0",
+              "independent_moonjls": "PASS",
+              "samples": 768,
+              "maximum_error": 1,
+              "official_reference": "PASS"
+            },
+            {
+              "offset": 1233,
+              "jls_sha256": "3479f27ef3a58c6ecd59facf193cc28a5407397d6234d89d726b3b2fdb6ea934",
+              "independent_moonjls": "PASS",
+              "samples": 48,
+              "maximum_error": 1,
+              "official_reference": "PASS"
+            }
+          ]
+        }
+      ],
+      "failure_isolation": [
+        {
+          "result": "PASS",
+          "cases": [
+            {
+              "case": "unselected-corruption-isolated-and-full-verify-detects",
+              "result": "PASS"
+            },
+            {
+              "case": "selected-corruption-rejected-before-output",
+              "result": "PASS"
+            },
+            {
+              "case": "all-missing-tile-restored-without-codec-or-body-read",
+              "result": "PASS"
+            },
+            {
+              "case": "ROI-budget-rejected-before-any-tile-read",
+              "result": "PASS"
+            },
+            {
+              "case": "metadata-integrity-protected",
+              "result": "PASS"
+            }
+          ]
+        },
+        {
+          "result": "PASS",
+          "cases": [
+            {
+              "case": "unselected-corruption-isolated-and-full-verify-detects",
+              "result": "PASS"
+            },
+            {
+              "case": "selected-corruption-rejected-before-output",
+              "result": "PASS"
+            },
+            {
+              "case": "all-missing-tile-restored-without-codec-or-body-read",
+              "result": "PASS"
+            },
+            {
+              "case": "ROI-budget-rejected-before-any-tile-read",
+              "result": "PASS"
+            },
+            {
+              "case": "metadata-integrity-protected",
+              "result": "PASS"
+            }
+          ]
+        },
+        {
+          "result": "PASS",
+          "cases": [
+            {
+              "case": "unselected-corruption-isolated-and-full-verify-detects",
+              "result": "PASS"
+            },
+            {
+              "case": "selected-corruption-rejected-before-output",
+              "result": "PASS"
+            },
+            {
+              "case": "all-missing-tile-restored-without-codec-or-body-read",
+              "result": "PASS"
+            },
+            {
+              "case": "ROI-budget-rejected-before-any-tile-read",
+              "result": "PASS"
+            },
+            {
+              "case": "metadata-integrity-protected",
+              "result": "PASS"
+            }
+          ]
+        }
+      ],
+      "virtual_large_source": {
+        "result": "PASS",
+        "logical_source_bytes": 4296964608,
+        "materialized_archive_bytes": 0,
+        "tiles": 32187,
+        "actual_ranges": [
+          {
+            "offset": "0",
+            "length": 64
+          },
+          {
+            "offset": "4296964568",
+            "length": 40
+          },
+          {
+            "offset": "64",
+            "length": 4
+          },
+          {
+            "offset": "4295162096",
+            "length": 1802472
+          },
+          {
+            "offset": "4295028652",
+            "length": 133444
+          }
+        ],
+        "open_stats": {
+          "range_reads": 4,
+          "tiles_decoded": 0,
+          "tiles_selected": 0,
+          "compressed_bytes": "1802580",
+          "decoded_samples": "0"
+        },
+        "query_stats": {
+          "range_reads": 1,
+          "tiles_decoded": 1,
+          "tiles_selected": 1,
+          "compressed_bytes": "133444",
+          "decoded_samples": "65536"
+        },
+        "scope": "Valid repeated-JLS virtual range source, not a physical large-file throughput benchmark"
+      },
+      "scope": "Archive composition with actual published ecosystem codec; no claims of new JPEG-LS algorithm"
+    },
+    "ARCHIVE_FILE_VALIDATION.json": {
+      "recorded_at": "2026-12-03T15:27:57.063130+08:00",
+      "result": "PASS",
+      "cases": 7,
+      "results": [
+        {
+          "case": "raw-multiframe-rgb-nodata-near3-pack",
+          "result": "PASS",
+          "tiles": 45,
+          "archive_bytes": 16609,
+          "archive_sha256": "700830546535d2256c04dcbaf5348e19e179541702e902249bfe5f31e1eaaf7a"
+        },
+        {
+          "case": "inspect-reads-index-without-decoding-payloads",
+          "result": "PASS"
+        },
+        {
+          "case": "small-roi-real-range-reads-validity-and-error-bound",
+          "result": "PASS",
+          "selected_tiles": 1,
+          "total_tiles": 45,
+          "actual_read_bytes": 3047
+        },
+        {
+          "case": "all-missing-tile-skips-codec-and-payload",
+          "result": "PASS"
+        },
+        {
+          "case": "existing-files-are-not-overwritten",
+          "result": "PASS"
+        },
+        {
+          "case": "unselected-damage-is-isolated-selected-damage-fails-cleanly",
+          "result": "PASS"
+        },
+        {
+          "case": "host-input-error-cleans-incomplete-archive-and-complete-verify-passes",
+          "result": "PASS"
+        }
+      ],
+      "codec": "unchanged registry dependency ZSY2221/moon_jpegls@0.10.1",
+      "scope": "Actual raw/validity files and range I/O through the MoonBit archive application"
+    }
   },
   "result": "PASS_WITH_LIMITATIONS"
 }

@@ -1,0 +1,245 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// File I/O is supplied by the host. Archive layout and queries run in MoonBit;
+// JPEG-LS tile coding is supplied by the unchanged published upstream package.
+
+///|
+#external
+type Host
+
+///|
+extern "js" fn host_read(host : Host, offset : String, length : Int) -> Bytes =
+  #| (host, offset, length) => host.read(offset, length)
+
+///|
+extern "js" fn host_write(host : Host, bytes : Bytes) -> Int =
+  #| (host, bytes) => host.write(bytes)
+
+///|
+extern "js" fn host_tile(host : Host, info : String) -> String =
+  #| (host, info) => host.tile(info)
+
+///|
+fn object(json : Json) -> Map[String, Json] raise @store.ArchiveError {
+  match json { Object(value) => value; _ => raise @store.Invalid("expected JSON object") }
+}
+
+///|
+fn field(value : Map[String, Json], name : String) -> Json raise @store.ArchiveError {
+  match value.get(name) {
+    Some(value) => value
+    None => raise @store.Invalid("missing field " + name)
+  }
+}
+
+///|
+fn integer(json : Json) -> Int raise @store.ArchiveError {
+  match json {
+    Number(value, ..) if value >= 0.0 && value <= 2147483647.0 && value == value.floor() => value.to_int()
+    _ => raise @store.Invalid("expected unsigned addressable JSON integer")
+  }
+}
+
+///|
+fn string(json : Json) -> String raise @store.ArchiveError {
+  match json { String(value) => value; _ => raise @store.Invalid("expected JSON string") }
+}
+
+///|
+fn optional_integer(value : Map[String, Json], name : String, fallback : Int) -> Int raise @store.ArchiveError {
+  match value.get(name) { None => fallback; Some(value) => integer(value) }
+}
+
+///|
+fn unsigned(json : Json) -> UInt64 raise @store.ArchiveError {
+  let value = string(json)
+  @string.parse_uint64(value[:]) catch { _ => raise @store.Invalid("expected unsigned decimal string") }
+}
+
+///|
+fn hex_value(value : Int) -> Int raise @store.ArchiveError {
+  if value >= 48 && value <= 57 { return value - 48 }
+  if value >= 65 && value <= 70 { return value - 55 }
+  if value >= 97 && value <= 102 { return value - 87 }
+  raise @store.Invalid("invalid hex byte")
+}
+
+///|
+fn hex_decode(value : String) -> Bytes raise @store.ArchiveError {
+  guard value.length() % 2 == 0 else { raise @store.Invalid("odd hex length") }
+  Bytes::from_array(Array::makei(value.length() / 2, i => {
+    ((hex_value(value[i * 2].to_int()) << 4) | hex_value(value[i * 2 + 1].to_int())).to_byte()
+  }))
+}
+
+///|
+fn hex_encode(bytes : Bytes) -> String {
+  let alphabet = "0123456789abcdef"
+  let out = StringBuilder()
+  for byte in bytes {
+    out.write_char(alphabet[(byte.to_int() >> 4) & 15].to_char().unwrap())
+    out.write_char(alphabet[byte.to_int() & 15].to_char().unwrap())
+  }
+  out.to_string()
+}
+
+///|
+fn parse_json(value : String) -> Json raise @store.ArchiveError {
+  @json.parse(value[:], max_nesting_depth=16, reject_duplicate_keys=true) catch {
+    _ => raise @store.Invalid("invalid request JSON")
+  }
+}
+
+///|
+fn limits_value(value : Map[String, Json]) -> @store.Limits raise @store.ArchiveError {
+  let defaults = @store.Limits::default()
+  let value = match value.get("limits") { None => return defaults; Some(value) => object(value) }
+  {
+    max_tiles: optional_integer(value, "max_tiles", defaults.max_tiles),
+    max_index_bytes: optional_integer(value, "max_index_bytes", defaults.max_index_bytes),
+    max_metadata_bytes: optional_integer(value, "max_metadata_bytes", defaults.max_metadata_bytes),
+    max_tile_samples: optional_integer(value, "max_tile_samples", defaults.max_tile_samples),
+    max_tile_bytes: optional_integer(value, "max_tile_bytes", defaults.max_tile_bytes),
+    max_output_samples: optional_integer(value, "max_output_samples", defaults.max_output_samples),
+    max_query_tiles: optional_integer(value, "max_query_tiles", defaults.max_query_tiles),
+    max_query_work_samples: match value.get("max_query_work_samples") { None => defaults.max_query_work_samples; Some(v) => unsigned(v) },
+    max_archive_bytes: match value.get("max_archive_bytes") { None => defaults.max_archive_bytes; Some(v) => unsigned(v) },
+  }
+}
+
+///|
+fn spec_value(value : Json) -> @store.Spec raise @store.ArchiveError {
+  let value = object(value)
+  {
+    width: integer(field(value, "width")), height: integer(field(value, "height")),
+    frames: integer(field(value, "frames")), channels: integer(field(value, "channels")),
+    bits: integer(field(value, "bits")), maximum: integer(field(value, "maximum")),
+    tile_width: integer(field(value, "tile_width")), tile_height: integer(field(value, "tile_height")),
+    near: optional_integer(value, "near", 0), nodata: optional_integer(value, "nodata", 65535),
+    metadata: match value.get("metadata_hex") { None => b""; Some(value) => hex_decode(string(value)) },
+  }
+}
+
+///|
+fn spec_json(value : @store.Spec) -> Json {
+  {
+    "width": value.width, "height": value.height, "frames": value.frames,
+    "channels": value.channels, "bits": value.bits, "maximum": value.maximum,
+    "tile_width": value.tile_width, "tile_height": value.tile_height,
+    "near": value.near, "nodata": value.nodata, "metadata_hex": hex_encode(value.metadata),
+  }
+}
+
+///|
+fn tile_json(info : @store.TileInfo) -> Json {
+  { "index": info.index, "frame": info.frame, "x": info.x, "y": info.y,
+    "width": info.width, "height": info.height, "channels": info.channels,
+    "bits": info.bits, "maximum": info.maximum, "near": info.near, "nodata": info.nodata }
+}
+
+///|
+fn tile_info(value : Map[String, Json]) -> @store.TileInfo raise @store.ArchiveError {
+  { index: 0, frame: 0, x: 0, y: 0,
+    width: integer(field(value, "width")), height: integer(field(value, "height")),
+    channels: integer(field(value, "channels")), bits: integer(field(value, "bits")),
+    maximum: integer(field(value, "maximum")), near: optional_integer(value, "near", 0),
+    nodata: optional_integer(value, "nodata", 65535), }
+}
+
+///|
+fn stats_json(value : @store.ReadStats) -> Json {
+  { "range_reads": value.range_reads, "tiles_decoded": value.tiles_decoded,
+    "tiles_selected": value.tiles_selected, "compressed_bytes": value.compressed_bytes.to_string(),
+    "decoded_samples": value.decoded_samples.to_string() }
+}
+
+///|
+fn values(value : Json) -> Array[Int] raise @store.ArchiveError {
+  match value { Array(values) => values.map(integer); _ => raise @store.Invalid("expected samples array") }
+}
+
+///|
+fn validity(value : Json) -> Array[Bool] raise @store.ArchiveError {
+  match value {
+    Array(values) => values.map(value => match value {
+      True => true
+      False => false
+      _ => raise @store.Invalid("expected boolean validity")
+    })
+    _ => raise @store.Invalid("expected validity array")
+  }
+}
+
+///|
+fn run(operation : String, input : Json, host : Host) -> Json raise @store.ArchiveError {
+  let input = object(input)
+  let limits = limits_value(input)
+  let codec = @adapter.codec()
+  if operation == "pack" {
+    let spec = spec_value(field(input, "spec"))
+    let verify_on_write = input.get("verify_on_write") != Some(Json::boolean(false))
+    let writer = @store.Writer::new(spec, codec, bytes => {
+      guard host_write(host, bytes) == bytes.length() else { raise @store.Truncated("short archive write") }
+    }, limits~, verify_on_write~)
+    for i in 0..<spec.tile_count() {
+      let info = spec.tile_info(i)
+      let tile = object(parse_json(host_tile(host, tile_json(info).stringify())))
+      writer.push(values(field(tile, "values")), validity(field(tile, "valid")))
+    }
+    writer.finish()
+    return { "success": true, "codec": codec.name,
+      "written_bytes": writer.bytes_written().to_string(), "tile_count": writer.tiles_written(),
+      "spec": spec_json(spec), "verified_on_write": verify_on_write }
+  }
+  if operation == "codec_encode" {
+    let info = tile_info(input)
+    let wire = @adapter.encode(info, values(field(input, "values")))
+    return { "success": true, "codec": codec.name, "hex": hex_encode(wire) }
+  }
+  if operation == "codec_decode" {
+    let decoded = @adapter.decode(tile_info(input), hex_decode(string(field(input, "hex"))))
+    return { "success": true, "codec": codec.name,
+      "values": Json::array(decoded.map(value => Json::number(value.to_double()))) }
+  }
+  let source : @store.Source = {
+    size: unsigned(field(input, "size")),
+    read: (offset, length) => host_read(host, offset.to_string(), length),
+  }
+  let reader = @store.Reader::open(source, limits~)
+  if operation == "inspect" {
+    return {
+      "success": true, "codec": codec.name, "spec": spec_json(reader.spec()),
+      "open_stats": stats_json(reader.open_stats()),
+      "entries": Json::array(reader.entries().map(entry => {
+        "offset": entry.offset.to_string(), "jls_length": entry.jls_length,
+        "mask_length": entry.mask_length, "width": entry.width, "height": entry.height,
+        "frame": entry.frame, "x": entry.x, "y": entry.y,
+        "sample_count": entry.sample_count, "mask_kind": entry.mask_kind,
+        "jls_crc": entry.jls_crc.to_string(), "mask_crc": entry.mask_crc.to_string(),
+      })),
+    }
+  }
+  if operation == "verify" {
+    return { "success": true, "codec": codec.name, "spec": spec_json(reader.spec()),
+      "open_stats": stats_json(reader.open_stats()), "stats": stats_json(reader.verify(codec)) }
+  }
+  guard operation == "crop" else { raise @store.Invalid("unknown archive operation") }
+  let region = object(field(input, "region"))
+  let region : @store.Region = {
+    x: integer(field(region, "x")), y: integer(field(region, "y")),
+    width: integer(field(region, "width")), height: integer(field(region, "height")),
+  }
+  let block = reader.read_region(integer(field(input, "frame")), region, codec)
+  { "success": true, "codec": codec.name, "spec": spec_json(reader.spec()),
+    "width": block.width, "height": block.height, "channels": block.channels,
+    "values": Json::array(block.values.map(value => Json::number(value.to_double()))),
+    "valid": Json::array(block.valid.map(Json::boolean)),
+    "open_stats": stats_json(reader.open_stats()), "stats": stats_json(block.stats) }
+}
+
+///|
+pub fn archive_request(operation : String, input : String, host : Host) -> String {
+  let result = run(operation, parse_json(input), host) catch {
+    error => return Json::object({ "success": false, "error": error.describe() }).stringify()
+  }
+  result.stringify()
+}

@@ -1,0 +1,182 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "SHX-ai-nb/moonjls/archive"
+
+// Values
+pub fn crc32(Bytes) -> UInt32
+
+pub fn decode_mask(Int32, Bytes, Int32, Limits) -> Array[Bool] raise ArchiveError
+
+pub fn decode_u32(Bytes) -> UInt32 raise ArchiveError
+
+pub fn encode_mask(Array[Bool]) -> (Int32, Bytes) raise ArchiveError
+
+pub fn encode_u32(UInt32) -> Bytes
+
+pub fn pack(Spec, Codec, (TileInfo) -> (Array[Int32], Array[Bool]) raise ArchiveError, limits? : Limits, verify_on_write? : Bool) -> Bytes raise ArchiveError
+
+pub fn read_entry(Bytes) -> Entry raise ArchiveError
+
+pub fn read_footer(Bytes) -> (UInt64, Int32, UInt64, UInt32) raise ArchiveError
+
+pub fn read_header(Bytes, Limits) -> (Spec, Int32) raise ArchiveError
+
+pub fn write_entry(Entry) -> Bytes raise ArchiveError
+
+pub fn write_footer(UInt64, Int32, UInt32) -> Bytes raise ArchiveError
+
+pub fn write_header(Spec) -> Bytes raise ArchiveError
+
+// Errors
+pub(all) suberror ArchiveError {
+  Invalid(String)
+  Truncated(String)
+  Limit(String)
+  Integrity(String)
+  Codec(String)
+}
+pub fn ArchiveError::describe(Self) -> String
+
+// Types and methods
+pub(all) struct Block {
+  width : Int32
+  height : Int32
+  channels : Int32
+  values : Array[Int32]
+  valid : Array[Bool]
+  stats : ReadStats
+}
+
+pub(all) struct Codec {
+  name : String
+  encode : (TileInfo, Array[Int32]) -> Bytes raise ArchiveError
+  decode : (TileInfo, Bytes) -> Array[Int32] raise ArchiveError
+}
+
+pub(all) struct Entry {
+  offset : UInt64
+  jls_length : Int32
+  mask_length : Int32
+  sample_count : Int32
+  width : Int32
+  height : Int32
+  frame : Int32
+  x : Int32
+  y : Int32
+  mask_kind : Int32
+  jls_crc : UInt32
+  mask_crc : UInt32
+}
+
+pub(all) struct Limits {
+  max_tiles : Int32
+  max_index_bytes : Int32
+  max_metadata_bytes : Int32
+  max_tile_samples : Int32
+  max_tile_bytes : Int32
+  max_output_samples : Int32
+  max_query_tiles : Int32
+  max_query_work_samples : UInt64
+  max_archive_bytes : UInt64
+}
+pub fn Limits::default() -> Self
+pub fn Limits::validate(Self) -> Unit raise ArchiveError
+
+pub(all) struct ReadStats {
+  range_reads : Int32
+  tiles_decoded : Int32
+  tiles_selected : Int32
+  compressed_bytes : UInt64
+  decoded_samples : UInt64
+}
+
+pub struct Reader {
+  source : Source
+  spec : Spec
+  entries : Array[Entry]
+  limits : Limits
+  opened : ReadStats
+}
+pub fn Reader::entries(Self) -> Array[Entry]
+pub fn Reader::from_bytes(Bytes, limits? : Limits) -> Self raise ArchiveError
+pub fn Reader::open(Source, limits? : Limits) -> Self raise ArchiveError
+pub fn Reader::open_stats(Self) -> ReadStats
+pub fn Reader::plan_region(Self, Int32, Region) -> Array[Entry] raise ArchiveError
+pub fn Reader::read_region(Self, Int32, Region, Codec) -> Block raise ArchiveError
+pub fn Reader::spec(Self) -> Spec
+pub fn Reader::verify(Self, Codec) -> ReadStats raise ArchiveError
+
+pub(all) struct Region {
+  x : Int32
+  y : Int32
+  width : Int32
+  height : Int32
+}
+pub fn Region::validate(Self, Spec) -> Unit raise ArchiveError
+
+pub(all) struct Source {
+  size : UInt64
+  read : (UInt64, Int32) -> Bytes raise ArchiveError
+}
+
+pub(all) struct Spec {
+  width : Int32
+  height : Int32
+  frames : Int32
+  channels : Int32
+  bits : Int32
+  maximum : Int32
+  tile_width : Int32
+  tile_height : Int32
+  near : Int32
+  nodata : Int32
+  metadata : Bytes
+}
+pub fn Spec::tile_columns(Self) -> Int32 raise ArchiveError
+pub fn Spec::tile_count(Self) -> Int32 raise ArchiveError
+pub fn Spec::tile_info(Self, Int32) -> TileInfo raise ArchiveError
+pub fn Spec::tile_rows(Self) -> Int32 raise ArchiveError
+pub fn Spec::validate(Self, limits? : Limits) -> Unit raise ArchiveError
+
+pub(all) struct Tile {
+  info : TileInfo
+  values : Array[Int32]
+  valid : Array[Bool]
+}
+
+pub(all) struct TileInfo {
+  index : Int32
+  frame : Int32
+  x : Int32
+  y : Int32
+  width : Int32
+  height : Int32
+  channels : Int32
+  bits : Int32
+  maximum : Int32
+  near : Int32
+  nodata : Int32
+}
+pub fn TileInfo::pixel_count(Self) -> Int32 raise ArchiveError
+pub fn TileInfo::sample_count(Self) -> Int32 raise ArchiveError
+
+pub struct Writer {
+  spec : Spec
+  codec : Codec
+  sink : (Bytes) -> Unit raise ArchiveError
+  limits : Limits
+  verify_on_write : Bool
+  entries : Array[Entry]
+  mut written : UInt64
+  mut state : WriterState
+}
+pub fn Writer::bytes_written(Self) -> UInt64
+pub fn Writer::finish(Self) -> Unit raise ArchiveError
+pub fn Writer::new(Spec, Codec, (Bytes) -> Unit raise ArchiveError, limits? : Limits, verify_on_write? : Bool) -> Self raise ArchiveError
+pub fn Writer::push(Self, Array[Int32], Array[Bool]) -> Unit raise ArchiveError
+pub fn Writer::tiles_written(Self) -> Int32
+
+type WriterState
+
+// Type aliases
+
+// Traits

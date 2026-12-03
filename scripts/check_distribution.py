@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 APACHE_CANONICAL_SHA256 = "0ffddef9e48f8a09aed5caf2d44f7ba1c1be2d9b8e0a6f693b1635b2d5566645"
 CHARLS_CANONICAL_SHA256 = "74969eb04359a8116dfe23772fdb4bbbd4f0f55d037a0c01590f25dbeaf3350f"
 BSD_CORE_CANONICAL_SHA256 = "a020b397781f1cdcd770021f4aa906f4c2035aed3c29652386ae335ce7a00502"
+JPEG_LS_DEPENDENCY_LICENSE_SHA256 = "4fea3147bef6594d8875b6048db79c67e8cede5734707cd585d324536275c90d"
 UPSTREAM_REVISION = "62a43f95125f39ed752f205c87a57d213f0d671c"
 UPSTREAM_REPOSITORY = "https://github.com/Bzdsrw-05/MoonDLT"
 DERIVED_SCRIPTS = {
@@ -25,6 +26,7 @@ DERIVED_SCRIPTS = {
 REQUIRED_FILES = (
     "LICENSE",
     "LICENSES/Apache-2.0.txt",
+    "LICENSES/moon_jpegls-BSD-3-Clause.txt",
     "NOTICE",
     "THIRD_PARTY.md",
     "docs/LICENSING.md",
@@ -48,6 +50,12 @@ def check_notices(texts: dict[str, str]) -> list[str]:
         errors.append("LICENSES/Apache-2.0.txt differs from the complete upstream Apache license")
     if canonical_sha256(texts["docs/CHARLS-LICENSE.md"]) != CHARLS_CANONICAL_SHA256:
         errors.append("docs/CHARLS-LICENSE.md differs from the retained CharLS license")
+    if canonical_sha256(texts["LICENSES/moon_jpegls-BSD-3-Clause.txt"]) != JPEG_LS_DEPENDENCY_LICENSE_SHA256:
+        errors.append("The reused moon_jpegls complete BSD license is missing or altered")
+    for path in ("NOTICE", "THIRD_PARTY.md", "docs/LICENSING.md"):
+        for required in ("ZSY2221/moon_jpegls", "LICENSES/moon_jpegls-BSD-3-Clause.txt"):
+            if required not in texts[path]:
+                errors.append(f"{path} must disclose the archive codec dependency and license: {required}")
 
     license_text = texts["LICENSE"]
     core_license = license_text.split("Licensing scope", 1)[0]

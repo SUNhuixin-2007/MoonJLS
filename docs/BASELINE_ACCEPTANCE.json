@@ -1,0 +1,249 @@
+{
+  "recorded_at": "2026-12-02T13:25:13.666732+08:00",
+  "status": "LOCAL_BASELINE_FUNCTIONAL_VALIDATION_PASS",
+  "production_source_sha256": "80040600a7fd06b534be192edf2ff2a0e5d534f1124ea234f441e7e5aefe47c8",
+  "full_validation_fingerprint": "159558dd5d2fc99e397ae17240042a72994e571632eaadecdc82c8699d25f109",
+  "core_effective_strict": 5814,
+  "release_status": "Local changes only; not pushed or released in this task",
+  "ecology_review_status": "New direct-overlap rejection requires separate same-input comparison; functional tests do not establish unique ecosystem contribution",
+  "checks": [
+    {
+      "name": "format",
+      "command": [
+        "moon",
+        "fmt",
+        "--check"
+      ],
+      "exit_code": 0,
+      "status": "PASS"
+    },
+    {
+      "name": "compile_all",
+      "command": [
+        "moon",
+        "check",
+        "--target",
+        "all",
+        "--deny-warn"
+      ],
+      "exit_code": 0,
+      "status": "PASS"
+    },
+    {
+      "name": "test_wasm",
+      "command": [
+        "moon",
+        "test",
+        "--target",
+        "wasm",
+        "--deny-warn"
+      ],
+      "exit_code": 0,
+      "status": "PASS",
+      "tests": {
+        "total": 84,
+        "passed": 84,
+        "failed": 0
+      }
+    },
+    {
+      "name": "test_wasm_gc",
+      "command": [
+        "moon",
+        "test",
+        "--target",
+        "wasm-gc",
+        "--deny-warn"
+      ],
+      "exit_code": 0,
+      "status": "PASS",
+      "tests": {
+        "total": 84,
+        "passed": 84,
+        "failed": 0
+      }
+    },
+    {
+      "name": "test_js",
+      "command": [
+        "moon",
+        "test",
+        "--target",
+        "js",
+        "--deny-warn"
+      ],
+      "exit_code": 0,
+      "status": "PASS",
+      "tests": {
+        "total": 84,
+        "passed": 84,
+        "failed": 0
+      }
+    },
+    {
+      "name": "demo",
+      "command": [
+        "moon",
+        "run",
+        "cmd/demo",
+        "--target",
+        "js",
+        "--deny-warn"
+      ],
+      "exit_code": 0,
+      "status": "PASS"
+    },
+    {
+      "name": "interfaces",
+      "command": [
+        "moon",
+        "info"
+      ],
+      "exit_code": 0,
+      "status": "PASS"
+    },
+    {
+      "name": "source_scale",
+      "command": [
+        "C:\\Users\\11619\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "scripts/count_loc.py",
+        "--minimum",
+        "4000"
+      ],
+      "exit_code": 0,
+      "status": "PASS"
+    },
+    {
+      "name": "distribution_license",
+      "command": [
+        "C:\\Users\\11619\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "scripts/check_distribution.py"
+      ],
+      "exit_code": 0,
+      "status": "PASS"
+    },
+    {
+      "name": "distribution_regressions",
+      "command": [
+        "C:\\Users\\11619\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "scripts/test_distribution.py"
+      ],
+      "exit_code": 0,
+      "status": "PASS"
+    },
+    {
+      "name": "independent_interop",
+      "command": [
+        "C:\\Users\\11619\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "scripts/interop.py"
+      ],
+      "exit_code": 0,
+      "status": "PASS"
+    },
+    {
+      "name": "t87_maxval",
+      "command": [
+        "C:\\Users\\11619\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "scripts/t87_interop.py"
+      ],
+      "exit_code": 0,
+      "status": "PASS"
+    },
+    {
+      "name": "t87_syntax",
+      "command": [
+        "C:\\Users\\11619\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "scripts/t87_syntax_vectors.py",
+        "--check"
+      ],
+      "exit_code": 0,
+      "status": "PASS"
+    },
+    {
+      "name": "t87_parameters",
+      "command": [
+        "C:\\Users\\11619\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "scripts/t87_parameter_matrix.py"
+      ],
+      "exit_code": 0,
+      "status": "PASS"
+    },
+    {
+      "name": "t87_partial_defaults",
+      "command": [
+        "C:\\Users\\11619\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "scripts/t87_partial_defaults.py"
+      ],
+      "exit_code": 0,
+      "status": "PASS"
+    },
+    {
+      "name": "file_cli",
+      "command": [
+        "C:\\Users\\11619\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "scripts/test_file_cli.py"
+      ],
+      "exit_code": 0,
+      "status": "PASS"
+    },
+    {
+      "name": "baseline_file_cli",
+      "command": [
+        "C:\\Users\\11619\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "scripts/test_baseline_cli.py"
+      ],
+      "exit_code": 0,
+      "status": "PASS"
+    },
+    {
+      "name": "t87_conformance",
+      "command": [
+        "C:\\Users\\11619\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "scripts/t87_conformance.py"
+      ],
+      "exit_code": 0,
+      "status": "PASS"
+    },
+    {
+      "name": "test_native",
+      "status": "NOT_RUN",
+      "reason": "Windows MSVC C++ compiler/linker and SDK are unavailable in this environment"
+    },
+    {
+      "name": "source_unchanged_during_validation",
+      "status": "PASS"
+    }
+  ],
+  "evidence": {
+    "T87_BASELINE_CONFORMANCE.json": {
+      "result": "PASS_ALL_12",
+      "cases": 12,
+      "sha256": "73654bd585d522ff0c61ad9f69d75927c9746a2e41436f4570d1495fb7e827a2"
+    },
+    "T87_SYNTAX_VALIDATION.json": {
+      "result": "PASS",
+      "cases": 82,
+      "sha256": "48f79edada02d9933b3d35ff6402fcf29ff1555709d26d6aee2360b201f23331"
+    },
+    "T87_PARAMETER_VALIDATION.json": {
+      "result": "PASS_LIVE_BIDIRECTIONAL",
+      "cases": 79,
+      "sha256": "de04227a6e8b8317a6df7602f7a1fcd21057e957823513e4eeda3e43cf2e800a"
+    },
+    "T87_PARTIAL_DEFAULTS_VALIDATION.json": {
+      "result": "PASS_LIVE_BIDIRECTIONAL",
+      "cases": 12,
+      "sha256": "364c717ad95936c8c9ca1b445d6be84ad7382b8e37f75a8482beab80f2b51936"
+    },
+    "BASELINE_FILE_VALIDATION.json": {
+      "result": "PASS",
+      "cases": 7,
+      "sha256": "ba5f8413a29eedc80fdddc8f0045966b7dccad0e0ce685924a039940f762092e"
+    }
+  },
+  "limits": [
+    "Native runtime was not run on this Windows machine because MSVC/SDK is unavailable; all-target static checks passed",
+    "Standard test sets and special cases are not exhaustive formal proof or institutional certification",
+    "The installed public package 0.2.1 does not yet contain these local additions"
+  ]
+}

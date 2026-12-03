@@ -230,89 +230,22 @@ def verify(args,requests,live):
     print(f"{report['result']}: {len(results)} independent incoming vectors"+(f" + {len(results)} live independent outgoing checks" if live else "; live outgoing reference unavailable (not claimed)"))
 
 def annex_e(args):
-    """Run licensed Annex E inputs privately through the actual file consumer."""
-    image_dir=args.annex_dir.resolve()
-    image_archive=image_dir.parent/"jlsimgV100.zip"
-    assert image_archive.is_file(),"Keep the original jlsimgV100.zip beside the extracted image directory for provenance hashing"
-    names=["T8C0E0.JLS","T8C0E3.JLS","T8C1E0.JLS","T8C1E3.JLS","T8C2E0.JLS","T8C2E3.JLS",
-           "T8SSE0.JLS","T8SSE3.JLS","T8NDE0.JLS","T8NDE3.JLS","T16E0.JLS","T16E3.JLS"]
-    assert all((image_dir/name).is_file() for name in names), "Extract official jlsimgV100.zip privately into --annex-dir first"
-    cache=ROOT/"work/t87-validation";cache.mkdir(parents=True,exist_ok=True)
-    results=[];nondefault_lossless=None
-    with tempfile.TemporaryDirectory(prefix="annex-e-",dir=cache) as temporary:
-        temporary=Path(temporary).resolve();assert temporary.is_relative_to(cache.resolve())
-        for number,name in enumerate(names,1):
-            near=3 if "E3" in name else 0
-            sixteen=name.startswith("T16");subsampled="SS" in name
-            original=read_pnm(image_dir/("TEST16.PGM" if sixteen else "TEST8.PPM"))
-            components=original["components"]
-            mode=0 if sixteen or "C0" in name else (2 if "C2" in name else 1)
-            request=dict(width=original["width"],height=original["height"],components=components,
-                         interleave=mode,near=near,preset=dict(maximum=original["maximum"]))
-            source=image_dir/name;directory=temporary/name;directory.mkdir()
-            item=dict(case=number,file=name,sha256=sha256(source.read_bytes()),near=near)
-            try:
-                if subsampled:
-                    outputs=[directory/f"official-{c}.pgm" for c in range(3)]
-                    run([program(request,False),source,*outputs],directory)
-                    refs=[read_pnm(path) for path in outputs]
-                    originals=[read_pnm(image_dir/f) for f in ("TEST8R.PGM","TEST8GR4.PGM","TEST8BS2.PGM")]
-                    assert [(p["width"],p["height"]) for p in refs]==[(p["width"],p["height"]) for p in originals]
-                    assert all(maximum_error(a["samples"],b["samples"])<=near for a,b in zip(refs,originals))
-                    item["official_plane_dimensions"]=[[p["width"],p["height"]] for p in refs]
-                elif "ND" in name:
-                    # The supplied README calls these TEST8 RGB, but the actual
-                    # codestreams are 128x128 single-component images. The
-                    # corresponding source PGM is absent from the archive.
-                    # Use the independent decoder's real output dimensions;
-                    # compare E3 with the matching E0 lossless reconstruction.
-                    expected_file=directory/"official.pgm"
-                    run([program(request,False),source,expected_file],directory)
-                    decoded=read_pnm(expected_file)
-                    expected=decoded["samples"]
-                    if near==0:nondefault_lossless=decoded
-                    assert nondefault_lossless is not None
-                    original=nondefault_lossless;components=original["components"]
-                    assert maximum_error(original["samples"],expected)<=near,"Non-default E3 differs from independent E0 by more than NEAR"
-                    item["source_provenance"]="Matching official E0 reconstruction; original source PGM absent, archive README dimensions disagree with codestream"
-                else:
-                    expected=decode(source.read_bytes(),request,directory/"official")
-                    assert maximum_error(original["samples"],expected)<=near
-                output=directory/"moonjls.pnm"
-                result=subprocess.run(["node","scripts/moonjls.mjs","decode",str(source),str(output)],
-                                      cwd=ROOT,capture_output=True,encoding="utf-8",timeout=60)
-                if subsampled:
-                    assert result.returncode!=0 and "unsupported JPEG-LS" in result.stderr and "subsampling" in result.stderr,result.stderr
-                    assert not output.exists(), "Rejected Annex E input left a partial file"
-                    item.update(result="KNOWN_GAP",reason="Subsampled component grids are explicitly Unsupported; not counted as conformance pass")
-                else:
-                    assert result.returncode==0,result.stderr
-                    actual=read_pnm(output)
-                    assert actual["samples"]==expected,"MoonJLS pixels differ from the official reference decoder"
-                    assert (actual["width"],actual["height"],actual["components"],actual["maximum"])==(original["width"],original["height"],components,original["maximum"])
-                    item.update(result="PASS",samples=len(expected),maximum_error=maximum_error(original["samples"],expected))
-            except Exception as error:
-                item.update(result="FAIL",reason=str(error))
-            results.append(item)
-            print(f"Annex E {number:02d} {name}: {item['result']}",flush=True)
-    passed=sum(r["result"]=="PASS" for r in results);gaps=sum(r["result"]=="KNOWN_GAP" for r in results)
-    failed=sum(r["result"]=="FAIL" for r in results)
-    report=dict(reference=reference_metadata(),recorded_at=datetime.now(timezone(timedelta(hours=8))).isoformat(),
-                source_archive="jlsimgV100.zip",source_archive_sha256=sha256(image_archive.read_bytes()),
-                direction="decode-only",encoder_conformance="NOT_RUN",result="FAIL" if failed else ("PARTIAL" if gaps else "PASS"),
-                cases=len(results),passed=passed,known_gaps=gaps,failed=failed,
-                scope="Official Annex E inputs remain in ignored work/. Known gaps are not counted as pass or complete certification.",results=results)
-    target=ROOT/"work/validation/t87-annex-e.json";target.parent.mkdir(parents=True,exist_ok=True)
-    target.write_text(json.dumps(report,indent=2)+"\n",encoding="utf-8")
-    assert not failed, f"Annex E has {failed} unexpected failures; see {target}"
-    print(f"Annex E: {passed} independently decoded PASS, {gaps} explicit KNOWN_GAP, {failed} FAIL; not complete conformance")
+    """Compatibility command: run the complete public baseline conformance path."""
+    command = [sys.executable, str(ROOT / "scripts/t87_conformance.py"),
+               "--image-dir", str(args.annex_dir.resolve()),
+               "--reference-dir", str(REFERENCE.resolve())]
+    subprocess.run(command, cwd=ROOT, check=True)
+    report = json.loads((ROOT / "docs/T87_BASELINE_CONFORMANCE.json").read_text(encoding="utf-8"))
+    target = ROOT / "work/validation/t87-annex-e.json"
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
 
 
 def main():
     global REFERENCE
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--reference-dir",type=Path,default=REFERENCE)
-    parser.add_argument("--annex-e",action="store_true",help="Also test all twelve official Annex E files using the file consumer")
+    parser.add_argument("--annex-e",action="store_true",help="Also run all twelve official Annex E cases through the full baseline API in both directions")
     parser.add_argument("--annex-e-only",action="store_true",help="Test Annex E files without rerunning synthetic MAXVAL cases")
     parser.add_argument("--annex-dir",type=Path,default=ROOT/"work/standards/jlsimgV100")
     parser.add_argument("--generate-fixtures",action="store_true")

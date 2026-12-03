@@ -1,0 +1,144 @@
+{
+  "repository": "https://github.com/ZSY2221/moon_jpegls",
+  "default_branch": "main",
+  "sha": "dfdfaa9e05ecef1a77bdb8e80ac04f0880c97b25",
+  "commit_date": "2026-12-02T04:34:36Z",
+  "license_api": {
+    "key": "bsd-3-clause",
+    "name": "BSD 3-Clause \"New\" or \"Revised\" License",
+    "spdx_id": "BSD-3-Clause",
+    "url": "https://api.github.com/licenses/bsd-3-clause",
+    "node_id": "MDc6TGljZW5zZTU="
+  },
+  "archive_sha256": "ff176f0a938a96b5ef44afd09845ae9070b7ede3a9d4cb6b804080bbe807812f",
+  "source_directory": "D:\\CodexProjects\\MoonJLS\\work\\overlap-audit\\upstream",
+  "registry_module": {
+    "url": "https://mooncakes.io/api/v0/registry/modules/ZSY2221/moon_jpegls?version=0.10.1",
+    "response": {
+      "module": "ZSY2221/moon_jpegls",
+      "visibility": "PUBLIC",
+      "version": "0.10.1",
+      "deps": {},
+      "checksum": "1e94666b88c09654f7d2eb31bfe58962a1833a5ac745764998714dd90779ccaa",
+      "yanked": false,
+      "yanked_reason": null
+    }
+  },
+  "registry_manifest": {
+    "url": "https://mooncakes.io/api/v0/manifest/ZSY2221/moon_jpegls",
+    "response": {
+      "module": "ZSY2221/moon_jpegls",
+      "version": "0.10.1",
+      "yanked": false,
+      "yanked_reason": null,
+      "metadata": {
+        "name": "ZSY2221/moon_jpegls",
+        "version": "0.10.1",
+        "license": "BSD-3-Clause",
+        "readme": "README.md",
+        "repository": "https://github.com/ZSY2221/moon_jpegls",
+        "preferred-target": "wasm-gc",
+        "supported-targets": "+native+wasm-gc+js",
+        "keywords": [
+          "jpeg-ls",
+          "streaming",
+          "image",
+          "lossless",
+          "multicomponent"
+        ],
+        "description": "Pure MoonBit JPEG-LS Part 1 streaming codec with abbreviated formats, restart intervals and extended geometry",
+        "checksum": "1e94666b88c09654f7d2eb31bfe58962a1833a5ac745764998714dd90779ccaa",
+        "created_at": "2026-12-02T04:46:10.371610+00:00"
+      },
+      "dependents": [],
+      "latest_version": "0.10.1",
+      "build_status": "success",
+      "versions": [
+        {
+          "version": "0.10.1",
+          "yanked": false,
+          "yanked_reason": null
+        },
+        {
+          "version": "0.10.0",
+          "yanked": false,
+          "yanked_reason": null
+        },
+        {
+          "version": "0.9.2",
+          "yanked": false,
+          "yanked_reason": null
+        },
+        {
+          "version": "0.9.1",
+          "yanked": false,
+          "yanked_reason": null
+        },
+        {
+          "version": "0.9.0",
+          "yanked": false,
+          "yanked_reason": null
+        },
+        {
+          "version": "0.8.1",
+          "yanked": false,
+          "yanked_reason": null
+        },
+        {
+          "version": "0.8.0",
+          "yanked": false,
+          "yanked_reason": null
+        },
+        {
+          "version": "0.7.1",
+          "yanked": false,
+          "yanked_reason": null
+        },
+        {
+          "version": "0.7.0",
+          "yanked": false,
+          "yanked_reason": null
+        },
+        {
+          "version": "0.6.0",
+          "yanked": false,
+          "yanked_reason": null
+        },
+        {
+          "version": "0.5.0",
+          "yanked": false,
+          "yanked_reason": null
+        },
+        {
+          "version": "0.4.0",
+          "yanked": false,
+          "yanked_reason": null
+        },
+        {
+          "version": "0.3.0",
+          "yanked": false,
+          "yanked_reason": null
+        },
+        {
+          "version": "0.2.0",
+          "yanked": false,
+          "yanked_reason": null
+        },
+        {
+          "version": "0.1.0",
+          "yanked": false,
+          "yanked_reason": null
+        }
+      ],
+      "name": "ZSY2221/moon_jpegls",
+      "downloads": 173,
+      "has_package": false
+    }
+  },
+  "as_of_submission_date": {
+    "until": "2026-11-30T23:59:59+08:00",
+    "sha": "18c1ccf73425ebd754be6c3445289940374ba825",
+    "committed_at": "2026-11-30T14:42:09Z",
+    "message": "Deliver JPEG-LS Part 1 project acceptance\n\nDeliver DNL, LSE4, marker syntax and three-backend verification within the documented application profile. Include the Mooncakes 0.7.0 public consumption evidence."
+  }
+}

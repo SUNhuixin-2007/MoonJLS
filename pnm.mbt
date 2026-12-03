@@ -142,7 +142,7 @@ pub fn parse_pnm(
   }
   cursor.bound = data.length()
   let components = if kind == b'3' || kind == b'6' { 3 } else { 1 }
-  let frame = {
+  let frame : Frame = {
     width,
     height,
     components,

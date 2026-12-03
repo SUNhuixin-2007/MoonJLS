@@ -28,3 +28,17 @@ headers. The complete upstream LICENSE, including its appendix, is
 retained unchanged. This NOTICE records source attribution and changes.
 
 See docs/LICENSING.md for file scope, source links and verification.
+
+
+JPEG-LS archive runtime composition
+----------------------------------
+The new archive implementation is original MoonJLS contributors' BSD-3-Clause work.
+The archive integration uses the unchanged published registry dependency
+ZSY2221/moon_jpegls 0.10.1, source revision
+dfdfaa9e05ecef1a77bdb8e80ac04f0880c97b25.
+Copyright (c) 2026, ZSY2221. All rights reserved.
+The complete BSD-3-Clause license is retained in
+LICENSES/moon_jpegls-BSD-3-Clause.txt. The dependency is not vendored.
+No JPEG-LS algorithm changes are needed by this integration. The independent
+archive framing, range-query, mask and host adapter changes are described in
+THIRD_PARTY.md and integrations/zsy_archive.

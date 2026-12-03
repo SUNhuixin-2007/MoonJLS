@@ -1,0 +1,45 @@
+{
+  "version": "0.10.1",
+  "url": "https://download.mooncakes.io/user/ZSY2221/moon_jpegls/0.10.1.zip",
+  "sha256": "1e94666b88c09654f7d2eb31bfe58962a1833a5ac745764998714dd90779ccaa",
+  "all_production_core_mbt_equal": true,
+  "comparisons": [
+    {
+      "path": "core/bits.mbt",
+      "equal": true
+    },
+    {
+      "path": "core/decoder.mbt",
+      "equal": true
+    },
+    {
+      "path": "core/deferred_height.mbt",
+      "equal": true
+    },
+    {
+      "path": "core/encoder.mbt",
+      "equal": true
+    },
+    {
+      "path": "core/image.mbt",
+      "equal": true
+    },
+    {
+      "path": "core/markers.mbt",
+      "equal": true
+    },
+    {
+      "path": "core/model.mbt",
+      "equal": true
+    },
+    {
+      "path": "core/parameters.mbt",
+      "equal": true
+    },
+    {
+      "path": "core/table_stream.mbt",
+      "equal": true
+    }
+  ],
+  "differences": []
+}

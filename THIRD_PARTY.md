@@ -1,5 +1,15 @@
 # 来源、移植与授权
 
+## 原创归档扩展与实际生态依赖
+
+本轮主要交付为 archive/ 的多帧索引、瓦片区域访问、NoData 有效性掩码及分块 CRC32。这些格式和调度代码为本项目新增，采用 BSD-3-Clause。它们不实现 JPEG-LS 熵编码，生产集成通过真实注册表依赖复用 [ZSY2221/moon_jpegls](https://github.com/ZSY2221/moon_jpegls) 固定版本 0.10.1、对应源码 dfdfaa9e05ecef1a77bdb8e80ac04f0880c97b25。固定版本用于可复现，并非声称它是当前最新版。
+
+上游版权为 Copyright (c) 2026 ZSY2221，采用 BSD-3-Clause，完整许可逐字节保存在 [LICENSES/moon_jpegls-BSD-3-Clause.txt](LICENSES/moon_jpegls-BSD-3-Clause.txt)。集成声明和桥接源码位于 integrations/zsy_archive，scripts/test_archive_upstream.py 安装实际依赖、核对发布包 SHA 及已安装生产文件，再将本地 archive 源码原样组成消费者执行。上游源码不复制进本项目生产包，不计入独立代码量，也没有为集成修改或修补它的 codec。
+
+本地准备的 C.5 部分默认阈值补丁是额外贡献，归档应用不需要该补丁；独立净贡献以真实复用之上的归档行为、源代码与同输入 I/O/像素证据说明，不以该单点修复证明整个 codec 应独立立项。[复用验证](docs/ARCHIVE_UPSTREAM_VALIDATION.json)
+
+根目录既有 CharLS 移植核心作为兼容和标准参考保留，其来源和历史目标如下；不把这些已有重合职责冒充新的归档净贡献。官方参考程序、第三方依赖、生成的消费者、缓存、工具链与测试素材始终保留在忽略的 work 目录。
+
 ## CharLS 的范围移植
 
 本工程不是“全部原创算法”，也不是 libcharls 包装器。JPEG-LS 编码核心基于 [CharLS](https://github.com/team-charls/charls) **2.4.2** 的公开实现进行范围移植，固定上游提交为 `36dd3307e070d8fbc765c3ba890b7e681046fa39`。

@@ -26,6 +26,7 @@ jobs:
       - run: moon test --target all --deny-warn
       - run: moon run cmd/demo --target js --deny-warn
       - run: python scripts/count_loc.py --minimum 4000
+      - run: python scripts/archive_scope.py
       - name: Distribution licenses and provenance
         run: python scripts/check_distribution.py
       - name: Distribution regression tests and GitHub archive
@@ -38,7 +39,17 @@ jobs:
       - run: python scripts/interop.py
       - name: Official reference golden inputs (live Windows decoder is separate)
         run: python scripts/t87_interop.py --golden-only
+      - name: Baseline syntax and independent parameter goldens
+        run: |
+          python scripts/t87_syntax_vectors.py --check
+          python scripts/t87_parameter_matrix.py --golden-only
+          python scripts/t87_partial_defaults.py --golden-only
       - run: python scripts/test_file_cli.py
+      - run: python scripts/test_baseline_cli.py
+      - name: Real ecosystem codec reuse and indexed archive files
+        run: |
+          python scripts/test_archive_upstream.py
+          python scripts/test_archive_file_cli.py
       - name: Generated interface drift
         run: |
           moon info

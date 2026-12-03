@@ -71,6 +71,26 @@ fn preset_clamp(value : Int32, minimum : Int32, maximum : Int32) -> Int32 {
 }
 
 ///|
+fn preset_default_second(maximum : Int32, near : Int32, first : Int32) -> Int32 {
+  let value = if maximum >= 128 {
+    (maximum.min(4095) + 128) / 256 * 4 + 3 + 5 * near
+  } else {
+    (7 / (256 / (maximum + 1)) + 5 * near).max(3)
+  }
+  preset_clamp(value, first, maximum)
+}
+
+///|
+fn preset_default_third(maximum : Int32, near : Int32, second : Int32) -> Int32 {
+  let value = if maximum >= 128 {
+    (maximum.min(4095) + 128) / 256 * 17 + 4 + 7 * near
+  } else {
+    (21 / (256 / (maximum + 1)) + 7 * near).max(4)
+  }
+  preset_clamp(value, second, maximum)
+}
+
+///|
 pub fn Preset::defaults(maximum : Int32, near : Int32) -> Preset raise JlsError {
   guard maximum >= 1 &&
     maximum <= 65535 &&
@@ -114,12 +134,14 @@ pub fn Preset::resolve(
     self.threshold1
   }
   let threshold2 = if self.threshold2 == 0 {
-    defaults.threshold2
+    // C.5 clamps to the preceding threshold that is actually in force, which
+    // may be explicit. Resolving a wholly automatic preset first loses this.
+    preset_default_second(maximum, near, threshold1)
   } else {
     self.threshold2
   }
   let threshold3 = if self.threshold3 == 0 {
-    defaults.threshold3
+    preset_default_third(maximum, near, threshold2)
   } else {
     self.threshold3
   }

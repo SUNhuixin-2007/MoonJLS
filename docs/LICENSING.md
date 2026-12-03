@@ -35,9 +35,14 @@
 ```sh
 python scripts/check_distribution.py
 python scripts/test_distribution.py
-python scripts/check_distribution.py --archive _build/publish/SHX-ai-nb-moonjls-0.2.1.zip
+python scripts/check_distribution.py --archive out/MoonJLS-Archive-本地完整源码.zip
 ```
 
-本次修订保留旧公开历史和旧版本的实际状态。复审使用新增许可修复提交、0.2.1 分发包与对应检查记录。已发布的 0.2.0 及更早版本曾缺少本次许可材料，后续分发采用 0.2.1。检查证据见 [LICENSE_REPAIR_VERIFICATION.json](LICENSE_REPAIR_VERIFICATION.json)。
+本次修订保留旧公开历史和旧版本的实际状态。此前复审使用许可修复提交、0.2.1 分发包与对应历史检查记录，见 [LICENSE_REPAIR_VERIFICATION.json](LICENSE_REPAIR_VERIFICATION.json)。已发布的 0.2.0 及更早版本曾缺少 Apache 材料；0.2.1 修复了当时所含文件。当前归档候选版的检查器还要求新增依赖的 BSD 许可，因此上述 ZIP 命令以新增本地源码包为对象，不把新增依赖要求倒套到不含该依赖的旧包。
 
-后续完善增加了 13 项分发回归测试，覆盖缺少许可、删去 BSD 条款、截短 Apache 文本、错误来源版本与 URL、移除修改告知、不同 ZIP 布局及非法路径。该检查也用于重新核对既有 0.2.1 发布包。新增验证的具体对象和结果见 [DISTRIBUTION_VALIDATION.json](DISTRIBUTION_VALIDATION.json)。
+此前 0.2.1 的 13 项分发回归覆盖缺少许可、删去 BSD 条款、截短 Apache 文本、错误来源版本与 URL、移除修改告知、不同 ZIP 布局及非法路径，历史结果见 [DISTRIBUTION_VALIDATION.json](DISTRIBUTION_VALIDATION.json)。本地归档候选版再增加上游 BSD 许可缺失与截短两项，共 15 项；当前执行结果见 [LOCAL_VALIDATION.json](LOCAL_VALIDATION.json)。
+
+
+## 新增归档扩展的实际编解码依赖
+
+archive/ 为本项目新增 BSD-3-Clause 代码。生产消费者真实依赖 ZSY2221/moon_jpegls@0.10.1，未修改其生产源码。上游完整 BSD-3-Clause 文本位于 [LICENSES/moon_jpegls-BSD-3-Clause.txt](../LICENSES/moon_jpegls-BSD-3-Clause.txt)，版权、固定版本和复用方式在根 NOTICE 与 THIRD_PARTY.md 保留。它与旧 CharLS 核心及 MoonDLT 的 Apache-2.0 脚本分别归属，原有分发条款继续适用。

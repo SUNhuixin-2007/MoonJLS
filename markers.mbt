@@ -38,7 +38,7 @@ fn read_frame(
   guard payload.length() == 6 + 3 * components else {
     raise Invalid(at, "SOF55 length disagrees with component count")
   }
-  let frame = {
+  let frame : Frame = {
     width: marker_u16(payload, 3),
     height: marker_u16(payload, 1),
     bits_per_sample: payload[0].to_int(),

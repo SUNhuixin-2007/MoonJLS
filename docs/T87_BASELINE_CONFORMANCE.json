@@ -1,0 +1,253 @@
+{
+  "recorded_at": "2026-12-03T15:28:01.874531+08:00",
+  "result": "PASS_ALL_12",
+  "standard": "ITU-T T.87 clauses 8.2 and 8.3; normative Table E.2 order",
+  "scope": "The minimum 12-case conformance image set does not exhaust baseline mechanisms; mapping, point transform, restart and syntax tests are separately required.",
+  "source": {
+    "production_source_sha256": "d37322c03ce2ce413ee41190905fab1682730d0849e68d3a75d3579a512fa941",
+    "files": {
+      "baseline_compat.mbt": "0193bccf5e6297f98873cd17e85463fd8beeb951d6979fa64aecd445c4fa70f3",
+      "baseline_container.mbt": "f9799b4d8d1fbb3e84fd28b515722bb2d0bd2f173ce249e1b97d9cbbcda8f13e",
+      "baseline_encode.mbt": "934d856bc9ed60d5ae9e4ea37ff5a65bd14e53aaadc0f3a15a23a1439f27cfdb",
+      "baseline_json.mbt": "3260a0808de1aeab4e6035842852f4bb5ec20613bd94798eb695bdda98f18cd6",
+      "baseline_mapping.mbt": "02457e10aa26dc5d6645f256ac0fb08cfb2512d9c9e9691f9ef2a9c9dadc2748",
+      "baseline_planes.mbt": "8e07151f1f6939ecd13b050475cd2a0f85ccdb997c9a7a895cdd14cd7c58ded1",
+      "bits.mbt": "6b14047ad59deb84d0de3fdd233c5e6da0e3eb4a53ee5932435f930fae6a16b3",
+      "budgets.mbt": "4bf2347eb15182b471c4e69a577a61fa1157a9d2b15eeb93c4a3d378ef48ed7f",
+      "color_transform.mbt": "23ab8f11291148bad67589c9eaedcb09c3235ee8d5aabf1bf62a440cfeeb1e3c",
+      "context.mbt": "f1e9dd469c5ef155a8c98f640edca51fa512ed01562ce4fb6f53b7082b7e8f9c",
+      "dimensions.mbt": "ff3121f0b1a5e0db621ef232d32bdfd42f43b59f0ebdd82ceb48bedb2e60d8e0",
+      "framer.mbt": "2b31b18b6bb4c78de91852326968741d4bd78e21b188af44924619d9686ef8b2",
+      "histogram.mbt": "59802ab3e6eb33dd1844290598e42d25e4a8d50b04a874242939e5d1f6c27901",
+      "image_json.mbt": "01156719329bd0077afb98d8f66ec2d341ba3be87803e3f6e967e37f0477748f",
+      "image_ops.mbt": "521eca25834e182792526e5980c06d8183e59928ba76beffd0cacbbed1b9c464",
+      "info_json.mbt": "66013ff2eec2b322695a6da9d21a33f8fea17ecdf8c6884d30c204869b0723b2",
+      "markers.mbt": "a2fd74f3601dda7853010d2211dbbbda05641c3d501b11219e8da3aec616378f",
+      "metadata.mbt": "072e13c1a3913621559ae0280a486fed4cc6714e0406815df259a977e193ef6e",
+      "pam.mbt": "dd856c292227ec69467c61a11ae2329cbf44307d387583b65ff3b9b9e0f44808",
+      "parameters.mbt": "d08aef9e36c1e64cb0df91747d8d368d56b73c63098ec47c8520cd3b26dbaa57",
+      "pnm.mbt": "2fdb02d98ed1e9a1cfdb1c8c95123c2a9b747cfc0751b1e6bca1e160742e1709",
+      "pnm_source.mbt": "f7c972535c8343e61481570229be10b088f054a19cba475fb324385c0bbccac2",
+      "rate_control.mbt": "dcd2e1a65bd6b2074a6bb4bad789195a3f4f4ee59417a51bc880bdd928b19b56",
+      "region.mbt": "110e9f870c73e5911ee2074f5956d301972a0aef3bc71a6285d67d8a1e0acb5d",
+      "restart.mbt": "599aebffdec1c82be0e807701faa92e576f6dbd87d06d7a2a024c0748432ef69",
+      "row_encoder.mbt": "ec2a68166e02e5e5d1eb9163742c163d59cb285d82910dd7484a3752ded171a7",
+      "rows.mbt": "29cbe19512149fef42d975060509b7acfa97b7b6fa0b73cdbf4a83cbef8744df",
+      "scan.mbt": "7e27ada0c34d92c597f15ac2e68b7b519f7683f5033f3ec381f525b397314390",
+      "types.mbt": "18678ecc7000e89898c40e7453c87ff51a585228ddf266661380cc26abb30bd0",
+      "moon.mod": "e76e53fa98613bd488d2f2fc0efd03cf800796cdaebcc4876f98360c59e4618a",
+      "moon.pkg": "0c821463a2c851988325605fcb25d1601ab896502ce1f646dd4cb2664393d14a",
+      "cmd/interop/main.mbt": "20c74f1aad4fc964ea1ae9a4eadf2295d137f5b56d800c72fbd404b2c54c4e39",
+      "cmd/interop/moon.pkg": "098cc2ccedac974995a03b38b8a5834afd59c9cb94508d206e3c9ea86827c21e"
+    },
+    "git_head": "0f5cf1e2a39d9fe34a41692053f4c42a988da72d",
+    "note": "File hashes include local uncommitted baseline implementation; git HEAD alone is not the tested revision."
+  },
+  "source_unchanged_during_run": true,
+  "tools": {
+    "platform": "Windows-11-10.0.26200-SP0",
+    "python": "3.13.7",
+    "moon": "moon 0.1.20261021 (a4f8933 2026-10-21) ~\\.moon\\bin\\moon.exe\nmoonc v0.10.17+093cb8f9c (2026-10-21) \\\\?\\C:\\Users\\11619\\.moon\\bin\\moonc.exe\nmoonrun 0.1.20261021 (a4f8933 2026-10-21) \\\\?\\C:\\Users\\11619\\.moon\\bin\\moonrun.exe\n\nFeature flags enabled: rr_moon_mod,rr_moon_pkg",
+    "node": "v24.22.3"
+  },
+  "source_archive_sha256": "b2c250453f631248bc3744bc50c935adcc94f55784f19b2fa1fa28ee8b803b70",
+  "reference": {
+    "name": "ITU-T T.87 accompanying JPEG-LS Reference Software V1.00X (1999-03-04)",
+    "source": "https://www.itu.int/rec/dologin_pub.asp?id=T-REC-T.87-199806-I!!ZPF-E&lang=e&type=items",
+    "inner_archive": "jlsrefV100.zip",
+    "inner_archive_sha256": "085285f0552ef0b6ebcf29bc5a6d3bc0d6bda0408e9f2f1c138be2e55200814f",
+    "binary_sha256": {
+      "loco16d.exe": "f080d7cd7722ffbbd4e8887a229cb023e2c7ca471a69f6730d2ac41a09a6e7f5",
+      "loco16e.exe": "a0573719d3b76d980d80c50fe51fdaf806267c54c58eacf720dc8f79fd4c2766",
+      "locod.exe": "36516cba57c7706a76d9ae3f21c4e35f2b3bd1a7a0ef7ca0f0124f18b78015c0",
+      "locoe.exe": "20c3e1f2e61464438c6e348bdb187d17d1ea25d44c5a429bca948fad0426c699",
+      "nloco16d.exe": "84682e13e6a12cd60e758cfd8d4c1c4c82d49bd415b76ae0c58a745bc71e4b00",
+      "nloco16e.exe": "516ca3ca2093e62e8c9596c5f9927933a442af1305dbea0cd7921842ad0ce32e",
+      "nlocod.exe": "7cbc4c9506c9031a53b863793ad27c6bcb90f83c7fa257c53a90e83c5a6d5e86",
+      "nlocoe.exe": "706a81309493b6a8edeb3cb1cbfce810282aa05daeca22ae58af296bcf7ee3c3"
+    },
+    "license": "HP/ISO/IEC/ITU testing-product-conformance-only; original binaries and notices remain in ignored work/ and are not redistributed",
+    "known_limits": [
+      "MAXVAL 1/2 are rejected by the reference executable",
+      "For MAXVAL<128 with NEAR>0 these vectors use explicit legal thresholds/RESET. The legacy reference implicit threshold defaults differ from final T.87 C.5; they are not treated as standard-default evidence."
+    ]
+  },
+  "source_note": "Tests 9/10 use TEST8BS2.PGM as required by Table E.2; the image README has an incorrect RGB description.",
+  "encoder_pass": 12,
+  "decoder_pass": 12,
+  "cases": 12,
+  "results": [
+    {
+      "case": 1,
+      "file": "T8C0E0.JLS",
+      "official_wire_sha256": "8c564fbd3a8667bd071cc8d994952fdfae3d62db5c359be4b6d6734e89acea6d",
+      "source_files": {
+        "TEST8.PPM": "a7ecaa841b8a7dc131a73007f0d6c07732e901029810e45ca3cc788fdf9e9593"
+      },
+      "near": 0,
+      "interleave": 0,
+      "decoder_8_3": "PASS",
+      "encoder_8_2": "PASS",
+      "output_sha256": "69ed6fa0e523a889cba58f1b429837e80888449e0a9b38f0e5e9e6a143810a17",
+      "coded_data_exact_match": true
+    },
+    {
+      "case": 2,
+      "file": "T8C1E0.JLS",
+      "official_wire_sha256": "fdd6fa22f94135f7c3db7932da2154aefc79085fec3b3f65da8a62d6964b8078",
+      "source_files": {
+        "TEST8.PPM": "a7ecaa841b8a7dc131a73007f0d6c07732e901029810e45ca3cc788fdf9e9593"
+      },
+      "near": 0,
+      "interleave": 1,
+      "decoder_8_3": "PASS",
+      "encoder_8_2": "PASS",
+      "output_sha256": "5efb4a140880bb9739e174d5c28ef240c98405d248c20c227c55169a50704f4b",
+      "coded_data_exact_match": true
+    },
+    {
+      "case": 3,
+      "file": "T8C2E0.JLS",
+      "official_wire_sha256": "2cbf1d38b9d186a06ea7b19cc74df6259d238c789f49ed7329a8e34afd6ba5ae",
+      "source_files": {
+        "TEST8.PPM": "a7ecaa841b8a7dc131a73007f0d6c07732e901029810e45ca3cc788fdf9e9593"
+      },
+      "near": 0,
+      "interleave": 2,
+      "decoder_8_3": "PASS",
+      "encoder_8_2": "PASS",
+      "output_sha256": "a2dfd364ccc70dfff4afebe238ac4f17a8e47e93a520bfa4db6ecc5062e4f7ee",
+      "coded_data_exact_match": true
+    },
+    {
+      "case": 4,
+      "file": "T8C0E3.JLS",
+      "official_wire_sha256": "6356737dbf5168000cebc5e4056e04eb687664cd15797de324fa0845eb407dc3",
+      "source_files": {
+        "TEST8.PPM": "a7ecaa841b8a7dc131a73007f0d6c07732e901029810e45ca3cc788fdf9e9593"
+      },
+      "near": 3,
+      "interleave": 0,
+      "decoder_8_3": "PASS",
+      "encoder_8_2": "PASS",
+      "output_sha256": "8dd63e9fad83dfdc0be0916195a7d45f83a7b9527fa83e7d11134f42483aec86",
+      "coded_data_exact_match": true
+    },
+    {
+      "case": 5,
+      "file": "T8C1E3.JLS",
+      "official_wire_sha256": "be41c9c2687542d452171ae629c76905b7af7073d9db56f9a549b6323df6ed1e",
+      "source_files": {
+        "TEST8.PPM": "a7ecaa841b8a7dc131a73007f0d6c07732e901029810e45ca3cc788fdf9e9593"
+      },
+      "near": 3,
+      "interleave": 1,
+      "decoder_8_3": "PASS",
+      "encoder_8_2": "PASS",
+      "output_sha256": "d39ada3da814fb2016b836d107474d089e543a729e73bcf30b5eee194362314a",
+      "coded_data_exact_match": true
+    },
+    {
+      "case": 6,
+      "file": "T8C2E3.JLS",
+      "official_wire_sha256": "df1fa8e1ac3256a2ea226996d27c8bd504a7ca08385674aedf77b6edd42be8de",
+      "source_files": {
+        "TEST8.PPM": "a7ecaa841b8a7dc131a73007f0d6c07732e901029810e45ca3cc788fdf9e9593"
+      },
+      "near": 3,
+      "interleave": 2,
+      "decoder_8_3": "PASS",
+      "encoder_8_2": "PASS",
+      "output_sha256": "b27e65ca5f58d7c7bce1ee366a615386ac28bae7e01cf841af64a8dd108f7683",
+      "coded_data_exact_match": true
+    },
+    {
+      "case": 7,
+      "file": "T8SSE0.JLS",
+      "official_wire_sha256": "bee806d92fb11dcdaf4ad1dbcc695622f95fdd4d8a7d6d77f72fc1a0d98f6d26",
+      "source_files": {
+        "TEST8R.PGM": "9474fbec2fe54221b0943f4f43014f70469a2478654d1f4ac1de05bed3ceb182",
+        "TEST8GR4.PGM": "9cb5b43912836fce8b1f40eb2ad67fed9d1c303421641e67d6759909d10e37d3",
+        "TEST8BS2.PGM": "6cf4289f0afd89d0622ff0bfc04a830770b104b969ba69e8e952b1834faf69a4"
+      },
+      "near": 0,
+      "interleave": 1,
+      "decoder_8_3": "PASS",
+      "encoder_8_2": "PASS",
+      "output_sha256": "03778b32f4b27e5ddd896995ed8b28dc5856e6de31a3e138d6baab9fa123502f",
+      "coded_data_exact_match": true
+    },
+    {
+      "case": 8,
+      "file": "T8SSE3.JLS",
+      "official_wire_sha256": "215e3e176124749917ba9676c459709725721cc26e0851b4f97c1aa5f677fb0f",
+      "source_files": {
+        "TEST8R.PGM": "9474fbec2fe54221b0943f4f43014f70469a2478654d1f4ac1de05bed3ceb182",
+        "TEST8GR4.PGM": "9cb5b43912836fce8b1f40eb2ad67fed9d1c303421641e67d6759909d10e37d3",
+        "TEST8BS2.PGM": "6cf4289f0afd89d0622ff0bfc04a830770b104b969ba69e8e952b1834faf69a4"
+      },
+      "near": 3,
+      "interleave": 1,
+      "decoder_8_3": "PASS",
+      "encoder_8_2": "PASS",
+      "output_sha256": "7d1dd7db5016c4ffaec51e529ab64cd9755b34941e82d9c5f7201a8ad163cd41",
+      "coded_data_exact_match": true
+    },
+    {
+      "case": 9,
+      "file": "T8NDE0.JLS",
+      "official_wire_sha256": "c3e1244dfc035626cbdea7a89a8120fde3ae4deb22847695928cfbd5f36884ae",
+      "source_files": {
+        "TEST8BS2.PGM": "6cf4289f0afd89d0622ff0bfc04a830770b104b969ba69e8e952b1834faf69a4"
+      },
+      "near": 0,
+      "interleave": 0,
+      "decoder_8_3": "PASS",
+      "encoder_8_2": "PASS",
+      "output_sha256": "c3e1244dfc035626cbdea7a89a8120fde3ae4deb22847695928cfbd5f36884ae",
+      "coded_data_exact_match": true
+    },
+    {
+      "case": 10,
+      "file": "T8NDE3.JLS",
+      "official_wire_sha256": "0597c16d6d60d89f0aa9e71a8fd6bbf982ef1ae22d4b8afc897dafa68efd90e8",
+      "source_files": {
+        "TEST8BS2.PGM": "6cf4289f0afd89d0622ff0bfc04a830770b104b969ba69e8e952b1834faf69a4"
+      },
+      "near": 3,
+      "interleave": 0,
+      "decoder_8_3": "PASS",
+      "encoder_8_2": "PASS",
+      "output_sha256": "0597c16d6d60d89f0aa9e71a8fd6bbf982ef1ae22d4b8afc897dafa68efd90e8",
+      "coded_data_exact_match": true
+    },
+    {
+      "case": 11,
+      "file": "T16E0.JLS",
+      "official_wire_sha256": "0169aab6eb839925cc781016e3c3ed19d323fadee99d9747375e787b88e4d23f",
+      "source_files": {
+        "TEST16.PGM": "1eb2001a0fe66c9d44776b40a35aaa3b68a4fe74cb749e6271d96523378149d2"
+      },
+      "near": 0,
+      "interleave": 0,
+      "decoder_8_3": "PASS",
+      "encoder_8_2": "PASS",
+      "output_sha256": "c226229e06d4ce86bb889917ced58c98c3b71102cd2629ea5a0de9ba2c76647d",
+      "coded_data_exact_match": true
+    },
+    {
+      "case": 12,
+      "file": "T16E3.JLS",
+      "official_wire_sha256": "e3b7327d232247949bd6aa4520d3a2627bb60c952ff23d700c92900a70863813",
+      "source_files": {
+        "TEST16.PGM": "1eb2001a0fe66c9d44776b40a35aaa3b68a4fe74cb749e6271d96523378149d2"
+      },
+      "near": 3,
+      "interleave": 0,
+      "decoder_8_3": "PASS",
+      "encoder_8_2": "PASS",
+      "output_sha256": "8f38172f7001053ec4a100c7ca7e0342537f7ddcd14de6c18ac2a683de5a0ae7",
+      "coded_data_exact_match": true
+    }
+  ]
+}

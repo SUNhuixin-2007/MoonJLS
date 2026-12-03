@@ -77,6 +77,18 @@ class DistributionTests(unittest.TestCase):
         texts["LICENSES/Apache-2.0.txt"] = license_text[:len(license_text) // 2]
         self.assertTrue(distribution.check_notices(texts))
 
+    def test_archive_without_reused_codec_license_is_rejected(self) -> None:
+        texts = dict(self.valid_texts)
+        del texts["LICENSES/moon_jpegls-BSD-3-Clause.txt"]
+        with self.assertRaises((KeyError, ValueError)):
+            distribution.archive_texts(self.archive(texts))
+
+    def test_truncated_reused_codec_license_is_rejected(self) -> None:
+        texts = dict(self.valid_texts)
+        key = "LICENSES/moon_jpegls-BSD-3-Clause.txt"
+        texts[key] = texts[key][:len(texts[key]) // 2]
+        self.assertTrue(distribution.check_notices(texts))
+
     def test_deleted_bsd_redistribution_condition_is_rejected(self) -> None:
         texts = dict(self.valid_texts)
         original = texts["LICENSE"]

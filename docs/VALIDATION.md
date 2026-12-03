@@ -1,89 +1,67 @@
 # 验证方法与证据
 
-## 复现入口
+本页说明当前本地扩展的检查入口。实际结果、执行时间、工具版本、日志和内容指纹见 [LOCAL_VALIDATION.json](LOCAL_VALIDATION.json)。代码通过测试与生态差异、注册表发布、比赛审核是不同结论，不能互相替代。
+
+## 一键复验
 
 ```sh
-moon check --target all --deny-warn
-moon test --target wasm --deny-warn
-moon test --target wasm-gc --deny-warn
-moon test --target js --deny-warn
-moon fmt --check
-moon info
-moon run cmd/demo --target js
-python scripts/count_loc.py --minimum 4000
-python -m pip install --target work/pydeps -r scripts/requirements-dev.txt
+python scripts/validate.py
+```
+
+脚本执行格式、全目标严格静态检查、Wasm/Wasm-GC/JS 测试、示例、接口生成、有效代码统计、分发许可及其回归、独立互操作和文件工具验证。若本机缺少 Windows MSVC 编译器与 SDK，native 记录为 NOT_RUN，不将静态检查当作原生运行通过。原有云端 native 记录属于当时源码，新增实现的远程状态另见 [SUBMISSION_STATUS.md](SUBMISSION_STATUS.md)。
+
+报告开头写入 RUNNING，结束检查源码指纹未变。缺命令或失败会记录非零退出码，不能借用旧 PASS。源码规模排除测试、示例、依赖、生成接口和构建输出，并同时公开物理行、非空非注释行和严格有效行。
+
+## 归档扩展与实际生态复用
+
+归档层和原编解码器的证据分列。`archive/` 单元测试覆盖独立字节黄金、CRC、掩码、UInt64 范围、重入与失败状态、全部截断前缀以及资源预算；其中可控测试 codec 只用于隔离归档逻辑，不能替代实际 JPEG-LS 互操作。
+
+`python scripts/test_archive_upstream.py` 在隔离消费者中安装真实 `ZSY2221/moon_jpegls@0.10.1`，检查注册表 ZIP 摘要和依赖源文件未变，并逐字节复制本项目归档生产源码。五组实际依赖场景覆盖科研帧栈、RGB 近无损/NoData、局部范围访问、二通道和四通道；十个真实瓦片交根目录参考解码器及可用的官方程序核对重建。另有十五项损坏隔离/预算测试，以及逻辑长度超过 4 GiB 的有效虚拟 Source。虚拟 Source 重复使用真实 JLS，不写入或分配 4 GiB，不是物理文件测速。
+
+实际未修改依赖的纯 MoonBit 组合 smoke 另在 Wasm-GC、JS 各运行 2 项，覆盖二/四通道、非满范围 MAXVAL、NEAR、NoData、跨块 ROI 和全量核验。上游原始清单不支持经典 wasm，报告记录 `NOT_SUPPORTED_BY_DEPENDENCY`；该目标的归档核心测试通过不代表实际适配器支持它。native 本轮未运行。准备脚本显式增量构建隔离标准库的 JS/Wasm-GC bundle，避免已有缓存掩盖干净环境错误。
+
+同一源帧的单幅 JLS 作为 codec 对照。报告保留 `open_stats` 和 `query_stats`，首次查询字节必须相加；打开读取整个索引，之后同一 Reader 查询可摊销该成本。单幅 JLS 不含多帧归档、NoData 掩码与索引，不能拿其单帧大小和多帧归档总量宣称压缩率胜出。
+
+`python scripts/test_archive_file_cli.py` 使用真实原始输入文件完成 pack、inspect、crop、verify，以及不覆盖旧输出、掩码非法和失败清理。`inspect` 不验证全部块载荷或 JPEG-LS 熵；`verify` 才遍历所有非缺失块。主机 I/O 由 Node 提供，归档、掩码、CRC 和 JPEG-LS 逻辑仍在 MoonBit。
+
+净贡献统计运行 `python scripts/archive_scope.py`，将归档核心、上游适配、MoonBit 宿主桥与保留编解码器分开。上游最新公开职责核查独立记录，不将固定 0.10.1 的测试结果推定为最新版缺少某项功能。
+
+## 兼容编解码器正确性证据
+
+| 验证层 | 当前证据与含义 |
+| --- | --- |
+| MoonBit 核心与边界 | 三个本地运行后端使用同一套测试；各后端实际数量从最新总报告读取，不合并重复计数 |
+| 第 8 章与 Annex E | [T87_BASELINE_CONFORMANCE.json](T87_BASELINE_CONFORMANCE.json)：全部 12 组分别执行编码器 §8.2 和解码器 §8.3；近无损比较官方参考重建全部样本 |
+| 映射、Pt 与宽字段 | [T87_SYNTAX_VALIDATION.json](T87_SYNTAX_VALIDATION.json)：标准 H.12 完整样例、Pt=0…15、多精度输出、续表/缩略、DNL/DRI/LSE4 等独立或明确派生黄金 |
+| 附加参数与分量 | [T87_PARAMETER_VALIDATION.json](T87_PARAMETER_VALIDATION.json)：79 组官方现场双向，另 6 组二分量 sample 输出独立解码；包含 81,920 样本大 RESET 缺陷修复前后证据 |
+| 部分默认参数 | [T87_PARTIAL_DEFAULTS_VALIDATION.json](T87_PARTIAL_DEFAULTS_VALIDATION.json)：12 组 T2/T3 零值依实际前序阈值求默认，独立入向与输出现场解码 |
+| 实际 MAXVAL | [T87_MAXVAL_VALIDATION.json](T87_MAXVAL_VALIDATION.json)：既有 144 组官方灰度双向，非满范围和满范围对照分列 |
+| CharLS 互操作 | imagecodecs/CharLS 的 282 组双向及 80 组扩展，覆盖其实际可处理的满范围组合，不挪作任意 MAXVAL 或全部标准证据 |
+| 真实文件 | 原 PNM/PAM 文件工具 14 类场景，以及 [BASELINE_FILE_VALIDATION.json](BASELINE_FILE_VALIDATION.json) 的 7 类分量 JSON 文件场景 |
+| 许可与分发 | `check_distribution.py` 和 `test_distribution.py` 核对完整 BSD/Apache 文本、来源、修改告知、归档路径和失败情况 |
+
+非默认 RESET 和两分量交织的旧 CharLS 包装限制，已通过另一份官方参考参数矩阵补充相应独立证据；仍准确保留每个参考程序自身范围。二分量 sample 的官方编码输入载体不支持，六组只计输出方向。四分量 sample 使用旧官方私有 P7 载体，它不是 PAM，适配器严格核对全部分量和栅格长度。
+
+Annex E 第 9/10 组原图为实际存在的 TEST8BS2.PGM，旧“原图缺失”说明已纠正，详见 [ANNEX_E_STATUS.md](ANNEX_E_STATUS.md)。旧 [T87_ANNEX_E_VALIDATION.json](T87_ANNEX_E_VALIDATION.json) 是阶段历史，当前完整结果以新报告为准。
+
+## 复现独立测试
+
+```sh
 python scripts/interop.py
 python scripts/t87_interop.py --golden-only
+python scripts/t87_syntax_vectors.py --check
+python scripts/t87_parameter_matrix.py --golden-only
+python scripts/t87_partial_defaults.py --golden-only
 python scripts/test_file_cli.py
+python scripts/test_baseline_cli.py
+python scripts/test_archive_upstream.py
+python scripts/test_archive_file_cli.py
 ```
 
-2026-11-26 的完整本地执行记录为 [LOCAL_VALIDATION.json](LOCAL_VALIDATION.json)，各命令退出码及来源指纹保存在其中。`PASS_WITH_LIMITATIONS` 仅代表当前范围测试通过，完整基线目标尚需按 [BASELINE_PLAN.md](BASELINE_PLAN.md) 继续验收：
+Linux CI 无需分发官方原始图集或 EXE：它重放项目自建的独立黄金，不能写成现场运行了 Windows 参考程序。需要现场双向时，在 ignored work/standards 准备有测试用途授权且摘要固定的参考程序，运行不带 --golden-only 的参数脚本；准备完整官方图集后执行 `python scripts/t87_conformance.py`。官方原图和程序不随产品分发。
 
-| 检查 | 实测结果 |
-| --- | --- |
-| 编译/格式 | `moon check --target all --deny-warn`、`moon fmt --check`、`moon info` 通过 |
-| Wasm / Wasm-GC / JS | 每个目标 50 项测试（同一套测试在三个后端执行，不合并成独立用例数） |
-| 独立双向 | 282 组图像；CharLS → MoonJLS 与 MoonJLS → CharLS，逐样本核对 |
-| 扩展独立解码 | 80 组；重启、推送编码、自定义阈值与 RESET；只计有对应外部解码证据的组合 |
-| 官方 MAXVAL 双向 | 144 组官方参考输入解码＋144 组本库输出由官方解码；Windows 现场执行，Linux CI 只检查固定官方输入 |
-| 官方附件解码 | 12 个文件中 10 个解码通过、2 个异采样缺口；汇总 PARTIAL，编码器符合性未执行，来源限制见 [ANNEX_E_STATUS.md](ANNEX_E_STATUS.md) |
-| 真实文件 | 14 类场景，含中文路径、8/12/16 位、Alpha、非满 MAXVAL、近无损、拒绝覆盖与失败输出清理 |
-| 生产规模 | 5,793 物理行；5,173 非空非注释行；4,115 严格有效核心行 |
-| Windows native | NOT_RUN：缺少 MSVC C++ 编译/链接工具和 SDK |
-| 远程 CI | 运行链接及结论见 SUBMISSION_STATUS.md，与本地记录分开 |
+## 结果边界
 
-工具链为 moon 0.1.20261021、moonc v0.10.17，Node v24.22.3。测试、命令行工具、黄金向量、生成接口与依赖均不计入核心规模。逐文件统计和各命令退出码保存在 JSON 中。
+最小图集、参数矩阵和机制专项都不是全参数穷举，也不构成机构认证。映射/Pt 使用的旧官方解码器明确不支持相应头与变换；剥除后核对码域只证明码域，输出变换另以规范预期检查。库的结构 inspect 不解码熵，成功必须明确标记 entropy_validated=false。
 
-## 独立 oracle
-
-固定 `imagecodecs==2026.11.11`，运行时报告的引擎为 `charls 2.4.5`。算法移植依据另为 CharLS 2.4.2，来源版本与验证版本分别披露。Python 和 NumPy 只构造公开整数样本与比较数组，不重写一份 JPEG-LS 参考解析器。
-
-任意 MAXVAL 独立验证改用 T.87 官方附件参考程序，版本、SHA-256、逐方向结果及已知参考限制见 [MAXVAL_EVIDENCE.md](MAXVAL_EVIDENCE.md) 和 [T87_MAXVAL_VALIDATION.json](T87_MAXVAL_VALIDATION.json)。这 144 组与旧 CharLS 矩阵分开计数；MAXVAL=1/2 的规范派生短向量不计作外部程序验证。官方近无损语料不仅检查误差界，还逐样本比较独立参考的重建值。
-
-1. 构造阶跃/平坦游程、渐变、确定性噪声、零/最大值边界与超宽图像，保留所有输入样本。
-2. 独立 CharLS 编码，保存 `.jls` 字节和独立解码的重建值。
-3. MoonJLS 解码外部码流，比较 frame 与全部重建样本。
-4. MoonJLS 对同组输入编码，再由 CharLS 解码；与 MoonJLS 解码的样本数组比较。
-5. NEAR=0 要求完全恢复；NEAR>0 核查两种编码器的最大绝对误差都不超过 NEAR。
-
-不要求两个合法编码器输出完全相同的压缩字节。向量覆盖不同精度、零/最大值、行尾 run、上下文残差符号与三种交织；外部编码器接口可直接产生的组合与仅用外部解码验证的组合单列。
-
-## 黄金样本维护
-
-脚本生成确定性、带 SHA-256 的样本清单，完整字节保存在 `fixtures/`。默认运行将固定版本重新编码的字节、SHA-256、重建样本与已提交黄金清单核对，再做交叉验证；它不会写回黄金清单；更新样本必须显式指定 `--generate-fixtures`，审查变更后再提交，不能通过重写预期值掩盖回归。
-
-样本均为合成值，无真实医学图像或授权不明的数据。它们可以证明覆盖的算法路径兼容，不能代替真实系统集成、全部 JPEG-LS 生产图像语料或官方认证。
-
-## 本地与远程结果区分
-
-CI workflow 文件是复现入口，远程运行结果另外记录在 SUBMISSION_STATUS.md，不由本地命令通过推导。Windows 原生测试若受 C++ 编译器或 SDK 缺失影响，应明确列为未运行或未通过，不能与 Wasm/JS 的结果合并。
-
-## 单独列出的组合限制
-
-- 两通道 none 有外部解码验证；line/sample 只有本地编码、解码与推送一致性测试，不能算入外部通过矩阵。
-- 自定义 T1/T2/T3 在 none/line/sample 均有独立解码向量；自定义 RESET 的外部证据限 none/line，sample 的外部测试使用 RESET=64。sample+RESET=13 的本地重建与推送一致性测试单列，不声称通过 CharLS。
-- v0.1.x 曾拒绝非满范围 MAXVAL；v0.2.0 已解除并获得官方参考分层证据。旧 CharLS 282+80 仍是满范围矩阵，不能挪作非满范围验证；官方旧程序低 MAXVAL 近无损使用明确的自定义阈值，限制详见专门证据页。
-- 重启输出由 CharLS 独立解码；所用 Python 包装不提供相应编码参数，不能将它写成外部编码方向也覆盖了重启。HP 与 SPIFF 则有双向向量。
-- 语料为公开合成数据，没有正式一致性认证、真实医学工作流或生产图像全集的结论。
-
-## 文件消费者复现
-
-```sh
-python scripts/test_file_cli.py
-node scripts/moonjls.mjs inspect fixtures/gray8.jls
-node scripts/moonjls.mjs decode fixtures/gray8.jls work/gray8.pgm
-```
-
-第三条命令的目标文件必须尚不存在。Node 仅管理精确范围读写和输出文件；JPEG-LS、PNM/PAM 解析、样本重建与图像数据转换都在 MoonBit 实现。inspect 明确返回 `entropy_validated=false`，避免将结构扫描当作完整解码。
-
-## 本地检查补充
-
-本轮新增 11 项测试，从 31 项增至 42 项。`hardening_wbtest.mbt` 覆盖放宽 Limits 后的 32 位行字节溢出、编码前段数预算、RST 计数、HP 必需标记预算、PNM 头部分隔符预算、超宽文件重开、原始输入字节预算和自定义 Limits 的 SPIFF JSON 导出。
-
-还测试了恰好达到预算时能够正常编码/解码，并对普通灰度、sample 交织、带重启的 planar 扫描、SPIFF+HP 四种种子执行所有单字节位置的逐位翻转。变异可能得到另一幅合法图像；测试要求结果要么为受预算约束的合法样本，要么为 JlsError，不能崩溃或无界分配。这不是校验和或损坏恢复保证。
-
-验证脚本记录核心、测试、配置、脚本、fixtures 的内容指纹，检查运行前后未改变。日志开始先写 RUNNING，外部命令缺失会记录失败，避免旧通过记录被误当作本次结果。源码包没有 .git 目录也可生成同一内容指纹；已用独立临时副本验证这一点。
-
-八项申报材料完善时，另修复 SPIFF/EOD 跨越扫描位置和行输出回调重入两项独立边界问题，新增四项回归，当时总数为每后端 46 项；两项修复均在修改前复现失败，修改后通过。十次实质开发/工程提交的逐项职责见 COMMIT_AUDIT.md。
-
-2026-11-26 的 MAXVAL 扩展另新增四项分层测试（总数变为 50），并将原来拒绝 MAXVAL=1000 的用例改为精确往返验证。覆盖实际 MAXVAL 与帧精度独立、完整整数范围/误差约束、极小字母表规范向量、推送/重启和非法样本拒绝。最终符合性清单仍有未完成项，不能因这次测试通过而标为全部实现。
+原 Image/行接口与 PNM/PAM 的表示限制不作为通用基线的格式限制。通用入口保留异采样 Plane、任意 Wt 字节及超原始精度的逆 Pt 数值，文件 JSON 工具物化整图，不承诺压缩域随机访问或流式输入时立即输出首行。资源预算、表状态事务、合法/非法标记次序、全部截断前缀和 255 分量边界均有对应回归。

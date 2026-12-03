@@ -1,0 +1,904 @@
+{
+  "recorded_at": "2026-12-03T15:26:14.547445+08:00",
+  "result": "PASS",
+  "cases": 82,
+  "fixture_sha256": "67265266fdf8c3e6be07b57a5789608234f9cf7f63494661df4e8255bb61408b",
+  "source": {
+    "production_source_sha256": "d37322c03ce2ce413ee41190905fab1682730d0849e68d3a75d3579a512fa941",
+    "files": {
+      "baseline_compat.mbt": "0193bccf5e6297f98873cd17e85463fd8beeb951d6979fa64aecd445c4fa70f3",
+      "baseline_container.mbt": "f9799b4d8d1fbb3e84fd28b515722bb2d0bd2f173ce249e1b97d9cbbcda8f13e",
+      "baseline_encode.mbt": "934d856bc9ed60d5ae9e4ea37ff5a65bd14e53aaadc0f3a15a23a1439f27cfdb",
+      "baseline_json.mbt": "3260a0808de1aeab4e6035842852f4bb5ec20613bd94798eb695bdda98f18cd6",
+      "baseline_mapping.mbt": "02457e10aa26dc5d6645f256ac0fb08cfb2512d9c9e9691f9ef2a9c9dadc2748",
+      "baseline_planes.mbt": "8e07151f1f6939ecd13b050475cd2a0f85ccdb997c9a7a895cdd14cd7c58ded1",
+      "bits.mbt": "6b14047ad59deb84d0de3fdd233c5e6da0e3eb4a53ee5932435f930fae6a16b3",
+      "budgets.mbt": "4bf2347eb15182b471c4e69a577a61fa1157a9d2b15eeb93c4a3d378ef48ed7f",
+      "color_transform.mbt": "23ab8f11291148bad67589c9eaedcb09c3235ee8d5aabf1bf62a440cfeeb1e3c",
+      "context.mbt": "f1e9dd469c5ef155a8c98f640edca51fa512ed01562ce4fb6f53b7082b7e8f9c",
+      "dimensions.mbt": "ff3121f0b1a5e0db621ef232d32bdfd42f43b59f0ebdd82ceb48bedb2e60d8e0",
+      "framer.mbt": "2b31b18b6bb4c78de91852326968741d4bd78e21b188af44924619d9686ef8b2",
+      "histogram.mbt": "59802ab3e6eb33dd1844290598e42d25e4a8d50b04a874242939e5d1f6c27901",
+      "image_json.mbt": "01156719329bd0077afb98d8f66ec2d341ba3be87803e3f6e967e37f0477748f",
+      "image_ops.mbt": "521eca25834e182792526e5980c06d8183e59928ba76beffd0cacbbed1b9c464",
+      "info_json.mbt": "66013ff2eec2b322695a6da9d21a33f8fea17ecdf8c6884d30c204869b0723b2",
+      "markers.mbt": "a2fd74f3601dda7853010d2211dbbbda05641c3d501b11219e8da3aec616378f",
+      "metadata.mbt": "072e13c1a3913621559ae0280a486fed4cc6714e0406815df259a977e193ef6e",
+      "pam.mbt": "dd856c292227ec69467c61a11ae2329cbf44307d387583b65ff3b9b9e0f44808",
+      "parameters.mbt": "d08aef9e36c1e64cb0df91747d8d368d56b73c63098ec47c8520cd3b26dbaa57",
+      "pnm.mbt": "2fdb02d98ed1e9a1cfdb1c8c95123c2a9b747cfc0751b1e6bca1e160742e1709",
+      "pnm_source.mbt": "f7c972535c8343e61481570229be10b088f054a19cba475fb324385c0bbccac2",
+      "rate_control.mbt": "dcd2e1a65bd6b2074a6bb4bad789195a3f4f4ee59417a51bc880bdd928b19b56",
+      "region.mbt": "110e9f870c73e5911ee2074f5956d301972a0aef3bc71a6285d67d8a1e0acb5d",
+      "restart.mbt": "599aebffdec1c82be0e807701faa92e576f6dbd87d06d7a2a024c0748432ef69",
+      "row_encoder.mbt": "ec2a68166e02e5e5d1eb9163742c163d59cb285d82910dd7484a3752ded171a7",
+      "rows.mbt": "29cbe19512149fef42d975060509b7acfa97b7b6fa0b73cdbf4a83cbef8744df",
+      "scan.mbt": "7e27ada0c34d92c597f15ac2e68b7b519f7683f5033f3ec381f525b397314390",
+      "types.mbt": "18678ecc7000e89898c40e7453c87ff51a585228ddf266661380cc26abb30bd0",
+      "moon.mod": "e76e53fa98613bd488d2f2fc0efd03cf800796cdaebcc4876f98360c59e4618a",
+      "moon.pkg": "0c821463a2c851988325605fcb25d1601ab896502ce1f646dd4cb2664393d14a",
+      "cmd/interop/main.mbt": "20c74f1aad4fc964ea1ae9a4eadf2295d137f5b56d800c72fbd404b2c54c4e39",
+      "cmd/interop/moon.pkg": "098cc2ccedac974995a03b38b8a5834afd59c9cb94508d206e3c9ea86827c21e"
+    },
+    "git_head": "0f5cf1e2a39d9fe34a41692053f4c42a988da72d",
+    "note": "File hashes include local uncommitted baseline implementation; git HEAD alone is not the tested revision."
+  },
+  "source_unchanged_during_run": true,
+  "tools": {
+    "platform": "Windows-11-10.0.26200-SP0",
+    "python": "3.13.7",
+    "moon": "moon 0.1.20261021 (a4f8933 2026-10-21) ~\\.moon\\bin\\moon.exe\nmoonc v0.10.17+093cb8f9c (2026-10-21) \\\\?\\C:\\Users\\11619\\.moon\\bin\\moonc.exe\nmoonrun 0.1.20261021 (a4f8933 2026-10-21) \\\\?\\C:\\Users\\11619\\.moon\\bin\\moonrun.exe\n\nFeature flags enabled: rr_moon_mod,rr_moon_pkg",
+    "node": "v24.22.3"
+  },
+  "reference": {
+    "name": "ITU-T T.87 accompanying JPEG-LS Reference Software V1.00X (1999-03-04)",
+    "source": "https://www.itu.int/rec/dologin_pub.asp?id=T-REC-T.87-199806-I!!ZPF-E&lang=e&type=items",
+    "inner_archive": "jlsrefV100.zip",
+    "inner_archive_sha256": "085285f0552ef0b6ebcf29bc5a6d3bc0d6bda0408e9f2f1c138be2e55200814f",
+    "binary_sha256": {
+      "loco16d.exe": "f080d7cd7722ffbbd4e8887a229cb023e2c7ca471a69f6730d2ac41a09a6e7f5",
+      "loco16e.exe": "a0573719d3b76d980d80c50fe51fdaf806267c54c58eacf720dc8f79fd4c2766",
+      "locod.exe": "36516cba57c7706a76d9ae3f21c4e35f2b3bd1a7a0ef7ca0f0124f18b78015c0",
+      "locoe.exe": "20c3e1f2e61464438c6e348bdb187d17d1ea25d44c5a429bca948fad0426c699",
+      "nloco16d.exe": "84682e13e6a12cd60e758cfd8d4c1c4c82d49bd415b76ae0c58a745bc71e4b00",
+      "nloco16e.exe": "516ca3ca2093e62e8c9596c5f9927933a442af1305dbea0cd7921842ad0ce32e",
+      "nlocod.exe": "7cbc4c9506c9031a53b863793ad27c6bcb90f83c7fa257c53a90e83c5a6d5e86",
+      "nlocoe.exe": "706a81309493b6a8edeb3cb1cbfce810282aa05daeca22ae58af296bcf7ee3c3"
+    },
+    "license": "HP/ISO/IEC/ITU testing-product-conformance-only; original binaries and notices remain in ignored work/ and are not redistributed",
+    "known_limits": [
+      "MAXVAL 1/2 are rejected by the reference executable",
+      "For MAXVAL<128 with NEAR>0 these vectors use explicit legal thresholds/RESET. The legacy reference implicit threshold defaults differ from final T.87 C.5; they are not treated as standard-default evidence."
+    ]
+  },
+  "live_coded_domain_reference": true,
+  "reference_limits": [
+    "The official locod binary rejects nonzero Pt with exit 10: Got shift != 0: not implemented.",
+    "The official locod binary rejects the published H.12 mapping example with exit 10: bad marker length 17.",
+    "Official raw-entropy encoding/decoding is used only with Pt=0 and no sample mapping, followed by explicitly described standard-derived headers and expected transformations."
+  ],
+  "coverage": "Published/standard-derived incoming syntax and transformed samples, independent golden entropy and optionally live independent coded-domain decoding of outgoing images. Removing headers for the old reference does not validate those removed mechanisms in that decoder.",
+  "results": [
+    {
+      "label": "point-transform-p8-pt0-near0",
+      "source_kind": "official-entropy-plus-standard-derived-transform",
+      "input_sha256": "179f6a1936213a11f103ace84aabaa63505576e9e7b8e229908aeaea4493704f",
+      "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+      "incoming": "PASS",
+      "outgoing": "PASS",
+      "output_sha256": "6f4b693c2a8de6fb043601ae1d181110c977b74870156a952e24369db36067b2",
+      "coded_domain_live_reference": "PASS"
+    },
+    {
+      "label": "point-transform-p8-pt0-near1",
+      "source_kind": "official-entropy-plus-standard-derived-transform",
+      "input_sha256": "8c9c20d6dab63f70eb94ce2074eed35b3e93c8221a2af69b57c6154ba2c91e37",
+      "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+      "incoming": "PASS",
+      "outgoing": "PASS",
+      "output_sha256": "edd8124aac7e07d6c51f654b3bc4854d263b8c4270c44fbe69be85dda48752ae",
+      "coded_domain_live_reference": "PASS"
+    },
+    {
+      "label": "point-transform-p8-pt1-near0",
+      "source_kind": "official-entropy-plus-standard-derived-transform",
+      "input_sha256": "0a95cfeca0b52ef0e570f6f2cc4717e27556df67116fcb37ea7f7cf32a91b8de",
+      "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+      "incoming": "PASS",
+      "outgoing": "PASS",
+      "output_sha256": "efe5c0f58f44f9bd0c24f63853ae276073fae37b2b586647e20739ac155f7a97",
+      "coded_domain_live_reference": "PASS"
+    },
+    {
+      "label": "point-transform-p8-pt1-near1",
+      "source_kind": "official-entropy-plus-standard-derived-transform",
+      "input_sha256": "0b850408df99005c1e660bf12ea7976d8c94888be67ef9aa295ea4e0e8641300",
+      "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+      "incoming": "PASS",
+      "outgoing": "PASS",
+      "output_sha256": "c9d369323ca93d12a0fa10de29e5ac493df670df143843fbc3de9a5fa0e835d6",
+      "coded_domain_live_reference": "PASS"
+    },
+    {
+      "label": "point-transform-p8-pt2-near0",
+      "source_kind": "official-entropy-plus-standard-derived-transform",
+      "input_sha256": "5a6fe5cfe5c1025313cf991a7aa5ef056f7941ab3ea7946ac89e01652f0a076c",
+      "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+      "incoming": "PASS",
+      "outgoing": "PASS",
+      "output_sha256": "dc5f0713b4d180b7bd4ccb6f24d4c39bab477c6378461a71d91ff803afa36879",
+      "coded_domain_live_reference": "PASS"
+    },
+    {
+      "label": "point-transform-p8-pt2-near1",
+      "source_kind": "official-entropy-plus-standard-derived-transform",
+      "input_sha256": "57f9d6494a906905e136aa65d17355bff338778d53369a92baf68ea103f569e0",
+      "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+      "incoming": "PASS",
+      "outgoing": "PASS",
+      "output_sha256": "2a6dac813512bf36f326edfbc4b4c033f1b7ebe967254ca60111c2070a8b8b5e",
+      "coded_domain_live_reference": "PASS"
+    },
+    {
+      "label": "point-transform-p8-pt3-near0",
+      "source_kind": "official-entropy-plus-standard-derived-transform",
+      "input_sha256": "0dbf6fb828c3464c67acb6f1507be90eac15a49381925ff564427694decce5de",
+      "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+      "incoming": "PASS",
+      "outgoing": "PASS",
+      "output_sha256": "28f830b40d88dbafb703b1e03e8ec13aa91256d5bc8dd01216699a75abe0292c",
+      "coded_domain_live_reference": "PASS"
+    },
+    {
+      "label": "point-transform-p8-pt3-near1",
+      "source_kind": "official-entropy-plus-standard-derived-transform",
+      "input_sha256": "9758c5357eaa1bfcd6003dddadc267fc4ff447592b93c285b48b1c1709f7d89b",
+      "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+      "incoming": "PASS",
+      "outgoing": "PASS",
+      "output_sha256": "2d7b31c207a56108fa7191aafdface4c450814034881297fd6e07da14612c3f4",
+      "coded_domain_live_reference": "PASS"
+    },
+    {
+      "label": "point-transform-p8-pt4-near0",
+      "source_kind": "official-entropy-plus-standard-derived-transform",
+      "input_sha256": "dbc1194b6987182ece0cbb6f4a95f87d942c6ac2e7d5b9199106f2454d08a5f8",
+      "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+      "incoming": "PASS",
+      "outgoing": "PASS",
+      "output_sha256": "3c917990d95a9f5c5d95d5a0d4234526b4a84a0edcb02901ece0d4f6c090f238",
+      "coded_domain_live_reference": "PASS"
+    },
+    {
+      "label": "point-transform-p8-pt4-near1",
+      "source_kind": "official-entropy-plus-standard-derived-transform",
+      "input_sha256": "1f51a6c9c0e629c7740eafe25329be746de32b9ed6f2e47e072b2f49cd659e1c",
+      "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+      "incoming": "PASS",
+      "outgoing": "PASS",
+      "output_sha256": "cf62472321d86ffcd482676c7f68433e38b7c7d10bbed144aef66c7c058cb01f",
+      "coded_domain_live_reference": "PASS"
+    },
+    {
+      "label": "point-transform-p8-pt5-near0",
+      "source_kind": "official-entropy-plus-standard-derived-transform",
+      "input_sha256": "4177cddbd5e3ad2e5732a3894219b232942a132d3a6bc5482ddd9de709c7cc28",
+      "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+      "incoming": "PASS",
+      "outgoing": "PASS",
+      "output_sha256": "cea326f763f11c40434c7fe8ed51f1546e6bec3f30194e7d6c5a58bfb5c57601",
+      "coded_domain_live_reference": "PASS"
+    },
+    {
+      "label": "point-transform-p8-pt5-near1",
+      "source_kind": "official-entropy-plus-standard-derived-transform",
+      "input_sha256": "cbd4415e285d14a1b8b8ef0d2ea669470952897a333b5a461404f6ecdb7e81fb",
+      "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+      "incoming": "PASS",
+      "outgoing": "PASS",
+      "output_sha256": "1688288e6c04df6ad9cd93ccac73c5a71e74600afc44f4c75c3a1fe98e7bf724",
+      "coded_domain_live_reference": "PASS"
+    },
+    {
+      "label": "point-transform-p8-pt6-near0",
+      "source_kind": "official-entropy-plus-standard-derived-transform",
+      "input_sha256": "956368b160d1001a704b4ea0f618092bd73290d7476ec331b28e932e00f42633",
+      "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+      "incoming": "PASS",
+      "outgoing": "PASS",
+      "output_sha256": "fc012c15470dc75a3c5cfd5df4cd05ac88ac741f208d5f6cf96000ad993b9797",
+      "coded_domain_live_reference": "PASS"
+    },
+    {
+      "label": "point-transform-p8-pt6-near1",
+      "source_kind": "official-entropy-plus-standard-derived-transform",
+      "input_sha256": "b437a19d9382b0bbdd20cdfbdf3c606fc83dddbdf9482a479a6e21136243c928",
+      "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+      "incoming": "PASS",
+      "outgoing": "PASS",
+      "output_sha256": "242040ab5ad2fc1cde43b100630f959b17d0af0d4e065b4a5adc560c011fb3ad",
+      "coded_domain_live_reference": "PASS"
+    },
+    {
+      "label": "point-transform-p8-pt7-near0",
+      "source_kind": "official-entropy-plus-standard-derived-transform",
+      "input_sha256": "75e98b934cfa5af71389a48fe084572b63cda4db49ca244eeb3b0863fd5f67cd",
+      "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+      "incoming": "PASS",
+      "outgoing": "PASS",
+      "output_sha256": "44b4d5cfbe92dbd1f57b7e28482ad8180283800d544ea95a210b2d32f9f83b29",
+      "coded_domain_live_reference": "PASS"
+    },
+    {
+      "label": "point-transform-p8-pt7-near1",
+      "source_kind": "official-entropy-plus-standard-derived-transform",
+      "input_sha256": "2e6acf48cd0c1b51ba716bb65600c5b28e986a12849ac2b63576c22d576004d7",
+      "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+      "incoming": "PASS",
+      "outgoing": "PASS",
+      "output_sha256": "43a714094613cae9aa3bf7ffc7728c1f049f6112ea7c5111bce826de2ff65df6",
+      "coded_domain_live_reference": "PASS"
+    },
+    {
+      "label": "point-transform-p8-pt8-near0",
+      "source_kind": "official-entropy-plus-standard-derived-transform",
+      "input_sha256": "042664ad543fb80e00d66b81a6d20eab63470d29ef44477a6016b63db74c9ce3",
+      "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+      "incoming": "PASS",
+      "outgoing": "PASS",
+      "output_sha256": "b0839f1f89bdfe1c94d307047cc356477c85f3f70cd1d456ba0558ba3136ac9f",
+      "coded_domain_live_reference": "PASS"
+    },
+    {
+      "label": "point-transform-p8-pt8-near1",
+      "source_kind": "official-entropy-plus-standard-derived-transform",
+      "input_sha256": "72fec8d8289af2fd7b91bf61580a1512ba1c2efd7b3083c8ed30bbdbe5eb364a",
+      "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+      "incoming": "PASS",
+      "outgoing": "PASS",
+      "output_sha256": "63659a42cd07f4639373fc997e084f946a4c29b1d4f47054e552321e6eea89f0",
+      "coded_domain_live_reference": "PASS"
+    },
+    {
+      "label": "point-transform-p8-pt9-near0",
+      "source_kind": "official-entropy-plus-standard-derived-transform",
+      "input_sha256": "a3e030378647d35eeaac6e3cc2daa0bb7e4895bb544443666792dff602e3234f",
+      "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+      "incoming": "PASS",
+      "outgoing": "PASS",
+      "output_sha256": "ecd56f3eaa0cf5f3352663126b1484208ae4f505f320316a13963aa1d493a962",
+      "coded_domain_live_reference": "PASS"
+    },
+    {
+      "label": "point-transform-p8-pt9-near1",
+      "source_kind": "official-entropy-plus-standard-derived-transform",
+      "input_sha256": "b22d3aaa6e1f67b6837df02bb50475cfd5f65c0b71b3c432353131956027aaee",
+      "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+      "incoming": "PASS",
+      "outgoing": "PASS",
+      "output_sha256": "5564ca0ed4d4c6d0a079ec5f52e1610b28fc02217510c2cf207ed19cad44f61a",
+      "coded_domain_live_reference": "PASS"
+    },
+    {
+      "label": "point-transform-p8-pt10-near0",
+      "source_kind": "official-entropy-plus-standard-derived-transform",
+      "input_sha256": "39631a38316f68d669bf7ab7d858686a201311455886d8d534fdf6fcfcc6ad14",
+      "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+      "incoming": "PASS",
+      "outgoing": "PASS",
+      "output_sha256": "19d501c4a4f835b34ae5d63f27970404481b44758d86acdc61c064cb1a84ad77",
+      "coded_domain_live_reference": "PASS"
+    },
+    {
+      "label": "point-transform-p8-pt10-near1",
+      "source_kind": "official-entropy-plus-standard-derived-transform",
+      "input_sha256": "2a313f7c2c3ab399ca95f9d9739b3674cdfad91ee69609da1ac38e97eb06ac3a",
+      "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+      "incoming": "PASS",
+      "outgoing": "PASS",
+      "output_sha256": "09c831d77bf1bcf505da188a1612a7825df011b96c7eff8dbcee1805b550fb39",
+      "coded_domain_live_reference": "PASS"
+    },
+    {
+      "label": "point-transform-p8-pt11-near0",
+      "source_kind": "official-entropy-plus-standard-derived-transform",
+      "input_sha256": "c5cfca7feaed515c9a0b23dd9a6cfec5cf79046ec47f5d00bd52a87aa4e5781c",
+      "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+      "incoming": "PASS",
+      "outgoing": "PASS",
+      "output_sha256": "458599cff223e7619b9e95621efd545a80f58227c7e5de55c28ca1fa3b762ed4",
+      "coded_domain_live_reference": "PASS"
+    },
+    {
+      "label": "point-transform-p8-pt11-near1",
+      "source_kind": "official-entropy-plus-standard-derived-transform",
+      "input_sha256": "b0a46e5c7a3fc6ca7d554e1d5b72a200b204972655dc895a05723dca4ed7b497",
+      "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+      "incoming": "PASS",
+      "outgoing": "PASS",
+      "output_sha256": "f5fac5ea0fce19568ff4195986df6fb6cd895bae9fbd21bccbf3edf7247825a3",
+      "coded_domain_live_reference": "PASS"
+    },
+    {
+      "label": "point-transform-p8-pt12-near0",
+      "source_kind": "official-entropy-plus-standard-derived-transform",
+      "input_sha256": "7efcf59a993058e25d9471bd9f9a15368344300997a61f27d277e65e903138bb",
+      "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+      "incoming": "PASS",
+      "outgoing": "PASS",
+      "output_sha256": "6350cbb35c534442a8ea384c12b031119b2e1fbce21491e628dba8f03173e1d3",
+      "coded_domain_live_reference": "PASS"
+    },
+    {
+      "label": "point-transform-p8-pt12-near1",
+      "source_kind": "official-entropy-plus-standard-derived-transform",
+      "input_sha256": "6a7a3e99e6e548ffa8408dbe4f2d7fecbf6214b284aec3b9648457b89fe649fd",
+      "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+      "incoming": "PASS",
+      "outgoing": "PASS",
+      "output_sha256": "436681cb0767ae08ab4e5c86aca2b31653839d29cff619b203eb2f570643d427",
+      "coded_domain_live_reference": "PASS"
+    },
+    {
+      "label": "point-transform-p8-pt13-near0",
+      "source_kind": "official-entropy-plus-standard-derived-transform",
+      "input_sha256": "64d9b5cbb4dd40920fc8e18449744593d288ba07b9158a44dd3281b397e46eb7",
+      "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+      "incoming": "PASS",
+      "outgoing": "PASS",
+      "output_sha256": "bad266dc5c91feda4b1c8d7240cab805c1a2defaf548682f2a0cc9799c1be8c6",
+      "coded_domain_live_reference": "PASS"
+    },
+    {
+      "label": "point-transform-p8-pt13-near1",
+      "source_kind": "official-entropy-plus-standard-derived-transform",
+      "input_sha256": "355c9eeb47d648cf0f562b76ec2798c06c410095bec2e2b7ec06cd069dc4aed4",
+      "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+      "incoming": "PASS",
+      "outgoing": "PASS",
+      "output_sha256": "875a9318e5f2d8dbc054cacc920d038eb7716d85fa01be3a2ce180145d4ba137",
+      "coded_domain_live_reference": "PASS"
+    },
+    {
+      "label": "point-transform-p8-pt14-near0",
+      "source_kind": "official-entropy-plus-standard-derived-transform",
+      "input_sha256": "22f5fb273187ef5ea53f6b9fecf5fd6df9600e72abcd6f1299f2c01e35f6ae46",
+      "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+      "incoming": "PASS",
+      "outgoing": "PASS",
+      "output_sha256": "ac0f38aec3a92fc4426d4300cb643cfdddd2e68681f32f397c35eeb1098ce451",
+      "coded_domain_live_reference": "PASS"
+    },
+    {
+      "label": "point-transform-p8-pt14-near1",
+      "source_kind": "official-entropy-plus-standard-derived-transform",
+      "input_sha256": "5895dbb1dc90f370bc642154aabd056fe49ce981fc0c5e161845eec6a73a753a",
+      "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+      "incoming": "PASS",
+      "outgoing": "PASS",
+      "output_sha256": "6a6c9c6911d38cc410639c14e427a026d41fb050f352bdcf74a94c473113f5df",
+      "coded_domain_live_reference": "PASS"
+    },
+    {
+      "label": "point-transform-p8-pt15-near0",
+      "source_kind": "official-entropy-plus-standard-derived-transform",
+      "input_sha256": "3cd8a6519f0f2ec76bd3d12fbaefe5079037b944590296896297289d395882f4",
+      "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+      "incoming": "PASS",
+      "outgoing": "PASS",
+      "output_sha256": "0df7ae049cb722497cafdea10d8f8d5e0440a7b37ead9c358d202f3aa38d9886",
+      "coded_domain_live_reference": "PASS"
+    },
+    {
+      "label": "point-transform-p8-pt15-near1",
+      "source_kind": "official-entropy-plus-standard-derived-transform",
+      "input_sha256": "4356e93dbbaa46b5b67ab81aaa2b9f77469c2fbc00fe41e91a4bb682bf8565d7",
+      "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+      "incoming": "PASS",
+      "outgoing": "PASS",
+      "output_sha256": "7a7024ea6d820f1bb7b21615939d2141ace88650c4ff11f0ba8fa842fe5e2f05",
+      "coded_domain_live_reference": "PASS"
+    },
+    {
+      "label": "point-transform-p16-pt0-near0",
+      "source_kind": "official-entropy-plus-standard-derived-transform",
+      "input_sha256": "36e42ef65ac539b4b0651fe8caf460b4c7c80917456bb8e882b03bce77139b53",
+      "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+      "incoming": "PASS",
+      "outgoing": "PASS",
+      "output_sha256": "b38aa677e691cecdea7745972ac0dab6cf2c7e7b93121767cfc8cff0bb280168",
+      "coded_domain_live_reference": "PASS"
+    },
+    {
+      "label": "point-transform-p16-pt0-near1",
+      "source_kind": "official-entropy-plus-standard-derived-transform",
+      "input_sha256": "7045561787a1a2bc76e4e5289471b914d826405afde2de4c48dfafdd473206bf",
+      "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+      "incoming": "PASS",
+      "outgoing": "PASS",
+      "output_sha256": "1b3c8cf928ec550512605fd06ae3e7d709f97f81c7f4756aec08461c5b422108",
+      "coded_domain_live_reference": "PASS"
+    },
+    {
+      "label": "point-transform-p16-pt1-near0",
+      "source_kind": "official-entropy-plus-standard-derived-transform",
+      "input_sha256": "01a0cb3200f8f34eb2fa386b63a4ac7bcaa71d9e793baf9a90fa410580868972",
+      "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+      "incoming": "PASS",
+      "outgoing": "PASS",
+      "output_sha256": "22638cc59912405d95ff4f662e220205b62abdd790973233ab221582571e010a",
+      "coded_domain_live_reference": "PASS"
+    },
+    {
+      "label": "point-transform-p16-pt1-near1",
+      "source_kind": "official-entropy-plus-standard-derived-transform",
+      "input_sha256": "9b303a6bf3f5461eea2a9d418e57f0b73e76a831a1d6a191ce1d80655074ccce",
+      "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+      "incoming": "PASS",
+      "outgoing": "PASS",
+      "output_sha256": "bd40b4366a27d8a974ee67bb698726a6081eb2971acb3cdfa52226d6ea95deaa",
+      "coded_domain_live_reference": "PASS"
+    },
+    {
+      "label": "point-transform-p16-pt2-near0",
+      "source_kind": "official-entropy-plus-standard-derived-transform",
+      "input_sha256": "0b38fa5e17d49a858c452052f9e7d8a7cd5ef4cda99698adafa5afb1fa325e53",
+      "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+      "incoming": "PASS",
+      "outgoing": "PASS",
+      "output_sha256": "b21916d7eaea0605a671cb0618730c8f55f05debd77ed365c3a3225df5acab16",
+      "coded_domain_live_reference": "PASS"
+    },
+    {
+      "label": "point-transform-p16-pt2-near1",
+      "source_kind": "official-entropy-plus-standard-derived-transform",
+      "input_sha256": "c2ab3d40bc5ed6b46e5d41a9d0aedb0eda934eabfe56dd958b15a7e53539b7dd",
+      "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+      "incoming": "PASS",
+      "outgoing": "PASS",
+      "output_sha256": "e6af8a58ce3ec0b39f3e913a0f91089b82ac9578334e90522bfc334634021223",
+      "coded_domain_live_reference": "PASS"
+    },
+    {
+      "label": "point-transform-p16-pt3-near0",
+      "source_kind": "official-entropy-plus-standard-derived-transform",
+      "input_sha256": "aaa064bc15f0e5fec216c28dc3ab851d46c9a6f7d7b1972690a974463fc98581",
+      "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+      "incoming": "PASS",
+      "outgoing": "PASS",
+      "output_sha256": "1cbbbdf89890a0ec3b9a17bac09e22bc35a5d0c71d0b273c135eac99c00af82d",
+      "coded_domain_live_reference": "PASS"
+    },
+    {
+      "label": "point-transform-p16-pt3-near1",
+      "source_kind": "official-entropy-plus-standard-derived-transform",
+      "input_sha256": "9631bc60ece0f46f681dca31421f704557075660ddbf19c0e7283973fec071fe",
+      "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+      "incoming": "PASS",
+      "outgoing": "PASS",
+      "output_sha256": "9789a523f4215b27cd4c114f36b6b469b76991d591cd1e33c85c1a29ffad9066",
+      "coded_domain_live_reference": "PASS"
+    },
+    {
+      "label": "point-transform-p16-pt4-near0",
+      "source_kind": "official-entropy-plus-standard-derived-transform",
+      "input_sha256": "d201db13bcd342ea55fdaae1cac8af1bff27ba580ee1bf880cb7ba878629c51e",
+      "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+      "incoming": "PASS",
+      "outgoing": "PASS",
+      "output_sha256": "5e0fe8381083962b7d8b3709366847ecd4c54d1faac63b779bd1fe2645de2092",
+      "coded_domain_live_reference": "PASS"
+    },
+    {
+      "label": "point-transform-p16-pt4-near1",
+      "source_kind": "official-entropy-plus-standard-derived-transform",
+      "input_sha256": "8b00a2ec5bfd95b1b43c9695654680ea93bdb9007fec81953066d741c5231333",
+      "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+      "incoming": "PASS",
+      "outgoing": "PASS",
+      "output_sha256": "a587e2c91a1015884c0d82758afd49e915116f3d98c42f2531b08f6d0b791f50",
+      "coded_domain_live_reference": "PASS"
+    },
+    {
+      "label": "point-transform-p16-pt5-near0",
+      "source_kind": "official-entropy-plus-standard-derived-transform",
+      "input_sha256": "19b2e60fc3df8791554cc345fe0ae3e50b307d7550118bb6da037f0301b56c0b",
+      "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+      "incoming": "PASS",
+      "outgoing": "PASS",
+      "output_sha256": "5e92420f84f17465076c14a3ae0cb29dd752d95413c502931634709921214cf8",
+      "coded_domain_live_reference": "PASS"
+    },
+    {
+      "label": "point-transform-p16-pt5-near1",
+      "source_kind": "official-entropy-plus-standard-derived-transform",
+      "input_sha256": "5d460d536a79e926a88953c560ea87991e932ca6f89074b425f71bc7969a7fca",
+      "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+      "incoming": "PASS",
+      "outgoing": "PASS",
+      "output_sha256": "fcfe20ed2187804d6959477f36802ee02c2ad844e9138d1b22ca8fad9176c07e",
+      "coded_domain_live_reference": "PASS"
+    },
+    {
+      "label": "point-transform-p16-pt6-near0",
+      "source_kind": "official-entropy-plus-standard-derived-transform",
+      "input_sha256": "288287a9446558622f8506b09e3673570dbaf055913b5378f85575ea048465e3",
+      "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+      "incoming": "PASS",
+      "outgoing": "PASS",
+      "output_sha256": "37fa240e67009abe268106f6499eee3d35cd2f6817c4b85f6b5529c4b251f805",
+      "coded_domain_live_reference": "PASS"
+    },
+    {
+      "label": "point-transform-p16-pt6-near1",
+      "source_kind": "official-entropy-plus-standard-derived-transform",
+      "input_sha256": "52c6c183e8564a8ed7632dd0bc4e45b0051d4b534b0754287ac57dbf24bc297c",
+      "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+      "incoming": "PASS",
+      "outgoing": "PASS",
+      "output_sha256": "e8010fd2931755ca6b86590953c6904eabe4b868ab51613a16081387aebfd35f",
+      "coded_domain_live_reference": "PASS"
+    },
+    {
+      "label": "point-transform-p16-pt7-near0",
+      "source_kind": "official-entropy-plus-standard-derived-transform",
+      "input_sha256": "cd92ed5fd45d1c49670bdd5dffee51e736cbc9a0df2ac42c8c20853297222e4c",
+      "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+      "incoming": "PASS",
+      "outgoing": "PASS",
+      "output_sha256": "fa948d2405f109ba6d33fd8a7244449c26d99ef408f2168c0d659463a5673d40",
+      "coded_domain_live_reference": "PASS"
+    },
+    {
+      "label": "point-transform-p16-pt7-near1",
+      "source_kind": "official-entropy-plus-standard-derived-transform",
+      "input_sha256": "2d6e115375a0aa56b5c0cf087af2424d3e471bf5154bf9d5eb5fef650165c72e",
+      "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+      "incoming": "PASS",
+      "outgoing": "PASS",
+      "output_sha256": "eb1e7f41e60223c7e1f05af1fe902d003aeb93bd57693e3813ad78af235559d0",
+      "coded_domain_live_reference": "PASS"
+    },
+    {
+      "label": "point-transform-p16-pt8-near0",
+      "source_kind": "official-entropy-plus-standard-derived-transform",
+      "input_sha256": "5976a38694f32b32a1f893b20aa9a9c8c7e0114532d921e78b7836adb6c3596b",
+      "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+      "incoming": "PASS",
+      "outgoing": "PASS",
+      "output_sha256": "ba4c575237298f7097dee968af0c7e2b5794077f60e905a6ea272e4b317c709d",
+      "coded_domain_live_reference": "PASS"
+    },
+    {
+      "label": "point-transform-p16-pt8-near1",
+      "source_kind": "official-entropy-plus-standard-derived-transform",
+      "input_sha256": "b4208980b08b5f4ef37793c42fddf4a927d0d85acfcccab07b9219a21fafc6b3",
+      "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+      "incoming": "PASS",
+      "outgoing": "PASS",
+      "output_sha256": "104e283e7b03411465c9ad007b9ebed118b8ba061276c1e438eb20b56430c382",
+      "coded_domain_live_reference": "PASS"
+    },
+    {
+      "label": "point-transform-p16-pt9-near0",
+      "source_kind": "official-entropy-plus-standard-derived-transform",
+      "input_sha256": "e6c5a721181f4216a2a2334edbe427a2b85ac1f34ae998bc00528202c8682ad8",
+      "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+      "incoming": "PASS",
+      "outgoing": "PASS",
+      "output_sha256": "25e6da03c79b816a0accd8c16add8d20cf8f0bb9b16252076a9ed60b9d766817",
+      "coded_domain_live_reference": "PASS"
+    },
+    {
+      "label": "point-transform-p16-pt9-near1",
+      "source_kind": "official-entropy-plus-standard-derived-transform",
+      "input_sha256": "127c149e39c555d137ca5cfeed19d8aee10c4d14132563e754b010a4557aa5b9",
+      "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+      "incoming": "PASS",
+      "outgoing": "PASS",
+      "output_sha256": "bb12c292cb7414419ef53f8c70fe9217155aa7751ac70e8f1a6f241f8bb99853",
+      "coded_domain_live_reference": "PASS"
+    },
+    {
+      "label": "point-transform-p16-pt10-near0",
+      "source_kind": "official-entropy-plus-standard-derived-transform",
+      "input_sha256": "0b468539e646da79314dbf09e238ad320967a30d455272a24fdf4ddfcb003af8",
+      "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+      "incoming": "PASS",
+      "outgoing": "PASS",
+      "output_sha256": "73343d4a84fd653359b059f52a7a2f57ea43bb9f6efc9718c01cb55b0d8e6784",
+      "coded_domain_live_reference": "PASS"
+    },
+    {
+      "label": "point-transform-p16-pt10-near1",
+      "source_kind": "official-entropy-plus-standard-derived-transform",
+      "input_sha256": "d4f1292d083480472545c5b135ce4a984f6bde4938cc10e1a370aebf559bf21f",
+      "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+      "incoming": "PASS",
+      "outgoing": "PASS",
+      "output_sha256": "8baea6030cfc36c1c6f8efae97c30817db6040b0653dff97dc9bf48a527d9bc7",
+      "coded_domain_live_reference": "PASS"
+    },
+    {
+      "label": "point-transform-p16-pt11-near0",
+      "source_kind": "official-entropy-plus-standard-derived-transform",
+      "input_sha256": "8d5589d6484ed044e38f406dae5d54aaadf1b0164ceb18364808a4640853ac53",
+      "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+      "incoming": "PASS",
+      "outgoing": "PASS",
+      "output_sha256": "6add427e004c6929ed8ff94d14cb966c64b17bf02f22c929608fa1d508a1add5",
+      "coded_domain_live_reference": "PASS"
+    },
+    {
+      "label": "point-transform-p16-pt11-near1",
+      "source_kind": "official-entropy-plus-standard-derived-transform",
+      "input_sha256": "f5d2f7e745d0a8aace553c96484a2eb3bbe26b5c198921f556ac1b0c58c89774",
+      "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+      "incoming": "PASS",
+      "outgoing": "PASS",
+      "output_sha256": "bb22f93ffbf7d72f6389f9a5b2a1cb4d408393ef0d9ef3987ab8a819f51cc80f",
+      "coded_domain_live_reference": "PASS"
+    },
+    {
+      "label": "point-transform-p16-pt12-near0",
+      "source_kind": "official-entropy-plus-standard-derived-transform",
+      "input_sha256": "7c4f2570dbb30fef2468ffd75747be0cc52df242af3efed14a96fc36bf2f3a8f",
+      "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+      "incoming": "PASS",
+      "outgoing": "PASS",
+      "output_sha256": "3af093fa6a2c967e812ebf68d935c5bf94c058b402ed784e131717068995f924",
+      "coded_domain_live_reference": "PASS"
+    },
+    {
+      "label": "point-transform-p16-pt12-near1",
+      "source_kind": "official-entropy-plus-standard-derived-transform",
+      "input_sha256": "dc52388529002d57a57cab671f4c0406e0a511fff2598a6cd6122aedb17ff130",
+      "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+      "incoming": "PASS",
+      "outgoing": "PASS",
+      "output_sha256": "eff091e4ba7246abacff228fcc1f4fae0d6d3252c92cb3ff5f953f1a23495a36",
+      "coded_domain_live_reference": "PASS"
+    },
+    {
+      "label": "point-transform-p16-pt13-near0",
+      "source_kind": "official-entropy-plus-standard-derived-transform",
+      "input_sha256": "105319d16c34f514732e5de053e59731d993787bcb9c2d0af20a96229ea7e4b0",
+      "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+      "incoming": "PASS",
+      "outgoing": "PASS",
+      "output_sha256": "a43ab657c18d31d79a9436e54bdd4f033d52303f041603a0045cb56c1663d421",
+      "coded_domain_live_reference": "PASS"
+    },
+    {
+      "label": "point-transform-p16-pt13-near1",
+      "source_kind": "official-entropy-plus-standard-derived-transform",
+      "input_sha256": "9c419f629316ff8892d6e99dace59c7b38ba0b5855fd06ca5d08dc696372fbfc",
+      "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+      "incoming": "PASS",
+      "outgoing": "PASS",
+      "output_sha256": "d7e7093640c3e44638f178821ab85dd501c17ea29c551aaa5353409e2d270577",
+      "coded_domain_live_reference": "PASS"
+    },
+    {
+      "label": "point-transform-p16-pt14-near0",
+      "source_kind": "official-entropy-plus-standard-derived-transform",
+      "input_sha256": "7b9b2cc2f664976982ca09c7931547dc41d177ef3d0477ecec7f7c343a995977",
+      "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+      "incoming": "PASS",
+      "outgoing": "PASS",
+      "output_sha256": "0e1eee7210895d656bfbbebf4e8ca4cddcdbe36e7ae10946fe6eba974c8c7e15",
+      "coded_domain_live_reference": "PASS"
+    },
+    {
+      "label": "point-transform-p16-pt14-near1",
+      "source_kind": "official-entropy-plus-standard-derived-transform",
+      "input_sha256": "be32b0bdc82d4131163f64073505dd30d4ac08ee6514a0d05655ba640aec0976",
+      "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+      "incoming": "PASS",
+      "outgoing": "PASS",
+      "output_sha256": "7cb807b2ff9cb34457bf1cbead2f95a529c78e417e1b2f21436e42c826d3b945",
+      "coded_domain_live_reference": "PASS"
+    },
+    {
+      "label": "point-transform-p16-pt15-near0",
+      "source_kind": "official-entropy-plus-standard-derived-transform",
+      "input_sha256": "8510b2a4957619f74c580bfe96f253af1048e328167fbde6b78d5b5d0f25e535",
+      "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+      "incoming": "PASS",
+      "outgoing": "PASS",
+      "output_sha256": "a1328aeaf7e825182d260d7ab47ff4c589963a48fcea2f8115b1fe5340421efc",
+      "coded_domain_live_reference": "PASS"
+    },
+    {
+      "label": "point-transform-p16-pt15-near1",
+      "source_kind": "official-entropy-plus-standard-derived-transform",
+      "input_sha256": "d4884f26e61f75eec8e36f473199048bb402b508767a2a449e72f85e2fd4cd3b",
+      "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+      "incoming": "PASS",
+      "outgoing": "PASS",
+      "output_sha256": "a10a4b163b737597de1af300c26b63ecefa8ccfbc5f2b3b42029768dd6389b09",
+      "coded_domain_live_reference": "PASS"
+    },
+    {
+      "label": "point-transform-p2-pt0-near0",
+      "source_kind": "official-entropy-plus-standard-derived-transform",
+      "input_sha256": "266b577091952d4b17eefdc2f6b2bbac7bfb78b8184bf15e1fbbb0082ef07355",
+      "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+      "incoming": "PASS",
+      "outgoing": "PASS",
+      "output_sha256": "e11da38d7f85bed0683195fab330e9df58d93fd9dfd3ba34a6644ebc1db8bede",
+      "coded_domain_live_reference": "PASS"
+    },
+    {
+      "label": "point-transform-p2-pt1-near0",
+      "source_kind": "official-entropy-plus-standard-derived-transform",
+      "input_sha256": "7b43220244cee5a279ebdcd0816d787bba1caaa3f9ca551b53268870ecb7d6d7",
+      "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+      "incoming": "PASS",
+      "outgoing": "PASS",
+      "output_sha256": "26f4de5ad6afdf8eacd35a1a65acc513a2766f1749b2a3a788b1e72002a5fc3d",
+      "coded_domain_live_reference": "PASS"
+    },
+    {
+      "label": "point-transform-p2-pt2-near0",
+      "source_kind": "official-entropy-plus-standard-derived-transform",
+      "input_sha256": "4a3e52d3c5abf9f560f18e66a7eb0b838f359d6a2fcb9ee9f388c8df23042c6d",
+      "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+      "incoming": "PASS",
+      "outgoing": "PASS",
+      "output_sha256": "b32a10625912d3634ee421f21e3bd25964ef984c544598a2936a426fd652a8d1",
+      "coded_domain_live_reference": "PASS"
+    },
+    {
+      "label": "point-transform-p2-pt15-near0",
+      "source_kind": "official-entropy-plus-standard-derived-transform",
+      "input_sha256": "c8237ebc0806d4d195214442f8135a0f1fd528077f7ddc1c9afbeb8594bb939a",
+      "source_clause": "T.87 4.3.2, C.2.3 and C.2.4.1.1; T.81 B.2.3 point-transform field",
+      "incoming": "PASS",
+      "outgoing": "PASS",
+      "output_sha256": "bad58a8d67e0bd11434a966d95fac3dbb0325b8864288b31df839f4d601373db",
+      "coded_domain_live_reference": "PASS"
+    },
+    {
+      "label": "dnl-16bit",
+      "source_kind": "official-entropy-plus-standard-derived-marker-syntax",
+      "input_sha256": "ce5bb83bcfb41019808bfee0cbc3b3bfd675d50392f936d08bb085a8ac20322d",
+      "source_clause": "T.87 C.2.2, C.2.4.1.4 and C.2.4.2",
+      "incoming": "PASS",
+      "outgoing": "PASS",
+      "output_sha256": "6113cc307d94e4a5abad67d6fc45fb0db8d82f9b5af8daacb48a962d19a913a0",
+      "coded_domain_live_reference": "PASS"
+    },
+    {
+      "label": "dri-16bit",
+      "source_kind": "official-entropy-plus-standard-derived-marker-syntax",
+      "input_sha256": "bc7385cf09a87c7abba424d9e74fcc3e4bbcbc24fc13e859e3201ece2dd81c36",
+      "source_clause": "T.87 C.2.2, C.2.4.1.4 and C.2.4.2",
+      "incoming": "PASS",
+      "outgoing": "PASS",
+      "output_sha256": "d001ca27ad7eae392baea326559137638292cbec2f073d68b7c63b0a65fb2e93",
+      "coded_domain_live_reference": "PASS"
+    },
+    {
+      "label": "lse4-before-16bit",
+      "source_kind": "official-entropy-plus-standard-derived-marker-syntax",
+      "input_sha256": "1efa072fee46df89a45cd5a169f59066dd24066fa24193298b05de9a870389e7",
+      "source_clause": "T.87 C.2.2, C.2.4.1.4 and C.2.4.2",
+      "incoming": "PASS",
+      "outgoing": "PASS",
+      "output_sha256": "7460f67e095e493192c93e8bdd3c4ce4ecef7912995c1bcd796d0add9b1ecd6d",
+      "coded_domain_live_reference": "PASS"
+    },
+    {
+      "label": "lse4-after-16bit",
+      "source_kind": "official-entropy-plus-standard-derived-marker-syntax",
+      "input_sha256": "f671aff72af9cdc78c7dcaec9dc834fc1bfb77cf7158ff4a13462d4be14828f0",
+      "source_clause": "T.87 C.2.2, C.2.4.1.4 and C.2.4.2",
+      "incoming": "PASS",
+      "outgoing": "PASS",
+      "output_sha256": "88cad9456dd766406d8a3de52e9e0978b4a9d1646d10fcb3825074dccdf2c7f4",
+      "coded_domain_live_reference": "PASS"
+    },
+    {
+      "label": "dnl-24bit",
+      "source_kind": "official-entropy-plus-standard-derived-marker-syntax",
+      "input_sha256": "1c034189ba099531c1205bd24488f5c057b3ec427299b43bcc9d01d466e3a2f1",
+      "source_clause": "T.87 C.2.2, C.2.4.1.4 and C.2.4.2",
+      "incoming": "PASS",
+      "outgoing": "PASS",
+      "output_sha256": "b5696c85adc205553db691e800b1087f5bc78141c8781b78e8e5d44e59d1da25",
+      "coded_domain_live_reference": "PASS"
+    },
+    {
+      "label": "dri-24bit",
+      "source_kind": "official-entropy-plus-standard-derived-marker-syntax",
+      "input_sha256": "433650f89ff0312201af6cc8a0a3061f2d2895a721202344c0addf81072ed7e7",
+      "source_clause": "T.87 C.2.2, C.2.4.1.4 and C.2.4.2",
+      "incoming": "PASS",
+      "outgoing": "PASS",
+      "output_sha256": "2334b9a320619c821dd1552b1ada51a5784482c2ca1ca1618161f37a2f41650d",
+      "coded_domain_live_reference": "PASS"
+    },
+    {
+      "label": "lse4-before-24bit",
+      "source_kind": "official-entropy-plus-standard-derived-marker-syntax",
+      "input_sha256": "daca684866523287905cd866278ee74925304bb9dc95e399a27604bf25ee3c39",
+      "source_clause": "T.87 C.2.2, C.2.4.1.4 and C.2.4.2",
+      "incoming": "PASS",
+      "outgoing": "PASS",
+      "output_sha256": "95cc63f5cc5e5fa9f3b64d08a876407e83736fa53c05ba25ec5bc911a902dd4e",
+      "coded_domain_live_reference": "PASS"
+    },
+    {
+      "label": "lse4-after-24bit",
+      "source_kind": "official-entropy-plus-standard-derived-marker-syntax",
+      "input_sha256": "95463c1800b2f013fdc354d96e0f069bab764bca7829bc5fd2d46198f26d53b7",
+      "source_clause": "T.87 C.2.2, C.2.4.1.4 and C.2.4.2",
+      "incoming": "PASS",
+      "outgoing": "PASS",
+      "output_sha256": "7232ebb1852fe56955e6d16d7b9f6662afcb62b96ef18d0ea408694c11e8686b",
+      "coded_domain_live_reference": "PASS"
+    },
+    {
+      "label": "dnl-32bit",
+      "source_kind": "official-entropy-plus-standard-derived-marker-syntax",
+      "input_sha256": "c72b80f2108f5fc3673321c05053824545f9c3cb9b67665f48d9e28993dc14fe",
+      "source_clause": "T.87 C.2.2, C.2.4.1.4 and C.2.4.2",
+      "incoming": "PASS",
+      "outgoing": "PASS",
+      "output_sha256": "3baef0c677a2e5234253db933cfcb88160996364e5c2826f0890f9fe26df3227",
+      "coded_domain_live_reference": "PASS"
+    },
+    {
+      "label": "dri-32bit",
+      "source_kind": "official-entropy-plus-standard-derived-marker-syntax",
+      "input_sha256": "65a9ac9ac9e0ff0b0787ce0f4ca4fa57d569c5f7b4ae87080ae8ee9be9ab9964",
+      "source_clause": "T.87 C.2.2, C.2.4.1.4 and C.2.4.2",
+      "incoming": "PASS",
+      "outgoing": "PASS",
+      "output_sha256": "cf25bd18a902cb56dd0feb258be0ae88b5f91f37e409299614572354dfa5b47e",
+      "coded_domain_live_reference": "PASS"
+    },
+    {
+      "label": "lse4-before-32bit",
+      "source_kind": "official-entropy-plus-standard-derived-marker-syntax",
+      "input_sha256": "e83c654b180428eeecf71561ff19e102f9c518bc9316358674e8d4159d676b33",
+      "source_clause": "T.87 C.2.2, C.2.4.1.4 and C.2.4.2",
+      "incoming": "PASS",
+      "outgoing": "PASS",
+      "output_sha256": "6806ec1d7b95c9bcfcea21750599c52d4e707688293f2982dbb8b3df7222ce55",
+      "coded_domain_live_reference": "PASS"
+    },
+    {
+      "label": "lse4-after-32bit",
+      "source_kind": "official-entropy-plus-standard-derived-marker-syntax",
+      "input_sha256": "d68b107bf08a9ddaaa3fbe2da1785e0101db1aa88849fbe6ca2bcb1698db9c94",
+      "source_clause": "T.87 C.2.2, C.2.4.1.4 and C.2.4.2",
+      "incoming": "PASS",
+      "outgoing": "PASS",
+      "output_sha256": "1fd87a545c38783316b1c08fd6924a76956eacea172775f4a7dea302a2321609",
+      "coded_domain_live_reference": "PASS"
+    },
+    {
+      "label": "published-palette-example-h12",
+      "source_kind": "published-standard-example",
+      "input_sha256": "fe257e0f93112d080f7ed158d6e7063d3d63c98ad21831a364b71531f4baacfc",
+      "source_clause": "T.87 informative Annex H.4.5, Figures H.10-H.13",
+      "incoming": "PASS",
+      "outgoing": "PASS",
+      "output_sha256": "f0cf2465a87fcb30b2fc03845c708dff8e0128d3e085a88335ceabcaab277c2e",
+      "coded_domain_live_reference": "PASS"
+    },
+    {
+      "label": "continued-table-and-abbreviated-image",
+      "source_kind": "official-entropy-plus-standard-derived-table",
+      "input_sha256": "fc0b40342f561d484be54af8bd9a44ba77cfc2f1e96b9bfa6716edcf2a929dbe",
+      "source_clause": "T.87 C.2.4.1.2/C.2.4.1.3 and C.3/C.4",
+      "incoming": "PASS",
+      "outgoing": "PASS",
+      "output_sha256": "59ef3659be34336000d5da7d19b5e7397bb5f9f030d2801adb04bfd1b9681b51",
+      "coded_domain_live_reference": "PASS",
+      "table_only_and_abbreviated": "PASS"
+    }
+  ]
+}

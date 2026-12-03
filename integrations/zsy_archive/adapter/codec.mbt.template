@@ -1,0 +1,131 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// Host-side composition only. JPEG-LS is executed by the unchanged published
+// ZSY2221/moon_jpegls@0.10.1 dependency, not by this project's reference codec.
+
+///|
+fn describe(error : @codec.CodecError) -> String {
+  match error {
+    @codec.InvalidArgument(message) => message
+    @codec.InvalidData(message) => message
+    @codec.UnsupportedFeature(message) => message
+    @codec.ResourceLimit(message) => message
+    @codec.Truncated => "truncated JPEG-LS tile"
+    @codec.Cancelled => "JPEG-LS tile operation cancelled"
+  }
+}
+
+///|
+fn tile_limits(info : @store.TileInfo) -> @codec.Limits raise @store.ArchiveError {
+  guard info.width > 0 && info.width <= 65535 &&
+    info.height > 0 && info.height <= 65535 &&
+    info.channels >= 1 && info.channels <= 4 &&
+    info.width.to_int64() * info.height.to_int64() * info.channels.to_int64() <= 4194304L else {
+    raise @store.Limit("upstream adapter tile exceeds its deployment budget")
+  }
+  {
+    max_width: info.width,
+    max_height: info.height,
+    max_pixels: info.width * info.height * info.channels,
+    max_metadata_bytes: 1048576,
+  }
+}
+
+///|
+pub fn encode(
+  info : @store.TileInfo,
+  values : Array[Int],
+) -> Bytes raise @store.ArchiveError {
+  let limits = tile_limits(info)
+  let frame : @codec.FrameInfo = {
+    width: info.width,
+    height: info.height,
+    bits: info.bits,
+    components: Array::makei(info.channels, c => {
+      id: c + 1, h_sampling: 1, v_sampling: 1,
+    }),
+  }
+  let scans : Array[@codec.MultiScanSpec] = [{
+    component_ids: Array::makei(info.channels, c => c + 1),
+    interleave: if info.channels == 1 { 0 } else { 2 },
+    near: info.near,
+    point_transform: 0,
+    preset: { maxval: info.maximum, t1: 0, t2: 0, t3: 0, reset: 0, },
+  }]
+  @codec.encode_scans(
+    frame, scans, FixedArray::makei(values.length(), i => values[i]), limits~,
+  ) catch {
+    error => raise @store.Codec(describe(error))
+  }
+}
+
+///|
+pub fn decode(
+  info : @store.TileInfo,
+  wire : Bytes,
+) -> Array[Int] raise @store.ArchiveError {
+  let limits = tile_limits(info)
+  let decoder = @codec.Decoder::new(limits)
+  let values = Array::make(info.width * info.height * info.channels, 0)
+  let rows = Array::make(info.channels, 0)
+  let mut position = 0
+  while true {
+    let step = decoder.step(wire, position, wire.length() - position, true)
+    position += step.consumed
+    match step.status {
+      RowReady => {
+        let frame = match decoder.frame_info() {
+          Some(frame) => frame
+          None => raise @store.Codec("upstream decoder produced a row without a frame")
+        }
+        guard frame.width == info.width && frame.height == info.height &&
+          frame.bits == info.bits && frame.components.length() == info.channels else {
+          raise @store.Codec("JPEG-LS tile frame disagrees with archive entry")
+        }
+        for c in 0..<frame.components.length() {
+          let component = frame.components[c]
+          guard component.id == c + 1 && component.h_sampling == 1 && component.v_sampling == 1 else {
+            raise @store.Codec("JPEG-LS tile must use canonical equal-resolution components")
+          }
+        }
+        let c = decoder.current_component_index()
+        let y = decoder.current_row()
+        let row = decoder.row()
+        guard c >= 0 && c < info.channels && y == rows[c] &&
+          y < info.height && row.length() == info.width else {
+          raise @store.Codec("upstream tile row order or width is invalid")
+        }
+        for x in 0..<info.width {
+          values[(y * info.width + x) * info.channels + c] = row[x]
+        }
+        rows[c] += 1
+      }
+      Done => {
+        guard position == wire.length() && rows.all(n => n == info.height) else {
+          raise @store.Codec("JPEG-LS tile has trailing data or missing rows")
+        }
+        let scans = decoder.scans()
+        for s in 0..<scans.length() {
+          let scan = scans[s]
+          guard scan.near == info.near && scan.preset.maxval == info.maximum &&
+            scan.point_transform == 0 else {
+            raise @store.Codec("JPEG-LS tile coding parameters disagree with archive profile")
+          }
+          for slot in 0..<scan.component_ids.length() {
+            guard decoder.scan_mapping_selector(s, slot) == 0 else {
+              raise @store.Codec("archive tile profile does not permit mapping tables")
+            }
+          }
+        }
+        return values
+      }
+      Failed(error) => raise @store.Codec(describe(error))
+      NeedInput | NeedOutput => raise @store.Codec("truncated JPEG-LS tile")
+    }
+  }
+  raise @store.Codec("unreachable JPEG-LS state")
+}
+
+///|
+pub fn codec() -> @store.Codec {
+  { name: "ZSY2221/moon_jpegls@0.10.1", encode, decode, }
+}

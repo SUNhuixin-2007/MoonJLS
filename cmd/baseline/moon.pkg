@@ -1,0 +1,10 @@
+import {
+  "SHX-ai-nb/moonjls" @jls,
+  "moonbitlang/core/json",
+}
+
+supported_targets = "js"
+
+options(
+  link: { "js": { "exports": [ "process_request" ], "format": "esm" } },
+)

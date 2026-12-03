@@ -1,0 +1,186 @@
+{
+  "recorded_at": "2026-12-03T15:26:36.103916+08:00",
+  "result": "PASS_LIVE_BIDIRECTIONAL",
+  "source": {
+    "production_source_sha256": "d37322c03ce2ce413ee41190905fab1682730d0849e68d3a75d3579a512fa941",
+    "files": {
+      "baseline_compat.mbt": "0193bccf5e6297f98873cd17e85463fd8beeb951d6979fa64aecd445c4fa70f3",
+      "baseline_container.mbt": "f9799b4d8d1fbb3e84fd28b515722bb2d0bd2f173ce249e1b97d9cbbcda8f13e",
+      "baseline_encode.mbt": "934d856bc9ed60d5ae9e4ea37ff5a65bd14e53aaadc0f3a15a23a1439f27cfdb",
+      "baseline_json.mbt": "3260a0808de1aeab4e6035842852f4bb5ec20613bd94798eb695bdda98f18cd6",
+      "baseline_mapping.mbt": "02457e10aa26dc5d6645f256ac0fb08cfb2512d9c9e9691f9ef2a9c9dadc2748",
+      "baseline_planes.mbt": "8e07151f1f6939ecd13b050475cd2a0f85ccdb997c9a7a895cdd14cd7c58ded1",
+      "bits.mbt": "6b14047ad59deb84d0de3fdd233c5e6da0e3eb4a53ee5932435f930fae6a16b3",
+      "budgets.mbt": "4bf2347eb15182b471c4e69a577a61fa1157a9d2b15eeb93c4a3d378ef48ed7f",
+      "color_transform.mbt": "23ab8f11291148bad67589c9eaedcb09c3235ee8d5aabf1bf62a440cfeeb1e3c",
+      "context.mbt": "f1e9dd469c5ef155a8c98f640edca51fa512ed01562ce4fb6f53b7082b7e8f9c",
+      "dimensions.mbt": "ff3121f0b1a5e0db621ef232d32bdfd42f43b59f0ebdd82ceb48bedb2e60d8e0",
+      "framer.mbt": "2b31b18b6bb4c78de91852326968741d4bd78e21b188af44924619d9686ef8b2",
+      "histogram.mbt": "59802ab3e6eb33dd1844290598e42d25e4a8d50b04a874242939e5d1f6c27901",
+      "image_json.mbt": "01156719329bd0077afb98d8f66ec2d341ba3be87803e3f6e967e37f0477748f",
+      "image_ops.mbt": "521eca25834e182792526e5980c06d8183e59928ba76beffd0cacbbed1b9c464",
+      "info_json.mbt": "66013ff2eec2b322695a6da9d21a33f8fea17ecdf8c6884d30c204869b0723b2",
+      "markers.mbt": "a2fd74f3601dda7853010d2211dbbbda05641c3d501b11219e8da3aec616378f",
+      "metadata.mbt": "072e13c1a3913621559ae0280a486fed4cc6714e0406815df259a977e193ef6e",
+      "pam.mbt": "dd856c292227ec69467c61a11ae2329cbf44307d387583b65ff3b9b9e0f44808",
+      "parameters.mbt": "d08aef9e36c1e64cb0df91747d8d368d56b73c63098ec47c8520cd3b26dbaa57",
+      "pnm.mbt": "2fdb02d98ed1e9a1cfdb1c8c95123c2a9b747cfc0751b1e6bca1e160742e1709",
+      "pnm_source.mbt": "f7c972535c8343e61481570229be10b088f054a19cba475fb324385c0bbccac2",
+      "rate_control.mbt": "dcd2e1a65bd6b2074a6bb4bad789195a3f4f4ee59417a51bc880bdd928b19b56",
+      "region.mbt": "110e9f870c73e5911ee2074f5956d301972a0aef3bc71a6285d67d8a1e0acb5d",
+      "restart.mbt": "599aebffdec1c82be0e807701faa92e576f6dbd87d06d7a2a024c0748432ef69",
+      "row_encoder.mbt": "ec2a68166e02e5e5d1eb9163742c163d59cb285d82910dd7484a3752ded171a7",
+      "rows.mbt": "29cbe19512149fef42d975060509b7acfa97b7b6fa0b73cdbf4a83cbef8744df",
+      "scan.mbt": "7e27ada0c34d92c597f15ac2e68b7b519f7683f5033f3ec381f525b397314390",
+      "types.mbt": "18678ecc7000e89898c40e7453c87ff51a585228ddf266661380cc26abb30bd0",
+      "moon.mod": "e76e53fa98613bd488d2f2fc0efd03cf800796cdaebcc4876f98360c59e4618a",
+      "moon.pkg": "0c821463a2c851988325605fcb25d1601ab896502ce1f646dd4cb2664393d14a",
+      "cmd/interop/main.mbt": "20c74f1aad4fc964ea1ae9a4eadf2295d137f5b56d800c72fbd404b2c54c4e39",
+      "cmd/interop/moon.pkg": "098cc2ccedac974995a03b38b8a5834afd59c9cb94508d206e3c9ea86827c21e"
+    },
+    "git_head": "0f5cf1e2a39d9fe34a41692053f4c42a988da72d",
+    "note": "File hashes include local uncommitted baseline implementation; git HEAD alone is not the tested revision."
+  },
+  "source_unchanged_during_run": true,
+  "tools": {
+    "platform": "Windows-11-10.0.26200-SP0",
+    "python": "3.13.7",
+    "moon": "moon 0.1.20261021 (a4f8933 2026-10-21) ~\\.moon\\bin\\moon.exe\nmoonc v0.10.17+093cb8f9c (2026-10-21) \\\\?\\C:\\Users\\11619\\.moon\\bin\\moonc.exe\nmoonrun 0.1.20261021 (a4f8933 2026-10-21) \\\\?\\C:\\Users\\11619\\.moon\\bin\\moonrun.exe\n\nFeature flags enabled: rr_moon_mod,rr_moon_pkg",
+    "node": "v24.22.3"
+  },
+  "fixture_sha256": "17d7a78919bbd62b10184cb251115fe67bd2041ac6f9d2b3df0a5c4f8d664129",
+  "reference": {
+    "name": "ITU-T T.87 accompanying JPEG-LS Reference Software V1.00X (1999-03-04)",
+    "source": "https://www.itu.int/rec/dologin_pub.asp?id=T-REC-T.87-199806-I!!ZPF-E&lang=e&type=items",
+    "inner_archive": "jlsrefV100.zip",
+    "inner_archive_sha256": "085285f0552ef0b6ebcf29bc5a6d3bc0d6bda0408e9f2f1c138be2e55200814f",
+    "binary_sha256": {
+      "loco16d.exe": "f080d7cd7722ffbbd4e8887a229cb023e2c7ca471a69f6730d2ac41a09a6e7f5",
+      "loco16e.exe": "a0573719d3b76d980d80c50fe51fdaf806267c54c58eacf720dc8f79fd4c2766",
+      "locod.exe": "36516cba57c7706a76d9ae3f21c4e35f2b3bd1a7a0ef7ca0f0124f18b78015c0",
+      "locoe.exe": "20c3e1f2e61464438c6e348bdb187d17d1ea25d44c5a429bca948fad0426c699",
+      "nloco16d.exe": "84682e13e6a12cd60e758cfd8d4c1c4c82d49bd415b76ae0c58a745bc71e4b00",
+      "nloco16e.exe": "516ca3ca2093e62e8c9596c5f9927933a442af1305dbea0cd7921842ad0ce32e",
+      "nlocod.exe": "7cbc4c9506c9031a53b863793ad27c6bcb90f83c7fa257c53a90e83c5a6d5e86",
+      "nlocoe.exe": "706a81309493b6a8edeb3cb1cbfce810282aa05daeca22ae58af296bcf7ee3c3"
+    },
+    "license": "HP/ISO/IEC/ITU testing-product-conformance-only; original binaries and notices remain in ignored work/ and are not redistributed",
+    "known_limits": [
+      "MAXVAL 1/2 are rejected by the reference executable",
+      "For MAXVAL<128 with NEAR>0 these vectors use explicit legal thresholds/RESET. The legacy reference implicit threshold defaults differ from final T.87 C.5; they are not treated as standard-default evidence."
+    ]
+  },
+  "cases": 12,
+  "incoming_pass": 12,
+  "outgoing_live_pass": 12,
+  "results": [
+    {
+      "label": "max100-near0-zero-threshold2",
+      "reference_sha256": "b3ab13a127dce657b5482f2ed98ca4c24d9b3192d59c1798e84bb35afa20addf",
+      "incoming": "PASS",
+      "outgoing_golden_entropy": "PASS",
+      "outgoing_live_reference": "PASS",
+      "output_sha256": "1812ba87e9058508dd5634d9b1b50c63f0dced2311c90f6e9d200f58d476d5c5",
+      "result": "PASS"
+    },
+    {
+      "label": "max100-near0-zero-threshold3",
+      "reference_sha256": "b5e35dd7d07ede98ab95113d4af0c65ed29e0476bd193ebbad8a72b43f8d30f1",
+      "incoming": "PASS",
+      "outgoing_golden_entropy": "PASS",
+      "outgoing_live_reference": "PASS",
+      "output_sha256": "56309db145d96f89437294ac4adb3ea0548a9783b2abbf0e9f7f527d3a478616",
+      "result": "PASS"
+    },
+    {
+      "label": "max100-near3-zero-threshold2",
+      "reference_sha256": "70226e92512a726a3c54911d4aff53a491335626e7b239251efe1a8722cdeebd",
+      "incoming": "PASS",
+      "outgoing_golden_entropy": "PASS",
+      "outgoing_live_reference": "PASS",
+      "output_sha256": "033e0ad0e7a5581f71cc16362f586f79960c16ec90725d2b828ccf074e22cf78",
+      "result": "PASS"
+    },
+    {
+      "label": "max100-near3-zero-threshold3",
+      "reference_sha256": "42746fb41573fa1a89fa7b26115af61e977d508036fbc8a9a8d75b3da7764280",
+      "incoming": "PASS",
+      "outgoing_golden_entropy": "PASS",
+      "outgoing_live_reference": "PASS",
+      "output_sha256": "0a303b4e10d4d9b95022e1fa5f4e8a69e1e5bd99ff24557a47490ea2018a947f",
+      "result": "PASS"
+    },
+    {
+      "label": "max255-near0-zero-threshold2",
+      "reference_sha256": "2af6d44f58c82d778aeb3859d814cc1db43f8ac660f8f1c142bf46a49927197a",
+      "incoming": "PASS",
+      "outgoing_golden_entropy": "PASS",
+      "outgoing_live_reference": "PASS",
+      "output_sha256": "4370a1069dc1a96508691125633c8f4eb190ab18c620a3648d70965171be6ddb",
+      "result": "PASS"
+    },
+    {
+      "label": "max255-near0-zero-threshold3",
+      "reference_sha256": "89a9ca6432deeb3662b255fc760e873fe30003d52bd06273527471c924d0379a",
+      "incoming": "PASS",
+      "outgoing_golden_entropy": "PASS",
+      "outgoing_live_reference": "PASS",
+      "output_sha256": "9cba12a3ce2a30ec0543301c13ec3ed301306b968b988eaee109f39fd2860ab2",
+      "result": "PASS"
+    },
+    {
+      "label": "max255-near3-zero-threshold2",
+      "reference_sha256": "9a34e7baee7a7fbdab05c112eda820b1b81a465b2e2dee4f51dfe64ec15c7bd8",
+      "incoming": "PASS",
+      "outgoing_golden_entropy": "PASS",
+      "outgoing_live_reference": "PASS",
+      "output_sha256": "e87d1e9ecf852dde7fe21ba4af818f6f0fa9a5c1dc1c5736c4a5157e3af13a3c",
+      "result": "PASS"
+    },
+    {
+      "label": "max255-near3-zero-threshold3",
+      "reference_sha256": "5737f4036d5fe4ebefb689c952994122849ac7c872c8964385f2430fb3e8397d",
+      "incoming": "PASS",
+      "outgoing_golden_entropy": "PASS",
+      "outgoing_live_reference": "PASS",
+      "output_sha256": "51c64bb8ef07d80ba5e18f0dd3b25032f2f2525fd5f458b600b490e9f76cc851",
+      "result": "PASS"
+    },
+    {
+      "label": "max65535-near0-zero-threshold2",
+      "reference_sha256": "d6118363742c69f1477ea2f7ac87cd080b7fa6e207fe821fdfba4b33328f5c1f",
+      "incoming": "PASS",
+      "outgoing_golden_entropy": "PASS",
+      "outgoing_live_reference": "PASS",
+      "output_sha256": "e7001805ff8ed468e044aa4fb77ee584fe3ecce55e135539cf3cc1f356b8cd4f",
+      "result": "PASS"
+    },
+    {
+      "label": "max65535-near0-zero-threshold3",
+      "reference_sha256": "91b347f7e54164300500b73b13149b1037537be56c1ed2457a7b865af9aa8190",
+      "incoming": "PASS",
+      "outgoing_golden_entropy": "PASS",
+      "outgoing_live_reference": "PASS",
+      "output_sha256": "80f8de6228a3a8eeab4818acb983a8f9d2455ca1ab9683feaa87ed76adb07c26",
+      "result": "PASS"
+    },
+    {
+      "label": "max65535-near3-zero-threshold2",
+      "reference_sha256": "e466b0b1784b68e29f2f4b31402c6e8f413558e35535961ad5466ea4ee7ec6e8",
+      "incoming": "PASS",
+      "outgoing_golden_entropy": "PASS",
+      "outgoing_live_reference": "PASS",
+      "output_sha256": "d22bda66a0099fbc5aaa695c83999d53e30c2251053e52eeafc9cf1a34a0dc32",
+      "result": "PASS"
+    },
+    {
+      "label": "max65535-near3-zero-threshold3",
+      "reference_sha256": "89f55dc280f4aeb2650046d8751d3775c162921eb551c77fcc0f795eb9ea22c9",
+      "incoming": "PASS",
+      "outgoing_golden_entropy": "PASS",
+      "outgoing_live_reference": "PASS",
+      "output_sha256": "e160ccde305017816590ba79315d3d7e2fc5dd92e0218d113c21c42ba1207ab9",
+      "result": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// Pure MoonBit composition against the actual unchanged registry dependency.
+// No JavaScript Host, reference codec or stand-in tile encoding is involved.
+
+///|
+fn sample(frame : Int, x : Int, y : Int, c : Int) -> Int {
+  if x == 0 && y == 0 { 1000 } else {
+    (frame * 107 + x * 13 + y * 19 + c * 71) % 1001
+  }
+}
+
+///|
+fn valid(frame : Int, x : Int, y : Int) -> Bool {
+  if frame == 1 && x < 8 && y < 7 { false } else {
+    (x == 0 && y == 0) || (x + y + frame) % 11 != 3
+  }
+}
+
+///|
+fn check_region(
+  reader : @store.Reader,
+  codec : @store.Codec,
+  channels : Int,
+  frame : Int,
+  region : @store.Region,
+) -> @store.Block raise {
+  let block = reader.read_region(frame, region, codec)
+  assert_eq(block.width, region.width)
+  assert_eq(block.height, region.height)
+  assert_eq(block.channels, channels)
+  assert_eq(block.values.length(), region.width * region.height * channels)
+  for y in 0..<region.height {
+    for x in 0..<region.width {
+      let p = y * region.width + x
+      let sx = region.x + x
+      let sy = region.y + y
+      let expected_valid = valid(frame, sx, sy)
+      assert_eq(block.valid[p], expected_valid)
+      for c in 0..<channels {
+        if expected_valid {
+          assert_true((block.values[p * channels + c] - sample(frame, sx, sy, c)).abs() <= 3)
+        } else {
+          assert_eq(block.values[p * channels + c], 1000)
+        }
+      }
+    }
+  }
+  block
+}
+
+///|
+fn exercise(channels : Int) -> Unit raise {
+  let spec : @store.Spec = {
+    width: 31, height: 19, frames: 3, channels, bits: 10,
+    maximum: 1000, tile_width: 8, tile_height: 7, near: 3,
+    nodata: 1000, metadata: b"actual upstream cross-backend smoke",
+  }
+  let codec = @adapter.codec()
+  assert_eq(codec.name, "ZSY2221/moon_jpegls@0.10.1")
+  let bytes = @store.pack(spec, codec, info => {
+    let mask = Array::makei(info.pixel_count(), p => {
+      valid(info.frame, info.x + p % info.width, info.y + p / info.width)
+    })
+    let values = Array::makei(info.sample_count(), i => {
+      let p = i / channels
+      if mask[p] {
+        sample(info.frame, info.x + p % info.width, info.y + p / info.width, i % channels)
+      } else { 65535 }
+    })
+    (values, mask)
+  })
+  let reader = @store.Reader::from_bytes(bytes)
+  assert_eq(reader.spec().maximum, 1000)
+  assert_eq(reader.spec().near, 3)
+  assert_eq(reader.entries().length(), 36)
+  assert_eq(reader.open_stats().tiles_decoded, 0)
+  let roi = check_region(reader, codec, channels, 0, {
+    x: 7, y: 5, width: 17, height: 11,
+  })
+  assert_eq(roi.stats.tiles_selected, 9)
+  assert_eq(roi.stats.tiles_decoded, 9)
+  let missing = check_region(reader, codec, channels, 1, {
+    x: 0, y: 0, width: 8, height: 7,
+  })
+  assert_eq(missing.stats.tiles_selected, 1)
+  assert_eq(missing.stats.tiles_decoded, 0)
+  assert_eq(missing.stats.range_reads, 0)
+  assert_eq(missing.stats.compressed_bytes, 0UL)
+  let collision = check_region(reader, codec, channels, 0, {
+    x: 0, y: 0, width: 1, height: 1,
+  })
+  assert_eq(collision.valid, [true])
+  let edge = check_region(reader, codec, channels, 2, {
+    x: 30, y: 18, width: 1, height: 1,
+  })
+  assert_eq(edge.stats.tiles_decoded, 1)
+  let verified = reader.verify(codec)
+  assert_eq(verified.tiles_selected, 36)
+  assert_eq(verified.tiles_decoded, 35)
+  assert_eq(verified.decoded_samples, ((31 * 19 * 3 - 8 * 7) * channels).to_uint64())
+}
+
+///|
+test "actual registry adapter two channels nonfull MAXVAL NEAR masks ROI verify" {
+  exercise(2)
+}
+
+///|
+test "actual registry adapter four channels nonfull MAXVAL NEAR masks ROI verify" {
+  exercise(4)
+}

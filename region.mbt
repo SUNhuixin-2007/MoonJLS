@@ -107,7 +107,7 @@ pub fn decode_region(
       Line
     },
   )
-  let frame = {
+  let frame : Frame = {
     width: region.width,
     height: region.height,
     bits_per_sample: info.frame.bits_per_sample,

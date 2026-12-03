@@ -52,18 +52,18 @@ def fingerprint() -> dict:
     hashes = {}
     for name in sorted(names):
         path = ROOT / name
-        if path.is_file() and (name.endswith(".mbt") or path.name in {"moon.mod", "moon.pkg", "package.json"}
-                               or name.startswith(("scripts/", "fixtures/", ".github/"))):
+        if path.is_file() and (name.endswith(".mbt") or path.name in {"moon.mod", "moon.pkg", "package.json", "LICENSE", "NOTICE", "THIRD_PARTY.md"}
+                               or name.startswith(("scripts/", "fixtures/", ".github/", "integrations/", "LICENSES/"))):
             # Normalize Git-managed text line endings, leaving binary fixtures exact.
             data = path.read_bytes()
-            if path.suffix in {".mbt", ".py", ".mjs", ".json", ".mod", ".pkg", ".yml", ".yaml", ".md", ".txt"}:
+            if path.suffix in {".mbt", ".py", ".mjs", ".json", ".mod", ".pkg", ".yml", ".yaml", ".md", ".txt", ".template"}:
                 data = data.replace(b"\r\n", b"\n")
             hashes[name] = hashlib.sha256(data).hexdigest()
     digest = hashlib.sha256()
     for name, checksum in hashes.items():
         digest.update(name.encode("utf-8") + b"\0" + checksum.encode("ascii") + b"\n")
     return {"sha256": digest.hexdigest(), "files": hashes,
-            "scope": "Core/tests, compiler configuration, scripts and fixtures; excludes docs, generated interfaces and build output"}
+            "scope": "Core/tests, compiler configuration, integration templates, notices/licenses, scripts and fixtures; excludes report docs, generated interfaces and build output"}
 
 
 def main() -> None:
@@ -86,12 +86,21 @@ def main() -> None:
         ("demo", ["moon", "run", "cmd/demo", "--target", "js", "--deny-warn"]),
         ("interfaces", ["moon", "info"]),
         ("source_scale", [sys.executable, "scripts/count_loc.py", "--minimum", "4000"]),
+        ("archive_contribution_scale", [sys.executable, "scripts/archive_scope.py"]),
         ("distribution_license", [sys.executable, "scripts/check_distribution.py"]),
         ("distribution_regressions", [sys.executable, "scripts/test_distribution.py"]),
         ("independent_interop", [sys.executable, "scripts/interop.py"]),
         ("t87_maxval", [sys.executable, "scripts/t87_interop.py"]),
+        ("t87_syntax", [sys.executable, "scripts/t87_syntax_vectors.py", "--check"]),
+        ("t87_parameters", [sys.executable, "scripts/t87_parameter_matrix.py"] if platform.system() == "Windows" and (ROOT / "work/standards/jlsrefV100/locod.exe").is_file() else [sys.executable, "scripts/t87_parameter_matrix.py", "--golden-only"]),
+        ("t87_partial_defaults", [sys.executable, "scripts/t87_partial_defaults.py"] if platform.system() == "Windows" and (ROOT / "work/standards/jlsrefV100/locod.exe").is_file() else [sys.executable, "scripts/t87_partial_defaults.py", "--golden-only"]),
         ("file_cli", [sys.executable, "scripts/test_file_cli.py"]),
+        ("baseline_file_cli", [sys.executable, "scripts/test_baseline_cli.py"]),
+        ("archive_upstream_reuse", [sys.executable, "scripts/test_archive_upstream.py"]),
+        ("archive_file_cli", [sys.executable, "scripts/test_archive_file_cli.py"]),
     ]
+    if platform.system() == "Windows" and (ROOT / "work/standards/jlsimgV100/T8SSE0.JLS").is_file():
+        commands.append(("t87_conformance", [sys.executable, "scripts/t87_conformance.py"]))
     for name, command in commands:
         checks.append(run(name, command))
     if arguments.native or platform.system() != "Windows" or shutil.which("cl") or shutil.which("clang-cl"):
@@ -111,23 +120,38 @@ def main() -> None:
     report = {
         "recorded_at": datetime.now(timezone(timedelta(hours=8))).isoformat(),
         "scope": "Local validation only; remote CI, registry publication and contest status are recorded separately",
+        "project_scope": "Indexed multi-frame archive extension using the actual published ZSY2221/moon_jpegls dependency; root codec retained as compatibility and independent reference",
         "platform": platform.system(), "node": node.stdout.strip(),
         "toolchain": toolchain.stdout.strip(), "checks": checks,
         "source_scale": json.loads(scale.stdout),
         "source_fingerprint": after,
         "limitations": [
             "Native execution is not validated on this Windows host without MSVC C++ compiler and SDK",
-            "Interleaved two-component scans have local tests only; CharLS reference rejects them",
-            "Sample interleave with non-default RESET has local tests only; external sample cases use RESET=64",
+            "The imagecodecs/CharLS wrapper rejects two-component interleave and cannot verify sample interleave with custom RESET; separate official-reference evidence is recorded in T87_PARAMETER_VALIDATION.json",
             "Arbitrary MAXVAL live independent evidence is stratified grayscale; MAXVAL 1/2 use standard-derived vectors because the official reference rejects them",
-            "Full baseline conformance remains a final project goal; mapping tables, point transform, subsampling, DNL and wider DRI are not yet implemented",
+            "The full baseline API uses component planes, mapped bytes and inverse point outputs; legacy Image/row and PNM/PAM conveniences retain their documented representation limits",
+            "Annex E is a minimum conformance image set, not exhaustive parameter verification or third-party certification; syntax/parameter/negative tests supplement it",
+            "The old official decoder does not implement nonzero Pt or the standard mapping example; outgoing coded-domain checks do not imply that it verified removed headers or output transforms",
             "Restart/custom-threshold/push encoder cases use independent CharLS decoding; the wrapper cannot generate those exact combinations",
             "Synthetic vectors are not a complete conformance certification or a real clinical/production corpus",
             "Remote CI execution status is recorded separately in docs/SUBMISSION_STATUS.md",
+            "Archive framing is a documented project format; it does not add random access inside a JPEG-LS tile or constitute an international archive standard",
+            "First ROI reads include header/metadata/footer/index bytes; per-query tile metrics alone are not the whole-file I/O cost",
+            "The actual unchanged upstream 0.10.1 adapter runs on wasm-gc and js; its dependency manifest excludes classic wasm. Archive-only wasm core tests use controlled codecs and are reported separately.",
         ],
         "interop": json.loads((LOGS / "interop.json").read_text(encoding="utf-8")) if (LOGS / "interop.json").exists() else None,
         "t87_maxval": json.loads((LOGS / "t87-maxval.json").read_text(encoding="utf-8")) if (LOGS / "t87-maxval.json").exists() else None,
         "file_cli": json.loads((LOGS / "file_cli.json").read_text(encoding="utf-8")) if (LOGS / "file_cli.json").exists() else None,
+        "baseline_evidence": {
+            name: json.loads((ROOT / "docs" / name).read_text(encoding="utf-8"))
+            for name in ("T87_BASELINE_CONFORMANCE.json", "T87_SYNTAX_VALIDATION.json", "T87_PARAMETER_VALIDATION.json", "T87_PARTIAL_DEFAULTS_VALIDATION.json", "BASELINE_FILE_VALIDATION.json")
+            if (ROOT / "docs" / name).is_file()
+        },
+        "archive_evidence": {
+            name: json.loads((ROOT / "docs" / name).read_text(encoding="utf-8"))
+            for name in ("ARCHIVE_UPSTREAM_VALIDATION.json", "ARCHIVE_FILE_VALIDATION.json")
+            if (ROOT / "docs" / name).is_file()
+        },
     }
     report["result"] = "FAIL" if any(check["status"] == "FAIL" for check in checks) else "PASS_WITH_LIMITATIONS"
     target.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

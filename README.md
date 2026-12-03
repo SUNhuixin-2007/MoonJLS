@@ -1,109 +1,93 @@
-# MoonJLS
+# MoonJLS Archive
 
-[GitHub CI](https://github.com/SUNhuixin-2007/MoonJLS/actions/workflows/check.yml) · [Mooncakes](https://mooncakes.io/docs/SHX-ai-nb/moonjls)
+**复用 JPEG-LS 的多帧分块归档与区域读取库。** 本项目把整数图像序列切成独立 JPEG-LS 瓦片，保存可校验的偏移索引和显式 NoData 掩码。读取某一帧的小区域时，只读取相交瓦片并重建请求输出，不解码其它帧或整幅图像。
 
-MoonJLS 是 **纯 MoonBit JPEG-LS 无损与近无损图像编解码库**。它直接处理 2–16 位无符号样本，按 JPEG-LS 的预测、上下文统计和 Golomb 熵编码压缩图像；常见使用对象是科研灰度图、多通道原始图像和需要保留整数样本的 Wasm 工具。
+新增的归档层位于 [`archive/`](archive/)，不实现第二套 JPEG-LS 算法。实际集成通过 [`integrations/zsy_archive/`](integrations/zsy_archive/) 使用注册表中固定的 **`ZSY2221/moon_jpegls@0.10.1`**。该版本并非“最新版本”的断言；固定依赖和测试输入是为了复现。对方库承担预测、上下文、熵编码与标准码流处理，本项目承担多帧瓦片寻址、区域计划、有效性掩码、校验、资源预算及文件交换。
 
-项目由 [SUNhuixin-2007](https://github.com/SUNhuixin-2007) 维护，源码仓库为 [MoonJLS](https://github.com/SUNhuixin-2007/MoonJLS)。本地工程保存在 `D:\CodexProjects\MoonJLS`；Mooncakes 命名空间为 `SHX-ai-nb/moonjls`。GitHub 已从 SHX-ai-nb 改名为 SUNhuixin-2007，Mooncakes 保留原用户名，二者归属于同一个 GitHub 账号。项目范围见 [兼容性清单](docs/COMPATIBILITY.md)，选题与迁移价值见 [申报书](PROPOSAL.md) 和 [生态差异](docs/DIFFERENTIATION.md)。
+本地候选版本为 **0.3.0，尚未发布**。此前公开的 `SHX-ai-nb/moonjls@0.2.1` 是原编解码库，不能用来调用本文新增接口。GitHub 账号已由 SHX-ai-nb 改名为 [SUNhuixin-2007](https://github.com/SUNhuixin-2007)，Mooncakes 保留原命名空间。当前仅本地开发与验证，发布和远程状态见 [SUBMISSION_STATUS.md](docs/SUBMISSION_STATUS.md)。
 
-## 实现方式
+## 为什么增加归档层
 
-项目是 **CharLS 2.4.2 的 MoonBit 移植与工程适配**。最终目标是 **ITU-T T.87 / ISO/IEC 14495-1 完整 JPEG-LS 基线标准符合性**，当前实现、未完成事项和验收路线逐项列在 [基线目标](docs/BASELINE_PLAN.md)。移植保留成熟实现中 regular/run 模式的上下文演化和样本重建规则，采用 MoonBit 的位流、类型、错误和资源约束接口；编译后的核心不调用 CharLS、Python 或 C FFI。具体文件与来源见 [THIRD_PARTY.md](THIRD_PARTY.md)。
+一幅普通 JPEG-LS 图像的预测状态使任意区域通常仍依赖此前扫描数据。把完整图像交给解码器，再只保留 ROI，可以减少输出数组，却没有减少相应扫描的解码工作。
 
-JPEG-LS 与普通 JPEG 的核心方法不同：它按邻域中值预测样本、量化梯度选择上下文、适应性更新预测偏差，并使用 regular/run 两种编码路径。JPEG-LS 不使用普通 JPEG 的 DCT/量化质量参数，`NEAR` 明确限制每个样本允许的绝对误差。
+MoonJLS Archive 将预测依赖限定在各独立瓦片内，并在文件尾保存经过校验的索引。`Reader::open` 读取头、元数据、尾和索引；`plan_region` 列出某帧区域所需的块，不读块载荷；`read_region` 只读、校验和解码这些块。NoData 由单独的每像素有效性掩码保留，近无损误差只约束有效样本。全缺失块省略压缩载荷。
+
+这会增加瓦片头、索引和掩码开销，也会失去跨瓦片预测，不保证比单幅 JPEG-LS 更小。适用需求是多帧、局部读取、显式缺失值和按块校验；已有顺序 JPEG-LS 消费者可继续直接使用原库。完整职责与同输入证据见 [DIFFERENTIATION.md](docs/DIFFERENTIATION.md)。其中固定五组输入同时报告打开索引和查询成本，两个小图用例的首次读取字节高于普通 JLS；本项目据实保留这些结果。最新上游公开接口另按固定主线快照核查，不能把依赖 0.10.1 当作当前最新版本。
 
 ## 本地运行
 
-已验证工具链为 moonc `0.10.17+093cb8f9c`，CI 固定同版编译器和标准库。文件工具另需 Node.js 22+，开发用独立互操作脚本另需 Python；核心只依赖 MoonBit 标准库。
+归档核心可用现有 MoonBit 工具链检查。真实上游依赖消费者由脚本在 `work/` 内使用隔离工具链建立，不覆盖全局安装，也不把依赖源码计入项目净增代码。
 
 ```sh
-moon check --target all --deny-warn
-moon test --target wasm --deny-warn
-moon test --target wasm-gc --deny-warn
-moon test --target js --deny-warn
-moon run cmd/demo --target js
-moon fmt --check
+moon check archive --target all --deny-warn
+moon test archive --target js --deny-warn
+moon test archive --target wasm --deny-warn
+moon test archive --target wasm-gc --deny-warn
+python scripts/test_archive_upstream.py
 ```
 
-原生运行需要平台 C 编译器与链接环境。各目标的最终实测结果以验证记录为准，不把静态检查等同于运行通过。
+归档核心三后端均有21/21用例通过。真实上游适配另有不修改依赖的 MoonBit smoke：Wasm-GC 与 JS 各2/2通过；固定依赖0.10.1仅声明 `+native+wasm-gc+js`，经典 Wasm 的依赖图拒绝构建，记为 `NOT_SUPPORTED_BY_DEPENDENCY`。因此经典 Wasm 的通过范围仅为通用归档核心，不能理解为实际 JPEG-LS 适配已支持该目标；native 没有本轮运行结果。
 
-## 转换本地文件
+第一轮准备需要读取固定工具链和注册表依赖。运行结果、受测源摘要、依赖版本、实际读取字节及样本比较见 [ARCHIVE_UPSTREAM_VALIDATION.json](docs/ARCHIVE_UPSTREAM_VALIDATION.json)。最终本地统一检查另见 [LOCAL_VALIDATION.json](docs/LOCAL_VALIDATION.json)。报告属于对应源码和环境，不等于远程 CI 或新版本已经发布。
 
-以下命令会自动构建 MoonBit JS 宿主适配器。核心压缩与解压都在 MoonBit 中完成，Python/CharLS 不参与日常转换。
+## 用真实文件归档和裁剪
+
+文件工具接受 `u8`、`u16le` 或 `u16be` 原始像素。每帧尺寸和通道数相同，像素按行、通道交织；可另给每像素一个字节的 validity 文件，0 为缺失、1 为有效。所有通道共享该像素的有效性。
+
+可先生成并处理仓库自带的合成例子，不需要另找输入文件：
 
 ```sh
-node scripts/moonjls.mjs encode input.pgm output.jls
-node scripts/moonjls.mjs encode input.ppm output.jls --near 3 --interleave line
-node scripts/moonjls.mjs inspect output.jls
-node scripts/moonjls.mjs decode output.jls restored.pnm
-node scripts/moonjls.mjs decode output.jls restored.pam --pam
+python examples/archive/make_demo.py
+node scripts/archive.mjs pack work/archive-demo/manifest.json work/archive-demo/demo.mjar
+node scripts/archive.mjs crop work/archive-demo/demo.mjar 1 5 4 12 9 work/archive-demo/region.json
+node scripts/archive.mjs verify work/archive-demo/demo.mjar
 ```
 
-输出必须是尚不存在的文件；失败会清理本次创建的部分输出。灰度/RGB 可用 PNM，Alpha 可用 PAM。二进制 P5/P6 编码按行读入；多分量 none 会回访输入并保留压缩输出。PAM/ASCII 编码及文件解码物化整图，报告如实标记。`inspect` 只检查结构，返回 `entropy_validated=false`；完整 `decode` 才验证熵数据与零填充。
+以下 manifest 展示将两帧 512×256 的 10 位、MAXVAL=1000 灰度数据按 64×64 瓦片归档：
 
-v0.2.0 支持合法 `1 ≤ MAXVAL < 2^P`，不再沿用 v0.1.x 的满范围限制。PGM 的 MAXVAL=1000 会写为实际 LSE1.MAXVAL，不会改成 1023 或缩放像素。输入、双向码流、官方参考重建值见 [MAXVAL 证据](docs/MAXVAL_EVIDENCE.md)。两通道文件默认用 none，当前其它限制见兼容性表。
-
-## 库接口
-
-`Image.samples` 始终为逐行、像素交织的无符号整数数组，`bits_per_sample` 保留 2–16 位精度；输入码流采用何种交织方式，不改变库的样本布局。
-
-```moonbit
-let original : @jls.Image = {
-  frame: { width: 2, height: 2, bits_per_sample: 12, components: 1 },
-  samples: [0, 4095, 73, 2048],
+```json
+{
+  "spec": {
+    "width": 512, "height": 256, "channels": 1,
+    "bits": 10, "maximum": 1000,
+    "tile_width": 64, "tile_height": 64,
+    "near": 0, "nodata": 65535
+  },
+  "metadata": {"unit": "counts"},
+  "frames": [
+    {"path": "frame0.u16le", "format": "u16le", "validity": "frame0.valid.u8"},
+    {"path": "frame1.u16le", "format": "u16le", "validity": "frame1.valid.u8"}
+  ]
 }
-let packed = @jls.encode(original)
-let restored = @jls.decode(packed[:])
 ```
 
-近无损编码使用 `EncodeOptions.near`。例如 `near=3` 的承诺是解码样本与原样本的绝对误差不超过 3，不是“质量 3”或平均误差。
-
-```moonbit
-let options = { ..@jls.EncodeOptions::default(), near: 3 }
-let packed = @jls.encode(original, options~)
-```
-
-在自己的 `moon.pkg` 中导入 `"SHX-ai-nb/moonjls" @jls`；安装命令为 `moon add SHX-ai-nb/moonjls@0.2.1`。本次许可修订的实际包核验见 [发布记录](docs/LICENSE_REPAIR_VERIFICATION.json)。
-
-## 独立验证
-
-`imagecodecs==2026.11.11` 所附 CharLS 用于独立验证：先由 CharLS 写码流，再由 MoonJLS 解码；反方向由 MoonJLS 写码流，再由 CharLS 解码。比较的是样本数组和误差边界，压缩字节不要求与另一个合法编码器完全相同。
+路径相对 manifest 文件。将其保存为 `manifest.json`，并准备相应输入文件，再运行：
 
 ```sh
-python -m pip install --target work/pydeps -r scripts/requirements-dev.txt
-python scripts/interop.py
-python scripts/t87_interop.py --golden-only
+node scripts/archive.mjs pack manifest.json samples.mjar
+node scripts/archive.mjs inspect samples.mjar
+node scripts/archive.mjs crop samples.mjar 1 70 40 32 24 region.json
+node scripts/archive.mjs verify samples.mjar
 ```
 
-独立向量只使用公开合成图像；不含车辆日志、患者资料或商业图像。测试范围与限制见 [docs/VALIDATION.md](docs/VALIDATION.md)。一键复现完整本地检查：
+帧号从 0 开始。`crop` 输出整数样本、validity、所选块数和读取统计；`inspect` 只校验结构与索引，`verify` 才遍历载荷并解码。目标文件必须不存在；普通失败会清理本次创建的输出。文件工具按瓦片源行取样，不把整幅源图转成像素数组；裁剪结果的 JSON 会物化请求区域。
 
-```sh
-python scripts/validate.py
-```
+## 格式、接口和支持范围
 
-记录包含三个运行目标各 50 项测试、CharLS 282 组双向与 80 组扩展、官方参考 144 组 MAXVAL 双向验证及 14 类真实文件场景。Linux CI 只核对已提交的官方黄金输入；Windows 现场双向证据另列，不能混计。Windows native 未执行，远程 CI 与发布进度见 [发布状态](docs/SUBMISSION_STATUS.md)。
+- [归档格式 v1](docs/ARCHIVE_FORMAT.md)：`MJLSAR01` 头、独立 JPEG-LS 瓦片、CRC-32、56 字节索引项与尾部定位。它是本项目公开的自有容器格式，不是 JPEG-LS 标准的一部分。
+- [归档 API](docs/ARCHIVE_API.md)：Writer、Source、Reader、区域预取计划、预算和失败语义。
+- [申报书](PROPOSAL.md) 与 [扩充说明](docs/PROPOSAL_DETAILED.md)：用途、复用关系、三个完整场景和验收。
 
-## 源码规模
+当前归档 profile 接受 2–16 位无符号编码样本、1–4 个同尺寸通道、同尺寸多帧、合法 MAXVAL 与 NEAR。NoData 输出值为 0…65535，可以超出有效编码样本的 MAXVAL；有效性由掩码决定，不能只比较数值。无效位置原来的任意填充值会被统一恢复为声明的 NoData，不承诺保存这些无效位置的原始垃圾值。
 
-```sh
-python scripts/count_loc.py
-python scripts/count_loc.py --minimum 4000
-```
+单个被选中的瓦片仍需完整 JPEG-LS 解码。同步 `Source.read` 不直接等待浏览器网络；异步宿主可先用 `plan_region` 取得范围，完成预取后从缓存提供同步读。CRC-32 用于检测意外损坏，不是签名。当前不提供受损像素修复、原地追加/更新、每通道独立 NoData 或 TIFF/Zarr/DICOM 格式兼容。
 
-统计将核心、测试、示例工具分开，排除依赖、构建、生成接口、注释和空行；严格口径进一步排除纯结构符号。当前严格有效核心为 **4,115 行**，非空非注释核心为 5,173 行。精确口径与逐文件统计保存在 [本地验证记录](docs/LOCAL_VALIDATION.json)，不承诺主办方采用相同计数方式。
+## 历史编解码能力与来源
 
-## 资料与授权
+根目录原 JPEG-LS 实现保留为兼容接口与参考验证，不再将“纯 MoonBit、Wasm、完整 Part 1”作为新增归档层的独有贡献。其标准符合性和限制见 [基线记录](docs/BASELINE_ACCEPTANCE.md) 与 [BASELINE_API.md](docs/BASELINE_API.md)，历史报告对应其记录的源码指纹。
 
-- [技术路线](docs/TECHNICAL_DESIGN.md)：解释算法状态、码流边界、重建样本与资源预算。
-- [完整基线目标](docs/BASELINE_PLAN.md) 与 [MAXVAL 输入输出证据](docs/MAXVAL_EVIDENCE.md)：说明首版限制、最终范围和阶段验收。
-- [功能与限制](docs/COMPATIBILITY.md)：明确支持项与不支持项。
-- [来源与移植范围](THIRD_PARTY.md)：上游版本、版权及依赖。
-- 编解码核心适用 [BSD-3-Clause](LICENSE)，保留 [CharLS 原许可](docs/CHARLS-LICENSE.md)。三份 MoonDLT 衍生脚本适用 [Apache-2.0](LICENSES/Apache-2.0.txt)，分发附 [NOTICE](NOTICE) 和 [许可范围](docs/LICENSING.md)。模块元数据为 `BSD-3-Clause AND Apache-2.0`。
+独立贡献统计区分旧编解码核心、新增 `archive/` 生产代码、上游适配和宿主工具；测试、依赖与生成输出另计。使用 `python scripts/archive_scope.py` 查看分列口径：新增归档核心 **982** 严格有效 MoonBit 行，上游适配 **90** 行、消费者桥 **150** 行，共 **1,222** 行；保留的旧 codec 为 **5,814** 行。直接 `.mbt` 生产核心合计 **6,796** 行，模板另计 240 行。`python scripts/count_loc.py` 给出全工程原口径；测试、依赖、生成输出不算新增生产行。不能把超过 4k 的总工程规模等同于此次全部新增工作量。
 
-本地实现和测试不代表获得 ITU、ISO、AUTOSAR 或医学用途认证。比赛报名表仍需按官方要求提交；仓库公开和模块发布不等于已经报名或通过审核。
+原创归档代码适用 [BSD-3-Clause](LICENSE)。实际复用的上游保留 [完整 BSD 许可](LICENSES/moon_jpegls-BSD-3-Clause.txt)，旧 CharLS 来源保留[原许可](docs/CHARLS-LICENSE.md)。三份 MoonDLT 衍生脚本仍适用 [Apache-2.0](LICENSES/Apache-2.0.txt)，分发保留 [NOTICE](NOTICE) 与 [THIRD_PARTY.md](THIRD_PARTY.md)。项目没有把旧 C5 补丁当成运行归档扩展的前提，也未声称上游已经采纳该补丁。
 
-本轮本地代码检查与修复明细见 [LOCAL_REVIEW.md](docs/LOCAL_REVIEW.md)。大尺寸 PNM 文件交换、预算边界和异常输入均有回归测试。
-
-0.2.1 补齐 MoonDLT 衍生脚本的 Apache-2.0 分发材料。运行 `python scripts/check_distribution.py` 核对源码，增加 `--archive ZIP路径` 核对实际分发包。复审修订见 [许可修复说明](docs/LICENSE_REPAIR.md)。
-
-分发检查增加 13 项回归测试，可运行 `python scripts/test_distribution.py`。检查器支持 Mooncakes 的根目录 ZIP 及 GitHub 单一顶层目录 ZIP，按固定来源核对完整许可和修改声明。[最新分发核验](docs/DISTRIBUTION_VALIDATION.json) · [统一复审入口](docs/RESUBMISSION.md)
+统计依据最终标准格式化后的源码；换行会影响行数，代码行数只说明规模，不作为独立价值或功能增量的证明。

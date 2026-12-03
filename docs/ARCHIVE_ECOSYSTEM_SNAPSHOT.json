@@ -1,0 +1,35 @@
+{
+  "recorded_at": "2026-12-03T15:12:05.184727+08:00",
+  "result": "READ_ONLY_DOCUMENT_REVIEW",
+  "github_main_sha": "9e983a22c339498b6ea1e69ae2d50bccd0795467",
+  "documents_pinned_sha": "9e983a22c339498b6ea1e69ae2d50bccd0795467",
+  "registry_version": "0.12.5",
+  "urls": {
+    "github_main": "https://api.github.com/repos/ZSY2221/moon_jpegls/commits/main",
+    "registry_manifest": "https://mooncakes.io/api/v0/manifest/ZSY2221/moon_jpegls",
+    "readme": "https://raw.githubusercontent.com/ZSY2221/moon_jpegls/9e983a22c339498b6ea1e69ae2d50bccd0795467/README.md",
+    "api": "https://raw.githubusercontent.com/ZSY2221/moon_jpegls/9e983a22c339498b6ea1e69ae2d50bccd0795467/docs/API.md",
+    "raster_exchange": "https://raw.githubusercontent.com/ZSY2221/moon_jpegls/9e983a22c339498b6ea1e69ae2d50bccd0795467/docs/RASTER_EXCHANGE.md",
+    "raster_stream": "https://raw.githubusercontent.com/ZSY2221/moon_jpegls/9e983a22c339498b6ea1e69ae2d50bccd0795467/examples/raster-stream/README.md"
+  },
+  "response_sha256": {
+    "github_main": "1829250d271436b4dfe8da18f29964610fe8c1f7d9e25498adee4d771404d32a",
+    "registry_manifest": "805e4387ef4956cb590dc6513a7d340c8549d968e6166cfd2b4e8541d353152a",
+    "readme": "3a350ae76112331297b556ca14d5c41e4df104cddae31affb9f97d7b3bb4f4b7",
+    "api": "339c2e7293599533591f9f30b78fb209dee28808d3e211df305a762e055cbe05",
+    "raster_exchange": "ff48533c6b83f88678929da6902bbd8c4fdf627f3d558bbb633e361de201943b",
+    "raster_stream": "7ce3bde07a7317228d337d2f5cf216bc79c183e051d43534bdf66cffc672aaf9"
+  },
+  "verified_scope": [
+    "Current public README and API describe a mature Part 1 codec, streaming SDK/Worker/Native consumers, multicomponent raster exchange and a scan planner.",
+    "Pinned raster exchange profile explicitly excludes special NoData.",
+    "No new candidate package was executed in this read-only review; executable archive validation remains pinned to published 0.10.1.",
+    "Documentation review is not an exhaustive ecosystem search and does not prove no other archive implementation exists."
+  ],
+  "not_run": [
+    "0.12.5 package runtime comparison",
+    "Current upstream Native or browser product tests",
+    "Current upstream C5 regression retest"
+  ],
+  "executable_evidence": "ARCHIVE_UPSTREAM_VALIDATION.json"
+}

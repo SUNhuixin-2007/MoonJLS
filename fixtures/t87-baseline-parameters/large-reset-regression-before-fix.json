@@ -1,0 +1,15 @@
+{
+  "case": "max65535-near0-reset65535-gray-long-noise",
+  "kind": "Historical failure reproduced before changing context.mbt; successful final execution is in T87_PARAMETER_VALIDATION.json",
+  "source_head": "0f5cf1e2a39d9fe34a41692053f4c42a988da72d",
+  "old_context_sha256": "bd554087df672cd768583c2a41934292010aa118d5cfa916f176ae7fd412cfb8",
+  "before_production_source_sha256": "6518f3475ead8a7d87cff6edebad26fe962d4a2272e537390eeebe3eee6c550c",
+  "reference_wire_sha256": "03924d12a4a36ab08daed10c6923b6253e16bfd7e565a58b7068b737a4e12eb6",
+  "sample_count": 81920,
+  "reference_result": "PASS_EXACT_SOURCE_RECONSTRUCTION",
+  "local_before_fix": "FAIL",
+  "error": "invalid JPEG-LS at 0: adaptive regular context overflow",
+  "cause": "Private A < 2^24 guard incorrectly rejected legal large-RESET integer image contexts",
+  "expected_fix": "Honor the legal RESET range while checking actual accumulator overflow; verify both codec directions independently",
+  "request_label": "max65535-near0-reset65535-gray-long-noise"
+}

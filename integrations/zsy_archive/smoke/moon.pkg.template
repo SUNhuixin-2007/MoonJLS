@@ -1,0 +1,4 @@
+import {
+  "SHX-ai-nb/moonjls_archive_consumer/archive" @store,
+  "SHX-ai-nb/moonjls_archive_consumer/adapter" @adapter,
+} for "test"

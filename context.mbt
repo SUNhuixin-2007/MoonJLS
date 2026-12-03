@@ -182,9 +182,15 @@ fn RegularContext::update(
   near : Int32,
   reset : Int32,
 ) -> Unit raise JlsError {
-  self.a += error.abs()
+  let magnitude = error.abs()
+  // RESET may be 65535. Valid 16-bit contexts can accumulate far beyond 2^24
+  // before halving; test the actual signed-counter capacity before addition.
+  guard self.a >= 0 && magnitude <= 2147483647 - self.a else {
+    raise Invalid(0, "adaptive regular context integer overflow")
+  }
+  self.a += magnitude
   self.b += error * (2 * near + 1)
-  guard self.a < 16777216 && self.b.abs() < 16777216 else {
+  guard self.b.abs() < 16777216 else {
     raise Invalid(0, "adaptive regular context overflow")
   }
   if self.n == reset {
@@ -227,8 +233,9 @@ fn RunContext::new(kind : Int32, range : Int32) -> RunContext {
 
 ///|
 fn RunContext::golomb(self : RunContext) -> Int32 raise JlsError {
-  let temp = self.a + (self.n >> 1) * self.kind
-  let mut n = self.n
+  // Widen the comparison rather than overflowing its doubled N at large RESET.
+  let temp = self.a.to_int64() + ((self.n >> 1) * self.kind).to_int64()
+  let mut n = self.n.to_int64()
   let mut k = 0
   while n < temp {
     n = n << 1
@@ -269,10 +276,11 @@ fn RunContext::update(
   if error < 0 {
     self.nn += 1
   }
-  self.a += (mapped + 1 - self.kind) >> 1
-  guard self.a < 16777216 else {
-    raise Invalid(0, "adaptive run context overflow")
+  let increase = (mapped + 1 - self.kind) >> 1
+  guard self.a >= 0 && increase >= 0 && increase <= 2147483647 - self.a else {
+    raise Invalid(0, "adaptive run context integer overflow")
   }
+  self.a += increase
   if self.n == reset {
     self.a = self.a >> 1
     self.n = self.n >> 1

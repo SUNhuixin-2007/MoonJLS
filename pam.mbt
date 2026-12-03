@@ -174,7 +174,7 @@ pub fn parse_pam(
   guard ended && width > 0 && height > 0 && depth > 0 && maximum > 0 else {
     raise Invalid(at, "PAM required header fields are incomplete")
   }
-  let frame = {
+  let frame : Frame = {
     width,
     height,
     components: depth,

@@ -218,7 +218,7 @@ pub fn PnmSource::open(
   if separator == b'\r' && cursor.peek() == Some(b'\n') {
     ignore(cursor.take())
   }
-  let frame = {
+  let frame : Frame = {
     width,
     height,
     bits_per_sample: pnm_precision(maximum),

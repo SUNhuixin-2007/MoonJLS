@@ -1,0 +1,10 @@
+{
+  "status": "TOOLCHAIN_BLOCKED",
+  "target": "native",
+  "attempt_exit_code": 1,
+  "attempt": "CC=work/compiler/moonjls-cc.cmd; moon test --target native --deny-warn",
+  "compiler_attempt": "Zig CC targeting x86_64-windows-gnu, kept inside ignored work",
+  "reason": "The installed MoonBit Windows direct-object native backend requires an MSVC compiler/linker driver such as cl.exe or clang-cl.exe plus Windows SDK; the portable C compiler cannot replace that requirement",
+  "runtime_tests_executed": false,
+  "global_toolchain_changed": false
+}

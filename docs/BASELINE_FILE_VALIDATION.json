@@ -1,0 +1,36 @@
+{
+  "recorded_at": "2026-12-03T15:27:37.145351+08:00",
+  "result": "PASS",
+  "cases": 7,
+  "results": [
+    {
+      "case": "subsampled-non-full-maxval-restarted-deferred-height",
+      "result": "PASS"
+    },
+    {
+      "case": "structural-inspection-does-not-claim-entropy-validation",
+      "result": "PASS"
+    },
+    {
+      "case": "existing-output-never-overwritten",
+      "result": "PASS"
+    },
+    {
+      "case": "truncated-input-leaves-no-partial-output",
+      "result": "PASS"
+    },
+    {
+      "case": "published-palette-example-h12",
+      "result": "PASS"
+    },
+    {
+      "case": "point-transform-p8-pt3-near1",
+      "result": "PASS"
+    },
+    {
+      "case": "continued-table-install-and-abbreviated-file",
+      "result": "PASS"
+    }
+  ],
+  "scope": "Actual filesystem/JSON adapter and public MoonBit baseline API; full-image materialization"
+}

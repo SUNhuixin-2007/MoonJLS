@@ -1,47 +1,59 @@
-# 兼容性边界
+# 兼容性与验证范围
 
-基准为 ITU-T T.87 / ISO/IEC 14495-1 baseline。最终目标是完整基线符合性，当前实现及证据仍有下列缺口，没有通过官方一致性认证。完整目标、标准条款与阶段门槛见 [BASELINE_PLAN.md](BASELINE_PLAN.md)；CharLS 的全部能力不自动构成本工程的能力。上述数值域能力自 0.2.0 提供，0.2.1 补齐分发许可材料；发布状态见 [SUBMISSION_STATUS.md](SUBMISSION_STATUS.md)。
+标准基准为 ITU-T T.87 / ISO/IEC 14495-1。本文描述当前本地通用基线源码；Mooncakes 已发布版本和远程 CI 对应版本见 [SUBMISSION_STATUS.md](SUBMISSION_STATUS.md)。新增实现不能借用旧版本的发布、消费方或云端测试记录。基线证据与最终门槛见 [BASELINE_PLAN.md](BASELINE_PLAN.md)，用法见 [BASELINE_API.md](BASELINE_API.md)。本项目没有取得官方机构认证。
 
-| 功能 | 已实现的范围 | 验证方式 |
+## 通用基线入口
+
+| 能力 | 本地实现范围 | 验证与使用边界 |
 | --- | --- | --- |
-| 整数样本 | 无符号 2–16 位；1–4 分量；API 统一逐行像素交织 | 本地测试；1/3/4 分量双向外部向量，2 分量 none 为外部解码验证 |
-| 无损/近无损 | NEAR=0 精确恢复；0≤NEAR≤min(255, floor(MAXVAL/2)) | 包括 NEAR=127/255 的独立像素与误差上限核对；近无损另比较参考重建值 |
-| 交织 | none、line、sample；单分量只允许 none | 1/3/4 分量有 CharLS 互操作；两分量 line/sample 只有本地跨接口测试 |
-| preset / MAXVAL | 精度 P 为 2–16；实际 MAXVAL 可为 1…`2^P−1`，样本不超过它；T1/T2/T3/RESET 可显式配置 | 原 CharLS 证据为满范围；新增官方参考合成灰度向量 144 组双向，含非满范围；MAXVAL=1/2 另用规范推导测试，见 [MAXVAL_EVIDENCE.md](MAXVAL_EVIDENCE.md) |
-| 标记与扫描 | SOI/SOF55/LSE1/SOS/EOI；多 scan；每分量恰好编码一次 | 结构与熵解码分别检查，完整解码拒绝尾随字节 |
-| 大尺寸 | Part 1 的 LSE4，2/3/4 字节尺寸；正 Int 范围内且受像素/样本预算约束 | 65536×1、8/16 位双向外部向量；尚未覆盖全部合法出现次序及延迟高度定义 |
-| 重启 | 16 位 DRI；当前同尺寸 Hi=Vi=1 模型下 MCU 与行对应；RST0…RST7 循环并重置预测/上下文 | 独立 CharLS 解码与本地序号破坏测试；尚未实现一般异采样 MCU 及宽 DRI，不做损坏恢复 |
-| SPIFF | v2.0、unprofiled JPEG-LS header、EOD；尺寸/分量/分辨率校验 | 独立双向向量、冲突拒绝；目录条目语义保持 opaque |
-| HP 扩展 | CharLS HP1/HP2/HP3；全范围 8/16 位 RGB、NEAR=0、line/sample | 双向独立像素验证；这是上游扩展，不属于 T.87 核心 |
-| 元数据 | 有预算的 APP/COM，添加/替换/剥除；剥除时保留必要 mrfx | 本地验证编辑前后像素不变、拒绝伪造必要标记 |
-| 按行 API | encode_rows、decode_rows、RowEncoder；压缩码流 framer | 与整图字节一致、回调拥有权、逐字节分块、失败状态测试 |
-| 原始交换 | P2/P3/P5/P6，PAM P7 1–4 分量；8/16 位存储，精度保留 | 分隔符、注释、CRLF、大端、Alpha、65536 宽灰度 8/16 位文件往返验证 |
-| 宿主布局 | planar/interleaved，U8/U16BE/U16LE，行/平面 stride | 边界、重叠、无符号值与往返测试 |
-| ROI/统计 | 全扫描但只保留选定矩形；直方图、误差、实测 NEAR 预算选择 | 区域/通道顺序、统计原子性与候选预算测试 |
+| 精度与数值域 | 编码域为 2–16 位无符号样本；`1≤MAXVAL<2^P`，按实际 MAXVAL 推导参数 | v0.1.x 满范围限制已解除；官方 MAXVAL 合成矩阵与规范边界测试分别记录，不把灰度证据推广为全部分量组合证据 |
+| 无损与近无损 | `NEAR=0` 编码域精确恢复；`0≤NEAR≤min(255,floor(MAXVAL/2))` | Pt=0 且无映射时，NEAR 也是原始整数样本的绝对误差界；Pt 和任意映射的输出语义另见下文 |
+| 分量与扫描 | 帧 1–255 分量，扫描 1–4 分量，每分量恰好编码一次；各分量保存标识和 Hi/Vi | `BaselineImage`/`Plane` 保留独立尺寸；none 每扫描一个分量，line/sample 多分量；不假定全帧最多四个分量 |
+| 交织与异采样 | none、line、sample；采样因子 1–4；line 按 Vi 行组，最后 MCU 按需补齐并在输出移去 | sample 扫描分量必须同尺寸；官方 E.7/E.8 异采样纳入 12 组两方向记录；其他组合由专项与参数矩阵明确列出 |
+| preset | LSE1、自定义 T1/T2/T3/RESET、逐扫描参数状态与重置 | 合法范围与零字段默认语义检查；外部工具不支持某组合时不将其写成标准限制 |
+| 映射与续表 | LSE2/LSE3、TID、Wt=1…255、跨段条目、覆盖与 SOS 表快照 | 原样输出 Wt 字节条目，没有隐含颜色空间、整数宽度或字节序；缺表、错误续表与不完整引用失败 |
+| 纯表与缩略格式 | table-only 安装、abbreviated image 解码；解码器跨流保留已安装表 | 整图失败不提交表修改；依赖外部表时使用同一个 `BaselineDecoder`，无状态入口没有外部表环境 |
+| point transform | Pt=0…15；非零 Pt 时映射选择器为 0；整数右移预处理、左移逆变换 | 默认 MAXVAL 来自 SOF.P；逆变换不截回原 P 位，输出可超过 65535，保留 Int32 可表达的标准结果 |
+| 标记、尺寸 | SOI/SOF55/LSE/SOS/EOI、APP/COM；LSE4 合法位置，零高度及首扫描后的 DNL | 宽度在首 SOS 前确定，高度在规定时点确定；拒绝非法重定义和缺失扫描；inspect 只查结构，不验证熵样本 |
+| 宽字段与重启 | LSE4、DRI、DNL 的 16/24/32 位字段；DRI 用 UInt64 保留原始值；按 MCU 计算 RST | 不将 DRI 一律解释为图像行数；覆盖循环、复位、极大间隔和错误边界，不提供损坏恢复 |
+| 标准符合性 | 第 8 章两个方向与表 E.2 全 12 组 | [最小图集记录](T87_BASELINE_CONFORMANCE.json) 为两方向各 12/12；[专项记录](T87_SYNTAX_VALIDATION.json) 另测图集未覆盖机制；不等同于官方认证或全参数穷举 |
 
-## 当前缺口与证据适用范围
+`BaselineDecoded.coded_image` 保留编码域重建 Plane；`BaselineDecoded.planes` 提供逆 Pt 或映射之后的输出。`Samples(Plane)` 表示整数样本，`Mapped(MappedPlane)` 表示 Wt 字节条目，两者不可混用。对普通原始整数输入，逆 Pt 后的误差上界可用 `point_transform_error_bound(NEAR,Pt) = NEAR·2^Pt + 2^Pt−1`；任意表映射不能用索引域 NEAR 推导输出字节或颜色误差。
 
-- 属于最终基线目标、当前尚未实现的项目：mapping tables 及续表、table-only/abbreviated 格式、point transform、异采样分量、超过当前 1–4 分量同尺寸模型的规范分量表达、DNL、24/32 位 DRI、完整 LSE4 合法次序及零高度延迟定义。这些是后续交付缺口，不归入 Part 2 或永久排除。
-- Part 2、浮点/有符号像素、受损码流修复及完整 DICOM 文档不属于本项目的基线目标。SPIFF 和 HP 扩展分别列示，不能代替基线验收。
-- v0.1.x 为建立互操作基础而拒绝非满范围 MAXVAL；该工程守卫已在本轮解除。P=10、MAXVAL=1000 的无损与 NEAR=3 输入、JLS 输出和双向重建文件见 [MAXVAL_EVIDENCE.md](MAXVAL_EVIDENCE.md)。编码保留实际 1000，不静默改成 1023。新增证据以灰度合成图为范围，不能据此宣称所有基线组合已通过。
-- 原 imagecodecs/CharLS 的 282 组双向与 80 组扩展用例仍是满范围证据，不能证明任意 MAXVAL。新增官方参考程序的 144 组双向验证另列；旧参考程序不接受 MAXVAL=1/2，且低 MAXVAL 近无损的隐式阈值与最终规范默认值不同，相应用例显式设置合法阈值/RESET，不将它们当成规范默认值的外部证明。
-- CharLS 2.4.5 不支持两分量交织扫描，imagecodecs 编码包装也不接受两通道图像形状。两分量 none 有外部解码证据，line/sample 只列本地验证；文件工具对两分量默认使用 none。上游限制可对照 [2.4.5 reader](https://github.com/team-charls/charls/blob/2.4.5/src/jpeg_stream_reader.cpp) 的 `check_parameter_coherent`。
-- sample 交织与非默认 RESET 的组合仅有本地重建/推送一致性测试。CharLS 2.4.5 的外部解码未通过该组合；其 factory 在 RESET 非默认时进入标量 traits 分支，与 sample 默认路径不同（见 [factory](https://github.com/team-charls/charls/blob/2.4.5/src/jpegls.cpp)）。这是该参考工具的证据边界，不能据此永久排除标准组合；新增灰度 MAXVAL 证据也不覆盖这个组合。
-- 外部编码包装会选择具体交织：RGB 默认 sample、RGBA 默认 line、planar=True 为 none。MoonJLS 的全部指定编码模式另由外部解码验证，不能据此声称外部编码覆盖每一个指定模式。
-- ROI 没有 JPEG-LS 压缩域随机访问能力；它必须读取并解码全部相关扫描。Framer 在完整压缩图到达后才做结构检查，不是在线增量熵解码器。
+## 原有便捷接口与附加能力
 
-最终验收需要官方 Annex E 全部 12 组，以及其未充分覆盖的参数、映射、Pt、缩略格式、重启和标记语法矩阵。当前 CharLS 用例和新增非满范围用例均不等同于这项验收；尤其不能跳过 Annex E 第 7/8 组异采样测试后宣称完整通过。标准依据为 [ITU 官方 T.87](https://www.itu.int/rec/T-REC-T.87-199806-I/en)。
+| 接口/能力 | 范围与约束 |
+| --- | --- |
+| `Image`、`encode`、`decode`、`inspect` | 保留 1–4 个同尺寸分量的像素交织模型与原有标记范围。异采样、映射、Pt、延迟高度或宽字段使用通用基线入口，不以旧便捷入口的限制定义整个项目边界 |
+| 兼容转换 | `Image.to_baseline()` 复制为 Hi=Vi=1 的 Plane；`BaselineDecoded.to_image()` 只转换 1–4 个同尺寸普通样本，且数值可由原 P 位表达；不猜测映射含义、不重采样、不截断宽 Pt 输出 |
+| 按行 API | `encode_rows`、`decode_rows`、`RowEncoder` 服务原有同尺寸模型；回调拥有输出行；RowEncoder 不支持需回访输入的多分量 none |
+| 原始交换 | P2/P3/P5/P6、PAM P7 的 1–4 分量，8/16 位存储、无符号值与大端等。PNM/PAM 不强行表达任意映射条目、超精度 Pt 输出或异尺寸 Plane |
+| 文件工具 | `scripts/baseline.mjs` 用 JSON 保存完整分量、扫描及输出；`scripts/moonjls.mjs` 提供 PNM/PAM 便捷转换；编解码均在 MoonBit 中运行 |
+| SPIFF | v2.0 unprofiled JPEG-LS 头、EOD 和一致性校验；目录为 opaque APP8。通用入口检查已识别 SPIFF/HP 的受支持组合，不静默忽略改变图像含义的信息 |
+| HP 扩展 | CharLS HP1/HP2/HP3，受支持的全范围 8/16 位、无损 RGB 组合；单列附加能力，不替代 T.87 验收 |
+| 布局、ROI 与统计 | U8/U16BE/U16LE、行/平面 stride；ROI 仍解码全部相关扫描，仅减少保留输出；统计和误差工具沿其既有模型使用 |
+| Framer | 完整压缩图到达后做结构检查，不是在线增量熵解码器，不提供压缩域随机访问 |
 
-## 内存与失败语义
+## 独立证据的适用范围
 
-整图 API 物化全部样本。`encode_rows`/`decode_rows` 预测状态为两个重建行及固定上下文；前者保留压缩输出、后者保留压缩输入。`RowEncoder` 按行推送并排出完整熵字节，保留两行与不满字节的状态；它不支持多分量 none，因为这种扫描需要回访输入行。
+既有 imagecodecs/CharLS 双向矩阵与扩展用例是记录参数范围内的证据，满范围结果不能证明任意 MAXVAL。官方灰度 MAXVAL 矩阵、自建标准派生黄金、12 组符合性和补充参数矩阵分别记录来源与范围。每项以实际结果为准，未执行、被参考工具拒绝或仍需核查的组合不计通过。
 
-默认 Limits：16,777,216 像素、67,108,864 样本、268,435,456 压缩字节、1,048,576 元数据字节、4,096 段。段数包括 EOI 与扫描内的 RST，SOI 不计入；各编码入口在开始回调或写出前检查所需段数，HP 的 mrfx 同样计入元数据预算。PNM 的元数据预算包含 MAXVAL 后的完整分隔符（LF 或 CRLF）。
+旧官方参考拒绝 MAXVAL=1/2；低 MAXVAL 近无损的隐式阈值采用与最终 T.87 不同的默认值，相应独立用例显式设置合法阈值/RESET，MAXVAL=1/2 另用规范推导测试。旧官方 `locod` 也拒绝非零 Pt 和 H.12 映射示例；这些机制通过标准样例、独立编码域熵数据和规范派生结果核查。移去头部让参考只解码编码域，不构成参考已实现映射或 Pt 的证据。
 
-调用者可以配置 Limits，但所有尺寸仍必须满足受检 Int 索引范围；行字节计算先用 Int64 再缩回 Int。`PnmSource::open(start~)` 的字节预算作用于 start 到文件尾的该幅图像，不将外部容器前缀计入。若 inspect 使用了扩大的预算，将相同预算传入 `Info::to_json(limits~)`，SPIFF 信息导出不会退回默认像素限制。
+CharLS/imagecodecs 包装对分量数、交织和非默认 RESET 有自己的边界。补充脚本为 `scripts/t87_parameter_matrix.py`，现场双向与固定输入重放分别标注；某工具的限制不能缩减本库基线目标。外部编码与外部解码是不同方向，不合并成模糊的“互操作通过”。
 
-回调可能已经写出部分结果后才失败。库以错误通知；RowEncoder/Framer 失败后拒绝复用。Node 文件工具仅用 wx 独占创建输出，失败时删除本次新建文件；已有文件不会被覆盖。二进制 P5/P6 输入按行读取，PAM/ASCII 输入与文件解码会物化整图，报告中有 `full_pixel_array` 字段。
+Part 2、完整 DICOM、浮点/有符号原始样本、损坏恢复和机构认证不在本次交付范围内。基线验收仍需核对 [BASELINE_PLAN.md](BASELINE_PLAN.md) 的全部机制与工程门槛。
 
-JS、Wasm、Wasm-GC 的结果以本地记录为准；Windows 原生运行缺少 MSVC C++ 工具链和 SDK，未验证。GitHub Ubuntu 的 native 与其他三个后端已通过；远程 CI 与注册表发布状态单列于 `SUBMISSION_STATUS.md`，不与本机 Windows 测试混记。
+## 内存、预算与失败语义
 
-后续边界修复：SPIFF 包装及其 EOD 必须位于第一幅扫描的熵数据前；RowEncoder 输出回调不可递归调用同一实例的 push/finish，重入在修改状态前拒绝。两者各有独立回归测试，普通扫描后的 APP/COM 注释仍可保留。
+通用整图入口和 JSON 文件工具物化整图 Plane、压缩数据及必要转换输出；映射和逆 Pt 可能另分配输出。JSON 还需字符串与宿主数组内存，不是低内存按行接口。`encode_rows`/`decode_rows` 预测状态为两行及固定上下文，但压缩输出/输入仍保留；RowEncoder 按行排出完整熵字节并保留未满字节状态。
+
+默认 Limits：16,777,216 帧像素、67,108,864 分量样本、268,435,456 压缩字节、1,048,576 元数据字节、4,096 段。分量样本按各 Plane 实际面积累加；映射结果另按输出字节预算累加。通用容器的共享元数据预算计入外部表环境、本流引入的映射条目及 APP/COM；旧表快照可能仍被早期扫描引用，不因后续覆盖而免计本流占用。段数包括 EOI 与 RST，SOI 不计。
+
+部署可扩大预算，索引仍须在受检 Int 范围内；无符号 32 位字段合法不代表宿主可分配任意大小的图像。`Limit` 表示部署或地址约束；`Invalid`、`Truncated`、`Unsupported` 分别说明格式、截断和当前附加能力限制。
+
+`BaselineDecoder.install` 与整图解码成功后才提交表环境，失败保留先前环境；inspect 使用副本，不安装输入中的表。按行回调可能在后续失败前写出部分结果，调用方应丢弃本次部分输出。RowEncoder/Framer 失败后拒绝复用，输出回调重入也会拒绝。
+
+Node 文件工具独占创建输出，已有文件不覆盖；本次创建后失败的部分文件会清理。P5/P6 编码可以按行读入，PAM/ASCII 和既有文件解码物化整图，完整 Plane JSON 工具始终按整图使用。
+
+后端运行、生产规模和发布结果以执行时报告为准，不在此页固定抄写会失效的测试数量。Windows native 需要 C 编译器、链接环境和 SDK；静态检查、其他平台 native 或旧版本 CI 不替代本轮最终源码的目标后端记录。

@@ -77,6 +77,10 @@ fn image_json(image : @jls.Image) -> Json {
 fn execute(operation : String, input : Json) -> Json raise @jls.JlsError {
   let object = object_value(input)
   match operation {
+    "encode_baseline"
+    | "decode_baseline"
+    | "inspect_baseline"
+    | "encode_mapping_tables" => @jls.baseline_bridge(operation, input)
     "encode" => {
       let interleave : @jls.Interleave = match
         integer(json_field(object, "interleave"), 2) {
@@ -146,7 +150,13 @@ fn main {
   let args = @env.args()
   let mut start = -1
   for i in 0..<args.length() {
-    if args[i] == "encode" || args[i] == "decode" || args[i] == "inspect" {
+    if args[i] == "encode" ||
+      args[i] == "decode" ||
+      args[i] == "inspect" ||
+      args[i] == "encode_baseline" ||
+      args[i] == "decode_baseline" ||
+      args[i] == "inspect_baseline" ||
+      args[i] == "encode_mapping_tables" {
       start = i
       break
     }

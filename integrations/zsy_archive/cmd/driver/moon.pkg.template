@@ -1,0 +1,9 @@
+import {
+ "SHX-ai-nb/moonjls_archive_consumer/archive" @store,
+ "SHX-ai-nb/moonjls_archive_consumer/adapter" @adapter,
+ "moonbitlang/core/json",
+ "moonbitlang/core/string",
+}
+
+supported_targets = "js"
+options(link: { "js": { "exports": [ "archive_request" ], "format": "esm" } })

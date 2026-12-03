@@ -1,0 +1,8 @@
+name = "SHX-ai-nb/moonjls_archive_consumer"
+version = "0.0.0"
+license = "BSD-3-Clause"
+preferred_target = "js"
+
+import {
+  "ZSY2221/moon_jpegls@0.10.1",
+}

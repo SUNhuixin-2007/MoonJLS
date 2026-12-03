@@ -54,7 +54,7 @@ pub fn Frame::from_json(
 ) -> Frame raise JlsError {
   let object = image_json_object(json)
   image_json_fields(object, ["width", "height", "bits_per_sample", "components"])
-  let frame = {
+  let frame : Frame = {
     width: image_json_integer(image_json_field(object, "width"), 1, 2147483647),
     height: image_json_integer(
       image_json_field(object, "height"),

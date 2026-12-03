@@ -1,0 +1,43 @@
+{
+  "recorded_at": "2026-12-03T15:27:57.063130+08:00",
+  "result": "PASS",
+  "cases": 7,
+  "results": [
+    {
+      "case": "raw-multiframe-rgb-nodata-near3-pack",
+      "result": "PASS",
+      "tiles": 45,
+      "archive_bytes": 16609,
+      "archive_sha256": "700830546535d2256c04dcbaf5348e19e179541702e902249bfe5f31e1eaaf7a"
+    },
+    {
+      "case": "inspect-reads-index-without-decoding-payloads",
+      "result": "PASS"
+    },
+    {
+      "case": "small-roi-real-range-reads-validity-and-error-bound",
+      "result": "PASS",
+      "selected_tiles": 1,
+      "total_tiles": 45,
+      "actual_read_bytes": 3047
+    },
+    {
+      "case": "all-missing-tile-skips-codec-and-payload",
+      "result": "PASS"
+    },
+    {
+      "case": "existing-files-are-not-overwritten",
+      "result": "PASS"
+    },
+    {
+      "case": "unselected-damage-is-isolated-selected-damage-fails-cleanly",
+      "result": "PASS"
+    },
+    {
+      "case": "host-input-error-cleans-incomplete-archive-and-complete-verify-passes",
+      "result": "PASS"
+    }
+  ],
+  "codec": "unchanged registry dependency ZSY2221/moon_jpegls@0.10.1",
+  "scope": "Actual raw/validity files and range I/O through the MoonBit archive application"
+}

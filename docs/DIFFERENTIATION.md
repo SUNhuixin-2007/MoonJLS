@@ -1,40 +1,62 @@
-# 生态差异与检索证据
+# 真实复用、同输入能力对照与独立净贡献
 
-检索日期：2026-11-23。目标是比较已经公开的实际能力，不能据此证明所有未公开申报都没有相邻内容。
+材料日期：2026 年 12 月 3 日。比较对象为 [ZSY2221/moon_jpegls](https://github.com/ZSY2221/moon_jpegls)，本项目为 [SUNhuixin-2007/MoonJLS](https://github.com/SUNhuixin-2007/MoonJLS)。
 
-## 核心独立贡献
+## 对审核意见的处理
 
-MoonJLS 的核心输入输出是 JPEG-LS baseline 码流与 2–16 位整数图像。技术工作是 LOCO-I 邻域预测、适应性上下文与 Golomb 熵编码，以及同一预测历史上的近无损重建。它不是把已有图像库改名，也不是只检查图像头后输出质量或风险报告。
+审核指出的核心职责重合成立。现有项目已经提供可用的纯 MoonBit JPEG-LS Part 1 编解码、流式 SDK、Worker、Native 工具及科研栅格交换。纯 MoonBit、Wasm、2–16 位、NEAR、异采样、映射、Pt、标准图集通过，以及一般文件工具和参数校验，均不作为本项目独有优势。
 
-迁移理由是部署与数据语义：MoonBit/Wasm/JS 消费者无需部署 C++ 编译产物即可处理标准 JPEG-LS；图像样本保持整数精度，误差由 `NEAR` 明确约束，而不是统一降为 8 位 RGBA。
+本次实际整改是把新增主职责改为多帧分块归档：消费者模块真实声明 `ZSY2221/moon_jpegls@0.10.1`，调用原包公开接口编码和解码独立瓦片。归档核心 `archive/` 不导入根目录旧 codec，也不复制或修改对方 core。准备脚本核对下载包、安装的九份生产 core 和归档源摘要，以防“文档说复用、运行仍调用旧核心”。抽取的真实瓦片另交本项目历史参考核心及官方参考程序核对重建样本。
 
-## 相近项目逐项比较
+用户无需迁移离开现有 JPEG-LS 库。本项目把同一库用作块载荷编码器，新增可寻址的多帧组织、区域计划和每像素有效性语义。已有直接 JLS 顺序交换流程可以继续使用原库；需要跨帧重复裁剪、缺失值或按块损坏隔离的应用，才引入该归档层。旧完整编解码移植保留兼容与参考用途，不再用其体量抵充新增净贡献。
 
-| 公开项目 | 核查到的范围 | MoonJLS 的区别 |
+## 两种版本核查各自证明什么
+
+实际可执行比较固定注册表 **0.10.1**，对应已核查源码 `dfdfaa9e05ecef1a77bdb8e80ac04f0880c97b25`。双方流程使用相同发布包、相同隔离 moonc `0.10.22+124d61d05`、同一 Node 主机和相同输入值。固定版本是复现选择，不意味着它是当前最新，也不以其旧缺口证明生态缺位。
+
+2026 年 12 月 3 日 15:12（北京时间）另做最新公开材料只读核查：注册表为 **0.12.5**，GitHub main 为 `9e983a22c339498b6ea1e69ae2d50bccd0795467`。该主线的 [README](https://github.com/ZSY2221/moon_jpegls/blob/9e983a22c339498b6ea1e69ae2d50bccd0795467/README.md)、[API](https://github.com/ZSY2221/moon_jpegls/blob/9e983a22c339498b6ea1e69ae2d50bccd0795467/docs/API.md) 与[科研栅格交换说明](https://github.com/ZSY2221/moon_jpegls/blob/9e983a22c339498b6ea1e69ae2d50bccd0795467/docs/RASTER_EXCHANGE.md)已有多分量交换、物理量误差预算、scan planner、按行恢复、磁盘预算和 Linux/WSL 任务恢复。它们是已有成果，不能改名后列为本项目原创。
+
+上述特定 physical exchange profile 明确排除 special NoData；本项目新增显式 validity 与声明的 NoData 恢复。对公开 README/API 的核查没有证明上游或整个生态绝对不存在其他归档方案，也没有执行 0.12.5 的运行比较。只读来源、时间和响应摘要见 [ARCHIVE_ECOSYSTEM_SNAPSHOT.json](ARCHIVE_ECOSYSTEM_SNAPSHOT.json)；测试回执 `current_upstream` 字段来自本地只读缓存，不代表运行时最新版；最新公开材料核查以独立带时间/SHA快照为准。
+
+## 新增职责与复用边界
+
+| 职责 | 现有依赖在本流程中的职责 | 本项目新增职责与验收 |
 | --- | --- | --- |
-| [mizchi/image-mbt](https://github.com/mizchi/image-mbt) | main 分支 README：JPEG 是 8 位 Huffman DCT baseline、extended sequential、progressive；明确列出 lossless JPEG 等不支持项 | JPEG-LS 使用 SOF55、邻域预测、regular/run 上下文与 Golomb 编码；不能由 DCT JPEG 支持推导其支持 JPEG-LS |
-| [moonbitstack/moonimage](https://github.com/moonbitstack/moonimage) | master 分支 README：JPEG baseline/progressive；源码目录未见 JPEG-LS/CharLS/LOCO 路径 | MoonJLS 补充独立 JPEG-LS 编码标准，不重做该库的 PNG/JPEG/WebP 图像集合 |
-| [walkzzz/image.mbt](https://github.com/walkzzz/image.mbt) | main 分支 README：JPEG baseline 与 JPEG XL 分别列出；源码目录未见 JPEG-LS/CharLS/LOCO 路径 | JPEG XL 与 JPEG-LS 的格式和算法不同，名称同含 JPEG 不构成可互换实现 |
-| [gmlewis/moonbit-image](https://github.com/gmlewis/moonbit-image) | JPEG 包公开描述为 8 位 baseline/progressive；源码目录未见 JPEG-LS 路径 | 不提供已查到的 JPEG-LS 基线算法 |
-| [suica/jxl](https://github.com/suica/jxl.mbt) | JPEG XL 解码器 | JXL 与 T.87 JPEG-LS 不互换 |
-| [trkbt10/jpeg2000](https://github.com/trkbt10/jpeg2000_mbt) | T.800 JPEG 2000 解码器 | JPEG 2000 的小波/块编码与 JPEG-LS 的预测编码不同；本工程不重做 J2K |
-| [CCllff-jpg/moondicom](https://mooncakes.io/docs/CCllff-jpg/moondicom) | DICOM Part 10 元数据解析、验证、匿名化和 JSON | MoonJLS 只编解码图像压缩码流，不提供 DICOM 文档、匿名化或临床解释；可成为文档库的独立 codec |
-| 本地 MoonDLT | ECU 应用日志二进制协议与筛选 | 领域模型、算法、数据结构均不同；没有把日志容器换皮成图像项目 |
+| 标准像素编解码 | 处理 JPEG-LS 预测、上下文、熵编码和码流语法 | 原样调用，不申报另一套算法；真实瓦片独立解码 |
+| 帧与瓦片组织 | 接收一幅瓦片作为普通 JLS 图像 | 多帧 canonical 顺序、边界块几何、UInt64 偏移及尾索引 |
+| 区域访问 | 完整解码一个被选中的独立瓦片 | 由帧号/矩形查相交块，先预算再范围读；不读取其它块载荷 |
+| 缺失值 | 编码屏蔽后处于合法域内的整数 | 每像素精确 validity、位图/游程、全缺失块省略，恢复声明 NoData |
+| 完整性 | 解码器校验自身码流 | 头/元数据/索引/尾及独立载荷 CRC；选择块先校验后解码 |
+| 资源控制 | 使用其合法参数和码流预算 | 限制索引、块、输出、查询工作与归档总字节；Source/Sink 生命周期 |
 
-`riantr/moonbit_image` 的 Mooncakes 公开描述列出多种常见格式，未列 JPEG-LS；其所链接 GitHub 仓库在本次访问时返回 404，无法核验源码，因此不把它当作已经完成源码排重的证据。
+这些职责是本项目的新增实现，不表示其他存储格式从未解决同类需求。MJLSAR01 为本项目公开的自有 v1 容器，内部瓦片不改变 JPEG-LS 标准；不宣称 TIFF/Zarr/DICOM 互换。索引驻留内存，初次打开需读取完整索引。同步 Source 通过宿主预取缓存衔接异步网络，本项目没有实现 HTTP 客户端或云服务。
 
-## 检索方法
+## 同一代表输入的实际比较
 
-```sh
-moon search jpegls --limit 6
-moon search charls --limit 6
-moon search jpeg --limit 8
-```
+比较单幅 JLS 与归档时，均使用同一发布 codec、同一原始帧和 MAXVAL/NEAR；缺失位置在两条编码路径都屏蔽为零。单幅路径完整解码请求帧后裁剪；归档路径只解码相交块。近无损预测边界不同，因此两条路径的重建值可以不同，分别满足对原始有效样本的误差界即可；抽取的同一瓦片则要求各解码器重建值完全一致。
 
-同时对 MoonBit 与 `JPEG-LS`、`JPEG LS`、`LOCO-I`、`CharLS` 的组合做网页检索，并读取上表相关仓库的真实默认分支、README 和源码目录。精确关键词未找到直接实现，模糊结果主要是已有 DCT JPEG/JPEG XL/JPEG 2000 包。源码目录检查只能说明当时公开树中没有对应路径，不能证明其每行代码都不存在相关未命名实现。
+下表“首次区域读取”包含头、元数据、尾、**整个索引**与本次块载荷，未用只算载荷的数字夸大优势。字节均为逻辑源读取字节，样本包含通道，不是 RSS、磁盘物理读放大或吞吐量测量。
 
-如审核方提供直接重合项目，应比较实际算法、样本精度、NEAR、交织、资源预算与测试证据，再决定给现有项目贡献或缩减独立范围，不能仅用“Wasm”“高性能”“工具包”等名称宣称区别。
+| 相同源输入与请求 | 单幅 JLS：读取字节 / 解码样本 | 归档：打开 + 块载荷 = 首次读取字节 | 所选块 / 解码样本 | 有效样本最大误差 |
+| --- | --- | --- | --- | --- |
+| 256×192×4 帧，灰度 16 位，NEAR=0；帧2区域 11×9 | 87,959 / 49,152 | 10,867 + 2,089 = 12,956 | 1 / 1,024 | 0 |
+| 129×97×3 帧，RGB 12 位，NEAR=3；帧1区域 14×16 | 40,743 / 37,539 | 4,316 + 11,026 = 15,342 | 4 / 9,216 | 3 |
+| 512×384×6 帧，MAXVAL=1000，NEAR=3；帧4区域 19×15 | 178,394 / 196,608 | 21,617 + 3,362 = 24,979 | 1 / 3,072 | 3 |
+| 33×21×2 帧，2通道 16 位，NEAR=1；区域 7×5 | 1,976 / 1,386 | 780 + 2,116 = 2,896 | 4 / 1,344 | 1 |
+| 33×21×2 帧，4通道 16 位，NEAR=1；区域 7×5 | 3,907 / 2,772 | 780 + 4,020 = 4,800 | 4 / 2,688 | 1 |
 
-## 其他语言成熟实现
+前面三组展示局部读取目标下减少工作；后面两组小图首次字节更多，说明索引和分块确有成本，不能宣传所有输入都更优。复用已打开 Reader 的后续查询才可摊销索引；当前文件 CLI 每次启动会重新打开。完整归档含多个帧，不能拿其总大小直接与单帧 JLS 比压缩率，也不能用进程启动及 JSON 时间排名 codec 性能。
 
-[CharLS](https://github.com/team-charls/charls) 已长期提供 JPEG-LS 编解码，BSD-3-Clause。MoonJLS 不宣称发明 JPEG-LS，而是说明其选定算法如何迁移、哪些平台约束被解除、如何验证兼容。独立 imagecodecs/CharLS 的像素交叉验证比单纯 encode/decode 自身往返更能证明实际价值。
+五组输入均核对输出区域、完整有效性与误差界。十个抽取瓦片由真实上游、本项目历史参考核心和官方参考独立解码，重建样本一致。三组主场景各执行五个失败/隔离用例：未选载荷损坏不妨碍健康区域、选中损坏拒绝、全缺失块零载荷/零 codec、ROI 预算在块读取前拒绝、元数据损坏拒绝。报告中的实际请求范围可核对未触及块。
+
+另有逻辑长度 **4,296,964,608 字节** 的有效虚拟 Source，查询读取了偏移 **4,295,028,652** 的真实 JLS 瓦片，验证 UInt64 偏移在跨 4 GiB 后没有截断。它复用小型真实载荷并独立组装索引，没有物化一个同等大小的真实文件，不能据此声称完成 4 GiB 实盘吞吐量验收。
+
+完整输入、源/依赖/载荷摘要、实际范围、比较结果见 [ARCHIVE_UPSTREAM_VALIDATION.json](ARCHIVE_UPSTREAM_VALIDATION.json)。真实 raw 文件 pack/inspect/crop/verify、禁止覆盖和失败清理七组用例见 [ARCHIVE_FILE_VALIDATION.json](ARCHIVE_FILE_VALIDATION.json)。统一后端检查以当前 [LOCAL_VALIDATION.json](LOCAL_VALIDATION.json) 的源码指纹为准；缺少 MSVC/SDK 的 Windows native 运行不记为通过。
+
+## 额外修复和独立贡献统计
+
+12 月 2 日对固定 0.10.1 的 C.5 部分默认阈值修复、十二组独立黄金和最小补丁仍保留在历史 [ECOSYSTEM_COMPARISON.json](ECOSYSTEM_COMPARISON.json)。那是当时的有限对照，并未复测当前最新版是否已有修复；未向上游发 PR 或声称获采纳。新增归档主流程不依赖给上游打这个补丁。
+
+新生产代码、上游适配器、消费者 driver、文件宿主和测试分列统计，入口为 `scripts/archive_scope.py`。旧 codec、依赖 core、生成接口和 work 复制件不算新增归档净贡献。工程总规模和本次新增规模是两个口径，均不能只靠目录名、改名或测试数证明独立价值。
+
+本地实现和证据可以说明复用关系与具体新增职责，不能代替组委会对重定位、工作量和逾期补充的认可。11 月 30 日原提交保留原样；本稿不宣称新范围当时已交付、已推送或已获审核通过。

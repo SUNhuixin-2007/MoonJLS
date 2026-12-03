@@ -7,15 +7,23 @@ import {
 }
 
 // Values
+pub fn baseline_bridge(String, Json, limits? : Limits) -> Json raise JlsError
+
 pub fn compare_images(Image, Image, limits? : Limits) -> ErrorMetrics raise JlsError
 
 pub fn decode(BytesView, limits? : Limits) -> Image raise JlsError
+
+pub fn decode_baseline(BytesView, limits? : Limits) -> BaselineDecoded raise JlsError
 
 pub fn decode_region(BytesView, Region, components? : Array[Int32], limits? : Limits) -> Image raise JlsError
 
 pub fn decode_rows(BytesView, (Int32, Array[Int32], Array[Int32]) -> Unit raise JlsError, limits? : Limits) -> Info raise JlsError
 
 pub fn encode(Image, options? : EncodeOptions, limits? : Limits) -> Bytes raise JlsError
+
+pub fn encode_baseline(BaselineImage, options? : BaselineEncodeOptions, limits? : Limits) -> Bytes raise JlsError
+
+pub fn encode_mapping_tables(Array[MappingTable], limits? : Limits) -> Bytes raise JlsError
 
 pub fn encode_pam(Image, maximum? : Int32, tuple_type? : String, limits? : Limits) -> Bytes raise JlsError
 
@@ -35,11 +43,21 @@ pub fn hex_encode(BytesView) -> String
 
 pub fn inspect(BytesView, limits? : Limits) -> Info raise JlsError
 
+pub fn inspect_baseline(BytesView, limits? : Limits) -> BaselineInfo raise JlsError
+
 pub fn merge_planes(ArrayView[Image], limits? : Limits) -> Image raise JlsError
 
 pub fn parse_pam(BytesView, limits? : Limits) -> PamImage raise JlsError
 
 pub fn parse_pnm(BytesView, limits? : Limits) -> PnmImage raise JlsError
+
+pub fn point_transform_decode(Array[Int32], Int32, Int32) -> Array[Int32] raise JlsError
+
+pub fn point_transform_encode(Array[Int32], Int32, Int32) -> Array[Int32] raise JlsError
+
+pub fn point_transform_error_bound(Int32, Int32) -> Int32 raise JlsError
+
+pub fn point_transform_validate(Int32, Int32, Array[Int32]) -> Unit raise JlsError
 
 pub fn rate_curve(Image, Array[Int32], Array[Interleave], maximum_attempts? : Int32, work_sample_budget? : UInt64, limits? : Limits) -> Array[RatePoint] raise JlsError
 
@@ -67,6 +85,99 @@ pub(all) suberror JlsError {
 pub fn JlsError::describe(Self) -> String
 
 // Types and methods
+pub(all) struct BaselineComponent {
+  id : Int32
+  horizontal_sampling : Int32
+  vertical_sampling : Int32
+} derive(Eq, @debug.Debug)
+
+pub(all) struct BaselineDecoded {
+  coded_image : BaselineImage
+  planes : Array[BaselineOutput]
+  info : BaselineInfo
+} derive(Eq, @debug.Debug)
+pub fn BaselineDecoded::to_image(Self, limits? : Limits) -> Image raise JlsError
+pub fn BaselineDecoded::to_json(Self) -> Json
+
+pub struct BaselineDecoder {
+  mut tables : MappingTables
+  limits : Limits
+}
+pub fn BaselineDecoder::decode(Self, BytesView) -> BaselineDecoded raise JlsError
+pub fn BaselineDecoder::inspect(Self, BytesView) -> BaselineInfo raise JlsError
+pub fn BaselineDecoder::install(Self, BytesView) -> Unit raise JlsError
+pub fn BaselineDecoder::new(limits? : Limits) -> Self raise JlsError
+
+pub(all) struct BaselineEncodeOptions {
+  scans : Array[BaselineScanOptions]
+  tables : Array[MappingTable]
+  abbreviated : Bool
+  dimensions_before_frame : Bool
+  deferred_height : Bool
+  dimension_bytes : Int32
+  restart_bytes : Int32
+  dnl_bytes : Int32
+} derive(Eq, @debug.Debug)
+pub fn BaselineEncodeOptions::default() -> Self
+pub fn BaselineEncodeOptions::from_json(Json, limits? : Limits) -> Self raise JlsError
+
+pub(all) struct BaselineFrame {
+  width : Int32
+  height : Int32
+  bits_per_sample : Int32
+  components : Array[BaselineComponent]
+} derive(Eq, @debug.Debug)
+pub fn BaselineFrame::from_json(Json, limits? : Limits) -> Self raise JlsError
+pub fn BaselineFrame::plane_dimensions(Self, Int32) -> (Int32, Int32) raise JlsError
+pub fn BaselineFrame::to_json(Self) -> Json
+pub fn BaselineFrame::validate(Self, limits? : Limits) -> Unit raise JlsError
+
+pub(all) struct BaselineImage {
+  frame : BaselineFrame
+  planes : Array[Plane]
+} derive(Eq, @debug.Debug)
+pub fn BaselineImage::from_json(Json, limits? : Limits) -> Self raise JlsError
+pub fn BaselineImage::to_json(Self) -> Json
+pub fn BaselineImage::validate(Self, maximum? : Int32, limits? : Limits) -> Unit raise JlsError
+
+pub(all) struct BaselineInfo {
+  frame : BaselineFrame?
+  scans : Array[BaselineScan]
+  metadata : Array[Segment]
+  consumed : Int32
+} derive(Eq, @debug.Debug)
+pub fn BaselineInfo::to_json(Self) -> Json
+
+pub(all) enum BaselineOutput {
+  Samples(Plane)
+  Mapped(MappedPlane)
+} derive(Eq, @debug.Debug)
+
+pub(all) struct BaselineScan {
+  components : Array[Int32]
+  mapping_selectors : Array[Int32]
+  mapping_tables : Array[MappingTable?]
+  point_transform : Int32
+  near : Int32
+  interleave : Interleave
+  preset : Preset
+  entropy_offset : Int32
+  entropy_end : Int32
+  restart_interval : UInt64
+} derive(Eq, @debug.Debug)
+
+pub(all) struct BaselineScanOptions {
+  components : Array[Int32]
+  near : Int32
+  interleave : Interleave
+  preset : Preset
+  point_transform : Int32
+  mapping_selectors : Array[Int32]
+  restart_interval : UInt64
+  tables : Array[MappingTable]
+} derive(Eq, @debug.Debug)
+pub fn BaselineScanOptions::new(Array[Int32], near? : Int32, interleave? : Interleave, preset? : Preset, point_transform? : Int32, mapping_selectors? : Array[Int32], restart_interval? : UInt64, tables? : Array[MappingTable]) -> Self
+
 pub struct ByteSource {
   size : UInt64
   read_at : (UInt64, Int32) -> Bytes raise JlsError
@@ -168,6 +279,7 @@ pub fn Image::from_packed(Frame, BytesView, layout? : PixelLayout, limits? : Lim
 pub fn Image::plane(Self, Int32, limits? : Limits) -> Self raise JlsError
 pub fn Image::row(Self, Int32, limits? : Limits) -> Array[Int32] raise JlsError
 pub fn Image::sample(Self, Int32, Int32, component? : Int32, limits? : Limits) -> Int32 raise JlsError
+pub fn Image::to_baseline(Self, limits? : Limits) -> BaselineImage raise JlsError
 pub fn Image::to_json(Self) -> Json
 pub fn Image::to_packed(Self, layout? : PixelLayout, limits? : Limits) -> Bytes raise JlsError
 pub fn Image::validate(Self, maximum? : Int32, limits? : Limits) -> Unit raise JlsError
@@ -199,6 +311,38 @@ pub(all) struct Limits {
 } derive(Eq, @debug.Debug)
 pub fn Limits::default() -> Self
 
+pub(all) struct MappedPlane {
+  width : Int32
+  height : Int32
+  entry_width : Int32
+  data : Bytes
+} derive(Eq, @debug.Debug)
+
+type MappingAssembly
+
+pub(all) struct MappingTable {
+  id : Int32
+  entry_width : Int32
+  data : Bytes
+} derive(Eq, @debug.Debug)
+pub fn MappingTable::map_samples(Self, Array[Int32], maximum_bytes? : Int32) -> Bytes raise JlsError
+pub fn MappingTable::to_lse_payloads(Self) -> Array[Bytes] raise JlsError
+
+pub struct MappingTables {
+  tables : Array[MappingAssembly]
+  limits : Limits
+  mut used_bytes : Int32
+  mut last_id : Int32?
+}
+pub fn MappingTables::byte_count(Self) -> Int32
+pub fn MappingTables::consume(Self, BytesView, Int32) -> Unit raise JlsError
+pub fn MappingTables::copy(Self) -> Self
+pub fn MappingTables::install(Self, MappingTable, at? : Int32) -> Unit raise JlsError
+pub fn MappingTables::interrupt(Self) -> Unit
+pub fn MappingTables::new(limits? : Limits) -> Self raise JlsError
+pub fn MappingTables::require(Self, Int32, Int32, at? : Int32) -> MappingTable raise JlsError
+pub fn MappingTables::tables(Self) -> Array[MappingTable]
+
 pub(all) struct PamImage {
   image : Image
   maximum : Int32
@@ -221,6 +365,13 @@ pub(all) enum PixelOrder {
   Interleaved
   Planar
 } derive(Eq, @debug.Debug)
+
+pub(all) struct Plane {
+  width : Int32
+  height : Int32
+  samples : Array[Int32]
+} derive(Eq, @debug.Debug)
+pub fn Plane::to_json(Self) -> Json
 
 pub(all) struct PnmImage {
   image : Image

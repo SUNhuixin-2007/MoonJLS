@@ -1,0 +1,93 @@
+{
+  "frame": {
+    "width": 5,
+    "height": 3,
+    "bits": 10,
+    "components": [
+      {
+        "id": 1,
+        "h": 2,
+        "v": 2
+      },
+      {
+        "id": 2,
+        "h": 1,
+        "v": 1
+      },
+      {
+        "id": 3,
+        "h": 1,
+        "v": 2
+      }
+    ]
+  },
+  "planes": [
+    {
+      "width": 5,
+      "height": 3,
+      "samples": [
+        0,
+        97,
+        194,
+        291,
+        388,
+        485,
+        582,
+        679,
+        776,
+        873,
+        970,
+        66,
+        163,
+        260,
+        357
+      ]
+    },
+    {
+      "width": 3,
+      "height": 2,
+      "samples": [
+        61,
+        158,
+        255,
+        352,
+        449,
+        546
+      ]
+    },
+    {
+      "width": 3,
+      "height": 3,
+      "samples": [
+        122,
+        219,
+        316,
+        413,
+        510,
+        607,
+        704,
+        801,
+        898
+      ]
+    }
+  ],
+  "scans": [
+    {
+      "components": [
+        0,
+        1,
+        2
+      ],
+      "near": 0,
+      "interleave": 1,
+      "preset": {
+        "maximum": 1000
+      },
+      "restart": "1"
+    }
+  ],
+  "deferred_height": true,
+  "dimension_bytes": 3,
+  "dnl_bytes": 3,
+  "restart_bytes": 3
+}

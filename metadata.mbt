@@ -112,7 +112,7 @@ pub fn Info::spiff_header(
       guard width <= 2147483647U && height <= 2147483647U else {
         raise Unsupported(segment.offset, "SPIFF frame exceeds signed indexing")
       }
-      let frame = {
+      let frame : Frame = {
         width: width.reinterpret_as_int(),
         height: height.reinterpret_as_int(),
         components: bytes[9].to_int(),
