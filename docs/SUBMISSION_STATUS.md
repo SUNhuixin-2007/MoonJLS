@@ -1,12 +1,14 @@
-# 源码候选版、注册表版本与申报状态
+# 源码版本、注册表与申报状态
 
 材料复核日期：2026 年 12 月 4 日。
 
-## 本轮源码候选版
+## 归档版本 0.3.0
 
-当前 `moon.mod` 为 0.3.0 源码候选版，项目范围调整为 **MoonJLS Archive：复用 JPEG-LS 的多帧分块归档与区域读取库**。新增归档层实际调用注册表 `ZSY2221/moon_jpegls@0.10.1`；固定版本用于复现，不代表当前最新版。净新增职责、同输入对照和最新上游公开职责核查见 [DIFFERENTIATION.md](DIFFERENTIATION.md)。
+`SHX-ai-nb/moonjls@0.3.0` 包含 **MoonJLS Archive 的多帧分块归档与区域读取接口**，归档包的导入路径是 `SHX-ai-nb/moonjls/archive`。归档示例的实际适配器调用 `ZSY2221/moon_jpegls@0.10.1`。 [Mooncakes 版本](https://mooncakes.io/docs/SHX-ai-nb/moonjls) · [净贡献与同输入对照](DIFFERENTIATION.md)
 
-新增归档源码、CI 配置和材料已随[首次公开提交 a2e7d12](https://github.com/SUNhuixin-2007/MoonJLS/commit/a2e7d12adcdaa6d0e09c9eef4afcae9c509113bb)推送到 GitHub main，远端提交 SHA 与本地原始提交一致。**0.3.0 尚未发布到 Mooncakes，本次推送也不代表向组委会提交或获准范围调整。** 最终运行结果以 [LOCAL_VALIDATION.json](LOCAL_VALIDATION.json) 的状态、时间与源码指纹为准；归档证据另见 [ARCHIVE_UPSTREAM_VALIDATION.json](ARCHIVE_UPSTREAM_VALIDATION.json)、[ARCHIVE_FILE_VALIDATION.json](ARCHIVE_FILE_VALIDATION.json) 和 [ARCHIVE_REVIEW.md](ARCHIVE_REVIEW.md)。
+0.3.0 已于 2026 年 12 月 4 日发布。Mooncakes 构建成功，公开 ZIP 与上传包逐字节一致，许可检查通过。全新消费项目从注册表下载 0.3.0 后，与固定上游组合分别在 Wasm-GC 和 JS 通过 2 项测试。 [发布核查](RELEASE_VERIFICATION_0.3.0.json)
+
+归档源码首次公开于提交 `a2e7d12`，工程和验收资料随 GitHub `main` 提供。运行结果按各报告的源码指纹、目标和日期核查。 [首次归档提交](https://github.com/SUNhuixin-2007/MoonJLS/commit/a2e7d12adcdaa6d0e09c9eef4afcae9c509113bb) · [本地验证](LOCAL_VALIDATION.json) · [真实依赖对照](ARCHIVE_UPSTREAM_VALIDATION.json) · [真实文件验证](ARCHIVE_FILE_VALIDATION.json)
 
 根目录通用 JPEG-LS 基线实现完成了此前的本地补齐，保留为兼容接口和独立参考，完整矩阵见 [BASELINE_PLAN.md](BASELINE_PLAN.md)。这部分与现有生态重合的职责不作为新增归档层独有贡献。代码规模和归档净贡献分列于 [ARCHIVE_SCOPE.json](ARCHIVE_SCOPE.json)，不计外部依赖、测试和生成副本。
 

@@ -1,0 +1,47 @@
+{
+  "verified_at": "2026-12-04T16:46:34.904750+08:00",
+  "module": "SHX-ai-nb/moonjls",
+  "version": "0.3.0",
+  "latest_version": "0.3.0",
+  "build_status": "success",
+  "archive_url": "https://download.mooncakes.io/user/SHX-ai-nb/moonjls/0.3.0.zip",
+  "manifest_url": "https://mooncakes.io/api/v0/manifest/SHX-ai-nb/moonjls",
+  "package_sha256": "5e9fe8b1fa1f0cb35e33bfaf62a653c657ce6905f82ad279cc0930a8bbd4796a",
+  "matches_published_local_zip": true,
+  "files": 176,
+  "publish_http_status": 200,
+  "registry_owner": "SHX-ai-nb",
+  "github_repository": "https://github.com/SUNhuixin-2007/MoonJLS",
+  "verified_source_revision": "04bec417e7f936ec475238c2e446cd81e42f4848",
+  "source_note": "Production code matches the verified revision. Release-specific documentation was updated before packaging.",
+  "install_command": "moon add SHX-ai-nb/moonjls@0.3.0",
+  "archive_import": "SHX-ai-nb/moonjls/archive",
+  "distribution_license_check": "PASS",
+  "consumption": {
+    "checked_at": "2026-12-04T16:46:14.040751+08:00",
+    "registry_manifest": "https://mooncakes.io/api/v0/manifest/SHX-ai-nb/moonjls",
+    "package_download": "https://download.mooncakes.io/user/SHX-ai-nb/moonjls/0.3.0.zip",
+    "package_sha256": "5e9fe8b1fa1f0cb35e33bfaf62a653c657ce6905f82ad279cc0930a8bbd4796a",
+    "package_identical_to_upload": true,
+    "installed_archive_files_identical_to_public_zip": 11,
+    "dependencies": {
+      "SHX-ai-nb/moonjls": "0.3.0",
+      "ZSY2221/moon_jpegls": "0.10.1"
+    },
+    "consumer_backend_tests": {
+      "wasm-gc": {
+        "passed": 2,
+        "total": 2
+      },
+      "js": {
+        "passed": 2,
+        "total": 2
+      }
+    },
+    "consumer_target_scope": "Archive with actual published JPEG-LS adapter"
+  },
+  "consumer_toolchain": {
+    "moonc": "0.10.22+124d61d05",
+    "node": "v24.22.3"
+  }
+}

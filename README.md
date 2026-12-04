@@ -4,7 +4,17 @@
 
 新增的归档层位于 [`archive/`](archive/)，不实现第二套 JPEG-LS 算法。实际集成通过 [`integrations/zsy_archive/`](integrations/zsy_archive/) 使用注册表中固定的 **`ZSY2221/moon_jpegls@0.10.1`**。该版本并非“最新版本”的断言；固定依赖和测试输入是为了复现。对方库承担预测、上下文、熵编码与标准码流处理，本项目承担多帧瓦片寻址、区域计划、有效性掩码、校验、资源预算及文件交换。
 
-**0.3.0 为源码候选版，归档实现已推送 GitHub，尚未发布到 Mooncakes。** 新增源码可追溯至[首次公开提交 a2e7d12](https://github.com/SUNhuixin-2007/MoonJLS/commit/a2e7d12adcdaa6d0e09c9eef4afcae9c509113bb)。此前公开的 `SHX-ai-nb/moonjls@0.2.1` 是原编解码库，不能用来调用本文新增接口。GitHub 账号已由 SHX-ai-nb 改名为 [SUNhuixin-2007](https://github.com/SUNhuixin-2007)，Mooncakes 保留原命名空间。发布和远程检查状态见 [SUBMISSION_STATUS.md](docs/SUBMISSION_STATUS.md)。
+**0.3.0 包含新增的多帧归档 API。** Mooncakes 模块名延续 `SHX-ai-nb/moonjls`，GitHub 仓库归属 `SUNhuixin-2007`。归档源码可追溯至首次公开提交 `a2e7d12`。 [Mooncakes 包页面](https://mooncakes.io/docs/SHX-ai-nb/moonjls) · [发布和验证记录](docs/SUBMISSION_STATUS.md)
+
+## 安装归档核心
+
+在 MoonBit 项目中添加依赖，再在 `moon.pkg` 导入 `SHX-ai-nb/moonjls/archive`。
+
+```sh
+moon add SHX-ai-nb/moonjls@0.3.0
+```
+
+归档核心通过 `Codec` 回调接收瓦片编解码器。随包提供的集成模板使用 `ZSY2221/moon_jpegls@0.10.1`，示例和 CLI 准备脚本负责构建这个实际组合。 [归档 API 与集成](docs/ARCHIVE_API.md)
 
 ## 为什么增加归档层
 

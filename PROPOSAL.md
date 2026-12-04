@@ -70,7 +70,7 @@ JPEG-LS 适合整数样本的无损和受控误差压缩，但单幅码流内存
 
 **部署与现状。** 归档支持 P=2…16、1≤MAXVAL<2^P、0≤NEAR≤min(255,⌊MAXVAL/2⌋)，1—4 通道、同尺寸多帧和每像素有效性。本地 Wasm、Wasm-GC、JS 各 105/105，其中归档核心各 21/21；根工程云端全目标测试含 Linux native 已通过。实际未修改上游组合在 Wasm-GC、JS 各 2/2，经典 wasm 受上游清单限制，适配器 native 尚未运行。Source 为同步范围回调，异步网络宿主可按 plan_region 预取；本项目未交付浏览器网络产品。
 
-以 [dec5079 的成功运行](https://github.com/SUNhuixin-2007/MoonJLS/actions/runs/47063331616)核对格式、严格编译、测试、独立互操作、分发、文件工具、冷消费者安装和接口一致性；首轮 Linux 准备问题已修复，历史过程另列。包发布状态与 CI 分开：截至本次核查，Mooncakes 仍为 0.2.1，新增归档 0.3.0 尚未发布。
+工程检查涵盖格式、严格编译、测试、独立互操作、分发、文件工具、冷消费者安装和接口一致性。归档接口从 0.3.0 开始随包分发。 [工程 CI](https://github.com/SUNhuixin-2007/MoonJLS/actions/runs/47063331616) · [Mooncakes 版本](https://mooncakes.io/docs/SHX-ai-nb/moonjls)
 
 ## 6、是否为原创、移植或参考已有开源项目
 

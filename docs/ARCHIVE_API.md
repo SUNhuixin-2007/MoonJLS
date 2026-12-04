@@ -26,7 +26,7 @@ python scripts/test_archive_upstream.py --prepare-only
 python scripts/test_archive_upstream.py
 ```
 
-消费者模块为 `SHX-ai-nb/moonjls_archive_consumer`，其 `moon.mod` 真实声明固定上游依赖。准备脚本在 `work/archive-upstream-consumer` 中复制当前未发布 archive 源码、生成模板并构建；复制有摘要记录，不将复制误称为已安装一个尚未发布的新版主包。
+消费者模块为 `SHX-ai-nb/moonjls_archive_consumer`，其 `moon.mod` 声明固定上游依赖。源码验证脚本将归档源码复制到 `work/archive-upstream-consumer`，保留摘要并运行模板。使用已打包的归档核心时，添加 `SHX-ai-nb/moonjls@0.3.0` 后导入 `SHX-ai-nb/moonjls/archive`。真实适配器还需添加固定上游依赖，并将适配模板中的 `@store` 导入指向这个归档包。 [Mooncakes 包页面](https://mooncakes.io/docs/SHX-ai-nb/moonjls)
 
 下面示例使用该消费者中的 `@store` 和 `@adapter` 包别名。它可说明完整组合，`pack` 本身会物化整个小归档；大文件使用后述 Writer。
 
