@@ -4,8 +4,8 @@
 
 Examples:
   python scripts/check_archive_consumer.py --version 0.3.0
-  python scripts/check_archive_consumer.py --version 0.4.0 --local-zip work/candidate.zip
-  python scripts/check_archive_consumer.py --version 0.4.0
+  python scripts/check_archive_consumer.py --version 0.5.0 --local-zip work/candidate.zip
+  python scripts/check_archive_consumer.py --version 0.5.0
 
 The consumer has no pre-existing .mooncakes or build tree. The pinned toolchain's
 registry index and package cache may be warm. Independent downloads are compared
@@ -142,7 +142,7 @@ def materialize(project: Path, package: Path, version: str, local: bool) -> dict
             target = project / name
             target.parent.mkdir(exist_ok=True)
             target.write_bytes(content)
-    if version == "0.4.0":
+    if version != "0.3.0":
         (project / "smoke/installed_batch_test.mbt").write_text(BATCH_TEST, encoding="utf-8")
     return hashes
 
@@ -191,7 +191,10 @@ def verify(args: argparse.Namespace, directory: Path) -> dict:
     original_tests = (project / "smoke/smoke_test.mbt").read_text(encoding="utf-8")
     expected = len(re.findall(r'^test\s+"', original_tests, re.MULTILINE))
     require(expected >= 2, "The two published smoke cases must be included")
-    if args.version == "0.4.0":
+    if args.version == "0.5.0":
+        require("reader.stream_region(" in original_tests and "reader.summarize_region(" in original_tests,
+                "Missing streaming tests in the 0.5.0 consumer")
+    if args.version != "0.3.0":
         expected += 1
     results = {}
     for target in ("wasm-gc", "js"):
@@ -207,13 +210,13 @@ def verify(args: argparse.Namespace, directory: Path) -> dict:
             "toolchain": TOOLCHAIN_VERSION, "fresh_consumer": True,
             "scope": "Empty project and dependency directory. Shared toolchain caches may be warm.",
             "verified_archive_files": archive_files, "verified_upstream_core_files": codec_files,
-            "distributed_templates_sha256": hashes, "read_regions_tested": args.version == "0.4.0",
-            "backends": results}
+            "distributed_templates_sha256": hashes, "read_regions_tested": args.version != "0.3.0",
+            "stream_and_summary_tested": args.version == "0.5.0", "backends": results}
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--version", required=True, choices=["0.3.0", "0.4.0"])
+    parser.add_argument("--version", required=True, choices=["0.3.0", "0.4.0", "0.5.0"])
     parser.add_argument("--local-zip", type=Path, help="Rehearse an unpublished Mooncakes package")
     parser.add_argument("--moon-home", type=Path, help="Use an existing pinned toolchain")
     args = parser.parse_args()

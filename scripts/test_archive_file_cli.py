@@ -106,6 +106,31 @@ def run() -> None:
         assert block['stats']['range_reads'] == block['stats']['tiles_decoded'] == 0
         results.append(dict(case='all-missing-tile-skips-codec-and-payload', result='PASS'))
 
+        # Compare exact statistics to independently sorted reconstructed
+        # values (not original sensor samples, since this archive is near-lossless).
+        for frame, x, y, w, h in [(2, 0, 0, 8, 8), (0, 3, 2, 34, 21), (1, 36, 22, 1, 1)]:
+            destination = directory / f'comparison-{frame}.json'
+            complete = command('crop', archive, frame, x, y, w, h, destination)
+            reference = json.loads(destination.read_text(encoding='utf-8'))
+            summary = command('summarize', archive, frame, x, y, w, h)
+            assert 'values' not in summary and 'valid' not in summary
+            assert complete['stats'] == summary['stats']
+            assert complete['host_read_bytes'] == summary['host_read_bytes']
+            assert summary['valid_pixels'] == str(sum(reference['valid']))
+            assert summary['missing_pixels'] == str(w * h - sum(reference['valid']))
+            expected_bands = []
+            for c in range(channels):
+                data = sorted(v for v, ok in zip(reference['values'][c::channels], reference['valid']) if ok)
+                def rank(p):
+                    return data[(len(data) * p + 99) // 100 - 1] if data else None
+                expected_bands.append(dict(min=min(data, default=None), max=max(data, default=None),
+                                           sum=str(sum(data)), p50=rank(50), p95=rank(95)))
+            assert summary['bands'] == expected_bands
+        results.append(dict(case='streamed-exact-bands-equal-sorted-crops-including-missing-and-edge',
+                            result='PASS', regions=3))
+        command('summarize', archive, 0, 0, 0, 0, 2, success=False)
+        command('summarize', archive, 0, 0, 0, width + 1, 2, success=False)
+
         # Sequential reads share one validated index. Overlap is intentional:
         # reusing a Reader does not implicitly cache decoded tiles.
         jobs = directory / '区域列表.json'
@@ -152,6 +177,9 @@ def run() -> None:
         damaged[int(first['offset'])] ^= 1
         bad = directory / 'one-damaged-tile.mjar'
         bad.write_bytes(damaged)
+        assert 'CRC32' in command('summarize', bad, 0, 0, 0, width, height, success=False)
+        assert command('summarize', bad, 1, 0, 0, width, height)['success']
+        results.append(dict(case='damaged-selected-tile-fails-summary-healthy-frame-still-works', result='PASS'))
         safe = directory / 'unaffected.json'
         command('crop', bad, 1, 9, 9, 3, 2, safe)
         assert json.loads(safe.read_text())['values'] == json.loads(selected.read_text())['values']

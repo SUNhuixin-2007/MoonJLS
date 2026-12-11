@@ -150,6 +150,11 @@ fn tile_info(value : Map[String, Json]) -> @store.TileInfo raise @store.ArchiveE
 }
 
 ///|
+fn sample_or_null(value : Int?) -> Json {
+  match value { Some(n) => Json::number(n.to_double()); None => Json::null() }
+}
+
+///|
 fn stats_json(value : @store.ReadStats) -> Json {
   { "range_reads": value.range_reads, "tiles_decoded": value.tiles_decoded,
     "tiles_selected": value.tiles_selected, "compressed_bytes": value.compressed_bytes.to_string(),
@@ -305,6 +310,24 @@ fn run(operation : String, input : Json, host : Host) -> Json raise @store.Archi
   }
   if operation == "batch" {
     return batch(reader, codec, limits, parse_json(string(field(input, "queries"))), host)
+  }
+  if operation == "summarize" {
+    let (frame, area) = query(input)
+    let summary = reader.summarize_region(frame, area, codec)
+    let channel_reports : Array[Json] = []
+    for band in summary.bands {
+      channel_reports.push({
+        "min": sample_or_null(band.minimum), "max": sample_or_null(band.maximum),
+        "sum": band.sum.to_string(), "p50": sample_or_null(band.percentile(50)),
+        "p95": sample_or_null(band.percentile(95)),
+      })
+    }
+    return { "success": true, "codec": codec.name, "spec": spec_json(reader.spec()),
+      "frame": frame, "x": area.x, "y": area.y, "width": area.width, "height": area.height,
+      "valid_pixels": summary.valid_pixels.to_string(),
+      "missing_pixels": summary.missing_pixels.to_string(),
+      "bands": Json::array(channel_reports),
+      "open_stats": stats_json(reader.open_stats()), "stats": stats_json(summary.stats) }
   }
   guard operation == "crop" else { raise @store.Invalid("unknown archive operation") }
   let (frame, area) = query(input)

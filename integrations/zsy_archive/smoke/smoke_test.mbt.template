@@ -164,3 +164,35 @@ test "direct adapter rejects an implicit maximum and truncated tile samples" {
   }
   assert_true(short)
 }
+
+///|
+test "real JPEG-LS streaming summary fits a single tile and supports stopping" {
+  let spec : @store.Spec = {
+    width: 7, height: 5, channels: 1, bits: 16, maximum: 65535,
+    near: 0, frames: 2, tile_width: 3, tile_height: 2,
+    nodata: 103, metadata: b"stream",
+  }
+  let codec = @adapter.codec()
+  let wire = @store.pack(spec, codec, t => {
+    let n = t.pixel_count()
+    let values = Array::makei(n, i => {
+      t.frame * 100 + (t.y + i / t.width) * 7 + t.x + i % t.width
+    })
+    (values, values.map(v => v != 104))
+  })
+  let limits = { ..@store.Limits::default(), max_output_samples: 6 }
+  let reader = @store.Reader::from_bytes(wire, limits~)
+  let area : @store.Region = { x: 0, y: 0, width: 7, height: 5 }
+  let first = reader.stream_region(1, area, codec, (_, _) => false)
+  assert_false(first.completed)
+  assert_eq(first.output_samples, 6UL)
+  let result = reader.summarize_region(1, area, codec)
+  assert_eq(result.valid_pixels, 34UL)
+  assert_eq(result.missing_pixels, 1UL)
+  assert_eq(result.bands[0].frequency(103), 1UL)
+  assert_eq(result.bands[0].frequency(104), 0UL)
+  assert_eq(result.bands[0].sum, 3991UL)
+  assert_eq(result.bands[0].percentile(50), Some(117))
+  assert_eq(result.bands[0].percentile(95), Some(133))
+  assert_eq(result.stats.tiles_decoded, 9)
+}

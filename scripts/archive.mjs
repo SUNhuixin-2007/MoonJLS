@@ -11,6 +11,7 @@ const driver = path.join(project,
   'work/archive-upstream-consumer/_build/js/debug/build/cmd/driver/driver.js');
 const usage = 'Usage: node scripts/archive.mjs pack MANIFEST.json OUTPUT.mjar\n'
   + '       node scripts/archive.mjs crop INPUT.mjar FRAME X Y WIDTH HEIGHT OUTPUT.json\n'
+  + '       node scripts/archive.mjs summarize INPUT.mjar FRAME X Y WIDTH HEIGHT\n'
   + '       node scripts/archive.mjs batch INPUT.mjar REQUESTS.json OUTPUT.jsonl\n'
   + '       node scripts/archive.mjs inspect INPUT.mjar\n'
   + '       node scripts/archive.mjs verify INPUT.mjar';
@@ -43,20 +44,20 @@ function readExact(fd, offset, length) {
 
 async function main() {
   const [operation, inputName, ...args] = process.argv.slice(2);
-  if (!['pack', 'crop', 'batch', 'inspect', 'verify'].includes(operation) || !inputName) throw new Error(usage);
+  if (!['pack', 'crop', 'summarize', 'batch', 'inspect', 'verify'].includes(operation) || !inputName) throw new Error(usage);
   const input = path.resolve(inputName);
   let output;
   let request;
   if (operation === 'pack') {
     if (args.length !== 1) throw new Error(usage);
     output = path.resolve(args[0]);
-  } else if (operation === 'crop') {
-    if (args.length !== 6) throw new Error(usage);
+  } else if (operation === 'crop' || operation === 'summarize') {
+    if (args.length !== (operation === 'crop' ? 6 : 5)) throw new Error(usage);
     request = { frame: argument(args[0], 'frame'), region: {
       x: argument(args[1], 'x'), y: argument(args[2], 'y'),
       width: argument(args[3], 'width', 1), height: argument(args[4], 'height', 1),
     } };
-    output = path.resolve(args[5]);
+    if (operation === 'crop') output = path.resolve(args[5]);
   } else if (operation === 'batch') {
     if (args.length !== 2) throw new Error(usage);
     output = path.resolve(args[1]);
