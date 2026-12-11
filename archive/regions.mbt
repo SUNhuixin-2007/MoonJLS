@@ -94,7 +94,18 @@ pub fn Reader::read_regions(
   requests : Array[RegionRequest],
   codec : Codec,
 ) -> RegionBatch raise ArchiveError {
-  let plan = self.schedule_regions(requests)
+  self.read_scheduled(requests, codec, self.schedule_regions(requests))
+}
+
+///|
+/// The logical and coalesced paths share the same checked schedule, ordering,
+/// integrity checks, scatter and per-output accounting.
+fn Reader::read_scheduled(
+  self : Reader,
+  requests : Array[RegionRequest],
+  codec : Codec,
+  plan : RegionSchedule,
+) -> RegionBatch raise ArchiveError {
   // A Source or Codec callback may change the caller's array during I/O.
   let snapshot = requests.copy()
   let channels = self.spec.channels
