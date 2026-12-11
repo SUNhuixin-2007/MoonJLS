@@ -1,0 +1,109 @@
+{
+  "environment": {
+    "system": "Windows",
+    "architecture": "AMD64",
+    "python": "3.13.7",
+    "node": "v24.22.3",
+    "moonc": "0.10.22+124d61d05",
+    "pillow": "12.2.0",
+    "libjpeg_turbo": "3.1.4.1"
+  },
+  "result": "PASS",
+  "credit": "Courtesy of NASA/SDO and the AIA, EVE, and HMI science teams.",
+  "data_rules": "https://sdo.gsfc.nasa.gov/data/rules.php",
+  "scope": "Software checks on browse RGB with simulated gaps, not a solar physics analysis.",
+  "sources": [
+    {
+      "url": "https://sdo.gsfc.nasa.gov/assets/img/browse/2024/04/08/20240408_000610_512_0171.jpg",
+      "jpeg_bytes": 58672,
+      "jpeg_sha256": "1c263d6a60dcf1b566176f737df58cbb921edc7b0903a937a6a3c52af6aef06a",
+      "rgb_sha256": "1d11b79095a3a1dc42a4af569b33ba391d1ecbfb6aecff065bdf89b4c9e26fbf"
+    },
+    {
+      "url": "https://sdo.gsfc.nasa.gov/assets/img/browse/2024/04/08/20240408_082558_512_0171.jpg",
+      "jpeg_bytes": 58134,
+      "jpeg_sha256": "676b053fde9ec245bea4f8dd322caeee9d5df72cdc39660710234608d155d012",
+      "rgb_sha256": "9f844a74e4fe10d10f12f37ca811d84983f275bbc1928a4804f89a4399383dbc"
+    },
+    {
+      "url": "https://sdo.gsfc.nasa.gov/assets/img/browse/2024/04/08/20240408_164634_512_0171.jpg",
+      "jpeg_bytes": 58315,
+      "jpeg_sha256": "57ca7d8c3020624507a5da6c08c0257a672db4e26573e544f1ae847e6643a69c",
+      "rgb_sha256": "ff7bbe26e71cc697f172d3838bc92c24d0180c671cabd897fa942530d01c3b82"
+    }
+  ],
+  "codec": "ZSY2221/moon_jpegls@0.10.1",
+  "sha256_upstream": "1e94666b88c09654f7d2eb31bfe58962a1833a5ac745764998714dd90779ccaa",
+  "source": {
+    "archive_sha256": "8168a4620b95aa11f5a42aa76d1f9401ef07cd900533924d7f246aa641fa8770",
+    "archive_bytes": 378936,
+    "tile": 64,
+    "near": 3,
+    "simulated_masks": true,
+    "index_and_framing_bytes": 10934
+  },
+  "ranges": {
+    "queries": 6,
+    "valid_samples": 6687,
+    "missing_pixels": 4432,
+    "max_error": 3,
+    "batch_host_reads": 26,
+    "batch_host_bytes": 49694,
+    "ranges_host_reads": 12,
+    "ranges_host_bytes": 46445,
+    "unique_selected_tiles": 14,
+    "unique_decoded_tiles": 13,
+    "physical_payload_reads": 7,
+    "payload_bytes": 35511,
+    "overread_bytes": 0
+  },
+  "temporal": {
+    "region": {
+      "x": 245,
+      "y": 244,
+      "width": 32,
+      "height": 24
+    },
+    "frames": [
+      0,
+      1,
+      2
+    ],
+    "pixels": 768,
+    "pixels_by_valid_count": {
+      "0": 24,
+      "1": 96,
+      "2": 72,
+      "3": 576
+    },
+    "channel_differences": {
+      "uncertain": 792,
+      "decrease": 257,
+      "insufficient": 360,
+      "increase": 895
+    },
+    "source_bounds_checked": 1944,
+    "tiles_decoded": 12,
+    "host_bytes": 46381
+  },
+  "subset": {
+    "region": {
+      "x": 192,
+      "y": 192,
+      "width": 128,
+      "height": 128
+    },
+    "source_order": [
+      2,
+      0
+    ],
+    "identical_tile_payloads": 8,
+    "mixed_masks": 4,
+    "copied_bytes": 23568,
+    "decodes_during_copy": 0,
+    "verified_tiles": 8,
+    "reread_pixels": 1536,
+    "archive_bytes": 24124,
+    "archive_sha256": "91e3e1a3b6d025587d0cb7a414ad855d5a191f90465cdf03f69643ae8bb5b21f"
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "result": "PASS",
+  "transport": "loopback HTTP/1.0 with strong ETag and If-Match",
+  "codec": "ZSY2221/moon_jpegls@0.10.1",
+  "archive_bytes": 26563,
+  "archive_sha256": "f73b8169e26fa9282d7fd6c42c69cb167ada0343885291b647a5f31f744c7d04",
+  "queries": 3,
+  "http_gets": 7,
+  "http_bytes": 5736,
+  "open_gets": 5,
+  "payload_gets": 2,
+  "logical_payload_reads": 12,
+  "intervals": [
+    {
+      "offset": 0,
+      "length": 64
+    },
+    {
+      "offset": 26523,
+      "length": 40
+    },
+    {
+      "offset": 64,
+      "length": 4
+    },
+    {
+      "offset": 68,
+      "length": 2
+    },
+    {
+      "offset": 23499,
+      "length": 3024
+    },
+    {
+      "offset": 70,
+      "length": 1221
+    },
+    {
+      "offset": 19595,
+      "length": 1381
+    }
+  ],
+  "comparisons": [
+    "source pixels and validity",
+    "sequential batch",
+    "local coalesced",
+    "HTTP coalesced",
+    "independently parsed offsets and byte counts"
+  ],
+  "sequential_tile_decodes": 9,
+  "shared_tile_decodes": 6,
+  "overread_bytes": 0,
+  "errors_checked": [
+    "whole",
+    "weak",
+    "changed",
+    "bad-range",
+    "resized",
+    "short",
+    "corrupt",
+    "preflight HTTP budget",
+    "no overwrite",
+    "duplicate key",
+    "rounded frame",
+    "duplicate frame",
+    "unaligned crop",
+    "unordered frames",
+    "partial subset"
+  ]
+}

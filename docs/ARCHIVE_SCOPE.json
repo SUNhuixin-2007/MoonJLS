@@ -15,6 +15,12 @@
         "effective_strict": 102
       },
       {
+        "path": "archive/ranges.mbt",
+        "physical": 269,
+        "code_nonblank": 208,
+        "effective_strict": 170
+      },
+      {
         "path": "archive/reader.mbt",
         "physical": 450,
         "code_nonblank": 399,
@@ -22,9 +28,9 @@
       },
       {
         "path": "archive/regions.mbt",
-        "physical": 139,
-        "code_nonblank": 113,
-        "effective_strict": 89
+        "physical": 150,
+        "code_nonblank": 120,
+        "effective_strict": 95
       },
       {
         "path": "archive/stream.mbt",
@@ -33,10 +39,22 @@
         "effective_strict": 72
       },
       {
+        "path": "archive/subset.mbt",
+        "physical": 204,
+        "code_nonblank": 170,
+        "effective_strict": 138
+      },
+      {
         "path": "archive/summary.mbt",
         "physical": 128,
         "code_nonblank": 106,
         "effective_strict": 82
+      },
+      {
+        "path": "archive/temporal.mbt",
+        "physical": 332,
+        "code_nonblank": 271,
+        "effective_strict": 225
       },
       {
         "path": "archive/types.mbt",
@@ -52,9 +70,9 @@
       }
     ],
     "totals": {
-      "physical": 1860,
-      "code_nonblank": 1581,
-      "effective_strict": 1262
+      "physical": 2676,
+      "code_nonblank": 2237,
+      "effective_strict": 1801
     }
   },
   "upstream_codec_adapter": {
@@ -76,15 +94,21 @@
     "files": [
       {
         "path": "integrations/zsy_archive/cmd/driver/main.mbt.template",
-        "physical": 348,
-        "code_nonblank": 285,
-        "effective_strict": 225
+        "physical": 371,
+        "code_nonblank": 303,
+        "effective_strict": 236
+      },
+      {
+        "path": "integrations/zsy_archive/cmd/driver/queries.mbt.template",
+        "physical": 122,
+        "code_nonblank": 105,
+        "effective_strict": 83
       }
     ],
     "totals": {
-      "physical": 348,
-      "code_nonblank": 285,
-      "effective_strict": 225
+      "physical": 493,
+      "code_nonblank": 408,
+      "effective_strict": 319
     }
   },
   "retained_codec_reference": {
@@ -280,5 +304,5 @@
     "Documentation"
   ],
   "interpretation": "Retained codec source contributes to total project scale, not archive net contribution. Template counts are separate from the .mbt-only project metric.",
-  "new_archive_moonbit_effective_strict": 1584
+  "new_archive_moonbit_effective_strict": 2217
 }

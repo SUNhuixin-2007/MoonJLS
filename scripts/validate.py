@@ -102,6 +102,8 @@ def main() -> None:
         ("archive_overlap_demo", [sys.executable, "scripts/demo_regions.py"]),
         ("archive_stream_preview", [sys.executable, "examples/archive/preview.py"]),
         ("archive_file_cli", [sys.executable, "scripts/test_archive_file_cli.py"]),
+        ("archive_http", [sys.executable, "scripts/test_archive_http.py"]),
+        ("archive_queries_preview", [sys.executable, "examples/archive/queries.py"]),
     ]
     if platform.system() == "Windows" and (ROOT / "work/standards/jlsimgV100/T8SSE0.JLS").is_file():
         commands.append(("t87_conformance", [sys.executable, "scripts/t87_conformance.py"]))
@@ -155,7 +157,7 @@ def main() -> None:
         if any(c["name"] == "archive_overlap_demo" and c["status"] == "PASS" for c in checks) else None,
         "archive_evidence": {
             name: json.loads((ROOT / "docs" / name).read_text(encoding="utf-8"))
-            for name in ("ARCHIVE_UPSTREAM_VALIDATION.json", "ARCHIVE_FILE_VALIDATION.json")
+            for name in ("ARCHIVE_UPSTREAM_VALIDATION.json", "ARCHIVE_FILE_VALIDATION.json", "ARCHIVE_HTTP.json")
             if (ROOT / "docs" / name).is_file()
         },
     }

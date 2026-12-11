@@ -4,6 +4,10 @@
 
 通用归档核心支持经典 Wasm、Wasm-GC、JS 和 native。固定上游清单只声明 native、Wasm-GC、JS。真实依赖的测试目标和运行结果分别见 [本地报告](ARCHIVE_UPSTREAM_VALIDATION.json) 与 [Linux CI](https://github.com/SUNhuixin-2007/MoonJLS/actions/workflows/check.yml)。经典 Wasm 只验证通用核心。
 
+## 0.6.0 的三种工作流
+
+[合并区间、观测变化与抽帧导出](ARCHIVE_QUERIES.md)包含完整命令、JSON 格式、资源上限、误差计算和真实输入结果。MoonBit 入口为 `plan_ranges`、`read_regions_coalesced`、`temporal_region`、`stream_temporal_region` 与 `copy_subset`。可运行的完整调用见[消费方测试](../integrations/zsy_archive/smoke/smoke_test.mbt.template)。
+
 ## 数据模型
 
 | 类型 | 用途 |
@@ -26,9 +30,9 @@ python scripts/test_archive_upstream.py --prepare-only
 python scripts/test_archive_upstream.py
 ```
 
-消费者模块为 `SHX-ai-nb/moonjls_archive_consumer`，其 `moon.mod` 声明固定上游依赖。源码验证脚本将归档源码复制到 `work/archive-upstream-consumer`，保留摘要并运行模板。使用已打包的归档核心时，添加 `SHX-ai-nb/moonjls@0.5.0` 后导入 `SHX-ai-nb/moonjls/archive`。真实适配器还需添加固定上游依赖，并将适配模板中的 `@store` 导入指向这个归档包。 [Mooncakes 包页面](https://mooncakes.io/docs/SHX-ai-nb/moonjls)
+消费者模块为 `SHX-ai-nb/moonjls_archive_consumer`，其 `moon.mod` 声明固定上游依赖。源码验证脚本将归档源码复制到 `work/archive-upstream-consumer`，保留摘要并运行模板。使用已打包的归档核心时，添加 `SHX-ai-nb/moonjls@0.6.0` 后导入 `SHX-ai-nb/moonjls/archive`。真实适配器还需添加固定上游依赖，并将适配模板中的 `@store` 导入指向这个归档包。 [Mooncakes 包页面](https://mooncakes.io/docs/SHX-ai-nb/moonjls)
 
-接入自己的项目时，在模块根目录运行 `moon add SHX-ai-nb/moonjls@0.5.0` 和 `moon add ZSY2221/moon_jpegls@0.10.1`。在工程内创建 `adapter/`，将随包 [codec.mbt.template](../integrations/zsy_archive/adapter/codec.mbt.template) 保存为 `adapter/codec.mbt`，在 `adapter/moon.pkg` 写入以下导入。
+接入自己的项目时，在模块根目录运行 `moon add SHX-ai-nb/moonjls@0.6.0` 和 `moon add ZSY2221/moon_jpegls@0.10.1`。在工程内创建 `adapter/`，将随包 [codec.mbt.template](../integrations/zsy_archive/adapter/codec.mbt.template) 保存为 `adapter/codec.mbt`，在 `adapter/moon.pkg` 写入以下导入。
 
 ```moonbit
 import {
@@ -37,7 +41,7 @@ import {
 }
 ```
 
-若以下示例仅在黑盒测试中使用，请在使用方的 import 块后加 `for "test"`，以免生产包报告未使用的导入。在使用方包中导入 `"SHX-ai-nb/moonjls/archive" @store` 和自己模块下的 `adapter` 包并取别名 `@adapter`。可以运行 `python scripts/check_archive_consumer.py --version 0.5.0` 独立复现正式包消费。脚本从发行物取出适配器并检查安装来源。
+若以下示例仅在黑盒测试中使用，请在使用方的 import 块后加 `for "test"`，以免生产包报告未使用的导入。在使用方包中导入 `"SHX-ai-nb/moonjls/archive" @store` 和自己模块下的 `adapter` 包并取别名 `@adapter`。可以运行 `python scripts/check_archive_consumer.py --version 0.6.0` 独立复现正式包消费。脚本从发行物取出适配器并检查安装来源。
 
 下面示例使用该消费者中的 `@store` 和 `@adapter` 包别名。它可说明完整组合，`pack` 本身会物化整个小归档；大文件使用后述 Writer。
 
@@ -126,7 +130,7 @@ assert_eq(batch.blocks[1].values, [45])
 - 请求列表必须非空。校验全部矩形后才读载荷。`max_output_samples` 按所有输出的样本数求和，`max_query_tiles` 统计合并前的相交次数，`max_query_work_samples` 只计唯一非空瓦片的解码样本。重复请求仍有输出和计划开销。
 - 解码一块后复制到所有相交输出，随后释放该块。所有输出按原请求顺序保留，重复请求之间不共享可变数组。无跨调用缓存。任一所选载荷损坏时整次调用抛错，不返回部分结果。
 - `batch.stats` 是去重后的载荷读取总成本。各 `block.stats` 按该块若单独查询时的成本记录，不能相加当作批次实际成本。需另加一次 `open_stats()` 才得到首次使用的总成本。
-- 0.5.0 起内部索引数组私有化。读者通过 `entries()` 获取副本，写入进度通过 `tiles_written()` 读取。若只想查看涉及的块，使用规划方法可免去复制整个索引。
+- 内部索引数组为私有。读者通过 `entries()` 获取副本，写入进度通过 `tiles_written()` 读取。若只想查看涉及的块，使用规划方法可免去复制整个索引。
 
 [完整可运行示例](../integrations/zsy_archive/cmd/regions/main.mbt.template)通过 `python scripts/demo_regions.py` 执行，包含实际的 JPEG-LS、跨帧边界、缺失值以及独立的范围计数。
 
@@ -159,7 +163,7 @@ assert_eq(band.percentile(95), Some(50))
 
 ## 异步范围来源
 
-Source 是同步回调，不能直接等待 fetch。异步宿主可先取得头、尾和索引使 Reader 可打开，再用 plan_region 取得所需条目，完成异步范围获取后从缓存满足 read_region。该调用模型没有实现网络重试、HTTP Range 服务或云存储鉴权，不能把它写成已经完成的浏览器上传下载产品。
+Source 是同步回调，不能直接等待 fetch。异步宿主可先取得头、尾和索引使 Reader 可打开，再用 plan_region 取得所需条目，完成异步范围获取后从缓存满足 read_region。[Node HTTP 宿主](../scripts/archive_http.mjs)已通过强 ETag 条件请求实现合并预取。网络重试、对象存储鉴权和浏览器界面留给应用层。
 
 ## Limits
 
@@ -197,7 +201,7 @@ node scripts/archive.mjs verify output.mjar
 ]
 ```
 
-文件 `batch` 使用同一 Reader 逐项执行 `read_region`，适合顺序消费。查询清单上限 1 MiB，1 至 1,024 项，累计输出至多 4,194,304 个样本，累计选中至多 8,192 块，累计解码至多 268,435,456 个样本。全部检查通过后才开始载荷读取。每行包含序号、帧号、坐标、尺寸、通道、样本、有效性及该次统计。命令行汇总另列开档与全部查询。后续请求失败时删除本次创建的结果文件。若要合并重复瓦片，请直接用 MoonBit 的 `read_regions`。
+文件 `batch` 使用同一 Reader 逐项执行 `read_region`，适合顺序消费。查询清单上限 1 MiB，1 至 1,024 项，累计输出至多 4,194,304 个样本，累计选中至多 8,192 块，累计解码至多 268,435,456 个样本。全部检查通过后才开始载荷读取。每行包含序号、帧号、坐标、尺寸、通道、样本、有效性及该次统计。命令行汇总另列开档与全部查询。后续请求失败时删除本次创建的结果文件。合并重复瓦片可用 MoonBit 的 `read_regions`，需要合并物理读取时用 `read_regions_coalesced` 或 CLI `ranges`。
 
 `summarize` 和 `crop` 接受同样的帧号、原点、宽高。统计结果写到标准输出，不需要文件名。`bands` 中的 min、max、p50、p95 是整数或 null。valid_pixels、missing_pixels 和每通道 sum 用十进制字符串保留 UInt64 精度。open_stats 和 stats 分别记录开档和查询成本。
 

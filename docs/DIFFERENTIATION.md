@@ -1,6 +1,6 @@
 # 真实复用、同输入能力对照与独立净贡献
 
-2026 年 12 月 11 日更新。比较对象为 [ZSY2221/moon_jpegls](https://github.com/ZSY2221/moon_jpegls)，本项目为 [SUNhuixin-2007/MoonJLS](https://github.com/SUNhuixin-2007/MoonJLS)。新增归档实现已随[首次公开提交 a2e7d12](https://github.com/SUNhuixin-2007/MoonJLS/commit/a2e7d12adcdaa6d0e09c9eef4afcae9c509113bb)公开；[0.3.0 已发布](RELEASE_VERIFICATION_0.3.0.json)。0.4.0 增加连续查询测量和重叠区域合并。0.5.0 支持大区域流式访问和掩码统计，补充了[相同公开帧的不同分块对照](PUBLIC_DATA.md)与[相同磁盘归档的不同查询方式对照](ARCHIVE_BENCHMARK.md)。完整范围见[十二月验收记录](DECEMBER_ACCEPTANCE.md)。
+2026 年 12 月 11 日更新。比较对象为 [ZSY2221/moon_jpegls](https://github.com/ZSY2221/moon_jpegls)，本项目为 [SUNhuixin-2007/MoonJLS](https://github.com/SUNhuixin-2007/MoonJLS)。新增归档实现已随[首次公开提交 a2e7d12](https://github.com/SUNhuixin-2007/MoonJLS/commit/a2e7d12adcdaa6d0e09c9eef4afcae9c509113bb)公开；[0.3.0 已发布](RELEASE_VERIFICATION_0.3.0.json)。0.4.0 增加连续查询测量和重叠区域合并。0.5.0 支持大区域流式访问和掩码统计，补充了[相同公开帧的不同分块对照](PUBLIC_DATA.md)与[相同磁盘归档的不同查询方式对照](ARCHIVE_BENCHMARK.md)。0.6.0 在相同上游之上增加[区间预取、时序统计与无重编码导出](ARCHIVE_QUERIES.md)，只在归档层调度独立瓦片。完整范围见[十二月验收记录](DECEMBER_ACCEPTANCE.md)。
 
 ## 对审核意见的处理
 
@@ -29,7 +29,7 @@
 | 完整性 | 解码器校验自身码流 | 头/元数据/索引/尾及独立载荷 CRC；选择块先校验后解码 |
 | 资源控制 | 使用其合法参数和码流预算 | 限制索引、块、输出、查询工作与归档总字节；Source/Sink 生命周期 |
 
-这些职责是本项目的新增实现，不表示其他存储格式从未解决同类需求。MJLSAR01 为本项目公开的自有 v1 容器，内部瓦片不改变 JPEG-LS 标准；不宣称 TIFF/Zarr/DICOM 互换。索引驻留内存，初次打开需读取完整索引。同步 Source 通过宿主预取缓存衔接异步网络，本项目没有实现 HTTP 客户端或云服务。
+这些职责是本项目的新增实现，不表示其他存储格式从未解决同类需求。MJLSAR01 为本项目公开的自有 v1 容器，内部瓦片不改变 JPEG-LS 标准；不宣称 TIFF/Zarr/DICOM 互换。索引驻留内存，初次打开需读取完整索引。0.6.0 的 Node 宿主按已验证的索引发出 HTTP Range 条件请求，经限量缓存衔接同步 Source。[回环验证](ARCHIVE_HTTP.json)覆盖准确传输范围、版本一致性与响应异常，不含公网延迟、托管服务或云端鉴权。
 
 ## 同一代表输入的实际比较
 
