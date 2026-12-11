@@ -10,6 +10,12 @@
 
 根目录既有 CharLS 移植核心作为兼容和标准参考保留，其来源和历史目标如下；不把这些已有重合职责冒充新的归档净贡献。官方参考程序、第三方依赖、生成的消费者、缓存、工具链与测试素材始终保留在忽略的 work 目录。
 
+## 0.6.0 数据与演示
+
+范围规划、时序统计和压缩块复制在本库实现。HTTP 宿主使用 Node.js 内置 fetch，本地测试服务使用 Python 标准库。离线演示只嵌入自行生成的合成观测和验证数字。
+
+公开预览图署名为 Courtesy of NASA/SDO and the AIA, EVE, and HMI science teams. [使用说明](https://sdo.gsfc.nasa.gov/data/rules.php)和[输入摘要](docs/PUBLIC_QUERIES.json)供复核。原图及逐像素衍生文件均不进入仓库和分发包。人为设置的缺测掩码只用于测试程序。
+
 ## CharLS 的范围移植
 
 本工程不是“全部原创算法”，也不是 libcharls 包装器。JPEG-LS 编码核心基于 [CharLS](https://github.com/team-charls/charls) **2.4.2** 的公开实现进行范围移植，固定上游提交为 `36dd3307e070d8fbc765c3ba890b7e681046fa39`。

@@ -196,3 +196,75 @@ test "real JPEG-LS streaming summary fits a single tile and supports stopping" {
   assert_eq(result.bands[0].percentile(95), Some(133))
   assert_eq(result.stats.tiles_decoded, 9)
 }
+
+///|
+test "published codec shares HTTP-sized reads and bounds temporal differences" {
+  let spec : @store.Spec = {
+    width: 9, height: 5, frames: 3, channels: 1, bits: 10, maximum: 1000,
+    near: 3, tile_width: 4, tile_height: 3, nodata: 42, metadata: b"capture",
+  }
+  let codec = @adapter.codec()
+  let wire = @store.pack(spec, codec, t => {
+    let n = t.pixel_count()
+    let values = Array::makei(n, i => {
+      let x = t.x + i % t.width
+      42 + t.frame * 100 + x
+    })
+    (values, Array::makei(n, i => t.frame != 1 || t.x + i % t.width != 0))
+  })
+  let reader = @store.Reader::from_bytes(wire)
+  let region : @store.Region = { x: 0, y: 0, width: 9, height: 5 }
+  let requests : Array[@store.RegionRequest] = [
+    { frame: 2, region }, { frame: 0, region }, { frame: 2, region },
+  ]
+  let policy = { ..@store.RangePolicy::default(), max_range_bytes: 17 }
+  let plan = reader.plan_ranges(requests, policy~)
+  let batch = reader.read_regions_coalesced(requests, codec, policy~)
+  assert_eq(batch.stats.tiles_decoded, 12)
+  assert_eq(batch.plan.fetched_bytes, plan.payload_bytes)
+  assert_eq(batch.blocks[2].values, batch.blocks[0].values)
+  assert_eq(batch.blocks[0].values, reader.read_region(2, region, codec).values)
+  let block = reader.temporal_region([0, 1, 2], region, codec)
+  assert_eq(block.counts[0], 2)
+  assert_eq(block.counts[1], 3)
+  let change = block.change(0, 0).unwrap()
+  assert_true(change.lower <= 200 && change.upper >= 200)
+  let streamed = reader.stream_temporal_region([0, 1, 2], region, codec, (part, chunk) => {
+    guard chunk.first_values[0] == block.first_values[part.y * 9 + part.x] else {
+      raise @store.Invalid("streamed temporal sample differs from full block")
+    }
+    true
+  })
+  assert_true(streamed.completed)
+  assert_eq(streamed.output_samples, 45UL)
+}
+
+///|
+test "published subset preserves masked JPEG-LS reconstruction across frame reorder" {
+  let spec : @store.Spec = {
+    width: 7, height: 5, frames: 2, channels: 1, bits: 10, maximum: 1000,
+    near: 3, tile_width: 4, tile_height: 3, nodata: 65535, metadata: b"old order",
+  }
+  let codec = @adapter.codec()
+  let wire = @store.pack(spec, codec, t => {
+    let n = t.pixel_count()
+    (Array::makei(n, i => t.frame * 200 + t.index + i), Array::makei(n, i => i != 2))
+  })
+  let reader = @store.Reader::from_bytes(wire)
+  let out : Array[Byte] = []
+  let region : @store.Region = { x: 4, y: 0, width: 3, height: 5 }
+  let result = reader.copy_subset([1, 0], bytes => {
+    for byte in bytes { out.push(byte) }
+  }, region~)
+  assert_eq(result.stats.tiles_decoded, 0)
+  assert_eq(result.written_bytes, out.length().to_uint64())
+  let copy = @store.Reader::from_bytes(Bytes::from_array(out))
+  assert_eq(copy.spec().metadata, b"")
+  assert_eq(copy.verify(codec).tiles_decoded, 4)
+  for f in 0..<2 {
+    let orig = reader.read_region(1 - f, region, codec)
+    let part = copy.read_region(f, { ..region, x: 0 }, codec)
+    assert_eq(part.valid, orig.valid)
+    assert_eq(part.values, orig.values)
+  }
+}

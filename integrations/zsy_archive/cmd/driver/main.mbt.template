@@ -38,7 +38,15 @@ fn field(value : Map[String, Json], name : String) -> Json raise @store.ArchiveE
 ///|
 fn integer(json : Json) -> Int raise @store.ArchiveError {
   match json {
-    Number(value, ..) if value >= 0.0 && value <= 2147483647.0 && value == value.floor() => value.to_int()
+    Number(value, repr~) if value >= 0.0 && value <= 2147483647.0 && value == value.floor() => {
+      // Avoid accepting a fraction that rounded to a frame ID in Double.
+      if repr is Some(token) {
+        for ch in token {
+          guard ch >= '0' && ch <= '9' else { raise @store.Invalid("expected unsigned decimal integer") }
+        }
+      }
+      value.to_int()
+    }
     _ => raise @store.Invalid("expected unsigned addressable JSON integer")
   }
 }
@@ -87,8 +95,8 @@ fn hex_encode(bytes : Bytes) -> String {
 }
 
 ///|
-fn parse_json(value : String) -> Json raise @store.ArchiveError {
-  @json.parse(value[:], max_nesting_depth=16, reject_duplicate_keys=true) catch {
+fn parse_json(value : String, strict_numbers~ : Bool = false) -> Json raise @store.ArchiveError {
+  @json.parse(value[:], max_nesting_depth=16, reject_duplicate_keys=true, preserve_number_repr=strict_numbers) catch {
     _ => raise @store.Invalid("invalid request JSON")
   }
 }
@@ -179,13 +187,29 @@ fn validity(value : Json) -> Array[Bool] raise @store.ArchiveError {
 }
 
 ///|
-fn query(value : Map[String, Json]) -> (Int, @store.Region) raise @store.ArchiveError {
-  let region = object(field(value, "region"))
-  let area : @store.Region = {
+fn rectangle(json : Json) -> @store.Region raise @store.ArchiveError {
+  let region = object(json)
+  {
     x: integer(field(region, "x")), y: integer(field(region, "y")),
     width: integer(field(region, "width")), height: integer(field(region, "height")),
   }
-  (integer(field(value, "frame")), area)
+}
+
+///|
+fn query(value : Map[String, Json]) -> (Int, @store.Region) raise @store.ArchiveError {
+  (integer(field(value, "frame")), rectangle(field(value, "region")))
+}
+
+///|
+fn emit_block(host : Host, index : Int, frame : Int, area : @store.Region, block : @store.Block) -> Unit {
+  let line : Json = {
+    "index": index, "frame": frame, "x": area.x, "y": area.y,
+    "width": block.width, "height": block.height, "channels": block.channels,
+    "values": Json::array(block.values.map(value => Json::number(value.to_double()))),
+    "valid": Json::array(block.valid.map(Json::boolean)),
+    "stats": stats_json(block.stats),
+  }
+  host_result(host, line.stringify())
 }
 
 ///|
@@ -235,14 +259,7 @@ fn batch(
     payload_bytes += block.stats.compressed_bytes
     payload_reads += block.stats.range_reads
     tiles_decoded += block.stats.tiles_decoded
-    let line : Json = {
-      "index": index, "frame": frame, "x": area.x, "y": area.y,
-      "width": block.width, "height": block.height, "channels": block.channels,
-      "values": Json::array(block.values.map(value => Json::number(value.to_double()))),
-      "valid": Json::array(block.valid.map(Json::boolean)),
-      "stats": stats_json(block.stats),
-    }
-    host_result(host, line.stringify())
+    emit_block(host, index, frame, area, block)
   }
   let stats : @store.ReadStats = {
     range_reads: payload_reads, tiles_decoded,
@@ -309,7 +326,13 @@ fn run(operation : String, input : Json, host : Host) -> Json raise @store.Archi
       "open_stats": stats_json(reader.open_stats()), "stats": stats_json(reader.verify(codec)) }
   }
   if operation == "batch" {
-    return batch(reader, codec, limits, parse_json(string(field(input, "queries"))), host)
+    return batch(reader, codec, limits, parse_json(string(field(input, "queries")), strict_numbers=true), host)
+  }
+  if operation == "ranges" || operation == "plan" || operation == "subset" || operation == "temporal" {
+    let options = object(parse_json(string(field(input, "options")), strict_numbers=true))
+    if operation == "subset" { return subset(reader, options, host) }
+    if operation == "temporal" { return temporal(reader, options, codec) }
+    return range_query(reader, options, codec, host, operation == "plan")
   }
   if operation == "summarize" {
     let (frame, area) = query(input)

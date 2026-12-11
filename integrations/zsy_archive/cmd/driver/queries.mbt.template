@@ -1,0 +1,122 @@
+// SPDX-License-Identifier: BSD-3-Clause
+
+///|
+fn checked_fields(options : Map[String, Json], allowed : Array[String]) -> Unit raise @store.ArchiveError {
+  for name, _ in options {
+    guard allowed.contains(name) else { raise @store.Invalid("unknown option " + name) }
+  }
+}
+
+///|
+fn policy_value(options : Map[String, Json]) -> @store.RangePolicy raise @store.ArchiveError {
+  let defaults = @store.RangePolicy::default()
+  let args = match options.get("policy") {
+    None => return defaults
+    Some(value) => object(value)
+  }
+  checked_fields(args, ["max_range_bytes", "max_gap_bytes", "max_overread_bytes", "max_ranges"])
+  let size = optional_integer(args, "max_range_bytes", defaults.max_range_bytes)
+  let count = optional_integer(args, "max_ranges", defaults.max_ranges)
+  guard size <= 16777216 && count <= defaults.max_ranges else {
+    raise @store.Limit("CLI accepts at most 16384 ranges of up to 16 MiB each")
+  }
+  {
+    max_range_bytes: size, max_ranges: count,
+    max_gap_bytes: optional_integer(args, "max_gap_bytes", 0),
+    max_overread_bytes: optional_integer(args, "max_overread_bytes", 0).to_uint64(),
+  }
+}
+
+///|
+fn plan_json(plan : @store.RangePlan) -> Json {
+  { "payload_bytes": plan.payload_bytes.to_string(),
+    "overread_bytes": plan.overread_bytes.to_string(),
+    "fetched_bytes": plan.fetched_bytes.to_string(),
+    "ranges": Json::array(plan.ranges.map(r => {
+      "offset": r.offset.to_string(), "length": r.length,
+    })) }
+}
+
+///|
+/// A plan is computed from the opened index only. An asynchronous host can
+/// prefetch the specified byte intervals before calling the synchronous reader.
+fn range_query(
+  reader : @store.Reader, options : Map[String, Json], codec : @store.Codec,
+  host : Host, plan_only : Bool,
+) -> Json raise @store.ArchiveError {
+  checked_fields(options, ["queries", "policy"])
+  let items = match field(options, "queries") {
+    Array(items) if items.length() > 0 && items.length() <= 1024 => items
+    _ => raise @store.Invalid("ranges requires an array of 1..1024 queries")
+  }
+  let requests : Array[@store.RegionRequest] = items.map(item => {
+    let (frame, region) = query(object(item))
+    { frame, region }
+  })
+  let policy = policy_value(options)
+  if plan_only {
+    let result = reader.plan_ranges(requests, policy~)
+    return { "success": true, "plan": plan_json(result), "queries": requests.length(),
+      "open_stats": stats_json(reader.open_stats()) }
+  }
+  let batch = reader.read_regions_coalesced(requests, codec, policy~)
+  for i, block in batch.blocks {
+    emit_block(host, i, requests[i].frame, requests[i].region, block)
+  }
+  { "success": true, "queries": requests.length(), "codec": codec.name,
+    "plan": plan_json(batch.plan), "spec": spec_json(reader.spec()),
+    "open_stats": stats_json(reader.open_stats()), "stats": stats_json(batch.stats) }
+}
+
+///|
+fn int_array(items : Array[Int]) -> Json {
+  Json::array(items.map(v => Json::number(v.to_double())))
+}
+
+///|
+fn temporal(
+  reader : @store.Reader, options : Map[String, Json], codec : @store.Codec,
+) -> Json raise @store.ArchiveError {
+  checked_fields(options, ["frames", "region"])
+  let frames = values(field(options, "frames"))
+  let region = rectangle(field(options, "region"))
+  let block = reader.temporal_region(frames, region, codec)
+  let changes : Array[Json] = []
+  for pixel in 0..<block.counts.length() {
+    for channel in 0..<block.channels {
+      match block.change(pixel, channel) {
+        None => changes.push(Json::null())
+        Some(v) => changes.push({ "delta": v.delta, "lower": v.lower, "upper": v.upper })
+      }
+    }
+  }
+  { "success": true, "codec": codec.name, "spec": spec_json(reader.spec()),
+    "x": region.x, "y": region.y, "width": block.width, "height": block.height,
+    "channels": block.channels, "frames": int_array(frames),
+    "counts": int_array(block.counts), "first_frames": int_array(block.first_frames),
+    "last_frames": int_array(block.last_frames), "minimum": int_array(block.minimum),
+    "maximum": int_array(block.maximum), "first_values": int_array(block.first_values),
+    "last_values": int_array(block.last_values), "changes": Json::array(changes),
+    "sums": Json::array(block.sums.map(v => Json::string(v.to_string()))),
+    "open_stats": stats_json(reader.open_stats()), "stats": stats_json(block.stats) }
+}
+
+///|
+fn subset(reader : @store.Reader, options : Map[String, Json], host : Host) -> Json raise @store.ArchiveError {
+  checked_fields(options, ["frames", "region", "metadata_hex"])
+  let frames = values(field(options, "frames"))
+  let region = match options.get("region") {
+    None => None
+    Some(value) => Some(rectangle(value))
+  }
+  let metadata = match options.get("metadata_hex") {
+    None => b""
+    Some(value) => hex_decode(string(value))
+  }
+  let copied = reader.copy_subset(frames, bytes => {
+    guard host_write(host, bytes) == bytes.length() else { raise @store.Truncated("short subset write") }
+  }, region?, metadata~)
+  { "success": true, "spec": spec_json(copied.spec), "frames": int_array(frames),
+    "written_bytes": copied.written_bytes.to_string(), "reencoded": false,
+    "open_stats": stats_json(reader.open_stats()), "stats": stats_json(copied.stats) }
+}
