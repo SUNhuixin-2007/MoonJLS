@@ -51,6 +51,7 @@ jobs:
         run: |
           python scripts/test_archive_upstream.py --native
           python scripts/demo_regions.py
+          python examples/archive/preview.py
           python scripts/test_archive_file_cli.py
       - name: Generated interface drift
         run: |
