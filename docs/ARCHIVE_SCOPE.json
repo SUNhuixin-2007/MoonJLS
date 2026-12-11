@@ -27,6 +27,18 @@
         "effective_strict": 89
       },
       {
+        "path": "archive/stream.mbt",
+        "physical": 114,
+        "code_nonblank": 86,
+        "effective_strict": 72
+      },
+      {
+        "path": "archive/summary.mbt",
+        "physical": 128,
+        "code_nonblank": 106,
+        "effective_strict": 82
+      },
+      {
         "path": "archive/types.mbt",
         "physical": 309,
         "code_nonblank": 258,
@@ -40,9 +52,9 @@
       }
     ],
     "totals": {
-      "physical": 1618,
-      "code_nonblank": 1389,
-      "effective_strict": 1108
+      "physical": 1860,
+      "code_nonblank": 1581,
+      "effective_strict": 1262
     }
   },
   "upstream_codec_adapter": {
@@ -64,15 +76,15 @@
     "files": [
       {
         "path": "integrations/zsy_archive/cmd/driver/main.mbt.template",
-        "physical": 325,
-        "code_nonblank": 264,
-        "effective_strict": 208
+        "physical": 348,
+        "code_nonblank": 285,
+        "effective_strict": 225
       }
     ],
     "totals": {
-      "physical": 325,
-      "code_nonblank": 264,
-      "effective_strict": 208
+      "physical": 348,
+      "code_nonblank": 285,
+      "effective_strict": 225
     }
   },
   "retained_codec_reference": {
@@ -268,5 +280,5 @@
     "Documentation"
   ],
   "interpretation": "Retained codec source contributes to total project scale, not archive net contribution. Template counts are separate from the .mbt-only project metric.",
-  "new_archive_moonbit_effective_strict": 1413
+  "new_archive_moonbit_effective_strict": 1584
 }
