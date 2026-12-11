@@ -1,8 +1,8 @@
 # MoonJLS Archive 调用与文件接口
 
-`archive/` 是归档核心，使用 MoonBit builtins，不依赖根目录旧 codec。实际 JPEG-LS 消费者以注册表 `ZSY2221/moon_jpegls@0.10.1` 为底层。固定上游适配、模块配置与 JS 导出模板见 [`integrations/zsy_archive/`](../integrations/zsy_archive/)，准备与验证脚本在 ignored work 中建立隔离消费者并核对复制的归档源码摘要。
+`archive/` 是归档核心，使用 MoonBit builtins，不依赖根目录旧 codec。实际 JPEG-LS 消费者以注册表 `ZSY2221/moon_jpegls@0.10.1` 为底层。固定上游适配、模块配置与 JS 导出模板见 [`integrations/zsy_archive/`](../integrations/zsy_archive/)，准备与验证脚本在不纳入 Git 的 `work/` 中建立隔离消费者并核对复制的归档源码摘要。
 
-实际适配的平台范围与通用核心分开：`archive/` 在经典 Wasm、Wasm-GC、JS 各21/21通过；`integrations/zsy_archive/smoke` 的纯MoonBit真实依赖消费在Wasm-GC、JS各2/2通过。固定0.10.1包的支持目标为 `+native+wasm-gc+js`，经典Wasm依赖图拒绝，记录 `NOT_SUPPORTED_BY_DEPENDENCY`，未修改对方manifest绕过限制。native未执行本轮运行测试。核心可插入其他Codec，但这不等于当前适配已支持其他目标。
+通用归档核心支持经典 Wasm、Wasm-GC、JS 和 native。固定上游清单只声明 native、Wasm-GC、JS。真实依赖的测试目标和运行结果分别见 [本地报告](ARCHIVE_UPSTREAM_VALIDATION.json) 与 [Linux CI](https://github.com/SUNhuixin-2007/MoonJLS/actions/workflows/check.yml)。经典 Wasm 只验证通用核心。
 
 ## 数据模型
 
@@ -26,7 +26,18 @@ python scripts/test_archive_upstream.py --prepare-only
 python scripts/test_archive_upstream.py
 ```
 
-消费者模块为 `SHX-ai-nb/moonjls_archive_consumer`，其 `moon.mod` 声明固定上游依赖。源码验证脚本将归档源码复制到 `work/archive-upstream-consumer`，保留摘要并运行模板。使用已打包的归档核心时，添加 `SHX-ai-nb/moonjls@0.3.0` 后导入 `SHX-ai-nb/moonjls/archive`。真实适配器还需添加固定上游依赖，并将适配模板中的 `@store` 导入指向这个归档包。 [Mooncakes 包页面](https://mooncakes.io/docs/SHX-ai-nb/moonjls)
+消费者模块为 `SHX-ai-nb/moonjls_archive_consumer`，其 `moon.mod` 声明固定上游依赖。源码验证脚本将归档源码复制到 `work/archive-upstream-consumer`，保留摘要并运行模板。使用已打包的归档核心时，添加 `SHX-ai-nb/moonjls@0.4.0` 后导入 `SHX-ai-nb/moonjls/archive`。真实适配器还需添加固定上游依赖，并将适配模板中的 `@store` 导入指向这个归档包。 [Mooncakes 包页面](https://mooncakes.io/docs/SHX-ai-nb/moonjls)
+
+接入自己的项目时，在模块根目录运行 `moon add SHX-ai-nb/moonjls@0.4.0` 和 `moon add ZSY2221/moon_jpegls@0.10.1`。在工程内创建 `adapter/`，将随包 [codec.mbt.template](../integrations/zsy_archive/adapter/codec.mbt.template) 保存为 `adapter/codec.mbt`，在 `adapter/moon.pkg` 写入以下导入。
+
+```moonbit
+import {
+  "ZSY2221/moon_jpegls/core" @codec,
+  "SHX-ai-nb/moonjls/archive" @store,
+}
+```
+
+在使用方包中导入 `"SHX-ai-nb/moonjls/archive" @store` 和自己模块下的 `adapter` 包并取别名 `@adapter`。可以运行 `python scripts/check_archive_consumer.py --version 0.4.0` 独立复现正式包消费。脚本从发行物取出适配器并检查安装来源。
 
 下面示例使用该消费者中的 `@store` 和 `@adapter` 包别名。它可说明完整组合，`pack` 本身会物化整个小归档；大文件使用后述 Writer。
 
@@ -60,7 +71,7 @@ Writer::tiles_written()
 Writer::bytes_written()
 ```
 
-按 `spec.tile_info(i)` 的 frame/瓦片行列顺序调用 push。每次 values 长度必须为该块真实 width×height×channels，valid 长度为 width×height。有效输入必须处于 MAXVAL；缺失位置替换为零后交给 codec，其原始任意填充值不参与误差核查。Writer 复制输入与掩码，回调不能改写正在核查的原值。
+按 `spec.tile_info(i)` 的 frame/瓦片行列顺序调用 push。每次 values 长度必须为该块真实 width×height×channels，valid 长度为 width×height。有效输入必须处于 MAXVAL；缺失位置替换为零后交给 codec，其原始任意填充值不参与误差核查。Writer 向编码器传入单独的工作数组。打开写后核验时，另保留输入和有效性快照，回调不能改写核验依据。
 
 默认 verify_on_write=true：每个非全缺失块编码后立即解码，核对完整数量、数值域，以及有效位置的误差不超过 NEAR。这会增加编码路径的校验成本。将其关闭属于宿主对编码器的信任选择，不能据此宣称 Writer 当次独立验证了误差界。全缺失块不调用 codec，也不写 JLS 或掩码字节。
 
@@ -78,6 +89,8 @@ Reader::entries()       // 返回索引数组副本
 Reader::open_stats()
 Reader::plan_region(frame, region)
 Reader::read_region(frame, region, codec)
+Reader::plan_regions(requests)
+Reader::read_regions(requests, codec)
 Reader::verify(codec)
 ```
 
@@ -88,6 +101,31 @@ frame 从零开始。Region 必须是帧内非空矩形。plan_region 先检查�
 open_stats 与 Block.stats 分开：前者为打开头/索引所花的范围读与字节，后者为本次查询块的成本。`compressed_bytes` 在 open_stats 中统计结构读取，在查询 stats 中统计所选载荷；比较实际文件 I/O 时应将所需的打开成本同时纳入。tiles_selected 包含全缺失块，tiles_decoded 不包含它们，decoded_samples 记录实际交 codec 的块样本数量，不能等同于最终 ROI 样本数。
 
 verify 遍历并解码所有非空块，但不物化整帧；它仍受到 max_query_tiles 和 max_query_work_samples 控制。大归档超过默认全量工作预算时，需要明确调整预算或分区校验，而不是悄悄绕过限制。
+
+## 多个区域共用瓦片
+
+在同一个 Reader 上，多次 `read_region` 会复用索引。若已知道一批查询，`read_regions` 还能合并重复相交的瓦片。下面沿用上文的 4×3 双帧归档。
+
+```moonbit
+let queries : Array[@store.RegionRequest] = [
+  { frame: 1, region: { x: 0, y: 0, width: 2, height: 2 } },
+  { frame: 1, region: { x: 1, y: 1, width: 1, height: 1 } },
+]
+let tiles = reader.plan_regions(queries)
+let batch = reader.read_regions(queries, codec)
+assert_eq(tiles.length(), 1)
+assert_eq(batch.stats.tiles_decoded, 1)
+assert_eq(batch.blocks[0].values, [40, 41, 44, 45])
+assert_eq(batch.blocks[1].values, [45])
+```
+
+- 计划由帧号及瓦片在帧中的位置确定。按文件顺序列出唯一索引项，含零长度的全缺失块。规划期间不读取载荷。不同帧的同一坐标对应不同瓦片。
+- 请求列表必须非空。校验全部矩形后才读载荷。`max_output_samples` 按所有输出的样本数求和，`max_query_tiles` 统计合并前的相交次数，`max_query_work_samples` 只计唯一非空瓦片的解码样本。重复请求仍有输出和计划开销。
+- 解码一块后复制到所有相交输出，随后释放该块。所有输出按原请求顺序保留，重复请求之间不共享可变数组。无跨调用缓存。任一所选载荷损坏时整次调用抛错，不返回部分结果。
+- `batch.stats` 是去重后的载荷读取总成本。各 `block.stats` 按该块若单独查询时的成本记录，不能相加当作批次实际成本。需另加一次 `open_stats()` 才得到首次使用的总成本。
+- 0.4.0 起内部索引数组私有化。读者通过 `entries()` 获取副本，写入进度通过 `tiles_written()` 读取。若只想查看涉及的块，使用规划方法可免去复制整个索引。
+
+[完整可运行示例](../integrations/zsy_archive/cmd/regions/main.mbt.template)通过 `python scripts/demo_regions.py` 执行，包含实际的 JPEG-LS、跨帧边界、缺失值以及独立的范围计数。
 
 ## 异步范围来源
 
@@ -115,8 +153,20 @@ Source 是同步回调，不能直接等待 fetch。异步宿主可先取得头�
 node scripts/archive.mjs pack manifest.json output.mjar
 node scripts/archive.mjs inspect output.mjar
 node scripts/archive.mjs crop output.mjar 0 20 30 64 48 region.json
+node scripts/archive.mjs batch output.mjar queries.json results.jsonl
 node scripts/archive.mjs verify output.mjar
 ```
+
+`queries.json` 是 UTF-8 JSON 数组，例如以下两项。
+
+```json
+[
+  {"frame":0,"region":{"x":1,"y":1,"width":2,"height":2}},
+  {"frame":1,"region":{"x":1,"y":1,"width":2,"height":2}}
+]
+```
+
+文件 `batch` 使用同一 Reader 逐项执行 `read_region`，适合顺序消费。查询清单上限 1 MiB，1 至 1,024 项，累计输出至多 4,194,304 个样本，累计选中至多 8,192 块，累计解码至多 268,435,456 个样本。全部检查通过后才开始载荷读取。每行包含序号、帧号、坐标、尺寸、通道、样本、有效性及该次统计。命令行汇总另列开档与全部查询。后续请求失败时删除本次创建的结果文件。若要合并重复瓦片，请直接用 MoonBit 的 `read_regions`。
 
 manifest 包含 spec、metadata 对象和 frames 数组。每项 frame 需要 path，可选 format（u8/u16le/u16be）和 validity（每像素 0/1 字节文件）。相对路径按 manifest 所在目录解释，文件大小必须与几何一致；非法 validity 值拒绝。全通道共用同一像素有效性。
 

@@ -1,3 +1,5 @@
+> 历史材料。十二月赛请查阅[获初审通过的申报书](../PROPOSAL.md)与[当前验收说明](DECEMBER_ACCEPTANCE.md)。
+
 # MoonJLS 邮件整改逐项本地验收记录
 
 材料日期：2026 年 12 月 3 日。工程目录：D:/CodexProjects/MoonJLS。候选版本：0.3.0，源码已推送 GitHub，尚未发布 Mooncakes。

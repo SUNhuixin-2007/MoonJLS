@@ -1,10 +1,10 @@
 {
-  "recorded_at": "2026-12-03T16:03:57.288498+08:00",
+  "recorded_at": "2026-12-11T14:38:29.817172+08:00",
   "scope": "Local validation only; remote CI, registry publication and contest status are recorded separately",
   "project_scope": "Indexed multi-frame archive extension using the actual published ZSY2221/moon_jpegls dependency; root codec retained as compatibility and independent reference",
   "platform": "Windows",
   "node": "v24.22.3",
-  "toolchain": "moon 0.1.20261021 (a4f8933 2026-10-21) ~\\.moon\\bin\\moon.exe\nmoonc v0.10.17+093cb8f9c (2026-10-21) \\\\?\\C:\\Users\\11619\\.moon\\bin\\moonc.exe\nmoonrun 0.1.20261021 (a4f8933 2026-10-21) \\\\?\\C:\\Users\\11619\\.moon\\bin\\moonrun.exe\n\nFeature flags enabled: rr_moon_mod,rr_moon_pkg",
+  "toolchain": "moon 0.1.20261021 (a4f8933 2026-10-21) ~\\.moon\\bin\\moon.exe\nmoonc v0.10.17+093cb8f9c (2026-10-21) ~\\.moon\\bin\\moonc.exe\nmoonrun 0.1.20261021 (a4f8933 2026-10-21) ~\\.moon\\bin\\moonrun.exe\n\nFeature flags enabled: rr_moon_mod,rr_moon_pkg",
   "checks": [
     {
       "name": "format",
@@ -29,6 +29,18 @@
       "status": "PASS"
     },
     {
+      "name": "build_portable",
+      "command": [
+        "moon",
+        "build",
+        "--target",
+        "js,wasm,wasm-gc",
+        "--deny-warn"
+      ],
+      "exit_code": 0,
+      "status": "PASS"
+    },
+    {
       "name": "test_wasm",
       "command": [
         "moon",
@@ -40,8 +52,8 @@
       "exit_code": 0,
       "status": "PASS",
       "tests": {
-        "total": 105,
-        "passed": 105,
+        "total": 115,
+        "passed": 115,
         "failed": 0
       }
     },
@@ -57,8 +69,8 @@
       "exit_code": 0,
       "status": "PASS",
       "tests": {
-        "total": 105,
-        "passed": 105,
+        "total": 115,
+        "passed": 115,
         "failed": 0
       }
     },
@@ -74,8 +86,8 @@
       "exit_code": 0,
       "status": "PASS",
       "tests": {
-        "total": 105,
-        "passed": 105,
+        "total": 115,
+        "passed": 115,
         "failed": 0
       }
     },
@@ -104,7 +116,7 @@
     {
       "name": "source_scale",
       "command": [
-        "C:\\Users\\11619\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "python",
         "scripts/count_loc.py",
         "--minimum",
         "4000"
@@ -115,7 +127,7 @@
     {
       "name": "archive_contribution_scale",
       "command": [
-        "C:\\Users\\11619\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "python",
         "scripts/archive_scope.py"
       ],
       "exit_code": 0,
@@ -124,7 +136,7 @@
     {
       "name": "distribution_license",
       "command": [
-        "C:\\Users\\11619\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "python",
         "scripts/check_distribution.py"
       ],
       "exit_code": 0,
@@ -133,7 +145,7 @@
     {
       "name": "distribution_regressions",
       "command": [
-        "C:\\Users\\11619\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "python",
         "scripts/test_distribution.py"
       ],
       "exit_code": 0,
@@ -142,7 +154,7 @@
     {
       "name": "independent_interop",
       "command": [
-        "C:\\Users\\11619\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "python",
         "scripts/interop.py"
       ],
       "exit_code": 0,
@@ -151,7 +163,7 @@
     {
       "name": "t87_maxval",
       "command": [
-        "C:\\Users\\11619\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "python",
         "scripts/t87_interop.py"
       ],
       "exit_code": 0,
@@ -160,7 +172,7 @@
     {
       "name": "t87_syntax",
       "command": [
-        "C:\\Users\\11619\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "python",
         "scripts/t87_syntax_vectors.py",
         "--check"
       ],
@@ -170,7 +182,7 @@
     {
       "name": "t87_parameters",
       "command": [
-        "C:\\Users\\11619\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "python",
         "scripts/t87_parameter_matrix.py"
       ],
       "exit_code": 0,
@@ -179,7 +191,7 @@
     {
       "name": "t87_partial_defaults",
       "command": [
-        "C:\\Users\\11619\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "python",
         "scripts/t87_partial_defaults.py"
       ],
       "exit_code": 0,
@@ -188,7 +200,7 @@
     {
       "name": "file_cli",
       "command": [
-        "C:\\Users\\11619\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "python",
         "scripts/test_file_cli.py"
       ],
       "exit_code": 0,
@@ -197,7 +209,7 @@
     {
       "name": "baseline_file_cli",
       "command": [
-        "C:\\Users\\11619\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "python",
         "scripts/test_baseline_cli.py"
       ],
       "exit_code": 0,
@@ -206,8 +218,17 @@
     {
       "name": "archive_upstream_reuse",
       "command": [
-        "C:\\Users\\11619\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "python",
         "scripts/test_archive_upstream.py"
+      ],
+      "exit_code": 0,
+      "status": "PASS"
+    },
+    {
+      "name": "archive_overlap_demo",
+      "command": [
+        "python",
+        "scripts/demo_regions.py"
       ],
       "exit_code": 0,
       "status": "PASS"
@@ -215,7 +236,7 @@
     {
       "name": "archive_file_cli",
       "command": [
-        "C:\\Users\\11619\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "python",
         "scripts/test_archive_file_cli.py"
       ],
       "exit_code": 0,
@@ -224,7 +245,7 @@
     {
       "name": "t87_conformance",
       "command": [
-        "C:\\Users\\11619\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "python",
         "scripts/t87_conformance.py"
       ],
       "exit_code": 0,
@@ -252,14 +273,14 @@
     ],
     "totals": {
       "core": {
-        "physical": 9585,
-        "code_nonblank": 8560,
-        "effective_strict": 6796
+        "physical": 9789,
+        "code_nonblank": 8718,
+        "effective_strict": 6922
       },
       "tests": {
-        "physical": 3939,
-        "code_nonblank": 3643,
-        "effective_strict": 2836
+        "physical": 4344,
+        "code_nonblank": 4019,
+        "effective_strict": 3150
       },
       "examples_and_tools": {
         "physical": 433,
@@ -271,33 +292,39 @@
       "core": [
         {
           "path": "archive/format.mbt",
-          "physical": 293,
-          "code_nonblank": 251,
-          "effective_strict": 203
+          "physical": 290,
+          "code_nonblank": 248,
+          "effective_strict": 201
         },
         {
           "path": "archive/mask.mbt",
-          "physical": 136,
-          "code_nonblank": 123,
-          "effective_strict": 96
+          "physical": 149,
+          "code_nonblank": 131,
+          "effective_strict": 102
         },
         {
           "path": "archive/reader.mbt",
-          "physical": 425,
-          "code_nonblank": 379,
-          "effective_strict": 291
+          "physical": 450,
+          "code_nonblank": 399,
+          "effective_strict": 309
+        },
+        {
+          "path": "archive/regions.mbt",
+          "physical": 139,
+          "code_nonblank": 113,
+          "effective_strict": 89
         },
         {
           "path": "archive/types.mbt",
-          "physical": 295,
-          "code_nonblank": 248,
-          "effective_strict": 208
+          "physical": 309,
+          "code_nonblank": 258,
+          "effective_strict": 216
         },
         {
           "path": "archive/writer.mbt",
-          "physical": 265,
-          "code_nonblank": 230,
-          "effective_strict": 184
+          "physical": 281,
+          "code_nonblank": 240,
+          "effective_strict": 191
         },
         {
           "path": "baseline_compat.mbt",
@@ -476,6 +503,12 @@
       ],
       "tests": [
         {
+          "path": "archive/budget_wbtest.mbt",
+          "physical": 220,
+          "code_nonblank": 204,
+          "effective_strict": 169
+        },
+        {
           "path": "archive/format_wbtest.mbt",
           "physical": 230,
           "code_nonblank": 212,
@@ -486,6 +519,12 @@
           "physical": 449,
           "code_nonblank": 412,
           "effective_strict": 329
+        },
+        {
+          "path": "archive/regions_wbtest.mbt",
+          "physical": 185,
+          "code_nonblank": 172,
+          "effective_strict": 145
         },
         {
           "path": "archive/review_wbtest.mbt",
@@ -625,23 +664,26 @@
     }
   },
   "source_fingerprint": {
-    "sha256": "f37d4430dfe05176533f07f9661054c319b91be2d7f253b447429768a9943844",
+    "sha256": "1e9116de017d7445805817264d7a925850bf832662f97725273d087b656592d9",
     "files": {
-      ".github/workflows/check.yml": "3bf214c2c03e9230f93de4f209f48f91c2ab88c0b67927a0e896ac4d6a2503fd",
-      "LICENSE": "4afc00ee4ce74c0e75896b3a94b21e8612d84e0cbe3f0c62bc6062c06c53320c",
+      ".github/workflows/check.yml": "7e3b1cb37fc9013ba7fbb8af458ab9a8363d66ebc35e8501af23ecba908aba27",
+      "LICENSE": "f907be3475fe209d7b90076f78db6cd9dc6e9e0db25524e33a4ee4846e1342e2",
       "LICENSES/Apache-2.0.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
       "LICENSES/moon_jpegls-BSD-3-Clause.txt": "f2795ebf2c29aa0fdf90c747b9a32f7542c0af75f857c193afe826bf607d079f",
-      "NOTICE": "f49dd84ea4063317dc10c29b347dba9608e61682d8c58c50b44d9ce6a7c65233",
+      "NOTICE": "141bcdb2a8bd80ee16650db5244951e03c4491be112244934e1de979906d87ae",
       "THIRD_PARTY.md": "f6b7f516c447c60bf7dc0c66778f17a14bdf38958e090d89575cf3f0d5b6f75e",
-      "archive/format.mbt": "bea565d1afc7d72e565dd2ced035f3dba32f9e09cf5980852b6c1a220f7aff59",
+      "archive/budget_wbtest.mbt": "b8c9ca7ddb1c0c794325aa87820543ab7182f97d15fc4c378e169671b6aef4a8",
+      "archive/format.mbt": "8cbf7e493cded758f5631281102c4765fc1047c3ccd737b575a83aa9cea7f68c",
       "archive/format_wbtest.mbt": "455a32c52efbcb645b0220efa273a25445c3381ec2f71e3def2c3a097313d4e6",
-      "archive/mask.mbt": "731819c9ae8c96f9764481949e947fb1d326c759b4e6aaa8fe5a38dd07a04448",
+      "archive/mask.mbt": "1ed6d636c5a9c629ca3ff88ccf99f6bf3c2bab28c4c7b5d639f775f278884b92",
       "archive/moon.pkg": "29930297053ba123993e6ca50f823c76dfc217d99a07fddad52a037fc000268d",
-      "archive/reader.mbt": "fe2ea42370f0b93559dd867dd7f95b8a4e6c3faa76aa2a660d83e371946333ce",
+      "archive/reader.mbt": "c550152034bfe7cbd71f1809ff96a5591aed910dbf58528348a521682207c559",
       "archive/reader_wbtest.mbt": "fd2cedd454183e1a2899c15babbd43b85ece09ad14c60556693c9d4693e67c88",
+      "archive/regions.mbt": "5fdba99314392822d1e8718e41e085613722259561c7898c614bb7318547616c",
+      "archive/regions_wbtest.mbt": "964625fe860e21057abb5ba58def2f49d9becc430251d703b4a44ef68dc01eb0",
       "archive/review_wbtest.mbt": "a321e45af32b23f3db5dfc8c8fe7917958b28853feaa10f3cd74181fde75051b",
-      "archive/types.mbt": "c5e0be5dac32c1aee5cf5136789f29e59fa9e016f6f6891db8df6c2ca3f4bf16",
-      "archive/writer.mbt": "03b4aa29928fbb4d3c9210aded7e8cfd1402187b69487aeffc1441f63fc0c3c1",
+      "archive/types.mbt": "df11c6332da955436dfa6c93ea37ab72336def958239ccba5572d632b2d8fe21",
+      "archive/writer.mbt": "f672c0dc98b096274e10765dcee7111b2748ca35d8a1f05d08f4c798300c5bd8",
       "archive/writer_wbtest.mbt": "0519f920fda6549c83a8c7b65406661bb3d75cb32ab8068147b9ebf8c3010854",
       "baseline_compat.mbt": "0193bccf5e6297f98873cd17e85463fd8beeb951d6979fa64aecd445c4fa70f3",
       "baseline_compat_wbtest.mbt": "80fa85040fc7bfb845d02fd67e9286a31c0416c59408dc41012fc982a990ea48",
@@ -671,6 +713,8 @@
       "context.mbt": "f1e9dd469c5ef155a8c98f640edca51fa512ed01562ce4fb6f53b7082b7e8f9c",
       "context_limits_wbtest.mbt": "26353ee4c41461413bee509062a8c4a72f8a6459758fa11c28bded232f4d2090",
       "dimensions.mbt": "ff3121f0b1a5e0db621ef232d32bdfd42f43b59f0ebdd82ceb48bedb2e60d8e0",
+      "examples/archive/make_demo.py": "6bb13c8832b3660b6f22cc078ced4b62e76b124c9ab25bb01c1e3c57c64f958a",
+      "examples/baseline/subsampled.json": "b2cfda0695c50169c2e00e3198cc8084faa4c51f0a816f879b8c7cdd7a557195",
       "fixtures/README.md": "cfcd45ce28dc74d185e5a8d8f6b5ee3f68a25fc028897663ac4419ee7f26f484",
       "fixtures/charls-golden.json": "54e28bb1e8e04a7722073fb7c926a89aeca53b4cfd5c8808cde2677d752c3f05",
       "fixtures/gray8.jls": "975ff8aad354e5e31dad78e4bdafbddadfdb1dfa54e75a10a8c2b62d129c6ce6",
@@ -701,18 +745,20 @@
       "image_wbtest.mbt": "24f12db89290000e286da2903cf3c0d32dc55363c9d77f8c9b21a723105bca3b",
       "info_json.mbt": "66013ff2eec2b322695a6da9d21a33f8fea17ecdf8c6884d30c204869b0723b2",
       "integration_wbtest.mbt": "75360b056d512c0d132839773d25498d670385856c2a16833fa234db17c1599e",
-      "integrations/zsy_archive/adapter/codec.mbt.template": "dffec1d46c737e35930d97e57d9cef46c382876dd04d8cac5aaabab3b546c61f",
+      "integrations/zsy_archive/adapter/codec.mbt.template": "ce399c8373d35be7a26a7f7ee41942bfb917c7ba62afffd76bb4c8047566fa5c",
       "integrations/zsy_archive/adapter/moon.pkg.template": "adae2239b0a26652b7c76c4810224ac379da36116570c207c473e217aab3104e",
-      "integrations/zsy_archive/cmd/driver/main.mbt.template": "4f6be39129cc6f875dce5fe8ab802320b0f47f4610a41f66d258f27c3aa0d0a1",
+      "integrations/zsy_archive/cmd/driver/main.mbt.template": "8dab1eaae22c955b26aa3c3a4b41c192e5dab4b6c0ed2e76e366169516b63d8a",
       "integrations/zsy_archive/cmd/driver/moon.pkg.template": "f648d0f872cc49a713eebe3f10d31e3d8cea1dcb76681ac69cc93776b86fbbc6",
+      "integrations/zsy_archive/cmd/regions/main.mbt.template": "d9d7154da89d34b73d0b612a4bc5d76ea2549e4cbb4ccc17bd9cae2d37773a1d",
+      "integrations/zsy_archive/cmd/regions/moon.pkg.template": "692b805971a2177abfda28f0bf8c40988c2936b368745ca1729a69cd47bd1070",
       "integrations/zsy_archive/moon.mod.template": "495f57e0412d868ecdfece1551dcd4038e92620f2ec5feb64459c1c7777f2e5c",
-      "integrations/zsy_archive/smoke/moon.pkg.template": "b56d825eac1bc769e2c4e09b996288643cbebb7b8157062b29a9494fba2c482c",
-      "integrations/zsy_archive/smoke/smoke_test.mbt.template": "d7cc06c8643a950f2d23277735496143220aef51419e33a8a5d9126592f8608f",
+      "integrations/zsy_archive/smoke/moon.pkg.template": "0c5ece01d4af1cf2503eca53ef207aafffd016e08d2643a7731ab6780b105f64",
+      "integrations/zsy_archive/smoke/smoke_test.mbt.template": "2ccf0237897a682d9ac411d83aeb39d66ce9a899dc5853fd21e026b421190637",
       "markers.mbt": "a2fd74f3601dda7853010d2211dbbbda05641c3d501b11219e8da3aec616378f",
       "maxval_wbtest.mbt": "b2e98b47e81cee73017c05aadd05a2b0de5c0a496957bacec01ddebe2ce505be",
       "metadata.mbt": "072e13c1a3913621559ae0280a486fed4cc6714e0406815df259a977e193ef6e",
       "metadata_bounds_wbtest.mbt": "af9d42e9931a1df1c7539306f82f3804d7ffec99a4edd99dd0a43e4284c352ff",
-      "moon.mod": "e76e53fa98613bd488d2f2fc0efd03cf800796cdaebcc4876f98360c59e4618a",
+      "moon.mod": "1258f5b39af1c94851e7aa2ef25a5295120f804eedf9f72b15743454ff308486",
       "moon.pkg": "0c821463a2c851988325605fcb25d1601ab896502ce1f646dd4cb2664393d14a",
       "package.json": "bc893019cfc417ddb8797f03f4cb7b8c0478035a4daa094feb92dcef586fc497",
       "pam.mbt": "dd856c292227ec69467c61a11ae2329cbf44307d387583b65ff3b9b9e0f44808",
@@ -727,11 +773,13 @@
       "rows.mbt": "29cbe19512149fef42d975060509b7acfa97b7b6fa0b73cdbf4a83cbef8744df",
       "scan.mbt": "7e27ada0c34d92c597f15ac2e68b7b519f7683f5033f3ec381f525b397314390",
       "scan_wbtest.mbt": "a346cfd8b240ebd1b64c475b4bad2cc25be9d77e1aa8b288517eaf2727639838",
-      "scripts/archive.mjs": "ab5ae5441941b13aca01e68acbeb4e2c4d7037802e2a84ce8764611b496243ea",
-      "scripts/archive_scope.py": "c1c7c347b422868926adac7ba8cf9a36286eabaa3d0ced19752372bb680c9249",
+      "scripts/archive.mjs": "e4077fc27ac26f73b05e625f31b7411aef9a985d796c527e9140b0a25e105e5e",
+      "scripts/archive_scope.py": "c245c2b276ca7624aecfda6f2a03ea8d67da895e70f9b7191061c7989a6c33b2",
       "scripts/baseline.mjs": "cccbe6fd0a24d7064f8b9db43594e5ca1d93fdbd834aeaa3cbbc4b79f3bf3145",
+      "scripts/check_archive_consumer.py": "4ac85faa362c6d11045624eff83a8feef45fd3e6629442746fbb2991b4b81668",
       "scripts/check_distribution.py": "1d81dac68179d70f2a9800d3f10e11b732a05692047da9536791f2f667443cf3",
       "scripts/count_loc.py": "96bf9584b26158dba4f6306e0713ea588b342ec6a8e2413b8c3f7421e922f5f3",
+      "scripts/demo_regions.py": "58828a4d6d2756f909a9d11a81e11e2d2f6eb0cc506c8ed559c850f06546e017",
       "scripts/export_local.py": "09824f3763de1753c92bd371262ab8fa1995430e938491a7a593a71390c85033",
       "scripts/interop.py": "465d8acb62a85a9862fa1696d41669f4f6a74e41bedb423ee111fd1b3d549101",
       "scripts/moonjls.mjs": "a5978d3bf34dc6088d3a0e062a244ac028aadb49de8e91bf7fef268d0d1c3fea",
@@ -741,12 +789,12 @@
       "scripts/t87_parameter_matrix.py": "8288a2ce838c57b93b7d0cc205ee19765a0224963117609e035796603975d968",
       "scripts/t87_partial_defaults.py": "82c4a9ab38659ab002cba8676718d860b3b51b6c219d8e2ed433b88d32b4332f",
       "scripts/t87_syntax_vectors.py": "194f7ff14bd34b248e64da4a4ab90df10fb267be0876b86a9219bf1b449a09f9",
-      "scripts/test_archive_file_cli.py": "8fa59674abcedfd901f6f9c6f3d922a0562592ed4c9c267d197fe42416956ac0",
-      "scripts/test_archive_upstream.py": "5b08363413bfb73c7e431577bb4cf263361487637c8f692adcdc896a6439f4cb",
+      "scripts/test_archive_file_cli.py": "38c080f9eba8519610c72b161958f49ddfad79fe047cf0af1b5591ad3489b10f",
+      "scripts/test_archive_upstream.py": "d0ccd884b87b7d92f3d442f02c9c3acd3c3d03fd897eb79650b355da41aea314",
       "scripts/test_baseline_cli.py": "3a93f5cc14ab3d01f3879406c46b278fe3755d00aef116a8c8752e5ebd5180cf",
       "scripts/test_distribution.py": "e5950c742ac4ca8169c582adb4a397a753a53cf4b15a79763835095dea297e3d",
       "scripts/test_file_cli.py": "55b3b2930ccd36f9b3160d6eed7cf211b486f6c504bb462f2a1ad07a3e970587",
-      "scripts/validate.py": "8946123d9b83d4bf87ca72c400c4c1ef02707527cc9b5b12c6048ccda6c97e4b",
+      "scripts/validate.py": "7bd3b8a1e8399af04088fdd7425960a77d5fa486173b68b6ffd4b30604d12c85",
       "types.mbt": "18678ecc7000e89898c40e7453c87ff51a585228ddf266661380cc26abb30bd0"
     },
     "scope": "Core/tests, compiler configuration, integration templates, notices/licenses, scripts and fixtures; excludes report docs, generated interfaces and build output"
@@ -819,7 +867,7 @@
         "For MAXVAL<128 with NEAR>0 these vectors use explicit legal thresholds/RESET. The legacy reference implicit threshold defaults differ from final T.87 C.5; they are not treated as standard-default evidence."
       ]
     },
-    "recorded_at": "2026-12-03T16:01:52.121173+08:00",
+    "recorded_at": "2026-12-11T14:36:30.416189+08:00",
     "result": "PASS",
     "mode": "live-bidirectional",
     "cases": 144,
@@ -2302,12 +2350,12 @@
   },
   "baseline_evidence": {
     "T87_BASELINE_CONFORMANCE.json": {
-      "recorded_at": "2026-12-03T16:03:56.218512+08:00",
+      "recorded_at": "2026-12-11T14:38:29.119101+08:00",
       "result": "PASS_ALL_12",
       "standard": "ITU-T T.87 clauses 8.2 and 8.3; normative Table E.2 order",
       "scope": "The minimum 12-case conformance image set does not exhaust baseline mechanisms; mapping, point transform, restart and syntax tests are separately required.",
       "source": {
-        "production_source_sha256": "d37322c03ce2ce413ee41190905fab1682730d0849e68d3a75d3579a512fa941",
+        "production_source_sha256": "c1e4e29a02faedc1a1f1fd2676c6914ac2235ec5907bf8b23d80ccff92d4e022",
         "files": {
           "baseline_compat.mbt": "0193bccf5e6297f98873cd17e85463fd8beeb951d6979fa64aecd445c4fa70f3",
           "baseline_container.mbt": "f9799b4d8d1fbb3e84fd28b515722bb2d0bd2f173ce249e1b97d9cbbcda8f13e",
@@ -2338,19 +2386,19 @@
           "rows.mbt": "29cbe19512149fef42d975060509b7acfa97b7b6fa0b73cdbf4a83cbef8744df",
           "scan.mbt": "7e27ada0c34d92c597f15ac2e68b7b519f7683f5033f3ec381f525b397314390",
           "types.mbt": "18678ecc7000e89898c40e7453c87ff51a585228ddf266661380cc26abb30bd0",
-          "moon.mod": "e76e53fa98613bd488d2f2fc0efd03cf800796cdaebcc4876f98360c59e4618a",
+          "moon.mod": "1258f5b39af1c94851e7aa2ef25a5295120f804eedf9f72b15743454ff308486",
           "moon.pkg": "0c821463a2c851988325605fcb25d1601ab896502ce1f646dd4cb2664393d14a",
           "cmd/interop/main.mbt": "20c74f1aad4fc964ea1ae9a4eadf2295d137f5b56d800c72fbd404b2c54c4e39",
           "cmd/interop/moon.pkg": "098cc2ccedac974995a03b38b8a5834afd59c9cb94508d206e3c9ea86827c21e"
         },
-        "git_head": "f53107b3adc5888ccb18705f60aafaeba5074d36",
+        "git_head": "105a663054e39bfed50875f36e61bd526c4b9b7e",
         "note": "File hashes include local uncommitted baseline implementation; git HEAD alone is not the tested revision."
       },
       "source_unchanged_during_run": true,
       "tools": {
-        "platform": "Windows-11-10.0.26200-SP0",
+        "platform": "Windows-11-10.0.26300-SP0",
         "python": "3.13.7",
-        "moon": "moon 0.1.20261021 (a4f8933 2026-10-21) ~\\.moon\\bin\\moon.exe\nmoonc v0.10.17+093cb8f9c (2026-10-21) \\\\?\\C:\\Users\\11619\\.moon\\bin\\moonc.exe\nmoonrun 0.1.20261021 (a4f8933 2026-10-21) \\\\?\\C:\\Users\\11619\\.moon\\bin\\moonrun.exe\n\nFeature flags enabled: rr_moon_mod,rr_moon_pkg",
+        "moon": "moon 0.1.20261021 (a4f8933 2026-10-21) ~\\.moon\\bin\\moon.exe\nmoonc v0.10.17+093cb8f9c (2026-10-21) ~\\.moon\\bin\\moonc.exe\nmoonrun 0.1.20261021 (a4f8933 2026-10-21) ~\\.moon\\bin\\moonrun.exe\n\nFeature flags enabled: rr_moon_mod,rr_moon_pkg",
         "node": "v24.22.3"
       },
       "source_archive_sha256": "b2c250453f631248bc3744bc50c935adcc94f55784f19b2fa1fa28ee8b803b70",
@@ -2555,12 +2603,12 @@
       ]
     },
     "T87_SYNTAX_VALIDATION.json": {
-      "recorded_at": "2026-12-03T16:02:03.864239+08:00",
+      "recorded_at": "2026-12-11T14:36:46.106271+08:00",
       "result": "PASS",
       "cases": 82,
-      "fixture_sha256": "67265266fdf8c3e6be07b57a5789608234f9cf7f63494661df4e8255bb61408b",
+      "fixture_sha256": "1f2aff94ea30a99b3c440ff0622525832ad8055e5adba62094cdc72530e1e7f4",
       "source": {
-        "production_source_sha256": "d37322c03ce2ce413ee41190905fab1682730d0849e68d3a75d3579a512fa941",
+        "production_source_sha256": "c1e4e29a02faedc1a1f1fd2676c6914ac2235ec5907bf8b23d80ccff92d4e022",
         "files": {
           "baseline_compat.mbt": "0193bccf5e6297f98873cd17e85463fd8beeb951d6979fa64aecd445c4fa70f3",
           "baseline_container.mbt": "f9799b4d8d1fbb3e84fd28b515722bb2d0bd2f173ce249e1b97d9cbbcda8f13e",
@@ -2591,19 +2639,19 @@
           "rows.mbt": "29cbe19512149fef42d975060509b7acfa97b7b6fa0b73cdbf4a83cbef8744df",
           "scan.mbt": "7e27ada0c34d92c597f15ac2e68b7b519f7683f5033f3ec381f525b397314390",
           "types.mbt": "18678ecc7000e89898c40e7453c87ff51a585228ddf266661380cc26abb30bd0",
-          "moon.mod": "e76e53fa98613bd488d2f2fc0efd03cf800796cdaebcc4876f98360c59e4618a",
+          "moon.mod": "1258f5b39af1c94851e7aa2ef25a5295120f804eedf9f72b15743454ff308486",
           "moon.pkg": "0c821463a2c851988325605fcb25d1601ab896502ce1f646dd4cb2664393d14a",
           "cmd/interop/main.mbt": "20c74f1aad4fc964ea1ae9a4eadf2295d137f5b56d800c72fbd404b2c54c4e39",
           "cmd/interop/moon.pkg": "098cc2ccedac974995a03b38b8a5834afd59c9cb94508d206e3c9ea86827c21e"
         },
-        "git_head": "f53107b3adc5888ccb18705f60aafaeba5074d36",
+        "git_head": "105a663054e39bfed50875f36e61bd526c4b9b7e",
         "note": "File hashes include local uncommitted baseline implementation; git HEAD alone is not the tested revision."
       },
       "source_unchanged_during_run": true,
       "tools": {
-        "platform": "Windows-11-10.0.26200-SP0",
+        "platform": "Windows-11-10.0.26300-SP0",
         "python": "3.13.7",
-        "moon": "moon 0.1.20261021 (a4f8933 2026-10-21) ~\\.moon\\bin\\moon.exe\nmoonc v0.10.17+093cb8f9c (2026-10-21) \\\\?\\C:\\Users\\11619\\.moon\\bin\\moonc.exe\nmoonrun 0.1.20261021 (a4f8933 2026-10-21) \\\\?\\C:\\Users\\11619\\.moon\\bin\\moonrun.exe\n\nFeature flags enabled: rr_moon_mod,rr_moon_pkg",
+        "moon": "moon 0.1.20261021 (a4f8933 2026-10-21) ~\\.moon\\bin\\moon.exe\nmoonc v0.10.17+093cb8f9c (2026-10-21) ~\\.moon\\bin\\moonc.exe\nmoonrun 0.1.20261021 (a4f8933 2026-10-21) ~\\.moon\\bin\\moonrun.exe\n\nFeature flags enabled: rr_moon_mod,rr_moon_pkg",
         "node": "v24.22.3"
       },
       "reference": {
@@ -3459,7 +3507,7 @@
       ]
     },
     "T87_PARAMETER_VALIDATION.json": {
-      "recorded_at": "2026-12-03T16:02:21.969942+08:00",
+      "recorded_at": "2026-12-11T14:37:07.118168+08:00",
       "result": "PASS_LIVE_BIDIRECTIONAL",
       "reference": {
         "name": "ITU-T T.87 accompanying JPEG-LS Reference Software V1.00X (1999-03-04)",
@@ -3483,7 +3531,7 @@
         ]
       },
       "source": {
-        "production_source_sha256": "d37322c03ce2ce413ee41190905fab1682730d0849e68d3a75d3579a512fa941",
+        "production_source_sha256": "c1e4e29a02faedc1a1f1fd2676c6914ac2235ec5907bf8b23d80ccff92d4e022",
         "files": {
           "baseline_compat.mbt": "0193bccf5e6297f98873cd17e85463fd8beeb951d6979fa64aecd445c4fa70f3",
           "baseline_container.mbt": "f9799b4d8d1fbb3e84fd28b515722bb2d0bd2f173ce249e1b97d9cbbcda8f13e",
@@ -3514,25 +3562,25 @@
           "rows.mbt": "29cbe19512149fef42d975060509b7acfa97b7b6fa0b73cdbf4a83cbef8744df",
           "scan.mbt": "7e27ada0c34d92c597f15ac2e68b7b519f7683f5033f3ec381f525b397314390",
           "types.mbt": "18678ecc7000e89898c40e7453c87ff51a585228ddf266661380cc26abb30bd0",
-          "moon.mod": "e76e53fa98613bd488d2f2fc0efd03cf800796cdaebcc4876f98360c59e4618a",
+          "moon.mod": "1258f5b39af1c94851e7aa2ef25a5295120f804eedf9f72b15743454ff308486",
           "moon.pkg": "0c821463a2c851988325605fcb25d1601ab896502ce1f646dd4cb2664393d14a",
           "cmd/interop/main.mbt": "20c74f1aad4fc964ea1ae9a4eadf2295d137f5b56d800c72fbd404b2c54c4e39",
           "cmd/interop/moon.pkg": "098cc2ccedac974995a03b38b8a5834afd59c9cb94508d206e3c9ea86827c21e"
         },
-        "git_head": "f53107b3adc5888ccb18705f60aafaeba5074d36",
+        "git_head": "105a663054e39bfed50875f36e61bd526c4b9b7e",
         "note": "File hashes include local uncommitted baseline implementation; git HEAD alone is not the tested revision."
       },
       "source_unchanged_during_run": true,
       "tools": {
-        "platform": "Windows-11-10.0.26200-SP0",
+        "platform": "Windows-11-10.0.26300-SP0",
         "python": "3.13.7",
-        "moon": "moon 0.1.20261021 (a4f8933 2026-10-21) ~\\.moon\\bin\\moon.exe\nmoonc v0.10.17+093cb8f9c (2026-10-21) \\\\?\\C:\\Users\\11619\\.moon\\bin\\moonc.exe\nmoonrun 0.1.20261021 (a4f8933 2026-10-21) \\\\?\\C:\\Users\\11619\\.moon\\bin\\moonrun.exe\n\nFeature flags enabled: rr_moon_mod,rr_moon_pkg",
+        "moon": "moon 0.1.20261021 (a4f8933 2026-10-21) ~\\.moon\\bin\\moon.exe\nmoonc v0.10.17+093cb8f9c (2026-10-21) ~\\.moon\\bin\\moonc.exe\nmoonrun 0.1.20261021 (a4f8933 2026-10-21) ~\\.moon\\bin\\moonrun.exe\n\nFeature flags enabled: rr_moon_mod,rr_moon_pkg",
         "node": "v24.22.3"
       },
-      "source_fixture_sha256": "dbef24d784d7f3b3e8144a8009dd20400ffe3518983a3a2c68816aa4581d4011",
+      "source_fixture_sha256": "6f75db78469290bc5dc4bbdc875404234ef5cc0b8f3f036a6e22133c59650af3",
       "historical_failure_receipt": {
         "path": "fixtures/t87-baseline-parameters/large-reset-regression-before-fix.json",
-        "sha256": "1a47793210cc8e828f3327c599f6b49014865aa59f2594c9b54fe4c680c06d6f",
+        "sha256": "884c41fa7ffed6cc0148ddb4325d2f8cbaf62e14883fe8fc08f064b2268f0668",
         "case": "max65535-near0-reset65535-gray-long-noise"
       },
       "cases": 79,
@@ -4968,10 +5016,10 @@
       ]
     },
     "T87_PARTIAL_DEFAULTS_VALIDATION.json": {
-      "recorded_at": "2026-12-03T16:02:24.765865+08:00",
+      "recorded_at": "2026-12-11T14:37:09.690515+08:00",
       "result": "PASS_LIVE_BIDIRECTIONAL",
       "source": {
-        "production_source_sha256": "d37322c03ce2ce413ee41190905fab1682730d0849e68d3a75d3579a512fa941",
+        "production_source_sha256": "c1e4e29a02faedc1a1f1fd2676c6914ac2235ec5907bf8b23d80ccff92d4e022",
         "files": {
           "baseline_compat.mbt": "0193bccf5e6297f98873cd17e85463fd8beeb951d6979fa64aecd445c4fa70f3",
           "baseline_container.mbt": "f9799b4d8d1fbb3e84fd28b515722bb2d0bd2f173ce249e1b97d9cbbcda8f13e",
@@ -5002,22 +5050,22 @@
           "rows.mbt": "29cbe19512149fef42d975060509b7acfa97b7b6fa0b73cdbf4a83cbef8744df",
           "scan.mbt": "7e27ada0c34d92c597f15ac2e68b7b519f7683f5033f3ec381f525b397314390",
           "types.mbt": "18678ecc7000e89898c40e7453c87ff51a585228ddf266661380cc26abb30bd0",
-          "moon.mod": "e76e53fa98613bd488d2f2fc0efd03cf800796cdaebcc4876f98360c59e4618a",
+          "moon.mod": "1258f5b39af1c94851e7aa2ef25a5295120f804eedf9f72b15743454ff308486",
           "moon.pkg": "0c821463a2c851988325605fcb25d1601ab896502ce1f646dd4cb2664393d14a",
           "cmd/interop/main.mbt": "20c74f1aad4fc964ea1ae9a4eadf2295d137f5b56d800c72fbd404b2c54c4e39",
           "cmd/interop/moon.pkg": "098cc2ccedac974995a03b38b8a5834afd59c9cb94508d206e3c9ea86827c21e"
         },
-        "git_head": "f53107b3adc5888ccb18705f60aafaeba5074d36",
+        "git_head": "105a663054e39bfed50875f36e61bd526c4b9b7e",
         "note": "File hashes include local uncommitted baseline implementation; git HEAD alone is not the tested revision."
       },
       "source_unchanged_during_run": true,
       "tools": {
-        "platform": "Windows-11-10.0.26200-SP0",
+        "platform": "Windows-11-10.0.26300-SP0",
         "python": "3.13.7",
-        "moon": "moon 0.1.20261021 (a4f8933 2026-10-21) ~\\.moon\\bin\\moon.exe\nmoonc v0.10.17+093cb8f9c (2026-10-21) \\\\?\\C:\\Users\\11619\\.moon\\bin\\moonc.exe\nmoonrun 0.1.20261021 (a4f8933 2026-10-21) \\\\?\\C:\\Users\\11619\\.moon\\bin\\moonrun.exe\n\nFeature flags enabled: rr_moon_mod,rr_moon_pkg",
+        "moon": "moon 0.1.20261021 (a4f8933 2026-10-21) ~\\.moon\\bin\\moon.exe\nmoonc v0.10.17+093cb8f9c (2026-10-21) ~\\.moon\\bin\\moonc.exe\nmoonrun 0.1.20261021 (a4f8933 2026-10-21) ~\\.moon\\bin\\moonrun.exe\n\nFeature flags enabled: rr_moon_mod,rr_moon_pkg",
         "node": "v24.22.3"
       },
-      "fixture_sha256": "17d7a78919bbd62b10184cb251115fe67bd2041ac6f9d2b3df0a5c4f8d664129",
+      "fixture_sha256": "446ade28e6889048866ee20c1352571e4a97daf0a227f72bea8c0b689898aee5",
       "reference": {
         "name": "ITU-T T.87 accompanying JPEG-LS Reference Software V1.00X (1999-03-04)",
         "source": "https://www.itu.int/rec/dologin_pub.asp?id=T-REC-T.87-199806-I!!ZPF-E&lang=e&type=items",
@@ -5154,7 +5202,7 @@
       ]
     },
     "BASELINE_FILE_VALIDATION.json": {
-      "recorded_at": "2026-12-03T16:03:25.881630+08:00",
+      "recorded_at": "2026-12-11T14:37:44.709845+08:00",
       "result": "PASS",
       "cases": 7,
       "results": [
@@ -5190,9 +5238,43 @@
       "scope": "Actual filesystem/JSON adapter and public MoonBit baseline API; full-image materialization"
     }
   },
+  "archive_overlap_demo": {
+    "toolchain": "0.10.22+124d61d05",
+    "dependency_sha256": "1e94666b88c09654f7d2eb31bfe58962a1833a5ac745764998714dd90779ccaa",
+    "logical_read_bytes": "payload excludes the one-time framing and index read",
+    "backend_results": {
+      "js": {
+        "codec": "ZSY2221/moon_jpegls@0.10.1",
+        "requests": 4,
+        "index_and_framing_bytes": 3474,
+        "sequential_payload_bytes": 1975,
+        "shared_payload_bytes": 1021,
+        "sequential_decodes": 9,
+        "shared_decodes": 5,
+        "shared_payload_reads": 9,
+        "max_error": 3,
+        "missing_pixels": 76,
+        "verified_tiles": 60
+      },
+      "wasm-gc": {
+        "codec": "ZSY2221/moon_jpegls@0.10.1",
+        "requests": 4,
+        "index_and_framing_bytes": 3474,
+        "sequential_payload_bytes": 1975,
+        "shared_payload_bytes": 1021,
+        "sequential_decodes": 9,
+        "shared_decodes": 5,
+        "shared_payload_reads": 9,
+        "max_error": 3,
+        "missing_pixels": 76,
+        "verified_tiles": 60
+      }
+    },
+    "result": "PASS"
+  },
   "archive_evidence": {
     "ARCHIVE_UPSTREAM_VALIDATION.json": {
-      "recorded_at": "2026-12-03T16:03:44.760233+08:00",
+      "recorded_at": "2026-12-11T14:38:09.150798+08:00",
       "result": "PASS",
       "reuse": {
         "module": "ZSY2221/moon_jpegls",
@@ -5212,34 +5294,24 @@
           "core/table_stream.mbt": "4f6d39f342757b38c99e9827e7a6764c2b8d875f167be210bd3661e74823a55f"
         },
         "archive_source_files": {
-          "archive/format.mbt": "bea565d1afc7d72e565dd2ced035f3dba32f9e09cf5980852b6c1a220f7aff59",
-          "archive/mask.mbt": "731819c9ae8c96f9764481949e947fb1d326c759b4e6aaa8fe5a38dd07a04448",
-          "archive/reader.mbt": "fe2ea42370f0b93559dd867dd7f95b8a4e6c3faa76aa2a660d83e371946333ce",
-          "archive/types.mbt": "c5e0be5dac32c1aee5cf5136789f29e59fa9e016f6f6891db8df6c2ca3f4bf16",
-          "archive/writer.mbt": "03b4aa29928fbb4d3c9210aded7e8cfd1402187b69487aeffc1441f63fc0c3c1",
-          "integrations/zsy_archive/adapter/codec.mbt.template": "dffec1d46c737e35930d97e57d9cef46c382876dd04d8cac5aaabab3b546c61f",
-          "integrations/zsy_archive/adapter/moon.pkg.template": "22df8d56013197c7b1375ef464dc9047ce41b407ba64be664f492c1378ae803c",
-          "integrations/zsy_archive/cmd/driver/main.mbt.template": "b78b82fec19a07bded19420f6d3fbfd4cca7869a885e18a9af8e7c3322118d86",
-          "integrations/zsy_archive/cmd/driver/moon.pkg.template": "95558bb8020b741e34a0fd41e5cfe6797d535b8248c505bfda18995cc79bb620",
-          "integrations/zsy_archive/moon.mod.template": "5146d1dbd72c0269d437be656d56ee6f25af77e272a31ef5e3e3a66bfd086342",
-          "integrations/zsy_archive/smoke/moon.pkg.template": "b56d825eac1bc769e2c4e09b996288643cbebb7b8157062b29a9494fba2c482c",
-          "integrations/zsy_archive/smoke/smoke_test.mbt.template": "d7cc06c8643a950f2d23277735496143220aef51419e33a8a5d9126592f8608f"
+          "archive/format.mbt": "8cbf7e493cded758f5631281102c4765fc1047c3ccd737b575a83aa9cea7f68c",
+          "archive/mask.mbt": "1ed6d636c5a9c629ca3ff88ccf99f6bf3c2bab28c4c7b5d639f775f278884b92",
+          "archive/reader.mbt": "c550152034bfe7cbd71f1809ff96a5591aed910dbf58528348a521682207c559",
+          "archive/regions.mbt": "5fdba99314392822d1e8718e41e085613722259561c7898c614bb7318547616c",
+          "archive/types.mbt": "df11c6332da955436dfa6c93ea37ab72336def958239ccba5572d632b2d8fe21",
+          "archive/writer.mbt": "f672c0dc98b096274e10765dcee7111b2748ca35d8a1f05d08f4c798300c5bd8",
+          "integrations/zsy_archive/adapter/codec.mbt.template": "ce399c8373d35be7a26a7f7ee41942bfb917c7ba62afffd76bb4c8047566fa5c",
+          "integrations/zsy_archive/adapter/moon.pkg.template": "adae2239b0a26652b7c76c4810224ac379da36116570c207c473e217aab3104e",
+          "integrations/zsy_archive/cmd/driver/main.mbt.template": "8dab1eaae22c955b26aa3c3a4b41c192e5dab4b6c0ed2e76e366169516b63d8a",
+          "integrations/zsy_archive/cmd/driver/moon.pkg.template": "f648d0f872cc49a713eebe3f10d31e3d8cea1dcb76681ac69cc93776b86fbbc6",
+          "integrations/zsy_archive/cmd/regions/main.mbt.template": "d9d7154da89d34b73d0b612a4bc5d76ea2549e4cbb4ccc17bd9cae2d37773a1d",
+          "integrations/zsy_archive/cmd/regions/moon.pkg.template": "692b805971a2177abfda28f0bf8c40988c2936b368745ca1729a69cd47bd1070",
+          "integrations/zsy_archive/moon.mod.template": "495f57e0412d868ecdfece1551dcd4038e92620f2ec5feb64459c1c7777f2e5c",
+          "integrations/zsy_archive/smoke/moon.pkg.template": "0c5ece01d4af1cf2503eca53ef207aafffd016e08d2643a7731ab6780b105f64",
+          "integrations/zsy_archive/smoke/smoke_test.mbt.template": "2ccf0237897a682d9ac411d83aeb39d66ce9a899dc5853fd21e026b421190637"
         },
-        "driver_sha256": "68db8aad25d0fad4e4c88b6a0140ab33cbaab3ee3c6a46de86d608f7761387cd",
-        "current_upstream": {
-          "github_head": {
-            "url": "https://api.github.com/repos/ZSY2221/moon_jpegls/commits/main",
-            "sha": "d4a0ba28f7ee10b63895863da4cb9f20de1558f7",
-            "version": null,
-            "error": null
-          },
-          "registry_manifest": {
-            "url": "https://mooncakes.io/api/v0/manifest/ZSY2221/moon_jpegls",
-            "sha": null,
-            "version": "0.12.1",
-            "error": null
-          }
-        },
+        "driver_sha256": "4eeac7492a860d553d3abe397783d557e8711f80128b2bc6df78097659e90793",
+        "current_upstream": {},
         "toolchain": "0.10.22+124d61d05",
         "node": "v24.22.3"
       },
@@ -5261,15 +5333,15 @@
         {
           "target": "wasm-gc",
           "result": "PASS",
-          "total": 2,
-          "passed": 2,
+          "total": 4,
+          "passed": 4,
           "scope": "Pure MoonBit archive plus actual unchanged registry codec adapter; no JavaScript host"
         },
         {
           "target": "js",
           "result": "PASS",
-          "total": 2,
-          "passed": 2,
+          "total": 4,
+          "passed": 4,
           "scope": "Pure MoonBit archive plus actual unchanged registry codec adapter; no JavaScript host"
         }
       ],
@@ -5292,6 +5364,126 @@
           },
           "archive_bytes": 399917,
           "archive_sha256": "363f48954eacd000f223b70d11f6bf974e1b9f35ac45a8911f1cd4fc51aa0e9d",
+          "repeated_queries": {
+            "result": "PASS",
+            "queries": [
+              {
+                "frame": 2,
+                "region": {
+                  "x": 70,
+                  "y": 69,
+                  "width": 11,
+                  "height": 9
+                },
+                "payload_ranges": [
+                  {
+                    "offset": "230120",
+                    "length": 2015
+                  },
+                  {
+                    "offset": "232135",
+                    "length": 74
+                  }
+                ],
+                "stats": {
+                  "range_reads": 2,
+                  "tiles_decoded": 1,
+                  "tiles_selected": 1,
+                  "compressed_bytes": "2089",
+                  "decoded_samples": "1024"
+                },
+                "missing_pixels": 3,
+                "maximum_valid_sample_error": 0
+              },
+              {
+                "frame": 2,
+                "region": {
+                  "x": 70,
+                  "y": 69,
+                  "width": 11,
+                  "height": 9
+                },
+                "payload_ranges": [
+                  {
+                    "offset": "230120",
+                    "length": 2015
+                  },
+                  {
+                    "offset": "232135",
+                    "length": 74
+                  }
+                ],
+                "stats": {
+                  "range_reads": 2,
+                  "tiles_decoded": 1,
+                  "tiles_selected": 1,
+                  "compressed_bytes": "2089",
+                  "decoded_samples": "1024"
+                },
+                "missing_pixels": 3,
+                "maximum_valid_sample_error": 0
+              },
+              {
+                "frame": 3,
+                "region": {
+                  "x": 254,
+                  "y": 190,
+                  "width": 2,
+                  "height": 2
+                },
+                "payload_ranges": [
+                  {
+                    "offset": "387103",
+                    "length": 1950
+                  },
+                  {
+                    "offset": "389053",
+                    "length": 72
+                  }
+                ],
+                "stats": {
+                  "range_reads": 2,
+                  "tiles_decoded": 1,
+                  "tiles_selected": 1,
+                  "compressed_bytes": "2022",
+                  "decoded_samples": "1024"
+                },
+                "missing_pixels": 0,
+                "maximum_valid_sample_error": 0
+              },
+              {
+                "frame": 0,
+                "region": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 2,
+                  "height": 2
+                },
+                "payload_ranges": [],
+                "stats": {
+                  "range_reads": 0,
+                  "tiles_decoded": 0,
+                  "tiles_selected": 1,
+                  "compressed_bytes": "0",
+                  "decoded_samples": "0"
+                },
+                "missing_pixels": 4,
+                "maximum_valid_sample_error": 0
+              }
+            ],
+            "once_open_bytes": 10867,
+            "single_reader_bytes": 17067,
+            "reopened_bytes": 49668,
+            "single_reader_ranges": 11,
+            "reopened_ranges": 26,
+            "avoided_reopen_bytes": 32601,
+            "aggregate_limits_tested": [
+              "max_output_samples",
+              "max_query_tiles",
+              "max_query_work_samples"
+            ],
+            "scope": "Same Reader, no tile cache. Counted host byte ranges vs four separately opened queries."
+          },
           "frame": 2,
           "region": {
             "x": 70,
@@ -5332,6 +5524,9 @@
             "decoded_samples": 49152,
             "error_bound": 0,
             "samples_compared": 49152,
+            "roi_samples_compared": 99,
+            "maximum_valid_roi_error": 0,
+            "validity_source": "External source mask, not carried by the single JLS",
             "scope": "Same published codec and same source values; complete frame decode, no indexed archive query"
           }
         },
@@ -5353,6 +5548,194 @@
           },
           "archive_bytes": 137834,
           "archive_sha256": "52229f41e39803412acab8581c55d99c285fffce4833ef7002083aa2bdffa0fa",
+          "repeated_queries": {
+            "result": "PASS",
+            "queries": [
+              {
+                "frame": 1,
+                "region": {
+                  "x": 27,
+                  "y": 19,
+                  "width": 14,
+                  "height": 16
+                },
+                "payload_ranges": [
+                  {
+                    "offset": "42718",
+                    "length": 2695
+                  },
+                  {
+                    "offset": "45413",
+                    "length": 54
+                  },
+                  {
+                    "offset": "45467",
+                    "length": 2698
+                  },
+                  {
+                    "offset": "48165",
+                    "length": 54
+                  },
+                  {
+                    "offset": "53864",
+                    "length": 2699
+                  },
+                  {
+                    "offset": "56563",
+                    "length": 54
+                  },
+                  {
+                    "offset": "56617",
+                    "length": 2716
+                  },
+                  {
+                    "offset": "59333",
+                    "length": 56
+                  }
+                ],
+                "stats": {
+                  "range_reads": 8,
+                  "tiles_decoded": 4,
+                  "tiles_selected": 4,
+                  "compressed_bytes": "11026",
+                  "decoded_samples": "9216"
+                },
+                "missing_pixels": 6,
+                "maximum_valid_sample_error": 3
+              },
+              {
+                "frame": 1,
+                "region": {
+                  "x": 27,
+                  "y": 19,
+                  "width": 14,
+                  "height": 16
+                },
+                "payload_ranges": [
+                  {
+                    "offset": "42718",
+                    "length": 2695
+                  },
+                  {
+                    "offset": "45413",
+                    "length": 54
+                  },
+                  {
+                    "offset": "45467",
+                    "length": 2698
+                  },
+                  {
+                    "offset": "48165",
+                    "length": 54
+                  },
+                  {
+                    "offset": "53864",
+                    "length": 2699
+                  },
+                  {
+                    "offset": "56563",
+                    "length": 54
+                  },
+                  {
+                    "offset": "56617",
+                    "length": 2716
+                  },
+                  {
+                    "offset": "59333",
+                    "length": 56
+                  }
+                ],
+                "stats": {
+                  "range_reads": 8,
+                  "tiles_decoded": 4,
+                  "tiles_selected": 4,
+                  "compressed_bytes": "11026",
+                  "decoded_samples": "9216"
+                },
+                "missing_pixels": 6,
+                "maximum_valid_sample_error": 3
+              },
+              {
+                "frame": 2,
+                "region": {
+                  "x": 127,
+                  "y": 95,
+                  "width": 2,
+                  "height": 2
+                },
+                "payload_ranges": [
+                  {
+                    "offset": "129985",
+                    "length": 2688
+                  },
+                  {
+                    "offset": "132673",
+                    "length": 56
+                  },
+                  {
+                    "offset": "132729",
+                    "length": 148
+                  },
+                  {
+                    "offset": "132877",
+                    "length": 3
+                  },
+                  {
+                    "offset": "133374",
+                    "length": 159
+                  },
+                  {
+                    "offset": "133533",
+                    "length": 4
+                  },
+                  {
+                    "offset": "133537",
+                    "length": 57
+                  }
+                ],
+                "stats": {
+                  "range_reads": 7,
+                  "tiles_decoded": 4,
+                  "tiles_selected": 4,
+                  "compressed_bytes": "3115",
+                  "decoded_samples": "2475"
+                },
+                "missing_pixels": 0,
+                "maximum_valid_sample_error": 3
+              },
+              {
+                "frame": 0,
+                "region": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 2,
+                  "height": 2
+                },
+                "payload_ranges": [],
+                "stats": {
+                  "range_reads": 0,
+                  "tiles_decoded": 0,
+                  "tiles_selected": 1,
+                  "compressed_bytes": "0",
+                  "decoded_samples": "0"
+                },
+                "missing_pixels": 4,
+                "maximum_valid_sample_error": 0
+              }
+            ],
+            "once_open_bytes": 4316,
+            "single_reader_bytes": 29483,
+            "reopened_bytes": 42431,
+            "single_reader_ranges": 28,
+            "reopened_ranges": 43,
+            "avoided_reopen_bytes": 12948,
+            "aggregate_limits_tested": [
+              "max_output_samples",
+              "max_query_tiles",
+              "max_query_work_samples"
+            ],
+            "scope": "Same Reader, no tile cache. Counted host byte ranges vs four separately opened queries."
+          },
           "frame": 1,
           "region": {
             "x": 27,
@@ -5417,6 +5800,9 @@
             "decoded_samples": 37539,
             "error_bound": 3,
             "samples_compared": 37539,
+            "roi_samples_compared": 672,
+            "maximum_valid_roi_error": 3,
+            "validity_source": "External source mask, not carried by the single JLS",
             "scope": "Same published codec and same source values; complete frame decode, no indexed archive query"
           }
         },
@@ -5438,6 +5824,126 @@
           },
           "archive_bytes": 1331390,
           "archive_sha256": "b48fb078022e80f07dc0754aba407ef63bd1ae43f8925ad80b4db34984555e33",
+          "repeated_queries": {
+            "result": "PASS",
+            "queries": [
+              {
+                "frame": 4,
+                "region": {
+                  "x": 150,
+                  "y": 210,
+                  "width": 19,
+                  "height": 15
+                },
+                "payload_ranges": [
+                  {
+                    "offset": "988486",
+                    "length": 3148
+                  },
+                  {
+                    "offset": "991634",
+                    "length": 214
+                  }
+                ],
+                "stats": {
+                  "range_reads": 2,
+                  "tiles_decoded": 1,
+                  "tiles_selected": 1,
+                  "compressed_bytes": "3362",
+                  "decoded_samples": "3072"
+                },
+                "missing_pixels": 8,
+                "maximum_valid_sample_error": 3
+              },
+              {
+                "frame": 4,
+                "region": {
+                  "x": 150,
+                  "y": 210,
+                  "width": 19,
+                  "height": 15
+                },
+                "payload_ranges": [
+                  {
+                    "offset": "988486",
+                    "length": 3148
+                  },
+                  {
+                    "offset": "991634",
+                    "length": 214
+                  }
+                ],
+                "stats": {
+                  "range_reads": 2,
+                  "tiles_decoded": 1,
+                  "tiles_selected": 1,
+                  "compressed_bytes": "3362",
+                  "decoded_samples": "3072"
+                },
+                "missing_pixels": 8,
+                "maximum_valid_sample_error": 3
+              },
+              {
+                "frame": 5,
+                "region": {
+                  "x": 510,
+                  "y": 382,
+                  "width": 2,
+                  "height": 2
+                },
+                "payload_ranges": [
+                  {
+                    "offset": "1306398",
+                    "length": 3234
+                  },
+                  {
+                    "offset": "1309632",
+                    "length": 214
+                  }
+                ],
+                "stats": {
+                  "range_reads": 2,
+                  "tiles_decoded": 1,
+                  "tiles_selected": 1,
+                  "compressed_bytes": "3448",
+                  "decoded_samples": "3072"
+                },
+                "missing_pixels": 0,
+                "maximum_valid_sample_error": 3
+              },
+              {
+                "frame": 0,
+                "region": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 2,
+                  "height": 2
+                },
+                "payload_ranges": [],
+                "stats": {
+                  "range_reads": 0,
+                  "tiles_decoded": 0,
+                  "tiles_selected": 1,
+                  "compressed_bytes": "0",
+                  "decoded_samples": "0"
+                },
+                "missing_pixels": 4,
+                "maximum_valid_sample_error": 0
+              }
+            ],
+            "once_open_bytes": 21617,
+            "single_reader_bytes": 31789,
+            "reopened_bytes": 96640,
+            "single_reader_ranges": 11,
+            "reopened_ranges": 26,
+            "avoided_reopen_bytes": 64851,
+            "aggregate_limits_tested": [
+              "max_output_samples",
+              "max_query_tiles",
+              "max_query_work_samples"
+            ],
+            "scope": "Same Reader, no tile cache. Counted host byte ranges vs four separately opened queries."
+          },
           "frame": 4,
           "region": {
             "x": 150,
@@ -5478,6 +5984,9 @@
             "decoded_samples": 196608,
             "error_bound": 3,
             "samples_compared": 196608,
+            "roi_samples_compared": 285,
+            "maximum_valid_roi_error": 3,
+            "validity_source": "External source mask, not carried by the single JLS",
             "scope": "Same published codec and same source values; complete frame decode, no indexed archive query"
           }
         },
@@ -5499,6 +6008,178 @@
           },
           "archive_bytes": 4766,
           "archive_sha256": "0903ef28c6a51f6d8dc55b98d3295cf3ac01af99e51b68711eae28dab8545673",
+          "repeated_queries": {
+            "result": "PASS",
+            "queries": [
+              {
+                "frame": 1,
+                "region": {
+                  "x": 14,
+                  "y": 10,
+                  "width": 7,
+                  "height": 5
+                },
+                "payload_ranges": [
+                  {
+                    "offset": "1779",
+                    "length": 542
+                  },
+                  {
+                    "offset": "2321",
+                    "length": 12
+                  },
+                  {
+                    "offset": "2333",
+                    "length": 594
+                  },
+                  {
+                    "offset": "2927",
+                    "length": 18
+                  },
+                  {
+                    "offset": "3027",
+                    "length": 477
+                  },
+                  {
+                    "offset": "3504",
+                    "length": 14
+                  },
+                  {
+                    "offset": "3518",
+                    "length": 449
+                  },
+                  {
+                    "offset": "3967",
+                    "length": 10
+                  }
+                ],
+                "stats": {
+                  "range_reads": 8,
+                  "tiles_decoded": 4,
+                  "tiles_selected": 4,
+                  "compressed_bytes": "2116",
+                  "decoded_samples": "1344"
+                },
+                "missing_pixels": 2,
+                "maximum_valid_sample_error": 1
+              },
+              {
+                "frame": 1,
+                "region": {
+                  "x": 14,
+                  "y": 10,
+                  "width": 7,
+                  "height": 5
+                },
+                "payload_ranges": [
+                  {
+                    "offset": "1779",
+                    "length": 542
+                  },
+                  {
+                    "offset": "2321",
+                    "length": 12
+                  },
+                  {
+                    "offset": "2333",
+                    "length": 594
+                  },
+                  {
+                    "offset": "2927",
+                    "length": 18
+                  },
+                  {
+                    "offset": "3027",
+                    "length": 477
+                  },
+                  {
+                    "offset": "3504",
+                    "length": 14
+                  },
+                  {
+                    "offset": "3518",
+                    "length": 449
+                  },
+                  {
+                    "offset": "3967",
+                    "length": 10
+                  }
+                ],
+                "stats": {
+                  "range_reads": 8,
+                  "tiles_decoded": 4,
+                  "tiles_selected": 4,
+                  "compressed_bytes": "2116",
+                  "decoded_samples": "1344"
+                },
+                "missing_pixels": 2,
+                "maximum_valid_sample_error": 1
+              },
+              {
+                "frame": 0,
+                "region": {
+                  "x": 31,
+                  "y": 19,
+                  "width": 2,
+                  "height": 2
+                },
+                "payload_ranges": [
+                  {
+                    "offset": "1236",
+                    "length": 456
+                  },
+                  {
+                    "offset": "1692",
+                    "length": 12
+                  },
+                  {
+                    "offset": "1704",
+                    "length": 75
+                  }
+                ],
+                "stats": {
+                  "range_reads": 3,
+                  "tiles_decoded": 2,
+                  "tiles_selected": 2,
+                  "compressed_bytes": "543",
+                  "decoded_samples": "306"
+                },
+                "missing_pixels": 0,
+                "maximum_valid_sample_error": 1
+              },
+              {
+                "frame": 0,
+                "region": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 2,
+                  "height": 2
+                },
+                "payload_ranges": [],
+                "stats": {
+                  "range_reads": 0,
+                  "tiles_decoded": 0,
+                  "tiles_selected": 1,
+                  "compressed_bytes": "0",
+                  "decoded_samples": "0"
+                },
+                "missing_pixels": 4,
+                "maximum_valid_sample_error": 0
+              }
+            ],
+            "once_open_bytes": 780,
+            "single_reader_bytes": 5555,
+            "reopened_bytes": 7895,
+            "single_reader_ranges": 23,
+            "reopened_ranges": 35,
+            "avoided_reopen_bytes": 2340,
+            "aggregate_limits_tested": [
+              "max_output_samples",
+              "max_query_tiles",
+              "max_query_work_samples"
+            ],
+            "scope": "Same Reader, no tile cache. Counted host byte ranges vs four separately opened queries."
+          },
           "frame": 1,
           "region": {
             "x": 14,
@@ -5563,6 +6244,9 @@
             "decoded_samples": 1386,
             "error_bound": 1,
             "samples_compared": 1386,
+            "roi_samples_compared": 70,
+            "maximum_valid_roi_error": 1,
+            "validity_source": "External source mask, not carried by the single JLS",
             "scope": "Same published codec and same source values; complete frame decode, no indexed archive query"
           }
         },
@@ -5584,6 +6268,178 @@
           },
           "archive_bytes": 8222,
           "archive_sha256": "b4881400334c2924372a61938a2ce5f37ba68fd9e81e0f663da63834c3082d43",
+          "repeated_queries": {
+            "result": "PASS",
+            "queries": [
+              {
+                "frame": 1,
+                "region": {
+                  "x": 14,
+                  "y": 10,
+                  "width": 7,
+                  "height": 5
+                },
+                "payload_ranges": [
+                  {
+                    "offset": "3247",
+                    "length": 1046
+                  },
+                  {
+                    "offset": "4293",
+                    "length": 12
+                  },
+                  {
+                    "offset": "4305",
+                    "length": 1160
+                  },
+                  {
+                    "offset": "5465",
+                    "length": 18
+                  },
+                  {
+                    "offset": "5612",
+                    "length": 899
+                  },
+                  {
+                    "offset": "6511",
+                    "length": 14
+                  },
+                  {
+                    "offset": "6525",
+                    "length": 861
+                  },
+                  {
+                    "offset": "7386",
+                    "length": 10
+                  }
+                ],
+                "stats": {
+                  "range_reads": 8,
+                  "tiles_decoded": 4,
+                  "tiles_selected": 4,
+                  "compressed_bytes": "4020",
+                  "decoded_samples": "2688"
+                },
+                "missing_pixels": 2,
+                "maximum_valid_sample_error": 1
+              },
+              {
+                "frame": 1,
+                "region": {
+                  "x": 14,
+                  "y": 10,
+                  "width": 7,
+                  "height": 5
+                },
+                "payload_ranges": [
+                  {
+                    "offset": "3247",
+                    "length": 1046
+                  },
+                  {
+                    "offset": "4293",
+                    "length": 12
+                  },
+                  {
+                    "offset": "4305",
+                    "length": 1160
+                  },
+                  {
+                    "offset": "5465",
+                    "length": 18
+                  },
+                  {
+                    "offset": "5612",
+                    "length": 899
+                  },
+                  {
+                    "offset": "6511",
+                    "length": 14
+                  },
+                  {
+                    "offset": "6525",
+                    "length": 861
+                  },
+                  {
+                    "offset": "7386",
+                    "length": 10
+                  }
+                ],
+                "stats": {
+                  "range_reads": 8,
+                  "tiles_decoded": 4,
+                  "tiles_selected": 4,
+                  "compressed_bytes": "4020",
+                  "decoded_samples": "2688"
+                },
+                "missing_pixels": 2,
+                "maximum_valid_sample_error": 1
+              },
+              {
+                "frame": 0,
+                "region": {
+                  "x": 31,
+                  "y": 19,
+                  "width": 2,
+                  "height": 2
+                },
+                "payload_ranges": [
+                  {
+                    "offset": "2259",
+                    "length": 865
+                  },
+                  {
+                    "offset": "3124",
+                    "length": 12
+                  },
+                  {
+                    "offset": "3136",
+                    "length": 111
+                  }
+                ],
+                "stats": {
+                  "range_reads": 3,
+                  "tiles_decoded": 2,
+                  "tiles_selected": 2,
+                  "compressed_bytes": "988",
+                  "decoded_samples": "612"
+                },
+                "missing_pixels": 0,
+                "maximum_valid_sample_error": 1
+              },
+              {
+                "frame": 0,
+                "region": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 2,
+                  "height": 2
+                },
+                "payload_ranges": [],
+                "stats": {
+                  "range_reads": 0,
+                  "tiles_decoded": 0,
+                  "tiles_selected": 1,
+                  "compressed_bytes": "0",
+                  "decoded_samples": "0"
+                },
+                "missing_pixels": 4,
+                "maximum_valid_sample_error": 0
+              }
+            ],
+            "once_open_bytes": 780,
+            "single_reader_bytes": 9808,
+            "reopened_bytes": 12148,
+            "single_reader_ranges": 23,
+            "reopened_ranges": 35,
+            "avoided_reopen_bytes": 2340,
+            "aggregate_limits_tested": [
+              "max_output_samples",
+              "max_query_tiles",
+              "max_query_work_samples"
+            ],
+            "scope": "Same Reader, no tile cache. Counted host byte ranges vs four separately opened queries."
+          },
           "frame": 1,
           "region": {
             "x": 14,
@@ -5648,6 +6504,9 @@
             "decoded_samples": 2772,
             "error_bound": 1,
             "samples_compared": 2772,
+            "roi_samples_compared": 140,
+            "maximum_valid_roi_error": 1,
+            "validity_source": "External source mask, not carried by the single JLS",
             "scope": "Same published codec and same source values; complete frame decode, no indexed archive query"
           }
         }
@@ -5887,9 +6746,9 @@
       "scope": "Archive composition with actual published ecosystem codec; no claims of new JPEG-LS algorithm"
     },
     "ARCHIVE_FILE_VALIDATION.json": {
-      "recorded_at": "2026-12-03T16:03:51.372733+08:00",
+      "recorded_at": "2026-12-11T14:38:24.387311+08:00",
       "result": "PASS",
-      "cases": 7,
+      "cases": 11,
       "results": [
         {
           "case": "raw-multiframe-rgb-nodata-near3-pack",
@@ -5914,11 +6773,30 @@
           "result": "PASS"
         },
         {
+          "case": "single-reader-streamed-jsonl-compared-with-three-separate-crops",
+          "result": "PASS",
+          "opened_bytes": 2692,
+          "reopened_bytes": 8786,
+          "single_reader_bytes": 3402
+        },
+        {
+          "case": "batch-no-overwrite-bounds-order-and-duplicate-key-validation",
+          "result": "PASS"
+        },
+        {
           "case": "existing-files-are-not-overwritten",
           "result": "PASS"
         },
         {
           "case": "unselected-damage-is-isolated-selected-damage-fails-cleanly",
+          "result": "PASS"
+        },
+        {
+          "case": "late-batch-crc-failure-removes-already-written-results",
+          "result": "PASS"
+        },
+        {
+          "case": "strict-manifest-integers-and-decimal-cli-arguments",
           "result": "PASS"
         },
         {
@@ -5930,5 +6808,7 @@
       "scope": "Actual raw/validity files and range I/O through the MoonBit archive application"
     }
   },
-  "result": "PASS_WITH_LIMITATIONS"
+  "result": "PASS_WITH_LIMITATIONS",
+  "verified_engineering_revision": "105a663054e39bfed50875f36e61bd526c4b9b7e",
+  "test_environment_note": "Fresh clone of the engineering revision with local test dependencies and licensed T.87 reference material. Absolute machine paths are abbreviated. Windows native excluded. Linux native is covered independently in CI."
 }

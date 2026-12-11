@@ -1,0 +1,73 @@
+# MoonJLS Archive · 十二月验收与复现
+
+**项目**　复用 JPEG-LS 的多帧分块归档与区域读取库
+
+**申请人**　孙卉欣 · [SUNhuixin-2007/MoonJLS](https://github.com/SUNhuixin-2007/MoonJLS) · [SHX-ai-nb/moonjls](https://mooncakes.io/docs/SHX-ai-nb/moonjls)
+
+**验收范围**　[十二月申报书](../PROPOSAL.md) 中的三个应用场景和同一 Reader 的连续查询。0.3.0 是报名时的基础。0.4.0 的工程提交是 [105a663](https://github.com/SUNhuixin-2007/MoonJLS/commit/105a663054e39bfed50875f36e61bd526c4b9b7e)，对应 [Linux 全目标 CI](https://github.com/SUNhuixin-2007/MoonJLS/actions/runs/48728810983)。
+
+## 最短复现
+
+使用 Windows x64 或 Linux x64、Python 3.13 和 Node.js 22 或 24。在仓库根目录运行，首次会下载固定工具链及上游依赖。所有生成文件写入 `work/`。
+
+```sh
+python scripts/demo_regions.py
+```
+
+示例在三帧 35×26、10 位 RGB 数据上用相同的四个查询完成两种读取。前两个矩形部分重叠，第三个在另一帧且全缺失，最后一个触及边缘瓦片。程序逐像素检查有效性、NoData 和误差上界，并通过独立的 Source 计数验证统计值。任何断言失败都会使进程以失败状态退出。
+
+| 观察项 | JS 与 Wasm-GC 的结果 |
+| --- | ---: |
+| 头、元数据、尾和全索引，只读一次 | 3,474 字节 |
+| 同一个 Reader 依次执行 4 次 read_region | 9 次解码，1,975 字节载荷 |
+| 一次 read_regions 共用重叠瓦片 | 5 次解码，1,021 字节载荷 |
+| 最大有效样本误差 / 缺失像素 | 3 / 76 |
+| 全量校验 | 60 块，其中 59 块有载荷 |
+
+以上为逻辑字节，未测物理吞吐。逐项读取和合并读取的输出值与有效性完全相同。测试输入由[可执行源码](../integrations/zsy_archive/cmd/regions/main.mbt.template)确定生成。数值见[本地记录](LOCAL_VALIDATION.json)的 `archive_overlap_demo`。
+
+## 申报承诺与验收证据
+
+| 承诺 | 检验方式与结果 | 复核位置 |
+| --- | --- | --- |
+| 科研帧栈无损区域读取 | 四帧 256×192 灰度，16 位，取帧 2 的 11×9 区域。单帧 JLS 完整解码读 87,959 字节。归档首次含索引读 12,956 字节，只解码一块，逐样本一致。 | [五组原始记录](ARCHIVE_UPSTREAM_VALIDATION.json) 的 scenarios |
+| 工业近无损与 NoData | 三帧 12 位 RGB，NEAR=3。有效样本最大误差 3，缺失点恢复 1000。数值同为 1000 的有效点依靠掩码区分。双通道和四通道另测。 | [对照与边界](DIFFERENTIATION.md) 和 [文件回归](ARCHIVE_FILE_VALIDATION.json) |
+| 损坏隔离与完整性 | 改动另一帧的瓦片，健康区域仍可读，整档校验失败。改动命中瓦片则查询失败。晚发错误清理已部分写出的 JSONL。 | [损坏测试](../scripts/test_archive_upstream.py) 的 failure_isolation 和 [文件测试](../scripts/test_archive_file_cli.py) |
+| 同一 Reader 连续查询 | 五组共 20 次。逐次比对重新打开的读取范围、像素、有效性和统计，并与原始输入核对。每组节省恰好三次打开开销。 | [逐组数据](DIFFERENTIATION.md#同一个-reader-的连续查询) 和 `scenarios[].repeated_queries` |
+| 自定义原始帧 | 在 2 至 16 位的每一档各测一个文件配置，覆盖 1 至 4 通道、u8、u16le 和 u16be。15 组共 45 次查询，含跨块、整帧和边缘请求。每组均核对逐像素有效性和误差。 | [输入公式、归档摘要与实测](ARCHIVE_FILE_PROFILES.json) |
+| 资源预算与接口质量 | 整批输出、瓦片交集数、唯一解码工作量在载荷读取前检查。索引不再暴露可变数组。失败后可重新发起合法读取。 | [多区域测试](../archive/regions_wbtest.mbt) 和 [预算测试](../archive/budget_wbtest.mbt) |
+| JPEG-LS 生态复用 | 真实调用 ZSY2221/moon_jpegls@0.10.1，核对发布包和安装文件。抽检 10 个瓦片，历史解码器与 ITU 参考程序重建值一致。 | [适配器](../integrations/zsy_archive/adapter/codec.mbt.template) 和 [依赖记录](ARCHIVE_UPSTREAM_VALIDATION.json) |
+| 分发与归属 | 原创归档层、既有 CharLS 移植、外部 JPEG-LS 依赖和 MoonDLT 衍生脚本分列。保留完整 BSD、Apache-2.0、NOTICE 及修改说明。 | [许可范围](LICENSING.md)、[来源与 AI](../THIRD_PARTY.md)、[分发检查](../scripts/check_distribution.py) |
+
+## 从自己的数据开始
+
+按 [README 的文件示例](../README.md#用真实文件归档和裁剪)准备原始帧和每像素一字节的掩码。可先运行 `python examples/archive/make_demo.py`，再执行它打印的命令。首次请用空的输出路径。示例清单输出 17,979 字节、72 个瓦片。单独 crop 的结果与 batch 的第一行一致，第二行全缺失且载荷读取为零，第三行位于另一帧右下角。全量 verify 应选中 72 块并解码 71 块。
+
+两种批处理各有用途。`batch` 适合逐行写出，打开一次索引，逐项释放结果。`read_regions` 一次持有所有输出，先按帧和瓦片号合并请求，再把每块交集写回原请求对应的位置。不同帧即使坐标相同也不能共用。选中全缺失块不调用解码器。校验失败不会返回部分批次。详见[接口与预算](ARCHIVE_API.md)。
+
+## 检查命令
+
+主工程使用 moonc 0.10.17，实际适配器使用脚本固定的 0.10.22。下列命令分别检查主工程、真实上游、文件工具和许可。
+
+```sh
+moon fmt --check
+moon check --target all --deny-warn
+moon build --target js,wasm,wasm-gc --deny-warn
+moon test --target js,wasm,wasm-gc --deny-warn
+moon info
+python scripts/test_archive_upstream.py
+python scripts/test_archive_file_cli.py
+python scripts/check_distribution.py
+python scripts/test_distribution.py
+```
+
+Linux CI 另行执行 `moon build --target all --deny-warn`、`moon test --target all --deny-warn` 和 `python scripts/test_archive_upstream.py --native`。根工程 JS、Wasm、Wasm-GC、Linux native 各通过 115 项。真实适配器在 JS、Wasm-GC 和 Linux native 通过。经典 Wasm 只覆盖通用核心，上游未声明该目标。Windows native 未在本机运行。
+
+核验正式发行物可执行 `python scripts/check_archive_consumer.py --version 0.4.0`。它建立新消费目录，直接依赖注册表包，校验安装来源、随包许可及模板，另测跨帧重叠和全缺失瓦片。不会用仓库里的 archive 源码替代安装包。旧版可传 `--version 0.3.0`，只测其已有接口。
+
+## 本期增量与边界
+
+- [十二月变更](SUBMISSION_STATUS.md)保留提交历史。归档生产核心 1,108 行，适配器与文件桥接模板 305 行，共 1,413 行。历史兼容核心另列 5,814 行。统计不含依赖、测试、样例和生成文件。[分项统计](ARCHIVE_SCOPE.json)
+- 归档格式为 [MJLSAR01 v1](ARCHIVE_FORMAT.md)。查小区域仍需解码完整相交瓦片。两组小图的首次读取字节高于整图 JLS。索引驻留内存，CRC-32 用于发现意外损坏，不能恢复坏像素。
+- 输入为可重建的合成整数帧。跨 4 GiB 的验证使用虚拟 Source 和实际 JPEG-LS 瓦片，不代表同等大小的实盘速度。ITU 参考程序和原图集仅限合规测试，未打入发布包。缺少授权参考程序的环境会明确标记未执行的独立核验。
+- 资料依据[十二月官方验收说明](https://github.com/moonbitlang/Hackathon2026/blob/7d21879969c2b321d3f5deb37d631028272ef935/src/App.tsx#L213-L236)和报名初审通过通知整理。这里记录工程结果，赛事验收结论由组委会给出。

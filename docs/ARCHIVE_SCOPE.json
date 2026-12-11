@@ -4,69 +4,75 @@
     "files": [
       {
         "path": "archive/format.mbt",
-        "physical": 293,
-        "code_nonblank": 251,
-        "effective_strict": 203
+        "physical": 290,
+        "code_nonblank": 248,
+        "effective_strict": 201
       },
       {
         "path": "archive/mask.mbt",
-        "physical": 136,
-        "code_nonblank": 123,
-        "effective_strict": 96
+        "physical": 149,
+        "code_nonblank": 131,
+        "effective_strict": 102
       },
       {
         "path": "archive/reader.mbt",
-        "physical": 425,
-        "code_nonblank": 379,
-        "effective_strict": 291
+        "physical": 450,
+        "code_nonblank": 399,
+        "effective_strict": 309
+      },
+      {
+        "path": "archive/regions.mbt",
+        "physical": 139,
+        "code_nonblank": 113,
+        "effective_strict": 89
       },
       {
         "path": "archive/types.mbt",
-        "physical": 295,
-        "code_nonblank": 248,
-        "effective_strict": 208
+        "physical": 309,
+        "code_nonblank": 258,
+        "effective_strict": 216
       },
       {
         "path": "archive/writer.mbt",
-        "physical": 265,
-        "code_nonblank": 230,
-        "effective_strict": 184
+        "physical": 281,
+        "code_nonblank": 240,
+        "effective_strict": 191
       }
     ],
     "totals": {
-      "physical": 1414,
-      "code_nonblank": 1231,
-      "effective_strict": 982
+      "physical": 1618,
+      "code_nonblank": 1389,
+      "effective_strict": 1108
     }
   },
   "upstream_codec_adapter": {
     "files": [
       {
         "path": "integrations/zsy_archive/adapter/codec.mbt.template",
-        "physical": 131,
-        "code_nonblank": 118,
-        "effective_strict": 90
+        "physical": 144,
+        "code_nonblank": 127,
+        "effective_strict": 97
       }
     ],
     "totals": {
-      "physical": 131,
-      "code_nonblank": 118,
-      "effective_strict": 90
+      "physical": 144,
+      "code_nonblank": 127,
+      "effective_strict": 97
     }
   },
   "moonbit_host_bridge": {
     "files": [
       {
         "path": "integrations/zsy_archive/cmd/driver/main.mbt.template",
-        "physical": 245,
-        "code_nonblank": 194,
-        "effective_strict": 150
+        "physical": 325,
+        "code_nonblank": 264,
+        "effective_strict": 208
       }
     ],
     "totals": {
-      "physical": 245,
-      "code_nonblank": 194,
-      "effective_strict": 150
+      "physical": 325,
+      "code_nonblank": 264,
+      "effective_strict": 208
     }
   },
   "retained_codec_reference": {
@@ -262,5 +268,5 @@
     "Documentation"
   ],
   "interpretation": "Retained codec source contributes to total project scale, not archive net contribution. Template counts are separate from the .mbt-only project metric.",
-  "new_archive_moonbit_effective_strict": 1222
+  "new_archive_moonbit_effective_strict": 1413
 }

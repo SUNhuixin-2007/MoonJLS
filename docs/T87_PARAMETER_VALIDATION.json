@@ -1,5 +1,5 @@
 {
-  "recorded_at": "2026-12-03T16:02:21.969942+08:00",
+  "recorded_at": "2026-12-11T14:37:07.118168+08:00",
   "result": "PASS_LIVE_BIDIRECTIONAL",
   "reference": {
     "name": "ITU-T T.87 accompanying JPEG-LS Reference Software V1.00X (1999-03-04)",
@@ -23,7 +23,7 @@
     ]
   },
   "source": {
-    "production_source_sha256": "d37322c03ce2ce413ee41190905fab1682730d0849e68d3a75d3579a512fa941",
+    "production_source_sha256": "c1e4e29a02faedc1a1f1fd2676c6914ac2235ec5907bf8b23d80ccff92d4e022",
     "files": {
       "baseline_compat.mbt": "0193bccf5e6297f98873cd17e85463fd8beeb951d6979fa64aecd445c4fa70f3",
       "baseline_container.mbt": "f9799b4d8d1fbb3e84fd28b515722bb2d0bd2f173ce249e1b97d9cbbcda8f13e",
@@ -54,25 +54,25 @@
       "rows.mbt": "29cbe19512149fef42d975060509b7acfa97b7b6fa0b73cdbf4a83cbef8744df",
       "scan.mbt": "7e27ada0c34d92c597f15ac2e68b7b519f7683f5033f3ec381f525b397314390",
       "types.mbt": "18678ecc7000e89898c40e7453c87ff51a585228ddf266661380cc26abb30bd0",
-      "moon.mod": "e76e53fa98613bd488d2f2fc0efd03cf800796cdaebcc4876f98360c59e4618a",
+      "moon.mod": "1258f5b39af1c94851e7aa2ef25a5295120f804eedf9f72b15743454ff308486",
       "moon.pkg": "0c821463a2c851988325605fcb25d1601ab896502ce1f646dd4cb2664393d14a",
       "cmd/interop/main.mbt": "20c74f1aad4fc964ea1ae9a4eadf2295d137f5b56d800c72fbd404b2c54c4e39",
       "cmd/interop/moon.pkg": "098cc2ccedac974995a03b38b8a5834afd59c9cb94508d206e3c9ea86827c21e"
     },
-    "git_head": "f53107b3adc5888ccb18705f60aafaeba5074d36",
+    "git_head": "105a663054e39bfed50875f36e61bd526c4b9b7e",
     "note": "File hashes include local uncommitted baseline implementation; git HEAD alone is not the tested revision."
   },
   "source_unchanged_during_run": true,
   "tools": {
-    "platform": "Windows-11-10.0.26200-SP0",
+    "platform": "Windows-11-10.0.26300-SP0",
     "python": "3.13.7",
-    "moon": "moon 0.1.20261021 (a4f8933 2026-10-21) ~\\.moon\\bin\\moon.exe\nmoonc v0.10.17+093cb8f9c (2026-10-21) \\\\?\\C:\\Users\\11619\\.moon\\bin\\moonc.exe\nmoonrun 0.1.20261021 (a4f8933 2026-10-21) \\\\?\\C:\\Users\\11619\\.moon\\bin\\moonrun.exe\n\nFeature flags enabled: rr_moon_mod,rr_moon_pkg",
+    "moon": "moon 0.1.20261021 (a4f8933 2026-10-21) ~\\.moon\\bin\\moon.exe\nmoonc v0.10.17+093cb8f9c (2026-10-21) ~\\.moon\\bin\\moonc.exe\nmoonrun 0.1.20261021 (a4f8933 2026-10-21) ~\\.moon\\bin\\moonrun.exe\n\nFeature flags enabled: rr_moon_mod,rr_moon_pkg",
     "node": "v24.22.3"
   },
-  "source_fixture_sha256": "dbef24d784d7f3b3e8144a8009dd20400ffe3518983a3a2c68816aa4581d4011",
+  "source_fixture_sha256": "6f75db78469290bc5dc4bbdc875404234ef5cc0b8f3f036a6e22133c59650af3",
   "historical_failure_receipt": {
     "path": "fixtures/t87-baseline-parameters/large-reset-regression-before-fix.json",
-    "sha256": "1a47793210cc8e828f3327c599f6b49014865aa59f2594c9b54fe4c680c06d6f",
+    "sha256": "884c41fa7ffed6cc0148ddb4325d2f8cbaf62e14883fe8fc08f064b2268f0668",
     "case": "max65535-near0-reset65535-gray-long-noise"
   },
   "cases": 79,

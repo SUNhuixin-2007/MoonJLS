@@ -1,0 +1,237 @@
+{
+  "revision": "105a663054e39bfed50875f36e61bd526c4b9b7e",
+  "result": "PASS",
+  "scope": "Supplementary CLI acceptance samples. One channel/NEAR/storage choice per precision, not their Cartesian product.",
+  "steps": [
+    "Generate two raw frames and one 0/1 mask per frame using the specification below.",
+    "node scripts/archive.mjs pack in.json out.mjar",
+    "node scripts/archive.mjs batch out.mjar q.json o.jsonl",
+    "Compare order, shape, validity and all samples of each output with the source arrays. Check NoData exactly, valid samples against the absolute error limit."
+  ],
+  "spec": {
+    "width": 19,
+    "height": 11,
+    "tile_width": 7,
+    "tile_height": 6,
+    "frames": 2,
+    "per_profile": "Use bits, format, maximum, channels and near from each row. Set nodata = maximum. Omit metadata.",
+    "input": "For frames f=0,1 in row-major order: pixel p is valid iff (p*29+f*17) mod 11 != 0. For interleaved sample n the value is (n*379 + f*137 + n*n*3) mod (maximum+1), except n=0 is maximum. Pack in the listed byte order.",
+    "queries": [
+      {
+        "frame": 1,
+        "region": {
+          "x": 0,
+          "y": 0,
+          "width": 19,
+          "height": 11
+        }
+      },
+      {
+        "frame": 0,
+        "region": {
+          "x": 5,
+          "y": 4,
+          "width": 14,
+          "height": 7
+        }
+      },
+      {
+        "frame": 1,
+        "region": {
+          "x": 6,
+          "y": 5,
+          "width": 3,
+          "height": 4
+        }
+      }
+    ]
+  },
+  "totals": {
+    "profiles": 15,
+    "queries": 45,
+    "valid_samples": 10440,
+    "missing_pixels": 435
+  },
+  "profiles": [
+    {
+      "bits": 2,
+      "format": "u8",
+      "channels": 1,
+      "maximum": 1,
+      "near": 0,
+      "max_error": 0,
+      "valid_samples": 290,
+      "missing_pixels": 29,
+      "archive_sha256": "77bbad8135ddf3071d18db0f0bbe7b7d052a9babc7cb01a62eb190ed4207d7cb",
+      "bytes": 1395
+    },
+    {
+      "bits": 3,
+      "format": "u8",
+      "channels": 2,
+      "maximum": 5,
+      "near": 2,
+      "max_error": 2,
+      "valid_samples": 580,
+      "missing_pixels": 29,
+      "archive_sha256": "f6b0cb3fd5761c46a567a4b41ae18622101b20f987f021ace33b36a1220c05aa",
+      "bytes": 1591
+    },
+    {
+      "bits": 4,
+      "format": "u8",
+      "channels": 3,
+      "maximum": 15,
+      "near": 0,
+      "max_error": 0,
+      "valid_samples": 870,
+      "missing_pixels": 29,
+      "archive_sha256": "e649632458352357738811296f7040df3b7dcb1ea9aa985cc38e177a0cb386c1",
+      "bytes": 2168
+    },
+    {
+      "bits": 5,
+      "format": "u8",
+      "channels": 4,
+      "maximum": 29,
+      "near": 3,
+      "max_error": 3,
+      "valid_samples": 1160,
+      "missing_pixels": 29,
+      "archive_sha256": "aba358248e1830bbae2cf4cfd8436beeb133c52f032318eed60f63361f185fda",
+      "bytes": 2121
+    },
+    {
+      "bits": 6,
+      "format": "u8",
+      "channels": 1,
+      "maximum": 63,
+      "near": 0,
+      "max_error": 0,
+      "valid_samples": 290,
+      "missing_pixels": 29,
+      "archive_sha256": "964981721f32500a43140a834e217374e225aba17a104870850637785ab0df0c",
+      "bytes": 1933
+    },
+    {
+      "bits": 7,
+      "format": "u8",
+      "channels": 2,
+      "maximum": 125,
+      "near": 3,
+      "max_error": 3,
+      "valid_samples": 580,
+      "missing_pixels": 29,
+      "archive_sha256": "4dcc6cb2a0075c0d08beca321e9c1a2310b03eb4b3ef9da0b477457473e50e3b",
+      "bytes": 2051
+    },
+    {
+      "bits": 8,
+      "format": "u8",
+      "channels": 3,
+      "maximum": 255,
+      "near": 0,
+      "max_error": 0,
+      "valid_samples": 870,
+      "missing_pixels": 29,
+      "archive_sha256": "dcfe237d8ea86318a573d154cd014f3cd53a27116059c19e9911d99d32f6bf37",
+      "bytes": 3235
+    },
+    {
+      "bits": 9,
+      "format": "u16be",
+      "channels": 4,
+      "maximum": 509,
+      "near": 3,
+      "max_error": 3,
+      "valid_samples": 1160,
+      "missing_pixels": 29,
+      "archive_sha256": "43a5c27f1bdb58b11bd12f19e5e08c857698101a29a1dc031fcf85981bd8fa33",
+      "bytes": 4296
+    },
+    {
+      "bits": 10,
+      "format": "u16le",
+      "channels": 1,
+      "maximum": 1023,
+      "near": 0,
+      "max_error": 0,
+      "valid_samples": 290,
+      "missing_pixels": 29,
+      "archive_sha256": "3432530419fc7fd92cc73d8f7ae185375089240988705317eee28b26d246fae2",
+      "bytes": 2219
+    },
+    {
+      "bits": 11,
+      "format": "u16be",
+      "channels": 2,
+      "maximum": 2045,
+      "near": 3,
+      "max_error": 3,
+      "valid_samples": 580,
+      "missing_pixels": 29,
+      "archive_sha256": "2769c485ff8ca2f00cfeefea0378fe432767abe726027ad4309712658414bed6",
+      "bytes": 2760
+    },
+    {
+      "bits": 12,
+      "format": "u16le",
+      "channels": 3,
+      "maximum": 4095,
+      "near": 0,
+      "max_error": 0,
+      "valid_samples": 870,
+      "missing_pixels": 29,
+      "archive_sha256": "9e0704d06e4390745a912096296da7b142a1e2fa47cdc8ffd38bbfa8299e5e16",
+      "bytes": 4282
+    },
+    {
+      "bits": 13,
+      "format": "u16be",
+      "channels": 4,
+      "maximum": 8189,
+      "near": 3,
+      "max_error": 3,
+      "valid_samples": 1160,
+      "missing_pixels": 29,
+      "archive_sha256": "824e48a55f2e927a5d9780f05a28eb72dadbfba2b5873277b2e44867841cb83e",
+      "bytes": 4202
+    },
+    {
+      "bits": 14,
+      "format": "u16le",
+      "channels": 1,
+      "maximum": 16383,
+      "near": 0,
+      "max_error": 0,
+      "valid_samples": 290,
+      "missing_pixels": 29,
+      "archive_sha256": "4fa1280b18e6bb4b772e8f7fd9f2c9beaffcbfcfc56dbd65117a8339a1a2a1b5",
+      "bytes": 2296
+    },
+    {
+      "bits": 15,
+      "format": "u16be",
+      "channels": 2,
+      "maximum": 32765,
+      "near": 3,
+      "max_error": 3,
+      "valid_samples": 580,
+      "missing_pixels": 29,
+      "archive_sha256": "12c57bb8b03122b97a913e6977cb52564822b52d63f21425410c771ed00c4be9",
+      "bytes": 2784
+    },
+    {
+      "bits": 16,
+      "format": "u16le",
+      "channels": 3,
+      "maximum": 65535,
+      "near": 0,
+      "max_error": 0,
+      "valid_samples": 870,
+      "missing_pixels": 29,
+      "archive_sha256": "bb8b921cc0e3aeba25e31770bf495559ca2621ac24a3ee61d75ec6f47d0068f6",
+      "bytes": 4135
+    }
+  ]
+}

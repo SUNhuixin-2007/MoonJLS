@@ -1,3 +1,5 @@
+> 历史材料。十二月赛请查阅[获初审通过的申报书](../PROPOSAL.md)与[当前验收说明](DECEMBER_ACCEPTANCE.md)。
+
 # MoonJLS Archive 项目申报书与技术说明
 
 申请人：孙卉欣；GitHub：SUNhuixin-2007；Mooncakes 命名空间：SHX-ai-nb/moonjls，沿用同一账号改名前的注册名。更新日期：2026 年 12 月 4 日。

@@ -1,7 +1,7 @@
 {
-  "recorded_at": "2026-12-03T16:03:51.372733+08:00",
+  "recorded_at": "2026-12-11T14:38:24.387311+08:00",
   "result": "PASS",
-  "cases": 7,
+  "cases": 11,
   "results": [
     {
       "case": "raw-multiframe-rgb-nodata-near3-pack",
@@ -26,11 +26,30 @@
       "result": "PASS"
     },
     {
+      "case": "single-reader-streamed-jsonl-compared-with-three-separate-crops",
+      "result": "PASS",
+      "opened_bytes": 2692,
+      "reopened_bytes": 8786,
+      "single_reader_bytes": 3402
+    },
+    {
+      "case": "batch-no-overwrite-bounds-order-and-duplicate-key-validation",
+      "result": "PASS"
+    },
+    {
       "case": "existing-files-are-not-overwritten",
       "result": "PASS"
     },
     {
       "case": "unselected-damage-is-isolated-selected-damage-fails-cleanly",
+      "result": "PASS"
+    },
+    {
+      "case": "late-batch-crc-failure-removes-already-written-results",
+      "result": "PASS"
+    },
+    {
+      "case": "strict-manifest-integers-and-decimal-cli-arguments",
       "result": "PASS"
     },
     {

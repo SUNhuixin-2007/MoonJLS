@@ -1,5 +1,5 @@
 {
-  "recorded_at": "2026-12-03T16:03:44.760233+08:00",
+  "recorded_at": "2026-12-11T14:38:09.150798+08:00",
   "result": "PASS",
   "reuse": {
     "module": "ZSY2221/moon_jpegls",
@@ -19,34 +19,24 @@
       "core/table_stream.mbt": "4f6d39f342757b38c99e9827e7a6764c2b8d875f167be210bd3661e74823a55f"
     },
     "archive_source_files": {
-      "archive/format.mbt": "bea565d1afc7d72e565dd2ced035f3dba32f9e09cf5980852b6c1a220f7aff59",
-      "archive/mask.mbt": "731819c9ae8c96f9764481949e947fb1d326c759b4e6aaa8fe5a38dd07a04448",
-      "archive/reader.mbt": "fe2ea42370f0b93559dd867dd7f95b8a4e6c3faa76aa2a660d83e371946333ce",
-      "archive/types.mbt": "c5e0be5dac32c1aee5cf5136789f29e59fa9e016f6f6891db8df6c2ca3f4bf16",
-      "archive/writer.mbt": "03b4aa29928fbb4d3c9210aded7e8cfd1402187b69487aeffc1441f63fc0c3c1",
-      "integrations/zsy_archive/adapter/codec.mbt.template": "dffec1d46c737e35930d97e57d9cef46c382876dd04d8cac5aaabab3b546c61f",
-      "integrations/zsy_archive/adapter/moon.pkg.template": "22df8d56013197c7b1375ef464dc9047ce41b407ba64be664f492c1378ae803c",
-      "integrations/zsy_archive/cmd/driver/main.mbt.template": "b78b82fec19a07bded19420f6d3fbfd4cca7869a885e18a9af8e7c3322118d86",
-      "integrations/zsy_archive/cmd/driver/moon.pkg.template": "95558bb8020b741e34a0fd41e5cfe6797d535b8248c505bfda18995cc79bb620",
-      "integrations/zsy_archive/moon.mod.template": "5146d1dbd72c0269d437be656d56ee6f25af77e272a31ef5e3e3a66bfd086342",
-      "integrations/zsy_archive/smoke/moon.pkg.template": "b56d825eac1bc769e2c4e09b996288643cbebb7b8157062b29a9494fba2c482c",
-      "integrations/zsy_archive/smoke/smoke_test.mbt.template": "d7cc06c8643a950f2d23277735496143220aef51419e33a8a5d9126592f8608f"
+      "archive/format.mbt": "8cbf7e493cded758f5631281102c4765fc1047c3ccd737b575a83aa9cea7f68c",
+      "archive/mask.mbt": "1ed6d636c5a9c629ca3ff88ccf99f6bf3c2bab28c4c7b5d639f775f278884b92",
+      "archive/reader.mbt": "c550152034bfe7cbd71f1809ff96a5591aed910dbf58528348a521682207c559",
+      "archive/regions.mbt": "5fdba99314392822d1e8718e41e085613722259561c7898c614bb7318547616c",
+      "archive/types.mbt": "df11c6332da955436dfa6c93ea37ab72336def958239ccba5572d632b2d8fe21",
+      "archive/writer.mbt": "f672c0dc98b096274e10765dcee7111b2748ca35d8a1f05d08f4c798300c5bd8",
+      "integrations/zsy_archive/adapter/codec.mbt.template": "ce399c8373d35be7a26a7f7ee41942bfb917c7ba62afffd76bb4c8047566fa5c",
+      "integrations/zsy_archive/adapter/moon.pkg.template": "adae2239b0a26652b7c76c4810224ac379da36116570c207c473e217aab3104e",
+      "integrations/zsy_archive/cmd/driver/main.mbt.template": "8dab1eaae22c955b26aa3c3a4b41c192e5dab4b6c0ed2e76e366169516b63d8a",
+      "integrations/zsy_archive/cmd/driver/moon.pkg.template": "f648d0f872cc49a713eebe3f10d31e3d8cea1dcb76681ac69cc93776b86fbbc6",
+      "integrations/zsy_archive/cmd/regions/main.mbt.template": "d9d7154da89d34b73d0b612a4bc5d76ea2549e4cbb4ccc17bd9cae2d37773a1d",
+      "integrations/zsy_archive/cmd/regions/moon.pkg.template": "692b805971a2177abfda28f0bf8c40988c2936b368745ca1729a69cd47bd1070",
+      "integrations/zsy_archive/moon.mod.template": "495f57e0412d868ecdfece1551dcd4038e92620f2ec5feb64459c1c7777f2e5c",
+      "integrations/zsy_archive/smoke/moon.pkg.template": "0c5ece01d4af1cf2503eca53ef207aafffd016e08d2643a7731ab6780b105f64",
+      "integrations/zsy_archive/smoke/smoke_test.mbt.template": "2ccf0237897a682d9ac411d83aeb39d66ce9a899dc5853fd21e026b421190637"
     },
-    "driver_sha256": "68db8aad25d0fad4e4c88b6a0140ab33cbaab3ee3c6a46de86d608f7761387cd",
-    "current_upstream": {
-      "github_head": {
-        "url": "https://api.github.com/repos/ZSY2221/moon_jpegls/commits/main",
-        "sha": "d4a0ba28f7ee10b63895863da4cb9f20de1558f7",
-        "version": null,
-        "error": null
-      },
-      "registry_manifest": {
-        "url": "https://mooncakes.io/api/v0/manifest/ZSY2221/moon_jpegls",
-        "sha": null,
-        "version": "0.12.1",
-        "error": null
-      }
-    },
+    "driver_sha256": "4eeac7492a860d553d3abe397783d557e8711f80128b2bc6df78097659e90793",
+    "current_upstream": {},
     "toolchain": "0.10.22+124d61d05",
     "node": "v24.22.3"
   },
@@ -68,15 +58,15 @@
     {
       "target": "wasm-gc",
       "result": "PASS",
-      "total": 2,
-      "passed": 2,
+      "total": 4,
+      "passed": 4,
       "scope": "Pure MoonBit archive plus actual unchanged registry codec adapter; no JavaScript host"
     },
     {
       "target": "js",
       "result": "PASS",
-      "total": 2,
-      "passed": 2,
+      "total": 4,
+      "passed": 4,
       "scope": "Pure MoonBit archive plus actual unchanged registry codec adapter; no JavaScript host"
     }
   ],
@@ -99,6 +89,126 @@
       },
       "archive_bytes": 399917,
       "archive_sha256": "363f48954eacd000f223b70d11f6bf974e1b9f35ac45a8911f1cd4fc51aa0e9d",
+      "repeated_queries": {
+        "result": "PASS",
+        "queries": [
+          {
+            "frame": 2,
+            "region": {
+              "x": 70,
+              "y": 69,
+              "width": 11,
+              "height": 9
+            },
+            "payload_ranges": [
+              {
+                "offset": "230120",
+                "length": 2015
+              },
+              {
+                "offset": "232135",
+                "length": 74
+              }
+            ],
+            "stats": {
+              "range_reads": 2,
+              "tiles_decoded": 1,
+              "tiles_selected": 1,
+              "compressed_bytes": "2089",
+              "decoded_samples": "1024"
+            },
+            "missing_pixels": 3,
+            "maximum_valid_sample_error": 0
+          },
+          {
+            "frame": 2,
+            "region": {
+              "x": 70,
+              "y": 69,
+              "width": 11,
+              "height": 9
+            },
+            "payload_ranges": [
+              {
+                "offset": "230120",
+                "length": 2015
+              },
+              {
+                "offset": "232135",
+                "length": 74
+              }
+            ],
+            "stats": {
+              "range_reads": 2,
+              "tiles_decoded": 1,
+              "tiles_selected": 1,
+              "compressed_bytes": "2089",
+              "decoded_samples": "1024"
+            },
+            "missing_pixels": 3,
+            "maximum_valid_sample_error": 0
+          },
+          {
+            "frame": 3,
+            "region": {
+              "x": 254,
+              "y": 190,
+              "width": 2,
+              "height": 2
+            },
+            "payload_ranges": [
+              {
+                "offset": "387103",
+                "length": 1950
+              },
+              {
+                "offset": "389053",
+                "length": 72
+              }
+            ],
+            "stats": {
+              "range_reads": 2,
+              "tiles_decoded": 1,
+              "tiles_selected": 1,
+              "compressed_bytes": "2022",
+              "decoded_samples": "1024"
+            },
+            "missing_pixels": 0,
+            "maximum_valid_sample_error": 0
+          },
+          {
+            "frame": 0,
+            "region": {
+              "x": 0,
+              "y": 0,
+              "width": 2,
+              "height": 2
+            },
+            "payload_ranges": [],
+            "stats": {
+              "range_reads": 0,
+              "tiles_decoded": 0,
+              "tiles_selected": 1,
+              "compressed_bytes": "0",
+              "decoded_samples": "0"
+            },
+            "missing_pixels": 4,
+            "maximum_valid_sample_error": 0
+          }
+        ],
+        "once_open_bytes": 10867,
+        "single_reader_bytes": 17067,
+        "reopened_bytes": 49668,
+        "single_reader_ranges": 11,
+        "reopened_ranges": 26,
+        "avoided_reopen_bytes": 32601,
+        "aggregate_limits_tested": [
+          "max_output_samples",
+          "max_query_tiles",
+          "max_query_work_samples"
+        ],
+        "scope": "Same Reader, no tile cache. Counted host byte ranges vs four separately opened queries."
+      },
       "frame": 2,
       "region": {
         "x": 70,
@@ -139,6 +249,9 @@
         "decoded_samples": 49152,
         "error_bound": 0,
         "samples_compared": 49152,
+        "roi_samples_compared": 99,
+        "maximum_valid_roi_error": 0,
+        "validity_source": "External source mask, not carried by the single JLS",
         "scope": "Same published codec and same source values; complete frame decode, no indexed archive query"
       }
     },
@@ -160,6 +273,194 @@
       },
       "archive_bytes": 137834,
       "archive_sha256": "52229f41e39803412acab8581c55d99c285fffce4833ef7002083aa2bdffa0fa",
+      "repeated_queries": {
+        "result": "PASS",
+        "queries": [
+          {
+            "frame": 1,
+            "region": {
+              "x": 27,
+              "y": 19,
+              "width": 14,
+              "height": 16
+            },
+            "payload_ranges": [
+              {
+                "offset": "42718",
+                "length": 2695
+              },
+              {
+                "offset": "45413",
+                "length": 54
+              },
+              {
+                "offset": "45467",
+                "length": 2698
+              },
+              {
+                "offset": "48165",
+                "length": 54
+              },
+              {
+                "offset": "53864",
+                "length": 2699
+              },
+              {
+                "offset": "56563",
+                "length": 54
+              },
+              {
+                "offset": "56617",
+                "length": 2716
+              },
+              {
+                "offset": "59333",
+                "length": 56
+              }
+            ],
+            "stats": {
+              "range_reads": 8,
+              "tiles_decoded": 4,
+              "tiles_selected": 4,
+              "compressed_bytes": "11026",
+              "decoded_samples": "9216"
+            },
+            "missing_pixels": 6,
+            "maximum_valid_sample_error": 3
+          },
+          {
+            "frame": 1,
+            "region": {
+              "x": 27,
+              "y": 19,
+              "width": 14,
+              "height": 16
+            },
+            "payload_ranges": [
+              {
+                "offset": "42718",
+                "length": 2695
+              },
+              {
+                "offset": "45413",
+                "length": 54
+              },
+              {
+                "offset": "45467",
+                "length": 2698
+              },
+              {
+                "offset": "48165",
+                "length": 54
+              },
+              {
+                "offset": "53864",
+                "length": 2699
+              },
+              {
+                "offset": "56563",
+                "length": 54
+              },
+              {
+                "offset": "56617",
+                "length": 2716
+              },
+              {
+                "offset": "59333",
+                "length": 56
+              }
+            ],
+            "stats": {
+              "range_reads": 8,
+              "tiles_decoded": 4,
+              "tiles_selected": 4,
+              "compressed_bytes": "11026",
+              "decoded_samples": "9216"
+            },
+            "missing_pixels": 6,
+            "maximum_valid_sample_error": 3
+          },
+          {
+            "frame": 2,
+            "region": {
+              "x": 127,
+              "y": 95,
+              "width": 2,
+              "height": 2
+            },
+            "payload_ranges": [
+              {
+                "offset": "129985",
+                "length": 2688
+              },
+              {
+                "offset": "132673",
+                "length": 56
+              },
+              {
+                "offset": "132729",
+                "length": 148
+              },
+              {
+                "offset": "132877",
+                "length": 3
+              },
+              {
+                "offset": "133374",
+                "length": 159
+              },
+              {
+                "offset": "133533",
+                "length": 4
+              },
+              {
+                "offset": "133537",
+                "length": 57
+              }
+            ],
+            "stats": {
+              "range_reads": 7,
+              "tiles_decoded": 4,
+              "tiles_selected": 4,
+              "compressed_bytes": "3115",
+              "decoded_samples": "2475"
+            },
+            "missing_pixels": 0,
+            "maximum_valid_sample_error": 3
+          },
+          {
+            "frame": 0,
+            "region": {
+              "x": 0,
+              "y": 0,
+              "width": 2,
+              "height": 2
+            },
+            "payload_ranges": [],
+            "stats": {
+              "range_reads": 0,
+              "tiles_decoded": 0,
+              "tiles_selected": 1,
+              "compressed_bytes": "0",
+              "decoded_samples": "0"
+            },
+            "missing_pixels": 4,
+            "maximum_valid_sample_error": 0
+          }
+        ],
+        "once_open_bytes": 4316,
+        "single_reader_bytes": 29483,
+        "reopened_bytes": 42431,
+        "single_reader_ranges": 28,
+        "reopened_ranges": 43,
+        "avoided_reopen_bytes": 12948,
+        "aggregate_limits_tested": [
+          "max_output_samples",
+          "max_query_tiles",
+          "max_query_work_samples"
+        ],
+        "scope": "Same Reader, no tile cache. Counted host byte ranges vs four separately opened queries."
+      },
       "frame": 1,
       "region": {
         "x": 27,
@@ -224,6 +525,9 @@
         "decoded_samples": 37539,
         "error_bound": 3,
         "samples_compared": 37539,
+        "roi_samples_compared": 672,
+        "maximum_valid_roi_error": 3,
+        "validity_source": "External source mask, not carried by the single JLS",
         "scope": "Same published codec and same source values; complete frame decode, no indexed archive query"
       }
     },
@@ -245,6 +549,126 @@
       },
       "archive_bytes": 1331390,
       "archive_sha256": "b48fb078022e80f07dc0754aba407ef63bd1ae43f8925ad80b4db34984555e33",
+      "repeated_queries": {
+        "result": "PASS",
+        "queries": [
+          {
+            "frame": 4,
+            "region": {
+              "x": 150,
+              "y": 210,
+              "width": 19,
+              "height": 15
+            },
+            "payload_ranges": [
+              {
+                "offset": "988486",
+                "length": 3148
+              },
+              {
+                "offset": "991634",
+                "length": 214
+              }
+            ],
+            "stats": {
+              "range_reads": 2,
+              "tiles_decoded": 1,
+              "tiles_selected": 1,
+              "compressed_bytes": "3362",
+              "decoded_samples": "3072"
+            },
+            "missing_pixels": 8,
+            "maximum_valid_sample_error": 3
+          },
+          {
+            "frame": 4,
+            "region": {
+              "x": 150,
+              "y": 210,
+              "width": 19,
+              "height": 15
+            },
+            "payload_ranges": [
+              {
+                "offset": "988486",
+                "length": 3148
+              },
+              {
+                "offset": "991634",
+                "length": 214
+              }
+            ],
+            "stats": {
+              "range_reads": 2,
+              "tiles_decoded": 1,
+              "tiles_selected": 1,
+              "compressed_bytes": "3362",
+              "decoded_samples": "3072"
+            },
+            "missing_pixels": 8,
+            "maximum_valid_sample_error": 3
+          },
+          {
+            "frame": 5,
+            "region": {
+              "x": 510,
+              "y": 382,
+              "width": 2,
+              "height": 2
+            },
+            "payload_ranges": [
+              {
+                "offset": "1306398",
+                "length": 3234
+              },
+              {
+                "offset": "1309632",
+                "length": 214
+              }
+            ],
+            "stats": {
+              "range_reads": 2,
+              "tiles_decoded": 1,
+              "tiles_selected": 1,
+              "compressed_bytes": "3448",
+              "decoded_samples": "3072"
+            },
+            "missing_pixels": 0,
+            "maximum_valid_sample_error": 3
+          },
+          {
+            "frame": 0,
+            "region": {
+              "x": 0,
+              "y": 0,
+              "width": 2,
+              "height": 2
+            },
+            "payload_ranges": [],
+            "stats": {
+              "range_reads": 0,
+              "tiles_decoded": 0,
+              "tiles_selected": 1,
+              "compressed_bytes": "0",
+              "decoded_samples": "0"
+            },
+            "missing_pixels": 4,
+            "maximum_valid_sample_error": 0
+          }
+        ],
+        "once_open_bytes": 21617,
+        "single_reader_bytes": 31789,
+        "reopened_bytes": 96640,
+        "single_reader_ranges": 11,
+        "reopened_ranges": 26,
+        "avoided_reopen_bytes": 64851,
+        "aggregate_limits_tested": [
+          "max_output_samples",
+          "max_query_tiles",
+          "max_query_work_samples"
+        ],
+        "scope": "Same Reader, no tile cache. Counted host byte ranges vs four separately opened queries."
+      },
       "frame": 4,
       "region": {
         "x": 150,
@@ -285,6 +709,9 @@
         "decoded_samples": 196608,
         "error_bound": 3,
         "samples_compared": 196608,
+        "roi_samples_compared": 285,
+        "maximum_valid_roi_error": 3,
+        "validity_source": "External source mask, not carried by the single JLS",
         "scope": "Same published codec and same source values; complete frame decode, no indexed archive query"
       }
     },
@@ -306,6 +733,178 @@
       },
       "archive_bytes": 4766,
       "archive_sha256": "0903ef28c6a51f6d8dc55b98d3295cf3ac01af99e51b68711eae28dab8545673",
+      "repeated_queries": {
+        "result": "PASS",
+        "queries": [
+          {
+            "frame": 1,
+            "region": {
+              "x": 14,
+              "y": 10,
+              "width": 7,
+              "height": 5
+            },
+            "payload_ranges": [
+              {
+                "offset": "1779",
+                "length": 542
+              },
+              {
+                "offset": "2321",
+                "length": 12
+              },
+              {
+                "offset": "2333",
+                "length": 594
+              },
+              {
+                "offset": "2927",
+                "length": 18
+              },
+              {
+                "offset": "3027",
+                "length": 477
+              },
+              {
+                "offset": "3504",
+                "length": 14
+              },
+              {
+                "offset": "3518",
+                "length": 449
+              },
+              {
+                "offset": "3967",
+                "length": 10
+              }
+            ],
+            "stats": {
+              "range_reads": 8,
+              "tiles_decoded": 4,
+              "tiles_selected": 4,
+              "compressed_bytes": "2116",
+              "decoded_samples": "1344"
+            },
+            "missing_pixels": 2,
+            "maximum_valid_sample_error": 1
+          },
+          {
+            "frame": 1,
+            "region": {
+              "x": 14,
+              "y": 10,
+              "width": 7,
+              "height": 5
+            },
+            "payload_ranges": [
+              {
+                "offset": "1779",
+                "length": 542
+              },
+              {
+                "offset": "2321",
+                "length": 12
+              },
+              {
+                "offset": "2333",
+                "length": 594
+              },
+              {
+                "offset": "2927",
+                "length": 18
+              },
+              {
+                "offset": "3027",
+                "length": 477
+              },
+              {
+                "offset": "3504",
+                "length": 14
+              },
+              {
+                "offset": "3518",
+                "length": 449
+              },
+              {
+                "offset": "3967",
+                "length": 10
+              }
+            ],
+            "stats": {
+              "range_reads": 8,
+              "tiles_decoded": 4,
+              "tiles_selected": 4,
+              "compressed_bytes": "2116",
+              "decoded_samples": "1344"
+            },
+            "missing_pixels": 2,
+            "maximum_valid_sample_error": 1
+          },
+          {
+            "frame": 0,
+            "region": {
+              "x": 31,
+              "y": 19,
+              "width": 2,
+              "height": 2
+            },
+            "payload_ranges": [
+              {
+                "offset": "1236",
+                "length": 456
+              },
+              {
+                "offset": "1692",
+                "length": 12
+              },
+              {
+                "offset": "1704",
+                "length": 75
+              }
+            ],
+            "stats": {
+              "range_reads": 3,
+              "tiles_decoded": 2,
+              "tiles_selected": 2,
+              "compressed_bytes": "543",
+              "decoded_samples": "306"
+            },
+            "missing_pixels": 0,
+            "maximum_valid_sample_error": 1
+          },
+          {
+            "frame": 0,
+            "region": {
+              "x": 0,
+              "y": 0,
+              "width": 2,
+              "height": 2
+            },
+            "payload_ranges": [],
+            "stats": {
+              "range_reads": 0,
+              "tiles_decoded": 0,
+              "tiles_selected": 1,
+              "compressed_bytes": "0",
+              "decoded_samples": "0"
+            },
+            "missing_pixels": 4,
+            "maximum_valid_sample_error": 0
+          }
+        ],
+        "once_open_bytes": 780,
+        "single_reader_bytes": 5555,
+        "reopened_bytes": 7895,
+        "single_reader_ranges": 23,
+        "reopened_ranges": 35,
+        "avoided_reopen_bytes": 2340,
+        "aggregate_limits_tested": [
+          "max_output_samples",
+          "max_query_tiles",
+          "max_query_work_samples"
+        ],
+        "scope": "Same Reader, no tile cache. Counted host byte ranges vs four separately opened queries."
+      },
       "frame": 1,
       "region": {
         "x": 14,
@@ -370,6 +969,9 @@
         "decoded_samples": 1386,
         "error_bound": 1,
         "samples_compared": 1386,
+        "roi_samples_compared": 70,
+        "maximum_valid_roi_error": 1,
+        "validity_source": "External source mask, not carried by the single JLS",
         "scope": "Same published codec and same source values; complete frame decode, no indexed archive query"
       }
     },
@@ -391,6 +993,178 @@
       },
       "archive_bytes": 8222,
       "archive_sha256": "b4881400334c2924372a61938a2ce5f37ba68fd9e81e0f663da63834c3082d43",
+      "repeated_queries": {
+        "result": "PASS",
+        "queries": [
+          {
+            "frame": 1,
+            "region": {
+              "x": 14,
+              "y": 10,
+              "width": 7,
+              "height": 5
+            },
+            "payload_ranges": [
+              {
+                "offset": "3247",
+                "length": 1046
+              },
+              {
+                "offset": "4293",
+                "length": 12
+              },
+              {
+                "offset": "4305",
+                "length": 1160
+              },
+              {
+                "offset": "5465",
+                "length": 18
+              },
+              {
+                "offset": "5612",
+                "length": 899
+              },
+              {
+                "offset": "6511",
+                "length": 14
+              },
+              {
+                "offset": "6525",
+                "length": 861
+              },
+              {
+                "offset": "7386",
+                "length": 10
+              }
+            ],
+            "stats": {
+              "range_reads": 8,
+              "tiles_decoded": 4,
+              "tiles_selected": 4,
+              "compressed_bytes": "4020",
+              "decoded_samples": "2688"
+            },
+            "missing_pixels": 2,
+            "maximum_valid_sample_error": 1
+          },
+          {
+            "frame": 1,
+            "region": {
+              "x": 14,
+              "y": 10,
+              "width": 7,
+              "height": 5
+            },
+            "payload_ranges": [
+              {
+                "offset": "3247",
+                "length": 1046
+              },
+              {
+                "offset": "4293",
+                "length": 12
+              },
+              {
+                "offset": "4305",
+                "length": 1160
+              },
+              {
+                "offset": "5465",
+                "length": 18
+              },
+              {
+                "offset": "5612",
+                "length": 899
+              },
+              {
+                "offset": "6511",
+                "length": 14
+              },
+              {
+                "offset": "6525",
+                "length": 861
+              },
+              {
+                "offset": "7386",
+                "length": 10
+              }
+            ],
+            "stats": {
+              "range_reads": 8,
+              "tiles_decoded": 4,
+              "tiles_selected": 4,
+              "compressed_bytes": "4020",
+              "decoded_samples": "2688"
+            },
+            "missing_pixels": 2,
+            "maximum_valid_sample_error": 1
+          },
+          {
+            "frame": 0,
+            "region": {
+              "x": 31,
+              "y": 19,
+              "width": 2,
+              "height": 2
+            },
+            "payload_ranges": [
+              {
+                "offset": "2259",
+                "length": 865
+              },
+              {
+                "offset": "3124",
+                "length": 12
+              },
+              {
+                "offset": "3136",
+                "length": 111
+              }
+            ],
+            "stats": {
+              "range_reads": 3,
+              "tiles_decoded": 2,
+              "tiles_selected": 2,
+              "compressed_bytes": "988",
+              "decoded_samples": "612"
+            },
+            "missing_pixels": 0,
+            "maximum_valid_sample_error": 1
+          },
+          {
+            "frame": 0,
+            "region": {
+              "x": 0,
+              "y": 0,
+              "width": 2,
+              "height": 2
+            },
+            "payload_ranges": [],
+            "stats": {
+              "range_reads": 0,
+              "tiles_decoded": 0,
+              "tiles_selected": 1,
+              "compressed_bytes": "0",
+              "decoded_samples": "0"
+            },
+            "missing_pixels": 4,
+            "maximum_valid_sample_error": 0
+          }
+        ],
+        "once_open_bytes": 780,
+        "single_reader_bytes": 9808,
+        "reopened_bytes": 12148,
+        "single_reader_ranges": 23,
+        "reopened_ranges": 35,
+        "avoided_reopen_bytes": 2340,
+        "aggregate_limits_tested": [
+          "max_output_samples",
+          "max_query_tiles",
+          "max_query_work_samples"
+        ],
+        "scope": "Same Reader, no tile cache. Counted host byte ranges vs four separately opened queries."
+      },
       "frame": 1,
       "region": {
         "x": 14,
@@ -455,6 +1229,9 @@
         "decoded_samples": 2772,
         "error_bound": 1,
         "samples_compared": 2772,
+        "roi_samples_compared": 140,
+        "maximum_valid_roi_error": 1,
+        "validity_source": "External source mask, not carried by the single JLS",
         "scope": "Same published codec and same source values; complete frame decode, no indexed archive query"
       }
     }

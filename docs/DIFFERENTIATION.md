@@ -1,6 +1,6 @@
 # 真实复用、同输入能力对照与独立净贡献
 
-材料日期：2026 年 12 月 3 日。比较对象为 [ZSY2221/moon_jpegls](https://github.com/ZSY2221/moon_jpegls)，本项目为 [SUNhuixin-2007/MoonJLS](https://github.com/SUNhuixin-2007/MoonJLS)。新增归档实现已随[首次公开提交 a2e7d12](https://github.com/SUNhuixin-2007/MoonJLS/commit/a2e7d12adcdaa6d0e09c9eef4afcae9c509113bb)公开；0.3.0 仍为未发布到 Mooncakes 的源码候选版，当前云端检查见[最新工作流状态](https://github.com/SUNhuixin-2007/MoonJLS/actions/workflows/check.yml)。
+2026 年 12 月 11 日更新。比较对象为 [ZSY2221/moon_jpegls](https://github.com/ZSY2221/moon_jpegls)，本项目为 [SUNhuixin-2007/MoonJLS](https://github.com/SUNhuixin-2007/MoonJLS)。新增归档实现已随[首次公开提交 a2e7d12](https://github.com/SUNhuixin-2007/MoonJLS/commit/a2e7d12adcdaa6d0e09c9eef4afcae9c509113bb)公开；[0.3.0 已发布](RELEASE_VERIFICATION_0.3.0.json)。0.4.0 增加连续查询测量和重叠区域合并，详见[十二月验收记录](DECEMBER_ACCEPTANCE.md)。
 
 ## 对审核意见的处理
 
@@ -45,13 +45,13 @@
 | 33×21×2 帧，2通道 16 位，NEAR=1；区域 7×5 | 1,976 / 1,386 | 780 + 2,116 = 2,896 | 4 / 1,344 | 1 |
 | 33×21×2 帧，4通道 16 位，NEAR=1；区域 7×5 | 3,907 / 2,772 | 780 + 4,020 = 4,800 | 4 / 2,688 | 1 |
 
-前面三组展示局部读取目标下减少工作；后面两组小图首次字节更多，说明索引和分块确有成本，不能宣传所有输入都更优。复用已打开 Reader 的后续查询才可摊销索引；当前文件 CLI 每次启动会重新打开。完整归档含多个帧，不能拿其总大小直接与单帧 JLS 比压缩率，也不能用进程启动及 JSON 时间排名 codec 性能。
+前面三组展示局部读取目标下减少工作；后面两组小图首次字节更多，说明索引和分块确有成本，不能宣传所有输入都更优。连续使用同一 Reader 可以分摊索引。文件 CLI 的单次 crop 重新打开归档，batch 在一次进程中复用 Reader。完整归档含多个帧，不能拿其总大小直接与单帧 JLS 比压缩率，也不能用进程启动及 JSON 时间排名 codec 性能。
 
 五组输入均核对输出区域、完整有效性与误差界。十个抽取瓦片由真实上游、本项目历史参考核心和官方参考独立解码，重建样本一致。三组主场景各执行五个失败/隔离用例：未选载荷损坏不妨碍健康区域、选中损坏拒绝、全缺失块零载荷/零 codec、ROI 预算在块读取前拒绝、元数据损坏拒绝。报告中的实际请求范围可核对未触及块。
 
 另有逻辑长度 **4,296,964,608 字节** 的有效虚拟 Source，查询读取了偏移 **4,295,028,652** 的真实 JLS 瓦片，验证 UInt64 偏移在跨 4 GiB 后没有截断。它复用小型真实载荷并独立组装索引，没有物化一个同等大小的真实文件，不能据此声称完成 4 GiB 实盘吞吐量验收。
 
-完整输入、源/依赖/载荷摘要、实际范围、比较结果见 [ARCHIVE_UPSTREAM_VALIDATION.json](ARCHIVE_UPSTREAM_VALIDATION.json)。真实 raw 文件 pack/inspect/crop/verify、禁止覆盖和失败清理七组用例见 [ARCHIVE_FILE_VALIDATION.json](ARCHIVE_FILE_VALIDATION.json)。统一后端检查以当前 [LOCAL_VALIDATION.json](LOCAL_VALIDATION.json) 的源码指纹为准；缺少 MSVC/SDK 的 Windows native 运行不记为通过。
+完整输入、源/依赖/载荷摘要、实际范围、比较结果见 [ARCHIVE_UPSTREAM_VALIDATION.json](ARCHIVE_UPSTREAM_VALIDATION.json)。真实 raw 文件 pack、inspect、crop、batch、verify、禁止覆盖和失败清理共 11 组用例见 [ARCHIVE_FILE_VALIDATION.json](ARCHIVE_FILE_VALIDATION.json)。统一后端检查以当前 [LOCAL_VALIDATION.json](LOCAL_VALIDATION.json) 的源码指纹为准；缺少 MSVC/SDK 的 Windows native 运行不记为通过。
 
 ## 额外修复和独立贡献统计
 
@@ -59,4 +59,18 @@
 
 新生产代码、上游适配器、消费者 driver、文件宿主和测试分列统计，入口为 `scripts/archive_scope.py`。旧 codec、依赖 core、生成接口和 work 复制件不算新增归档净贡献。工程总规模和本次新增规模是两个口径，均不能只靠目录名、改名或测试数证明独立价值。
 
-本地实现和证据可以说明复用关系与具体新增职责，不能代替组委会对重定位、工作量和逾期补充的认可。11 月 30 日原提交保留原样；本稿不宣称新范围当时已交付、已推送或已获审核通过。
+## 同一个 Reader 的连续查询
+
+原始输入、编解码器、位深与 NEAR 均沿用前表。每组先读取前表区域两次，再读下一帧右下角 2×2，最后读第 0 帧左上角全缺失的 2×2。逐次独立打开和单 Reader 连续读取均执行实测。对比各次返回的样本、有效性和读取范围，并检查原始样本误差界。
+
+| 输入 | 打开一次的字节 | 独立打开四次的总字节 | 同一 Reader 四次的总字节 | 范围请求次数变化 |
+| --- | ---: | ---: | ---: | ---: |
+| 16 位灰度 | 10,867 | 49,668 | 17,067 | 26 → 11 |
+| 12 位 RGB | 4,316 | 42,431 | 29,483 | 43 → 28 |
+| MAXVAL=1000 帧栈 | 21,617 | 96,640 | 31,789 | 26 → 11 |
+| 双通道小图 | 780 | 7,895 | 5,555 | 35 → 23 |
+| 四通道小图 | 780 | 12,148 | 9,808 | 35 → 23 |
+
+每组节省的字节都恰好等于三次开档。重复区域仍重复读取并解码。独立的 `read_regions` 接口在已知整批请求时还可以合并相交块。两种策略分别用 [test_archive_upstream.py](../scripts/test_archive_upstream.py) 和 [demo_regions.py](../scripts/demo_regions.py) 验证，工作负载不同，不能混用数字。
+
+[逐次记录](ARCHIVE_UPSTREAM_VALIDATION.json)中各组的 `repeated_queries.queries` 记录帧号、矩形、载荷区间、解码统计、缺失数和最大误差。单帧 JLS 的比较路径使用外部有效性数据恢复 NoData，单幅 JLS 自身没有保存此掩码。

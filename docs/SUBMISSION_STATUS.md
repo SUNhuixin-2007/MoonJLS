@@ -1,6 +1,20 @@
 # 源码版本、注册表与申报状态
 
-材料复核日期：2026 年 12 月 4 日。
+## 十二月赛
+
+孙卉欣申报的 **MoonJLS Archive——复用 JPEG-LS 的多帧分块归档与区域读取库** 已通过十二月黑客松报名初审。依据为申请人提供的组委会通知。此处只记录初审结果，最终验收须另看组委会通知。公开仓库为 [SUNhuixin-2007/MoonJLS](https://github.com/SUNhuixin-2007/MoonJLS)，主分支为 `main`。
+
+[报名时的八项申报书](../PROPOSAL.md)保留 0.3.0 当时的指标与待复验事项。[十二月验收说明](DECEMBER_ACCEPTANCE.md)汇总 0.4.0 的功能、复现命令、连续查询数据和平台限制。[发布历史](https://mooncakes.io/docs/SHX-ai-nb/moonjls)沿用账号改名前注册的包名。
+
+| 工程记录 | 可复核的工作 |
+| --- | --- |
+| [a2e7d12](https://github.com/SUNhuixin-2007/MoonJLS/commit/a2e7d12adcdaa6d0e09c9eef4afcae9c509113bb) | 新建多帧索引、掩码、校验、预算与上游适配 |
+| [f53107b](https://github.com/SUNhuixin-2007/MoonJLS/commit/f53107b3adc5888ccb18705f60aafaeba5074d36) 和 [dec5079](https://github.com/SUNhuixin-2007/MoonJLS/commit/dec5079130bbd753eb3b903acbc95aadc0e23b3a) | 修复 Linux 工具链权限和全新目录安装依赖的顺序 |
+| [2c54ccf](https://github.com/SUNhuixin-2007/MoonJLS/commit/2c54ccff688499e83965901e1379338d5ccd51b3) | 跨帧多区域规划、共用瓦片解码、索引保护与提前拒绝超预算请求 |
+| [f566581](https://github.com/SUNhuixin-2007/MoonJLS/commit/f5665818e9b30e0e83a4da83af58a4643e5b5941) | 文件批处理、同 Reader 连续查询实测与 JPEG-LS 分量互操作 |
+| [105a663](https://github.com/SUNhuixin-2007/MoonJLS/commit/105a663054e39bfed50875f36e61bd526c4b9b7e) | 独立消费项目、真实样例、全目标构建与 Linux 原生适配测试 |
+
+[十一月末至当前的差异](https://github.com/SUNhuixin-2007/MoonJLS/compare/0f5cf1e...main)用于核对本期工作。此前[十项实质提交核查](COMMIT_AUDIT.md)覆盖十一月的历史提交。十一月说明见[历史版本](https://github.com/SUNhuixin-2007/MoonJLS/blob/0ed6bcd96083f34a33981b28e08674cbf38fa08f/PROPOSAL.md)。
 
 ## 归档版本 0.3.0
 
@@ -12,20 +26,10 @@
 
 根目录通用 JPEG-LS 基线实现完成了此前的本地补齐，保留为兼容接口和独立参考，完整矩阵见 [BASELINE_PLAN.md](BASELINE_PLAN.md)。这部分与现有生态重合的职责不作为新增归档层独有贡献。代码规模和归档净贡献分列于 [ARCHIVE_SCOPE.json](ARCHIVE_SCOPE.json)，不计外部依赖、测试和生成副本。
 
-当前固定成功记录为工程提交 [dec5079](https://github.com/SUNhuixin-2007/MoonJLS/commit/dec5079130bbd753eb3b903acbc95aadc0e23b3a) 的 [run 47063331616](https://github.com/SUNhuixin-2007/MoonJLS/actions/runs/47063331616)，整轮结论为 success，涵盖根工程全目标测试（含 Linux native）、实际依赖归档、文件工具、分发及接口核对。早期两轮 Linux 权限和首次依赖安装顺序问题均已修复，并加入全新消费目录来源核验；历史保留在 [CI_BOOTSTRAP_FIX.md](CI_BOOTSTRAP_FIX.md)。
-
-本机 Windows 缺 MSVC/SDK，本地 native 仍为 NOT_RUN；真实上游适配器在 Wasm-GC、JS 各运行2/2，适配器 native 尚未执行，经典 wasm 被原始依赖清单排除。根工程 native 通过不替代适配器的 native 运行。本次申报完善只更新文档，工程来源指纹与上述受验源码一致；后续状态可查[工作流页面](https://github.com/SUNhuixin-2007/MoonJLS/actions/workflows/check.yml)。
-
-## 报名与范围调整
-
-11 月 30 日已提交申报书的本地文件 `out/MoonJLS-项目申报书-复审提交版.md` 保留原样。此次另提供归档扩展整改稿，不改写已提交历史，不将 12 月新增工作描述成截止日前已经提交或审核通过。
-
-本地工程整改验证实现与材料是否一致。逾期补充、新范围是否接收、是否消除组委会认定的生态重复及最终验收，须由组委会确认。不能从本地测试结果推断比赛已通过。
+本节发布过程可查 [0ed6bcd 的 CI](https://github.com/SUNhuixin-2007/MoonJLS/actions/runs/47300703944) 和 [首次安装回归](CI_BOOTSTRAP_FIX.md)。历史 CI 只覆盖相应提交。
 
 ## 此前公开版本（历史证据）
 
 此前核验的公开版本是 [SHX-ai-nb/moonjls@0.2.1](https://mooncakes.io/docs/SHX-ai-nb/moonjls)，内容为原编解码库，不能用于调用新增归档 API。原仓库为 [SUNhuixin-2007/MoonJLS](https://github.com/SUNhuixin-2007/MoonJLS)。Mooncakes 保留 GitHub 改名前的 SHX-ai-nb 命名空间，同一账号 GitHub 数字 ID 为 315030266；申请人为孙卉欣。
 
 0.2.1 的完整 Apache 分发材料、包摘要和三个消费方验证见 [LICENSE_REPAIR_VERIFICATION.json](LICENSE_REPAIR_VERIFICATION.json)。历史 Ubuntu CI 的 50 项跨后端测试和互操作见 [REMOTE_CI.json](REMOTE_CI.json)，仅对应各报告所列历史源码。
-
-十个实质提交的历史差异核查见 [COMMIT_AUDIT.md](COMMIT_AUDIT.md)。本轮不会用空提交、重复树或无意义拆分补次数。新稿见 [PROPOSAL.md](../PROPOSAL.md) 与 [PROPOSAL_DETAILED.md](PROPOSAL_DETAILED.md)；旧 [RESUBMISSION.md](RESUBMISSION.md) 属于此前两轮材料。
