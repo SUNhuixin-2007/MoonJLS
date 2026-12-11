@@ -37,6 +37,16 @@ pub(all) suberror ArchiveError {
 pub fn ArchiveError::describe(Self) -> String
 
 // Types and methods
+pub struct BandSummary {
+  count : UInt64
+  sum : UInt64
+  minimum : Int32?
+  maximum : Int32?
+  // private fields
+}
+pub fn BandSummary::frequency(Self, Int32) -> UInt64
+pub fn BandSummary::percentile(Self, Int32) -> Int32? raise ArchiveError
+
 pub(all) struct Block {
   width : Int32
   height : Int32
@@ -105,6 +115,8 @@ pub fn Reader::plan_regions(Self, Array[RegionRequest]) -> Array[Entry] raise Ar
 pub fn Reader::read_region(Self, Int32, Region, Codec) -> Block raise ArchiveError
 pub fn Reader::read_regions(Self, Array[RegionRequest], Codec) -> RegionBatch raise ArchiveError
 pub fn Reader::spec(Self) -> Spec
+pub fn Reader::stream_region(Self, Int32, Region, Codec, (Region, Block) -> Bool raise ArchiveError) -> StreamResult raise ArchiveError
+pub fn Reader::summarize_region(Self, Int32, Region, Codec) -> RegionSummary raise ArchiveError
 pub fn Reader::verify(Self, Codec) -> ReadStats raise ArchiveError
 
 pub(all) struct Region {
@@ -123,6 +135,13 @@ pub(all) struct RegionBatch {
 pub(all) struct RegionRequest {
   frame : Int32
   region : Region
+}
+
+pub(all) struct RegionSummary {
+  valid_pixels : UInt64
+  missing_pixels : UInt64
+  bands : Array[BandSummary]
+  stats : ReadStats
 }
 
 pub(all) struct Source {
@@ -148,6 +167,12 @@ pub fn Spec::tile_count(Self) -> Int32 raise ArchiveError
 pub fn Spec::tile_info(Self, Int32) -> TileInfo raise ArchiveError
 pub fn Spec::tile_rows(Self) -> Int32 raise ArchiveError
 pub fn Spec::validate(Self, limits? : Limits) -> Unit raise ArchiveError
+
+pub(all) struct StreamResult {
+  completed : Bool
+  stats : ReadStats
+  output_samples : UInt64
+}
 
 pub(all) struct Tile {
   info : TileInfo
