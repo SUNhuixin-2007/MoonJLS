@@ -8,6 +8,8 @@
 
 ## 归档版本 0.6.0
 
+2026 年 12 月 11 日，[Mooncakes 0.6.0](https://mooncakes.io/docs/SHX-ai-nb/moonjls@0.6.0) 发布成功。注册表构建通过，下载包与本地上传包逐字节一致。在空白项目安装后，JS 和 Wasm-GC 各通过 8/8，覆盖新区间、时序和子档接口。[PR #3](https://github.com/SUNhuixin-2007/MoonJLS/pull/3) · [发行源码](https://github.com/SUNhuixin-2007/MoonJLS/commit/476380c6886ab0bfd2afd1371b36ff5ca80cc7ce) · [CI](https://github.com/SUNhuixin-2007/MoonJLS/actions/runs/48740012337) · [安装与校验回执](RELEASE_VERIFICATION_0.6.0.json)
+
 本版新增条件 HTTP 范围读取、时序误差区间和原始压缩块子档导出。[接口与实测](ARCHIVE_QUERIES.md) · [NASA/SDO 同输入结果](PUBLIC_QUERIES.json) · [离线演示生成器](../examples/archive/queries.py)
 
 ## 归档版本 0.5.0

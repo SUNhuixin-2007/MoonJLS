@@ -1,0 +1,76 @@
+{
+  "verified_source_revision": "476380c6886ab0bfd2afd1371b36ff5ca80cc7ce",
+  "merge_revision": "0b3510dfaabfdf82179c9fda95fe902919c731a4",
+  "github_repository": "https://github.com/SUNhuixin-2007/MoonJLS",
+  "registry_owner": "SHX-ai-nb",
+  "github_author": "SUNhuixin-2007",
+  "engineering_ci": "https://github.com/SUNhuixin-2007/MoonJLS/actions/runs/48740012337",
+  "pull_request": "https://github.com/SUNhuixin-2007/MoonJLS/pull/3",
+  "files": 214,
+  "download_identical_to_packaged_zip": true,
+  "rehearsal_zip_identical": false,
+  "rehearsal_files_identical": false,
+  "rehearsal_differences": {
+    "docs/PUBLIC_QUERIES.json": "Report line endings only, CRLF to LF during checkout. The final uploaded ZIP was tested again locally and from the registry."
+  },
+  "uploaded_zip_consumer_checks": {
+    "wasm-gc": {
+      "passed": 8,
+      "total": 8
+    },
+    "js": {
+      "passed": 8,
+      "total": 8
+    }
+  },
+  "publish_http_status": 200,
+  "installation": "moon add SHX-ai-nb/moonjls@0.6.0",
+  "verification": "python scripts/check_archive_consumer.py --version 0.6.0",
+  "result": "PASS",
+  "verified_at": "2026-12-11T07:57:32.002466+00:00",
+  "package": {
+    "kind": "registry",
+    "registry_install": true,
+    "manifest": "https://mooncakes.io/api/v0/manifest/SHX-ai-nb/moonjls",
+    "url": "https://download.mooncakes.io/user/SHX-ai-nb/moonjls/0.6.0.zip",
+    "latest_version": "0.6.0",
+    "yanked": false,
+    "registry_build": "success",
+    "module": "SHX-ai-nb/moonjls",
+    "version": "0.6.0",
+    "bytes": 1484381,
+    "sha256": "0520507bb119b7a34feaeb8193cd410db704f2c8a9afa8d9fd6b16f7efd2eee7",
+    "distribution_notices": "PASS"
+  },
+  "upstream": {
+    "module": "ZSY2221/moon_jpegls",
+    "version": "0.10.1",
+    "url": "https://download.mooncakes.io/user/ZSY2221/moon_jpegls/0.10.1.zip",
+    "sha256": "1e94666b88c09654f7d2eb31bfe58962a1833a5ac745764998714dd90779ccaa",
+    "license_identical": true
+  },
+  "toolchain": "0.10.22+124d61d05",
+  "fresh_consumer": true,
+  "scope": "Empty project and dependency directory. Shared toolchain caches may be warm.",
+  "verified_archive_files": 24,
+  "verified_upstream_core_files": 23,
+  "distributed_templates_sha256": {
+    "adapter/codec.mbt": "ce399c8373d35be7a26a7f7ee41942bfb917c7ba62afffd76bb4c8047566fa5c",
+    "adapter/moon.pkg": "22df8d56013197c7b1375ef464dc9047ce41b407ba64be664f492c1378ae803c",
+    "smoke/smoke_test.mbt": "ca94110947bfbc8f4fd4a713a77c8786fb225a40a9fd15e9dc43a282d4782a92",
+    "smoke/moon.pkg": "0c5ece01d4af1cf2503eca53ef207aafffd016e08d2643a7731ab6780b105f64"
+  },
+  "read_regions_tested": true,
+  "stream_and_summary_tested": true,
+  "ranges_temporal_subset_tested": true,
+  "backends": {
+    "wasm-gc": {
+      "passed": 8,
+      "total": 8
+    },
+    "js": {
+      "passed": 8,
+      "total": 8
+    }
+  }
+}

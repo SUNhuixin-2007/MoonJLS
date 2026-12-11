@@ -8,6 +8,8 @@
 
 ## 0.6.0 评审演示
 
+2026 年 12 月 11 日，[Mooncakes 0.6.0](https://mooncakes.io/docs/SHX-ai-nb/moonjls@0.6.0) 发布成功。注册表构建通过，下载包与本地上传包逐字节一致。在空白项目安装后，JS 和 Wasm-GC 各通过 8/8，覆盖新区间、时序和子档接口。[PR #3](https://github.com/SUNhuixin-2007/MoonJLS/pull/3) · [发行源码](https://github.com/SUNhuixin-2007/MoonJLS/commit/476380c6886ab0bfd2afd1371b36ff5ca80cc7ce) · [CI](https://github.com/SUNhuixin-2007/MoonJLS/actions/runs/48740012337) · [安装与校验回执](RELEASE_VERIFICATION_0.6.0.json)
+
 在仓库根目录运行 `python examples/archive/queries.py`，打开 `out/MoonJLS-Archive-0.6.0-demo.html`。页面可断网使用。所有像素来自本项目的合成帧。公开数据只展示验证数字。
 
 1. **读取成本。** 切换同一组 12 个窗口的读取方式。逐区访问、只合并连续区间、允许额外读取三种方式分别请求载荷 109、16、4 次，实际载荷分别为 10,365、8,940、12,878 字节。三组输出逐项一致。请求最少的方案额外读了 3,938 字节。

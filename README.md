@@ -6,7 +6,7 @@
 
 ## 快速体验
 
-[十二月申报书](PROPOSAL.md) · [功能验证与复现](docs/DECEMBER_ACCEPTANCE.md) · [Mooncakes](https://mooncakes.io/docs/SHX-ai-nb/moonjls) · [发布记录](docs/SUBMISSION_STATUS.md) · [CI](https://github.com/SUNhuixin-2007/MoonJLS/actions/workflows/check.yml)
+[十二月申报书](PROPOSAL.md) · [功能验证与复现](docs/DECEMBER_ACCEPTANCE.md) · [Mooncakes 0.6.0](https://mooncakes.io/docs/SHX-ai-nb/moonjls@0.6.0) · [安装核验](docs/RELEASE_VERIFICATION_0.6.0.json) · [CI](https://github.com/SUNhuixin-2007/MoonJLS/actions/workflows/check.yml)
 
 **0.6.0 支持合并读取、跨帧分析和抽帧导出。** 在一份已有归档上，可以按窗口合并 HTTP Range 请求，跳过缺测像素判断首末观测的变化，也能按指定帧序导出压缩块。已有 MJLSAR01 v1 归档无需转换。[操作示例与限制](docs/ARCHIVE_QUERIES.md)
 
