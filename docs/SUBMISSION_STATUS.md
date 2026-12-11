@@ -4,7 +4,11 @@
 
 孙卉欣申报的 **MoonJLS Archive——复用 JPEG-LS 的多帧分块归档与区域读取库** 已通过十二月黑客松报名初审。依据为申请人提供的组委会通知。此处只记录初审结果，最终验收须另看组委会通知。公开仓库为 [SUNhuixin-2007/MoonJLS](https://github.com/SUNhuixin-2007/MoonJLS)，主分支为 `main`。
 
-[报名时的八项申报书](../PROPOSAL.md)保留 0.3.0 当时的指标与待复验事项。[十二月验收说明](DECEMBER_ACCEPTANCE.md)汇总 0.5.0 的功能、复现命令、连续查询数据和平台限制。[发布历史](https://mooncakes.io/docs/SHX-ai-nb/moonjls)沿用账号改名前注册的包名。
+[报名时的八项申报书](../PROPOSAL.md)保留 0.3.0 当时的指标与待复验事项。[十二月验收说明](DECEMBER_ACCEPTANCE.md)汇总 0.6.0 的功能、复现命令、连续查询数据和平台限制。[发布历史](https://mooncakes.io/docs/SHX-ai-nb/moonjls)沿用账号改名前注册的包名。
+
+## 归档版本 0.6.0
+
+本版新增条件 HTTP 范围读取、时序误差区间和原始压缩块子档导出。[接口与实测](ARCHIVE_QUERIES.md) · [NASA/SDO 同输入结果](PUBLIC_QUERIES.json) · [离线演示生成器](../examples/archive/queries.py)
 
 ## 归档版本 0.5.0
 

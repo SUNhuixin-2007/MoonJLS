@@ -6,9 +6,15 @@
 
 ## 快速体验
 
-[十二月申报书](PROPOSAL.md) · [功能验证与复现](docs/DECEMBER_ACCEPTANCE.md) · [Mooncakes 0.5.0](https://mooncakes.io/docs/SHX-ai-nb/moonjls@0.5.0) · [安装核验](docs/RELEASE_VERIFICATION_0.5.0.json) · [CI](https://github.com/SUNhuixin-2007/MoonJLS/actions/workflows/check.yml)
+[十二月申报书](PROPOSAL.md) · [功能验证与复现](docs/DECEMBER_ACCEPTANCE.md) · [Mooncakes](https://mooncakes.io/docs/SHX-ai-nb/moonjls) · [发布记录](docs/SUBMISSION_STATUS.md) · [CI](https://github.com/SUNhuixin-2007/MoonJLS/actions/workflows/check.yml)
 
-**0.5.0 逐块读取与统计。** 应用可以逐块消费大窗口，遇到目标样本后停止。只需了解有效像素分布时，`summarize_region` 返回逐通道频数、总和、最小值、最大值和精确分位数。它按掩码排除缺失像素，保留与 NoData 同值的有效样本。已有 MJLSAR01 v1 文件无需转换。
+**0.6.0 支持合并读取、跨帧分析和抽帧导出。** 在一份已有归档上，可以按窗口合并 HTTP Range 请求，跳过缺测像素判断首末观测的变化，也能按指定帧序导出压缩块。已有 MJLSAR01 v1 归档无需转换。[操作示例与限制](docs/ARCHIVE_QUERIES.md)
+
+运行 `python examples/archive/queries.py`，打开 `out/MoonJLS-Archive-0.6.0-demo.html`。同一组 12 个合成窗口，逐区读取需要 109 次载荷请求。只合并连续区间后为 16 次，再允许多读 3,938 字节可降至 4 次。三个方案输出一致。页面可离线点选像素查看跨帧误差和缺测影响。
+
+[三张 NASA/SDO 预览图](docs/PUBLIC_QUERIES.json)的 6 个窗口含开档从 26 次文件读取降至 12 次。抽取两帧后，8 块载荷共 23,568 字节逐字节一致。另一次[本机 HTTP 回环实测](docs/ARCHIVE_HTTP.json)对合成文件发出 7 次 GET，其中 5 次读取结构和索引，2 次读取载荷。
+
+**0.5.0 逐块读取与统计。** 应用可以逐块消费大窗口，遇到目标样本后停止。只需了解有效像素分布时，`summarize_region` 返回逐通道频数、总和、最小值、最大值和精确分位数。它按掩码排除缺失像素，保留与 NoData 同值的有效样本。
 
 运行 `python examples/archive/preview.py`，然后打开 `out/MoonJLS-Archive-0.5.0-demo.html`。切换三帧和四种窗口可对照选中范围、实际解码瓦片数、读取量和直方图。页面离线回放合成数据的 12 次实测，生成程序调用真实 JPEG-LS 依赖，并用独立排序核对分位数。
 
@@ -27,7 +33,7 @@ python scripts/demo_regions.py
 ## 安装归档核心
 
 ```sh
-moon add SHX-ai-nb/moonjls@0.5.0
+moon add SHX-ai-nb/moonjls@0.6.0
 ```
 
 在消费方的 `moon.pkg` 中导入归档包。
@@ -62,7 +68,7 @@ moon test archive --target wasm-gc --deny-warn
 python scripts/test_archive_upstream.py
 ```
 
-归档核心在经典 Wasm、Wasm-GC 和 JS 上各通过 39 项测试。使用固定上游的真实适配器在 Wasm-GC 和 JS 上各通过 5 项。上游 0.10.1 的清单不支持经典 Wasm。Linux native 由[工程 CI](https://github.com/SUNhuixin-2007/MoonJLS/actions/workflows/check.yml)验证，Windows native 需要 MSVC 和 Windows SDK。查看[本地完整记录](docs/LOCAL_VALIDATION.json)、[外部解码与连续查询对照](docs/ARCHIVE_UPSTREAM_VALIDATION.json)及[文件工具测试](docs/ARCHIVE_FILE_VALIDATION.json)。
+归档核心在经典 Wasm、Wasm-GC 和 JS 上各通过 62 项测试。使用固定上游的真实适配器在 Wasm-GC 和 JS 上各通过 7 项。上游 0.10.1 的清单不支持经典 Wasm。Linux native 由[工程 CI](https://github.com/SUNhuixin-2007/MoonJLS/actions/workflows/check.yml)验证，Windows native 需要 MSVC 和 Windows SDK。查看[本地完整记录](docs/LOCAL_VALIDATION.json)、[外部解码与连续查询对照](docs/ARCHIVE_UPSTREAM_VALIDATION.json)及[文件工具测试](docs/ARCHIVE_FILE_VALIDATION.json)。
 
 ## 用真实文件归档和裁剪
 
@@ -79,7 +85,7 @@ node scripts/archive.mjs summarize work/archive-demo/stack.mjar 0 0 0 96 64
 node scripts/archive.mjs verify work/archive-demo/stack.mjar
 ```
 
-`batch` 打开一次索引，按输入顺序写三行 JSONL。第一行应与上面的单次裁剪一致，第二行是全缺失区域，第三行是最后一帧的右下角。它逐请求释放输出，重复访问同一瓦片时会再次解码。需要在一次调用内合并瓦片的应用可用 [`Reader::read_regions`](docs/ARCHIVE_API.md#多个区域共用瓦片)，代价是同时保留所有区域的输出。
+`batch` 打开一次索引，按输入顺序写三行 JSONL。第一行应与上面的单次裁剪一致，第二行是全缺失区域，第三行是最后一帧的右下角。它逐请求释放输出，重复访问同一瓦片时会再次解码。文件工具的 [`ranges`、`temporal` 和 `subset`](docs/ARCHIVE_QUERIES.md) 可以直接使用上面生成的样例文件。需要在一次调用内合并瓦片的应用可用 [`Reader::read_regions`](docs/ARCHIVE_API.md#多个区域共用瓦片)，代价是同时保留所有区域的输出。
 
 下例是另一份 manifest，描述两帧 512×256、MAXVAL=1000 的 10 位灰度数据，瓦片大小为 64×64。
 
@@ -118,13 +124,13 @@ node scripts/archive.mjs verify samples.mjar
 
 当前归档 profile 接受 2–16 位无符号编码样本、1–4 个同尺寸通道、同尺寸多帧、合法 MAXVAL 与 NEAR。NoData 输出值为 0…65535，可以超出有效编码样本的 MAXVAL；有效性由掩码决定，不能只比较数值。无效位置原来的任意填充值会被统一恢复为声明的 NoData，不承诺保存这些无效位置的原始垃圾值。
 
-单个被选中的瓦片仍需完整 JPEG-LS 解码。同步 `Source.read` 不直接等待浏览器网络；异步宿主可先用 `plan_region` 取得范围，完成预取后从缓存提供同步读。CRC-32 用于检测意外损坏，不是签名。当前不提供受损像素修复、原地追加/更新、每通道独立 NoData 或 TIFF/Zarr/DICOM 格式兼容。
+读取像素时，单个被选中的瓦片仍需完整 JPEG-LS 解码。`subset` 复制时只校验压缩载荷与掩码，完整地检查熵数据还需 `verify`。同步 `Source.read` 不直接等待浏览器网络；异步宿主可先用 `plan_region` 取得范围，完成预取后从缓存提供同步读。CRC-32 用于检测意外损坏，不是签名。当前不提供受损像素修复、原地追加/更新、每通道独立 NoData 或 TIFF/Zarr/DICOM 格式兼容。
 
 ## 历史编解码能力与来源
 
 根目录原 JPEG-LS 实现保留为兼容接口与参考验证，不再将“纯 MoonBit、Wasm、完整 Part 1”作为新增归档层的独有贡献。其标准符合性和限制见 [基线记录](docs/BASELINE_ACCEPTANCE.md) 与 [BASELINE_API.md](docs/BASELINE_API.md)，历史报告对应其记录的源码指纹。
 
-本期新增生产代码按 [ARCHIVE_SCOPE.json](docs/ARCHIVE_SCOPE.json) 分列。归档核心 1,262 行，适配器 97 行，文件桥接 225 行，合计 1,584 行有效 MoonBit 代码。保留的 JPEG-LS 兼容核心单列 5,814 行。统计剔除注释、空行、纯标点、测试、样例、依赖与生成副本。可运行 `python scripts/archive_scope.py` 复算。
+本期新增生产代码按 [ARCHIVE_SCOPE.json](docs/ARCHIVE_SCOPE.json) 分列。归档核心 1,801 行，适配器 97 行，文件桥接 319 行，合计 2,217 行有效 MoonBit 代码。全工程生产 `.mbt` 共 7,615 行，包含归档核心和既有 JPEG-LS 兼容核心 5,814 行。两个口径有重叠，不能相加。统计剔除注释、空行、纯标点、测试、样例、依赖与生成副本。可运行 `python scripts/archive_scope.py` 复算。
 
 原创归档代码适用 [BSD-3-Clause](LICENSE)。实际复用的上游保留 [完整 BSD 许可](LICENSES/moon_jpegls-BSD-3-Clause.txt)，旧 CharLS 来源保留[原许可](docs/CHARLS-LICENSE.md)。三份 MoonDLT 衍生脚本仍适用 [Apache-2.0](LICENSES/Apache-2.0.txt)，分发保留 [NOTICE](NOTICE) 与 [THIRD_PARTY.md](THIRD_PARTY.md)。项目没有把旧 C5 补丁当成运行归档扩展的前提，也未声称上游已经采纳该补丁。
 
