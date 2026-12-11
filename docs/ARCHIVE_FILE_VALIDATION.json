@@ -1,7 +1,7 @@
 {
-  "recorded_at": "2026-12-11T14:38:24.387311+08:00",
+  "recorded_at": "2026-12-11T15:07:03.132086+08:00",
   "result": "PASS",
-  "cases": 11,
+  "cases": 13,
   "results": [
     {
       "case": "raw-multiframe-rgb-nodata-near3-pack",
@@ -26,6 +26,11 @@
       "result": "PASS"
     },
     {
+      "case": "streamed-exact-bands-equal-sorted-crops-including-missing-and-edge",
+      "result": "PASS",
+      "regions": 3
+    },
+    {
       "case": "single-reader-streamed-jsonl-compared-with-three-separate-crops",
       "result": "PASS",
       "opened_bytes": 2692,
@@ -38,6 +43,10 @@
     },
     {
       "case": "existing-files-are-not-overwritten",
+      "result": "PASS"
+    },
+    {
+      "case": "damaged-selected-tile-fails-summary-healthy-frame-still-works",
       "result": "PASS"
     },
     {

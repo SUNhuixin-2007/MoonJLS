@@ -105,7 +105,7 @@
     {
       "name": "source_scale",
       "command": [
-        "C:\\Users\\11619\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "~\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
         "scripts/count_loc.py",
         "--minimum",
         "4000"
@@ -116,7 +116,7 @@
     {
       "name": "distribution_license",
       "command": [
-        "C:\\Users\\11619\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "~\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
         "scripts/check_distribution.py"
       ],
       "exit_code": 0,
@@ -125,7 +125,7 @@
     {
       "name": "distribution_regressions",
       "command": [
-        "C:\\Users\\11619\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "~\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
         "scripts/test_distribution.py"
       ],
       "exit_code": 0,
@@ -134,7 +134,7 @@
     {
       "name": "independent_interop",
       "command": [
-        "C:\\Users\\11619\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "~\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
         "scripts/interop.py"
       ],
       "exit_code": 0,
@@ -143,7 +143,7 @@
     {
       "name": "t87_maxval",
       "command": [
-        "C:\\Users\\11619\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "~\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
         "scripts/t87_interop.py"
       ],
       "exit_code": 0,
@@ -152,7 +152,7 @@
     {
       "name": "t87_syntax",
       "command": [
-        "C:\\Users\\11619\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "~\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
         "scripts/t87_syntax_vectors.py",
         "--check"
       ],
@@ -162,7 +162,7 @@
     {
       "name": "t87_parameters",
       "command": [
-        "C:\\Users\\11619\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "~\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
         "scripts/t87_parameter_matrix.py"
       ],
       "exit_code": 0,
@@ -171,7 +171,7 @@
     {
       "name": "t87_partial_defaults",
       "command": [
-        "C:\\Users\\11619\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "~\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
         "scripts/t87_partial_defaults.py"
       ],
       "exit_code": 0,
@@ -180,7 +180,7 @@
     {
       "name": "file_cli",
       "command": [
-        "C:\\Users\\11619\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "~\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
         "scripts/test_file_cli.py"
       ],
       "exit_code": 0,
@@ -189,7 +189,7 @@
     {
       "name": "baseline_file_cli",
       "command": [
-        "C:\\Users\\11619\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "~\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
         "scripts/test_baseline_cli.py"
       ],
       "exit_code": 0,
@@ -198,7 +198,7 @@
     {
       "name": "t87_conformance",
       "command": [
-        "C:\\Users\\11619\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "~\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
         "scripts/t87_conformance.py"
       ],
       "exit_code": 0,

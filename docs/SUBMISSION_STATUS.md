@@ -4,7 +4,11 @@
 
 孙卉欣申报的 **MoonJLS Archive——复用 JPEG-LS 的多帧分块归档与区域读取库** 已通过十二月黑客松报名初审。依据为申请人提供的组委会通知。此处只记录初审结果，最终验收须另看组委会通知。公开仓库为 [SUNhuixin-2007/MoonJLS](https://github.com/SUNhuixin-2007/MoonJLS)，主分支为 `main`。
 
-[报名时的八项申报书](../PROPOSAL.md)保留 0.3.0 当时的指标与待复验事项。[十二月验收说明](DECEMBER_ACCEPTANCE.md)汇总 0.4.0 的功能、复现命令、连续查询数据和平台限制。[发布历史](https://mooncakes.io/docs/SHX-ai-nb/moonjls)沿用账号改名前注册的包名。
+[报名时的八项申报书](../PROPOSAL.md)保留 0.3.0 当时的指标与待复验事项。[十二月验收说明](DECEMBER_ACCEPTANCE.md)汇总 0.5.0 的功能、复现命令、连续查询数据和平台限制。[发布历史](https://mooncakes.io/docs/SHX-ai-nb/moonjls)沿用账号改名前注册的包名。
+
+## 归档版本 0.5.0
+
+[Issue #1](https://github.com/SUNhuixin-2007/MoonJLS/issues/1) 与 [PR #2](https://github.com/SUNhuixin-2007/MoonJLS/pull/2) 记录本轮需求和变更。逐瓦片访问、有效像素分位数和文件统计沿用 v1 格式。可以核对[公开观测预览图](PUBLIC_DATA.md)、[实盘内存对照](ARCHIVE_BENCHMARK.md)和[可运行演示](../examples/archive/preview.py)。版本指向见 [Mooncakes](https://mooncakes.io/docs/SHX-ai-nb/moonjls) 和 [GitHub 检查记录](https://github.com/SUNhuixin-2007/MoonJLS/actions/workflows/check.yml)。
 
 ## 归档版本 0.4.0
 

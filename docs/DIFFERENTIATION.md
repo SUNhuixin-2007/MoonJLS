@@ -1,6 +1,6 @@
 # 真实复用、同输入能力对照与独立净贡献
 
-2026 年 12 月 11 日更新。比较对象为 [ZSY2221/moon_jpegls](https://github.com/ZSY2221/moon_jpegls)，本项目为 [SUNhuixin-2007/MoonJLS](https://github.com/SUNhuixin-2007/MoonJLS)。新增归档实现已随[首次公开提交 a2e7d12](https://github.com/SUNhuixin-2007/MoonJLS/commit/a2e7d12adcdaa6d0e09c9eef4afcae9c509113bb)公开；[0.3.0 已发布](RELEASE_VERIFICATION_0.3.0.json)。0.4.0 增加连续查询测量和重叠区域合并，详见[十二月验收记录](DECEMBER_ACCEPTANCE.md)。
+2026 年 12 月 11 日更新。比较对象为 [ZSY2221/moon_jpegls](https://github.com/ZSY2221/moon_jpegls)，本项目为 [SUNhuixin-2007/MoonJLS](https://github.com/SUNhuixin-2007/MoonJLS)。新增归档实现已随[首次公开提交 a2e7d12](https://github.com/SUNhuixin-2007/MoonJLS/commit/a2e7d12adcdaa6d0e09c9eef4afcae9c509113bb)公开；[0.3.0 已发布](RELEASE_VERIFICATION_0.3.0.json)。0.4.0 增加连续查询测量和重叠区域合并。0.5.0 支持大区域流式访问和掩码统计，补充了[相同公开帧的不同分块对照](PUBLIC_DATA.md)与[相同磁盘归档的不同查询方式对照](ARCHIVE_BENCHMARK.md)。完整范围见[十二月验收记录](DECEMBER_ACCEPTANCE.md)。
 
 ## 对审核意见的处理
 
