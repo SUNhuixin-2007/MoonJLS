@@ -5,7 +5,8 @@
 pub struct Reader {
   source : Source
   spec : Spec
-  entries : Array[Entry]
+  // A read-only field would still expose a mutable array to other packages.
+  priv entries : Array[Entry]
   limits : Limits
   opened : ReadStats
 }
@@ -75,9 +76,10 @@ fn archive_entry_shape(
       }
     }
     2 => {
-      guard entry.jls_length > 0 && entry.mask_length >= 2 else {
+      guard entry.jls_length > 0 else {
         raise Invalid("RLE tile has an invalid payload description")
       }
+      check_run_mask_size(entry.mask_length, info.pixel_count())
     }
     3 => {
       guard entry.jls_length == 0 &&
@@ -342,6 +344,38 @@ pub fn Reader::plan_region(
 }
 
 ///|
+/// Copy only the requested intersection. Invalid pixels keep the caller's
+/// NoData initialization, including when a valid sample equals NoData.
+fn archive_copy_overlap(
+  entry : Entry,
+  region : Region,
+  channels : Int32,
+  tile_values : Array[Int32],
+  tile_valid : Array[Bool],
+  values : Array[Int32],
+  valid : Array[Bool],
+) -> Unit {
+  let x0 = region.x.max(entry.x)
+  let y0 = region.y.max(entry.y)
+  let x1 = (region.x + region.width).min(entry.x + entry.width)
+  let y1 = (region.y + region.height).min(entry.y + entry.height)
+  for y in y0..<y1 {
+    for x in x0..<x1 {
+      let input_pixel = (y - entry.y) * entry.width + (x - entry.x)
+      let output_pixel = (y - region.y) * region.width + (x - region.x)
+      if tile_valid[input_pixel] {
+        valid[output_pixel] = true
+        for c in 0..<channels {
+          values[output_pixel * channels + c] = tile_values[input_pixel *
+            channels +
+            c]
+        }
+      }
+    }
+  }
+}
+
+///|
 /// Reads and reconstructs only tiles intersecting one frame's requested region.
 /// JPEG-LS prediction is resolved within each selected tile; no claim is made
 /// that a sample can be sought independently inside a JPEG-LS tile.
@@ -364,24 +398,15 @@ pub fn Reader::read_region(
     }
     let (tile_values, tile_valid, measured) = self.load_tile(index, codec)
     stats = archive_add_stats(stats, measured)
-    let x0 = region.x.max(entry.x)
-    let y0 = region.y.max(entry.y)
-    let x1 = (region.x + region.width).min(entry.x + entry.width)
-    let y1 = (region.y + region.height).min(entry.y + entry.height)
-    for y in y0..<y1 {
-      for x in x0..<x1 {
-        let input_pixel = (y - entry.y) * entry.width + x - entry.x
-        let output_pixel = (y - region.y) * region.width + x - region.x
-        if tile_valid[input_pixel] {
-          valid[output_pixel] = true
-          for c in 0..<self.spec.channels {
-            values[output_pixel * self.spec.channels + c] = tile_values[input_pixel *
-              self.spec.channels +
-              c]
-          }
-        }
-      }
-    }
+    archive_copy_overlap(
+      entry,
+      region,
+      self.spec.channels,
+      tile_values,
+      tile_valid,
+      values,
+      valid,
+    )
   }
   {
     width: region.width,

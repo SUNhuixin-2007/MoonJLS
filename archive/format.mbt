@@ -151,9 +151,6 @@ pub fn read_header(
     raise Invalid("unsupported header version, flags or codec")
   }
   let metadata_length = bounded_u32(data, 56, "metadata length")
-  guard metadata_length <= limits.max_metadata_bytes else {
-    raise Limit("metadata exceeds budget")
-  }
   let spec : Spec = {
     width: bounded_u32(data, 16, "image width"),
     height: bounded_u32(data, 20, "image height"),
@@ -167,7 +164,7 @@ pub fn read_header(
     nodata: bounded_u32(data, 48, "NoData value"),
     metadata: b"",
   }
-  spec.validate(limits~)
+  spec.validate_layout(metadata_length, limits)
   (spec, metadata_length)
 }
 

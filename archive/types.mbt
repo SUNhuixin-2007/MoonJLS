@@ -135,14 +135,28 @@ pub fn Spec::validate(
   self : Spec,
   limits~ : Limits = Limits::default(),
 ) -> Unit raise ArchiveError {
+  self.validate_layout(self.metadata.length(), limits)
+}
+
+///|
+// Reading the header must budget its declared metadata before fetching it.
+// Even an archive of entirely missing tiles still has an entry for each tile.
+fn Spec::validate_layout(
+  self : Spec,
+  metadata_length : Int32,
+  limits : Limits,
+) -> Unit raise ArchiveError {
   limits.validate()
-  self.validate_fields()
   let count = self.tile_count()
   guard count <= limits.max_tiles && count <= limits.max_index_bytes / 56 else {
     raise Limit("tile index exceeds tile or byte budget")
   }
-  guard self.metadata.length() <= limits.max_metadata_bytes else {
+  guard metadata_length <= limits.max_metadata_bytes else {
     raise Limit("metadata exceeds budget")
+  }
+  let minimum = 108UL + metadata_length.to_uint64() + count.to_uint64() * 56UL
+  guard minimum <= limits.max_archive_bytes else {
+    raise Limit("archive framing and index exceed byte budget")
   }
   let w = self.width.min(self.tile_width)
   let h = self.height.min(self.tile_height)

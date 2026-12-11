@@ -15,23 +15,16 @@ fn push_run(out : Array[Byte], length : Int32) -> Unit {
 /// LSB-first bits and alternating runs; a tie uses the packed representation.
 pub fn encode_mask(valid : Array[Bool]) -> (Int32, Bytes) raise ArchiveError {
   guard !valid.is_empty() else { raise Invalid("empty tile validity mask") }
+  let first = valid[0]
+  if valid.all(value => value == first) {
+    return (if first { 0 } else { 3 }, b"")
+  }
   let size = 1 + (valid.length() - 1) / 8
   let packed = Array::make(size, b'\x00')
-  let mut any_valid = false
-  let mut any_missing = false
   for i in 0..<valid.length() {
     if valid[i] {
-      any_valid = true
       packed[i / 8] = (packed[i / 8].to_int() | (1 << (i % 8))).to_byte()
-    } else {
-      any_missing = true
     }
-  }
-  if !any_missing {
-    return (0, b"")
-  }
-  if !any_valid {
-    return (3, b"")
   }
   let runs : Array[Byte] = [(if valid[0] { 1 } else { 0 }).to_byte()]
   let mut state = valid[0]
@@ -55,6 +48,25 @@ pub fn encode_mask(valid : Array[Bool]) -> (Int32, Bytes) raise ArchiveError {
     (2, Bytes::from_array(runs[:]))
   } else {
     (1, Bytes::from_array(packed[:]))
+  }
+}
+
+///|
+// A single run is the shortest possible representation. Each positive run
+// takes at most one byte per pixel. Exclude the state byte before comparing
+// so that the upper bound is safe even with Int32::MAX pixels.
+fn check_run_mask_size(
+  length : Int32,
+  pixels : Int32,
+) -> Unit raise ArchiveError {
+  let mut minimum = 2
+  let mut remaining = pixels
+  while remaining >= 128 {
+    minimum += 1
+    remaining = remaining >> 7
+  }
+  guard length >= minimum && length - 1 <= pixels else {
+    raise Invalid("RLE mask length cannot represent the tile pixel count")
   }
 }
 
@@ -112,6 +124,7 @@ pub fn decode_mask(
   }
   guard kind == 2 else { raise Invalid("unknown mask kind") }
   guard !payload.is_empty() else { raise Truncated("mask initial state") }
+  check_run_mask_size(payload.length(), pixels)
   guard payload[0] == b'\x00' || payload[0] == b'\x01' else {
     raise Invalid("invalid mask initial state")
   }

@@ -92,16 +92,18 @@ pub(all) struct ReadStats {
 pub struct Reader {
   source : Source
   spec : Spec
-  entries : Array[Entry]
   limits : Limits
   opened : ReadStats
+  // private fields
 }
 pub fn Reader::entries(Self) -> Array[Entry]
 pub fn Reader::from_bytes(Bytes, limits? : Limits) -> Self raise ArchiveError
 pub fn Reader::open(Source, limits? : Limits) -> Self raise ArchiveError
 pub fn Reader::open_stats(Self) -> ReadStats
 pub fn Reader::plan_region(Self, Int32, Region) -> Array[Entry] raise ArchiveError
+pub fn Reader::plan_regions(Self, Array[RegionRequest]) -> Array[Entry] raise ArchiveError
 pub fn Reader::read_region(Self, Int32, Region, Codec) -> Block raise ArchiveError
+pub fn Reader::read_regions(Self, Array[RegionRequest], Codec) -> RegionBatch raise ArchiveError
 pub fn Reader::spec(Self) -> Spec
 pub fn Reader::verify(Self, Codec) -> ReadStats raise ArchiveError
 
@@ -112,6 +114,16 @@ pub(all) struct Region {
   height : Int32
 }
 pub fn Region::validate(Self, Spec) -> Unit raise ArchiveError
+
+pub(all) struct RegionBatch {
+  blocks : Array[Block]
+  stats : ReadStats
+}
+
+pub(all) struct RegionRequest {
+  frame : Int32
+  region : Region
+}
 
 pub(all) struct Source {
   size : UInt64
@@ -165,9 +177,9 @@ pub struct Writer {
   sink : (Bytes) -> Unit raise ArchiveError
   limits : Limits
   verify_on_write : Bool
-  entries : Array[Entry]
   mut written : UInt64
   mut state : WriterState
+  // private fields
 }
 pub fn Writer::bytes_written(Self) -> UInt64
 pub fn Writer::finish(Self) -> Unit raise ArchiveError

@@ -17,7 +17,8 @@ pub struct Writer {
   sink : (Bytes) -> Unit raise ArchiveError
   limits : Limits
   verify_on_write : Bool
-  entries : Array[Entry]
+  // Sink or codec callbacks must not mutate the pending index through a field.
+  priv entries : Array[Entry]
   mut written : UInt64
   mut state : WriterState
 }
@@ -34,6 +35,9 @@ fn writer_crc_bytes(value : UInt32) -> Bytes {
 
 ///|
 fn Writer::emit(self : Writer, bytes : Bytes) -> Unit raise ArchiveError {
+  if bytes.is_empty() {
+    return
+  }
   guard self.written <= self.limits.max_archive_bytes &&
     bytes.length().to_uint64() <= self.limits.max_archive_bytes - self.written else {
     raise Limit("archive output exceeds byte budget")
@@ -51,13 +55,6 @@ pub fn Writer::new(
   verify_on_write~ : Bool = true,
 ) -> Writer raise ArchiveError {
   spec.validate(limits~)
-  let count = spec.tile_count()
-  let minimum = 108UL +
-    spec.metadata.length().to_uint64() +
-    count.to_uint64() * 56UL
-  guard minimum <= limits.max_archive_bytes else {
-    raise Limit("archive framing and index exceed output budget")
-  }
   guard !codec.name.is_empty() else {
     raise Invalid("codec name must not be empty")
   }
@@ -99,22 +96,29 @@ fn Writer::require_active(self : Writer) -> Unit raise ArchiveError {
 }
 
 ///|
-fn Writer::push_inner(
+fn Writer::encode_payload(
   self : Writer,
+  info : TileInfo,
   values : Array[Int32],
   valid : Array[Bool],
-) -> Unit raise ArchiveError {
-  let info = self.spec.tile_info(self.entries.length())
-  let samples = info.sample_count()
-  let pixels = info.pixel_count()
-  guard values.length() == samples && valid.length() == pixels else {
-    raise Invalid(
-      "tile sample or validity count disagrees with canonical geometry",
-    )
+  mask_bytes : Int32,
+) -> Bytes raise ArchiveError {
+  // Reserve the complete tail and require room for at least one byte of
+  // nonempty image data before allocating a working tile or invoking a codec.
+  let tail = self.spec.tile_count().to_uint64() * 56UL + 40UL
+  let remaining = self.limits.max_archive_bytes - self.written
+  guard tail <= remaining && mask_bytes.to_uint64() < remaining - tail else {
+    raise Limit("tile would leave insufficient space for the final index")
   }
-  // Keep caller-owned arrays separate from codec callbacks and output hooks.
-  let mask = valid.copy()
-  let original = values.copy()
+  guard mask_bytes < self.limits.max_tile_bytes else {
+    raise Limit("mask leaves no room for the encoded tile")
+  }
+  let samples = values.length()
+  let pixels = valid.length()
+  // The codec receives an independent array. Snapshot validity and samples
+  // only when verification will need them after a potentially mutating callback.
+  let mask = if self.verify_on_write { valid.copy() } else { valid }
+  let original = if self.verify_on_write { values.copy() } else { values }
   let clean = Array::make(samples, 0)
   for p in 0..<pixels {
     if mask[p] {
@@ -127,27 +131,17 @@ fn Writer::push_inner(
       }
     }
   }
-  let (mask_kind, encoded_mask) = encode_mask(mask)
-  let coded = if mask_kind == 3 {
-    b""
-  } else {
-    (self.codec.encode)(info, clean)
-  }
-  guard mask_kind == 3 || coded.length() > 0 else {
+  let coded = (self.codec.encode)(info, clean)
+  guard !coded.is_empty() else {
     raise Codec("encoder returned an empty JPEG-LS tile")
   }
-  let payload_bytes = coded.length().to_uint64() +
-    encoded_mask.length().to_uint64()
-  guard payload_bytes <= self.limits.max_tile_bytes.to_uint64() else {
+  guard coded.length() <= self.limits.max_tile_bytes - mask_bytes else {
     raise Limit("encoded tile and validity mask exceed tile byte budget")
   }
-  let remaining_index = self.spec.tile_count().to_uint64() * 56UL + 40UL
-  guard remaining_index <= self.limits.max_archive_bytes - self.written &&
-    payload_bytes <=
-    self.limits.max_archive_bytes - self.written - remaining_index else {
+  guard coded.length().to_uint64() <= remaining - tail - mask_bytes.to_uint64() else {
     raise Limit("tile would leave insufficient space for the final index")
   }
-  if mask_kind != 3 && self.verify_on_write {
+  if self.verify_on_write {
     let reconstructed = (self.codec.decode)(info, coded)
     guard reconstructed.length() == samples else {
       raise Codec("decoder returned the wrong tile sample count")
@@ -164,6 +158,28 @@ fn Writer::push_inner(
         }
       }
     }
+  }
+  coded
+}
+
+///|
+fn Writer::push_inner(
+  self : Writer,
+  values : Array[Int32],
+  valid : Array[Bool],
+) -> Unit raise ArchiveError {
+  let info = self.spec.tile_info(self.entries.length())
+  let samples = info.sample_count()
+  guard values.length() == samples && valid.length() == info.pixel_count() else {
+    raise Invalid(
+      "tile sample or validity count disagrees with canonical geometry",
+    )
+  }
+  let (mask_kind, encoded_mask) = encode_mask(valid)
+  let coded = if mask_kind == 3 {
+    b""
+  } else {
+    self.encode_payload(info, values, valid, encoded_mask.length())
   }
   let entry : Entry = {
     offset: self.written,
