@@ -1,6 +1,6 @@
 name = "SHX-ai-nb/moonjls"
 
-version = "0.3.0"
+version = "0.4.0"
 
 license = "BSD-3-Clause AND Apache-2.0"
 

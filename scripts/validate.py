@@ -31,7 +31,8 @@ def run(name: str, command: list[str]) -> dict:
         result = subprocess.CompletedProcess(command, 127, "", str(error))
     LOGS.mkdir(parents=True, exist_ok=True)
     (LOGS / f"{name}.log").write_text(result.stdout + result.stderr, encoding="utf-8")
-    check = {"name": name, "command": command, "exit_code": result.returncode,
+    display = ["python" if x == sys.executable else x for x in command]
+    check = {"name": name, "command": display, "exit_code": result.returncode,
              "status": "PASS" if result.returncode == 0 else "FAIL"}
     match = re.search(r"Total tests: (\d+), passed: (\d+), failed: (\d+)", result.stdout)
     if match:
@@ -53,7 +54,7 @@ def fingerprint() -> dict:
     for name in sorted(names):
         path = ROOT / name
         if path.is_file() and (name.endswith(".mbt") or path.name in {"moon.mod", "moon.pkg", "package.json", "LICENSE", "NOTICE", "THIRD_PARTY.md"}
-                               or name.startswith(("scripts/", "fixtures/", ".github/", "integrations/", "LICENSES/"))):
+                               or name.startswith(("scripts/", "examples/", "fixtures/", ".github/", "integrations/", "LICENSES/"))):
             # Normalize Git-managed text line endings, leaving binary fixtures exact.
             data = path.read_bytes()
             if path.suffix in {".mbt", ".py", ".mjs", ".json", ".mod", ".pkg", ".yml", ".yaml", ".md", ".txt", ".template"}:
@@ -80,6 +81,7 @@ def main() -> None:
     commands = [
         ("format", ["moon", "fmt", "--check"]),
         ("compile_all", ["moon", "check", "--target", "all", "--deny-warn"]),
+        ("build_portable", ["moon", "build", "--target", "js,wasm,wasm-gc", "--deny-warn"]),
         ("test_wasm", ["moon", "test", "--target", "wasm", "--deny-warn"]),
         ("test_wasm_gc", ["moon", "test", "--target", "wasm-gc", "--deny-warn"]),
         ("test_js", ["moon", "test", "--target", "js", "--deny-warn"]),
@@ -97,6 +99,7 @@ def main() -> None:
         ("file_cli", [sys.executable, "scripts/test_file_cli.py"]),
         ("baseline_file_cli", [sys.executable, "scripts/test_baseline_cli.py"]),
         ("archive_upstream_reuse", [sys.executable, "scripts/test_archive_upstream.py"]),
+        ("archive_overlap_demo", [sys.executable, "scripts/demo_regions.py"]),
         ("archive_file_cli", [sys.executable, "scripts/test_archive_file_cli.py"]),
     ]
     if platform.system() == "Windows" and (ROOT / "work/standards/jlsimgV100/T8SSE0.JLS").is_file():
@@ -122,7 +125,7 @@ def main() -> None:
         "scope": "Local validation only; remote CI, registry publication and contest status are recorded separately",
         "project_scope": "Indexed multi-frame archive extension using the actual published ZSY2221/moon_jpegls dependency; root codec retained as compatibility and independent reference",
         "platform": platform.system(), "node": node.stdout.strip(),
-        "toolchain": toolchain.stdout.strip(), "checks": checks,
+        "toolchain": toolchain.stdout.strip().replace(str(Path.home()), "~"), "checks": checks,
         "source_scale": json.loads(scale.stdout),
         "source_fingerprint": after,
         "limitations": [
@@ -147,6 +150,8 @@ def main() -> None:
             for name in ("T87_BASELINE_CONFORMANCE.json", "T87_SYNTAX_VALIDATION.json", "T87_PARAMETER_VALIDATION.json", "T87_PARTIAL_DEFAULTS_VALIDATION.json", "BASELINE_FILE_VALIDATION.json")
             if (ROOT / "docs" / name).is_file()
         },
+        "archive_overlap_demo": json.loads((ROOT / "work/archive-upstream/demo_regions.json").read_text(encoding="utf-8"))
+        if any(c["name"] == "archive_overlap_demo" and c["status"] == "PASS" for c in checks) else None,
         "archive_evidence": {
             name: json.loads((ROOT / "docs" / name).read_text(encoding="utf-8"))
             for name in ("ARCHIVE_UPSTREAM_VALIDATION.json", "ARCHIVE_FILE_VALIDATION.json")

@@ -22,7 +22,7 @@ def main() -> None:
     archive = [p for p in (ROOT / "archive").glob("*.mbt")
                if not p.name.endswith(("_test.mbt", "_wbtest.mbt", "_bench.mbt"))]
     adapter = list((ROOT / "integrations/zsy_archive/adapter").glob("*.mbt.template"))
-    driver = list((ROOT / "integrations/zsy_archive/cmd").rglob("*.mbt.template"))
+    driver = list((ROOT / "integrations/zsy_archive/cmd/driver").rglob("*.mbt.template"))
     retained = [p for p in ROOT.glob("*.mbt")
                 if not p.name.endswith(("_test.mbt", "_wbtest.mbt", "_bench.mbt"))]
     report = {

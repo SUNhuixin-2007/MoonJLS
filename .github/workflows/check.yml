@@ -23,6 +23,7 @@ jobs:
           python-version: '3.13'
       - run: moon fmt --check
       - run: moon check --target all --deny-warn
+      - run: moon build --target all --deny-warn
       - run: moon test --target all --deny-warn
       - run: moon run cmd/demo --target js --deny-warn
       - run: python scripts/count_loc.py --minimum 4000
@@ -48,7 +49,8 @@ jobs:
       - run: python scripts/test_baseline_cli.py
       - name: Real ecosystem codec reuse and indexed archive files
         run: |
-          python scripts/test_archive_upstream.py
+          python scripts/test_archive_upstream.py --native
+          python scripts/demo_regions.py
           python scripts/test_archive_file_cli.py
       - name: Generated interface drift
         run: |

@@ -1,0 +1,121 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// The driver reproduces a fixed workload using the published JPEG-LS adapter.
+// Count reads at the Source boundary independently of the archive statistics.
+
+///|
+fn sample(frame : Int, x : Int, y : Int, c : Int) -> Int {
+  (frame * 79 + x * 13 + y * 37 + c * 257) % 1001
+}
+
+///|
+fn present(frame : Int, x : Int, y : Int) -> Bool {
+  !(frame == 1 && x < 8 && y < 8) && (x + y * 3) % 11 != 3
+}
+
+///|
+fn run() -> Unit raise {
+  let spec : @store.Spec = {
+    width: 35, height: 26, frames: 3, channels: 3,
+    bits: 10, maximum: 1000, near: 3, nodata: 65535,
+    tile_width: 8, tile_height: 8, metadata: b"sensor",
+  }
+  let codec = @adapter.codec()
+  let wire = @store.pack(spec, codec, tile => {
+    let valid = Array::makei(tile.pixel_count(), p => {
+      present(tile.frame, tile.x + p % tile.width, tile.y + p / tile.width)
+    })
+    let samples = Array::makei(tile.sample_count(), i => {
+      let p = i / tile.channels
+      sample(tile.frame, tile.x + p % tile.width, tile.y + p / tile.width, i % tile.channels)
+    })
+    (samples, valid)
+  })
+  let mut total = 0UL
+  let mut calls = 0
+  let source : @store.Source = {
+    size: wire.length().to_uint64(),
+    read: (offset, length) => {
+      calls += 1
+      total += length.to_uint64()
+      let start = offset.to_int()
+      wire[start:start + length].to_owned()
+    },
+  }
+  let requests : Array[@store.RegionRequest] = [
+    { frame: 2, region: { x: 6, y: 6, width: 9, height: 8 } },
+    { frame: 2, region: { x: 7, y: 7, width: 8, height: 8 } },
+    { frame: 1, region: { x: 0, y: 0, width: 8, height: 8 } },
+    { frame: 0, region: { x: 33, y: 24, width: 2, height: 2 } },
+  ]
+  let reader = @store.Reader::open(source)
+  let opened = total
+  assert_eq(opened, reader.open_stats().compressed_bytes)
+  let mut sequential_tiles = 0
+  let singles = requests.map(q => {
+    let block = reader.read_region(q.frame, q.region, codec)
+    sequential_tiles += block.stats.tiles_decoded
+    block
+  })
+  let sequential = total - opened
+  let before = total
+  let before_calls = calls
+  let plan = reader.plan_regions(requests)
+  assert_eq(plan.length(), 6)
+  assert_eq(total, before)
+  let batch = reader.read_regions(requests, codec)
+  assert_eq(batch.blocks.length(), requests.length())
+  assert_eq(batch.stats.range_reads, calls - before_calls)
+  assert_eq(batch.stats.compressed_bytes, total - before)
+  assert_eq(batch.stats.tiles_selected, 6)
+  assert_eq(batch.stats.tiles_decoded, 5)
+  assert_eq(sequential_tiles, 9)
+  assert_true(batch.stats.compressed_bytes < sequential)
+  let mut max_error = 0
+  let mut missing = 0
+  for i, q in requests {
+    let block = batch.blocks[i]
+    assert_eq(block.valid, singles[i].valid)
+    assert_eq(block.values, singles[i].values)
+    assert_eq(block.values.length(), q.region.width * q.region.height * spec.channels)
+    for p in 0..<(q.region.width * q.region.height) {
+      let x = q.region.x + p % q.region.width
+      let y = q.region.y + p / q.region.width
+      assert_eq(block.valid[p], present(q.frame, x, y))
+      if !block.valid[p] { missing += 1 }
+      for c in 0..<spec.channels {
+        let v = block.values[p * spec.channels + c]
+        if block.valid[p] {
+          max_error = max_error.max((v - sample(q.frame, x, y, c)).abs())
+        } else {
+          assert_eq(v, spec.nodata)
+        }
+      }
+    }
+  }
+  assert_true(max_error <= spec.near)
+  assert_true(missing >= 64)
+  let verified = reader.verify(codec)
+  assert_eq(verified.tiles_selected, 60)
+  assert_eq(verified.tiles_decoded, 59)
+  let report : Json = {
+    "codec": codec.name,
+    "requests": requests.length(),
+    "index_and_framing_bytes": opened.to_int(),
+    "sequential_payload_bytes": sequential.to_int(),
+    "shared_payload_bytes": batch.stats.compressed_bytes.to_int(),
+    "sequential_decodes": sequential_tiles,
+    "shared_decodes": batch.stats.tiles_decoded,
+    "shared_payload_reads": batch.stats.range_reads,
+    "max_error": max_error,
+    "missing_pixels": missing,
+    "verified_tiles": verified.tiles_selected,
+  }
+  println(report.stringify())
+}
+
+///|
+fn main {
+  run() catch {
+    error => abort("Archive demonstration failed: \{error}")
+  }
+}
