@@ -6,6 +6,8 @@
 
 **验收范围**　[十二月申报书](../PROPOSAL.md) 中的三个应用场景和同一 Reader 的连续查询。0.3.0 是报名时的基础。0.4.0 的工程提交是 [105a663](https://github.com/SUNhuixin-2007/MoonJLS/commit/105a663054e39bfed50875f36e61bd526c4b9b7e)，对应 [Linux 全目标 CI](https://github.com/SUNhuixin-2007/MoonJLS/actions/runs/48728810983)。
 
+**正式发布**　[Mooncakes 0.4.0](https://mooncakes.io/docs/SHX-ai-nb/moonjls@0.4.0) 已构建成功。[空白消费项目](RELEASE_VERIFICATION_0.4.0.json)从注册表安装后，在 JS 与 Wasm-GC 各通过 5/5。发行代码对应 [3ed322d](https://github.com/SUNhuixin-2007/MoonJLS/commit/3ed322d4ff1df83035f0f51c761586a20b4d12d4)。
+
 ## 最短复现
 
 使用 Windows x64 或 Linux x64、Python 3.13 和 Node.js 22 或 24。在仓库根目录运行，首次会下载固定工具链及上游依赖。所有生成文件写入 `work/`。

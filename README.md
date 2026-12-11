@@ -6,7 +6,7 @@
 
 ## 快速体验
 
-[十二月申报书](PROPOSAL.md) · [功能验证与复现](docs/DECEMBER_ACCEPTANCE.md) · [Mooncakes](https://mooncakes.io/docs/SHX-ai-nb/moonjls) · [CI](https://github.com/SUNhuixin-2007/MoonJLS/actions/workflows/check.yml)
+[十二月申报书](PROPOSAL.md) · [功能验证与复现](docs/DECEMBER_ACCEPTANCE.md) · [Mooncakes 0.4.0](https://mooncakes.io/docs/SHX-ai-nb/moonjls@0.4.0) · [安装回执](docs/RELEASE_VERIFICATION_0.4.0.json) · [CI](https://github.com/SUNhuixin-2007/MoonJLS/actions/workflows/check.yml)
 
 在仓库根目录运行下列命令。示例生成三帧 10 位 RGB 数据，使用真实的 JPEG-LS 依赖。它检查四个跨帧请求的每个有效样本、缺失位置和读取字节，再执行整档校验。
 

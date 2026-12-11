@@ -6,6 +6,12 @@
 
 [报名时的八项申报书](../PROPOSAL.md)保留 0.3.0 当时的指标与待复验事项。[十二月验收说明](DECEMBER_ACCEPTANCE.md)汇总 0.4.0 的功能、复现命令、连续查询数据和平台限制。[发布历史](https://mooncakes.io/docs/SHX-ai-nb/moonjls)沿用账号改名前注册的包名。
 
+## 归档版本 0.4.0
+
+2026 年 12 月 11 日，[SHX-ai-nb/moonjls@0.4.0](https://mooncakes.io/docs/SHX-ai-nb/moonjls@0.4.0) 发布成功。对应[发行源码](https://github.com/SUNhuixin-2007/MoonJLS/commit/3ed322d4ff1df83035f0f51c761586a20b4d12d4)。注册表构建成功，公开 ZIP 与本地上传包逐字节一致。空白消费项目从注册表安装后，在 JS 和 Wasm-GC 各通过 5/5，包括独立的跨帧重叠区域测试。[下载及安装核验](RELEASE_VERIFICATION_0.4.0.json)
+
+发行包保留 186 个文件，含原始许可证和第三方来源。SHA-256 为 `e1e927ab84fb1dc0f1e3624f7369e71f450a71d49397a40eab5a05d7274d52e0`。本次升级收紧索引字段访问，迁移方法和 CLI 改动见 [README](../README.md#安装归档核心)。
+
 | 工程记录 | 可复核的工作 |
 | --- | --- |
 | [a2e7d12](https://github.com/SUNhuixin-2007/MoonJLS/commit/a2e7d12adcdaa6d0e09c9eef4afcae9c509113bb) | 新建多帧索引、掩码、校验、预算与上游适配 |
