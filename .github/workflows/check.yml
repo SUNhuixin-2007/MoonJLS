@@ -53,6 +53,8 @@ jobs:
           python scripts/demo_regions.py
           python examples/archive/preview.py
           python scripts/test_archive_file_cli.py
+          python scripts/test_archive_http.py
+          python examples/archive/queries.py
       - name: Generated interface drift
         run: |
           moon info
