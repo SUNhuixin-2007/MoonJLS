@@ -8,6 +8,8 @@
 
 ## 0.5.0 评审演示
 
+2026 年 12 月 11 日，[Mooncakes 0.5.0](https://mooncakes.io/docs/SHX-ai-nb/moonjls@0.5.0) 已发布并构建成功。注册表下载包与本地候选包逐字节相同。空白项目安装后，在 JS 和 Wasm-GC 上各通过 6/6，包含按块停止、有效像素统计及跨帧查询。[发行源码](https://github.com/SUNhuixin-2007/MoonJLS/commit/885fe8cc53c47992a1b48a8d560172e93c1fe02a) · [安装回执与 SHA-256](RELEASE_VERIFICATION_0.5.0.json) · [发布前 CI](https://github.com/SUNhuixin-2007/MoonJLS/actions/runs/48733807535)
+
 运行 `python examples/archive/preview.py`，打开 `out/MoonJLS-Archive-0.5.0-demo.html`。先选“跨四块”观察交集，再选“缺失区”检查零解码，最后切换“整帧”查看只解码 23 个非空块的统计。离线页面展示三帧合成输入的十二次实测记录。生成时使用真实 JPEG-LS 依赖，分别核对源读取、有效性、重建值及独立排序所得的分位数。
 
 | 评审问题 | 实测与边界 |

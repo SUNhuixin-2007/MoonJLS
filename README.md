@@ -6,7 +6,7 @@
 
 ## 快速体验
 
-[十二月申报书](PROPOSAL.md) · [功能验证与复现](docs/DECEMBER_ACCEPTANCE.md) · [Mooncakes](https://mooncakes.io/docs/SHX-ai-nb/moonjls) · [版本与安装核验](docs/SUBMISSION_STATUS.md) · [CI](https://github.com/SUNhuixin-2007/MoonJLS/actions/workflows/check.yml)
+[十二月申报书](PROPOSAL.md) · [功能验证与复现](docs/DECEMBER_ACCEPTANCE.md) · [Mooncakes 0.5.0](https://mooncakes.io/docs/SHX-ai-nb/moonjls@0.5.0) · [安装核验](docs/RELEASE_VERIFICATION_0.5.0.json) · [CI](https://github.com/SUNhuixin-2007/MoonJLS/actions/workflows/check.yml)
 
 **0.5.0 逐块读取与统计。** 应用可以逐块消费大窗口，遇到目标样本后停止。只需了解有效像素分布时，`summarize_region` 返回逐通道频数、总和、最小值、最大值和精确分位数。它按掩码排除缺失像素，保留与 NoData 同值的有效样本。已有 MJLSAR01 v1 文件无需转换。
 

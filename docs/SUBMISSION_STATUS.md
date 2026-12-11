@@ -8,6 +8,8 @@
 
 ## 归档版本 0.5.0
 
+2026 年 12 月 11 日，[Mooncakes 0.5.0](https://mooncakes.io/docs/SHX-ai-nb/moonjls@0.5.0) 已发布并构建成功。注册表下载包与本地候选包逐字节相同。空白项目安装后，在 JS 和 Wasm-GC 上各通过 6/6，包含按块停止、有效像素统计及跨帧查询。[发行源码](https://github.com/SUNhuixin-2007/MoonJLS/commit/885fe8cc53c47992a1b48a8d560172e93c1fe02a) · [安装回执与 SHA-256](RELEASE_VERIFICATION_0.5.0.json) · [发布前 CI](https://github.com/SUNhuixin-2007/MoonJLS/actions/runs/48733807535)
+
 [Issue #1](https://github.com/SUNhuixin-2007/MoonJLS/issues/1) 与 [PR #2](https://github.com/SUNhuixin-2007/MoonJLS/pull/2) 记录本轮需求和变更。逐瓦片访问、有效像素分位数和文件统计沿用 v1 格式。可以核对[公开观测预览图](PUBLIC_DATA.md)、[实盘内存对照](ARCHIVE_BENCHMARK.md)和[可运行演示](../examples/archive/preview.py)。版本指向见 [Mooncakes](https://mooncakes.io/docs/SHX-ai-nb/moonjls) 和 [GitHub 检查记录](https://github.com/SUNhuixin-2007/MoonJLS/actions/workflows/check.yml)。
 
 ## 归档版本 0.4.0
