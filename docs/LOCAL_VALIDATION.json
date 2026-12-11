@@ -1,10 +1,10 @@
 {
-  "recorded_at": "2026-12-11T14:38:29.817172+08:00",
+  "recorded_at": "2026-12-11T15:07:13.960385+08:00",
   "scope": "Local validation only; remote CI, registry publication and contest status are recorded separately",
   "project_scope": "Indexed multi-frame archive extension using the actual published ZSY2221/moon_jpegls dependency; root codec retained as compatibility and independent reference",
   "platform": "Windows",
   "node": "v24.22.3",
-  "toolchain": "moon 0.1.20261021 (a4f8933 2026-10-21) ~\\.moon\\bin\\moon.exe\nmoonc v0.10.17+093cb8f9c (2026-10-21) ~\\.moon\\bin\\moonc.exe\nmoonrun 0.1.20261021 (a4f8933 2026-10-21) ~\\.moon\\bin\\moonrun.exe\n\nFeature flags enabled: rr_moon_mod,rr_moon_pkg",
+  "toolchain": "moon 0.1.20261021 (a4f8933 2026-10-21) ~\\.moon\\bin\\moon.exe\nmoonc v0.10.17+093cb8f9c (2026-10-21) \\\\?\\~\\.moon\\bin\\moonc.exe\nmoonrun 0.1.20261021 (a4f8933 2026-10-21) \\\\?\\~\\.moon\\bin\\moonrun.exe\n\nFeature flags enabled: rr_moon_mod,rr_moon_pkg",
   "checks": [
     {
       "name": "format",
@@ -52,8 +52,8 @@
       "exit_code": 0,
       "status": "PASS",
       "tests": {
-        "total": 115,
-        "passed": 115,
+        "total": 123,
+        "passed": 123,
         "failed": 0
       }
     },
@@ -69,8 +69,8 @@
       "exit_code": 0,
       "status": "PASS",
       "tests": {
-        "total": 115,
-        "passed": 115,
+        "total": 123,
+        "passed": 123,
         "failed": 0
       }
     },
@@ -86,8 +86,8 @@
       "exit_code": 0,
       "status": "PASS",
       "tests": {
-        "total": 115,
-        "passed": 115,
+        "total": 123,
+        "passed": 123,
         "failed": 0
       }
     },
@@ -234,6 +234,15 @@
       "status": "PASS"
     },
     {
+      "name": "archive_stream_preview",
+      "command": [
+        "python",
+        "examples/archive/preview.py"
+      ],
+      "exit_code": 0,
+      "status": "PASS"
+    },
+    {
       "name": "archive_file_cli",
       "command": [
         "python",
@@ -273,14 +282,14 @@
     ],
     "totals": {
       "core": {
-        "physical": 9789,
-        "code_nonblank": 8718,
-        "effective_strict": 6922
+        "physical": 10031,
+        "code_nonblank": 8910,
+        "effective_strict": 7076
       },
       "tests": {
-        "physical": 4344,
-        "code_nonblank": 4019,
-        "effective_strict": 3150
+        "physical": 4777,
+        "code_nonblank": 4430,
+        "effective_strict": 3492
       },
       "examples_and_tools": {
         "physical": 433,
@@ -313,6 +322,18 @@
           "physical": 139,
           "code_nonblank": 113,
           "effective_strict": 89
+        },
+        {
+          "path": "archive/stream.mbt",
+          "physical": 114,
+          "code_nonblank": 86,
+          "effective_strict": 72
+        },
+        {
+          "path": "archive/summary.mbt",
+          "physical": 128,
+          "code_nonblank": 106,
+          "effective_strict": 82
         },
         {
           "path": "archive/types.mbt",
@@ -533,6 +554,18 @@
           "effective_strict": 89
         },
         {
+          "path": "archive/stream_wbtest.mbt",
+          "physical": 318,
+          "code_nonblank": 303,
+          "effective_strict": 253
+        },
+        {
+          "path": "archive/summary_wbtest.mbt",
+          "physical": 115,
+          "code_nonblank": 108,
+          "effective_strict": 89
+        },
+        {
           "path": "archive/writer_wbtest.mbt",
           "physical": 191,
           "code_nonblank": 176,
@@ -664,9 +697,9 @@
     }
   },
   "source_fingerprint": {
-    "sha256": "1e9116de017d7445805817264d7a925850bf832662f97725273d087b656592d9",
+    "sha256": "ac7ec5de85a7b1dfbc635ca4326dd343cf9a99aa975db372c0a233ecae0258cd",
     "files": {
-      ".github/workflows/check.yml": "7e3b1cb37fc9013ba7fbb8af458ab9a8363d66ebc35e8501af23ecba908aba27",
+      ".github/workflows/check.yml": "048a5cd55d4baec056facbc8d8f822685a8ae204d4172ff8436ca56b4f925aba",
       "LICENSE": "f907be3475fe209d7b90076f78db6cd9dc6e9e0db25524e33a4ee4846e1342e2",
       "LICENSES/Apache-2.0.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
       "LICENSES/moon_jpegls-BSD-3-Clause.txt": "f2795ebf2c29aa0fdf90c747b9a32f7542c0af75f857c193afe826bf607d079f",
@@ -682,6 +715,10 @@
       "archive/regions.mbt": "5fdba99314392822d1e8718e41e085613722259561c7898c614bb7318547616c",
       "archive/regions_wbtest.mbt": "964625fe860e21057abb5ba58def2f49d9becc430251d703b4a44ef68dc01eb0",
       "archive/review_wbtest.mbt": "a321e45af32b23f3db5dfc8c8fe7917958b28853feaa10f3cd74181fde75051b",
+      "archive/stream.mbt": "27a29644e50564b4eb1c780fb84e170447570a4e2f9844f6ae5df374d337a2c6",
+      "archive/stream_wbtest.mbt": "40a9f6af4a4e9c01d613b6bf86bc2742b5dc89f8d34b76978e79f13ce9586b94",
+      "archive/summary.mbt": "0f33b12d9905357b2f09c9694848dd84331207b13d660b218ff2c48ced52e12d",
+      "archive/summary_wbtest.mbt": "79da4442db3f0498567bedcd2b659092ad0d8e88587c15e6b12670605d079a54",
       "archive/types.mbt": "df11c6332da955436dfa6c93ea37ab72336def958239ccba5572d632b2d8fe21",
       "archive/writer.mbt": "f672c0dc98b096274e10765dcee7111b2748ca35d8a1f05d08f4c798300c5bd8",
       "archive/writer_wbtest.mbt": "0519f920fda6549c83a8c7b65406661bb3d75cb32ab8068147b9ebf8c3010854",
@@ -713,7 +750,9 @@
       "context.mbt": "f1e9dd469c5ef155a8c98f640edca51fa512ed01562ce4fb6f53b7082b7e8f9c",
       "context_limits_wbtest.mbt": "26353ee4c41461413bee509062a8c4a72f8a6459758fa11c28bded232f4d2090",
       "dimensions.mbt": "ff3121f0b1a5e0db621ef232d32bdfd42f43b59f0ebdd82ceb48bedb2e60d8e0",
-      "examples/archive/make_demo.py": "6bb13c8832b3660b6f22cc078ced4b62e76b124c9ab25bb01c1e3c57c64f958a",
+      "examples/archive/make_demo.py": "1073c11acfeabdeb97c798ff73a722909e226606813cfc812a516091742554cc",
+      "examples/archive/preview.html.template": "9964969120ebac51ee8d9281e53a889c61ed6248a89b07ffb4b7734267ec19a6",
+      "examples/archive/preview.py": "6ad9bcfefa318441f2340f041b012d8274d34bbac4b18e12b4e76c48c09031bf",
       "examples/baseline/subsampled.json": "b2cfda0695c50169c2e00e3198cc8084faa4c51f0a816f879b8c7cdd7a557195",
       "fixtures/README.md": "cfcd45ce28dc74d185e5a8d8f6b5ee3f68a25fc028897663ac4419ee7f26f484",
       "fixtures/charls-golden.json": "54e28bb1e8e04a7722073fb7c926a89aeca53b4cfd5c8808cde2677d752c3f05",
@@ -747,18 +786,18 @@
       "integration_wbtest.mbt": "75360b056d512c0d132839773d25498d670385856c2a16833fa234db17c1599e",
       "integrations/zsy_archive/adapter/codec.mbt.template": "ce399c8373d35be7a26a7f7ee41942bfb917c7ba62afffd76bb4c8047566fa5c",
       "integrations/zsy_archive/adapter/moon.pkg.template": "adae2239b0a26652b7c76c4810224ac379da36116570c207c473e217aab3104e",
-      "integrations/zsy_archive/cmd/driver/main.mbt.template": "8dab1eaae22c955b26aa3c3a4b41c192e5dab4b6c0ed2e76e366169516b63d8a",
+      "integrations/zsy_archive/cmd/driver/main.mbt.template": "493083ff8f44d5b815750cd853cc54852f961a38898e75fb374389d6107b83f2",
       "integrations/zsy_archive/cmd/driver/moon.pkg.template": "f648d0f872cc49a713eebe3f10d31e3d8cea1dcb76681ac69cc93776b86fbbc6",
       "integrations/zsy_archive/cmd/regions/main.mbt.template": "d9d7154da89d34b73d0b612a4bc5d76ea2549e4cbb4ccc17bd9cae2d37773a1d",
       "integrations/zsy_archive/cmd/regions/moon.pkg.template": "692b805971a2177abfda28f0bf8c40988c2936b368745ca1729a69cd47bd1070",
       "integrations/zsy_archive/moon.mod.template": "495f57e0412d868ecdfece1551dcd4038e92620f2ec5feb64459c1c7777f2e5c",
       "integrations/zsy_archive/smoke/moon.pkg.template": "0c5ece01d4af1cf2503eca53ef207aafffd016e08d2643a7731ab6780b105f64",
-      "integrations/zsy_archive/smoke/smoke_test.mbt.template": "2ccf0237897a682d9ac411d83aeb39d66ce9a899dc5853fd21e026b421190637",
+      "integrations/zsy_archive/smoke/smoke_test.mbt.template": "4744fac474fbbc8ca7de3939d8eccd5220788f9313e35b9c6513323a7ab627e5",
       "markers.mbt": "a2fd74f3601dda7853010d2211dbbbda05641c3d501b11219e8da3aec616378f",
       "maxval_wbtest.mbt": "b2e98b47e81cee73017c05aadd05a2b0de5c0a496957bacec01ddebe2ce505be",
       "metadata.mbt": "072e13c1a3913621559ae0280a486fed4cc6714e0406815df259a977e193ef6e",
       "metadata_bounds_wbtest.mbt": "af9d42e9931a1df1c7539306f82f3804d7ffec99a4edd99dd0a43e4284c352ff",
-      "moon.mod": "1258f5b39af1c94851e7aa2ef25a5295120f804eedf9f72b15743454ff308486",
+      "moon.mod": "da3c264821af819f261aa76218d62b96abd9b358e9c4e59979076742970df57d",
       "moon.pkg": "0c821463a2c851988325605fcb25d1601ab896502ce1f646dd4cb2664393d14a",
       "package.json": "bc893019cfc417ddb8797f03f4cb7b8c0478035a4daa094feb92dcef586fc497",
       "pam.mbt": "dd856c292227ec69467c61a11ae2329cbf44307d387583b65ff3b9b9e0f44808",
@@ -773,10 +812,11 @@
       "rows.mbt": "29cbe19512149fef42d975060509b7acfa97b7b6fa0b73cdbf4a83cbef8744df",
       "scan.mbt": "7e27ada0c34d92c597f15ac2e68b7b519f7683f5033f3ec381f525b397314390",
       "scan_wbtest.mbt": "a346cfd8b240ebd1b64c475b4bad2cc25be9d77e1aa8b288517eaf2727639838",
-      "scripts/archive.mjs": "e4077fc27ac26f73b05e625f31b7411aef9a985d796c527e9140b0a25e105e5e",
+      "scripts/archive.mjs": "30d864ac8e838d8e2124b4c84e81a82337c5d16b21ff5420526aa302c343ac03",
       "scripts/archive_scope.py": "c245c2b276ca7624aecfda6f2a03ea8d67da895e70f9b7191061c7989a6c33b2",
       "scripts/baseline.mjs": "cccbe6fd0a24d7064f8b9db43594e5ca1d93fdbd834aeaa3cbbc4b79f3bf3145",
-      "scripts/check_archive_consumer.py": "4ac85faa362c6d11045624eff83a8feef45fd3e6629442746fbb2991b4b81668",
+      "scripts/benchmark_archive.py": "9e69d3cbbfc5cd341b8d319a78c26c3fd1e5c9f4a5b42837fd59bb22ff7dfb04",
+      "scripts/check_archive_consumer.py": "981df0fd801c096578a97f86d4846db49e8e75879dfc49d41f7e7a9f4c466db2",
       "scripts/check_distribution.py": "1d81dac68179d70f2a9800d3f10e11b732a05692047da9536791f2f667443cf3",
       "scripts/count_loc.py": "96bf9584b26158dba4f6306e0713ea588b342ec6a8e2413b8c3f7421e922f5f3",
       "scripts/demo_regions.py": "58828a4d6d2756f909a9d11a81e11e2d2f6eb0cc506c8ed559c850f06546e017",
@@ -789,12 +829,13 @@
       "scripts/t87_parameter_matrix.py": "8288a2ce838c57b93b7d0cc205ee19765a0224963117609e035796603975d968",
       "scripts/t87_partial_defaults.py": "82c4a9ab38659ab002cba8676718d860b3b51b6c219d8e2ed433b88d32b4332f",
       "scripts/t87_syntax_vectors.py": "194f7ff14bd34b248e64da4a4ab90df10fb267be0876b86a9219bf1b449a09f9",
-      "scripts/test_archive_file_cli.py": "38c080f9eba8519610c72b161958f49ddfad79fe047cf0af1b5591ad3489b10f",
+      "scripts/test_archive_file_cli.py": "3349fa44691de553b3074b6f343a90f445ca769116c66564e523b65418f10d17",
       "scripts/test_archive_upstream.py": "d0ccd884b87b7d92f3d442f02c9c3acd3c3d03fd897eb79650b355da41aea314",
       "scripts/test_baseline_cli.py": "3a93f5cc14ab3d01f3879406c46b278fe3755d00aef116a8c8752e5ebd5180cf",
       "scripts/test_distribution.py": "e5950c742ac4ca8169c582adb4a397a753a53cf4b15a79763835095dea297e3d",
       "scripts/test_file_cli.py": "55b3b2930ccd36f9b3160d6eed7cf211b486f6c504bb462f2a1ad07a3e970587",
-      "scripts/validate.py": "7bd3b8a1e8399af04088fdd7425960a77d5fa486173b68b6ffd4b30604d12c85",
+      "scripts/validate.py": "341293e4cc7c55769b9836ec360feb4fe42d3f222fc0ff98fc969f28ecdc89e3",
+      "scripts/verify_public_frames.py": "37d040493fb00ff308e46a5ddf7eb5b6aa86cfe1bbe9e35a2f3a1d07d20aefba",
       "types.mbt": "18678ecc7000e89898c40e7453c87ff51a585228ddf266661380cc26abb30bd0"
     },
     "scope": "Core/tests, compiler configuration, integration templates, notices/licenses, scripts and fixtures; excludes report docs, generated interfaces and build output"
@@ -867,7 +908,7 @@
         "For MAXVAL<128 with NEAR>0 these vectors use explicit legal thresholds/RESET. The legacy reference implicit threshold defaults differ from final T.87 C.5; they are not treated as standard-default evidence."
       ]
     },
-    "recorded_at": "2026-12-11T14:36:30.416189+08:00",
+    "recorded_at": "2026-12-11T15:04:25.142182+08:00",
     "result": "PASS",
     "mode": "live-bidirectional",
     "cases": 144,
@@ -2350,12 +2391,12 @@
   },
   "baseline_evidence": {
     "T87_BASELINE_CONFORMANCE.json": {
-      "recorded_at": "2026-12-11T14:38:29.119101+08:00",
+      "recorded_at": "2026-12-11T15:07:13.078758+08:00",
       "result": "PASS_ALL_12",
       "standard": "ITU-T T.87 clauses 8.2 and 8.3; normative Table E.2 order",
       "scope": "The minimum 12-case conformance image set does not exhaust baseline mechanisms; mapping, point transform, restart and syntax tests are separately required.",
       "source": {
-        "production_source_sha256": "c1e4e29a02faedc1a1f1fd2676c6914ac2235ec5907bf8b23d80ccff92d4e022",
+        "production_source_sha256": "63d712037a1799af3d2d31baa16eb58342ae9248975cbf965b5ca96f576fe802",
         "files": {
           "baseline_compat.mbt": "0193bccf5e6297f98873cd17e85463fd8beeb951d6979fa64aecd445c4fa70f3",
           "baseline_container.mbt": "f9799b4d8d1fbb3e84fd28b515722bb2d0bd2f173ce249e1b97d9cbbcda8f13e",
@@ -2386,19 +2427,19 @@
           "rows.mbt": "29cbe19512149fef42d975060509b7acfa97b7b6fa0b73cdbf4a83cbef8744df",
           "scan.mbt": "7e27ada0c34d92c597f15ac2e68b7b519f7683f5033f3ec381f525b397314390",
           "types.mbt": "18678ecc7000e89898c40e7453c87ff51a585228ddf266661380cc26abb30bd0",
-          "moon.mod": "1258f5b39af1c94851e7aa2ef25a5295120f804eedf9f72b15743454ff308486",
+          "moon.mod": "da3c264821af819f261aa76218d62b96abd9b358e9c4e59979076742970df57d",
           "moon.pkg": "0c821463a2c851988325605fcb25d1601ab896502ce1f646dd4cb2664393d14a",
           "cmd/interop/main.mbt": "20c74f1aad4fc964ea1ae9a4eadf2295d137f5b56d800c72fbd404b2c54c4e39",
           "cmd/interop/moon.pkg": "098cc2ccedac974995a03b38b8a5834afd59c9cb94508d206e3c9ea86827c21e"
         },
-        "git_head": "105a663054e39bfed50875f36e61bd526c4b9b7e",
+        "git_head": "4fb52e04833ce28b0e22f6a24f8ea4d29eb22c0b",
         "note": "File hashes include local uncommitted baseline implementation; git HEAD alone is not the tested revision."
       },
       "source_unchanged_during_run": true,
       "tools": {
         "platform": "Windows-11-10.0.26300-SP0",
         "python": "3.13.7",
-        "moon": "moon 0.1.20261021 (a4f8933 2026-10-21) ~\\.moon\\bin\\moon.exe\nmoonc v0.10.17+093cb8f9c (2026-10-21) ~\\.moon\\bin\\moonc.exe\nmoonrun 0.1.20261021 (a4f8933 2026-10-21) ~\\.moon\\bin\\moonrun.exe\n\nFeature flags enabled: rr_moon_mod,rr_moon_pkg",
+        "moon": "moon 0.1.20261021 (a4f8933 2026-10-21) ~\\.moon\\bin\\moon.exe\nmoonc v0.10.17+093cb8f9c (2026-10-21) \\\\?\\~\\.moon\\bin\\moonc.exe\nmoonrun 0.1.20261021 (a4f8933 2026-10-21) \\\\?\\~\\.moon\\bin\\moonrun.exe\n\nFeature flags enabled: rr_moon_mod,rr_moon_pkg",
         "node": "v24.22.3"
       },
       "source_archive_sha256": "b2c250453f631248bc3744bc50c935adcc94f55784f19b2fa1fa28ee8b803b70",
@@ -2603,12 +2644,12 @@
       ]
     },
     "T87_SYNTAX_VALIDATION.json": {
-      "recorded_at": "2026-12-11T14:36:46.106271+08:00",
+      "recorded_at": "2026-12-11T15:04:44.787646+08:00",
       "result": "PASS",
       "cases": 82,
       "fixture_sha256": "1f2aff94ea30a99b3c440ff0622525832ad8055e5adba62094cdc72530e1e7f4",
       "source": {
-        "production_source_sha256": "c1e4e29a02faedc1a1f1fd2676c6914ac2235ec5907bf8b23d80ccff92d4e022",
+        "production_source_sha256": "63d712037a1799af3d2d31baa16eb58342ae9248975cbf965b5ca96f576fe802",
         "files": {
           "baseline_compat.mbt": "0193bccf5e6297f98873cd17e85463fd8beeb951d6979fa64aecd445c4fa70f3",
           "baseline_container.mbt": "f9799b4d8d1fbb3e84fd28b515722bb2d0bd2f173ce249e1b97d9cbbcda8f13e",
@@ -2639,19 +2680,19 @@
           "rows.mbt": "29cbe19512149fef42d975060509b7acfa97b7b6fa0b73cdbf4a83cbef8744df",
           "scan.mbt": "7e27ada0c34d92c597f15ac2e68b7b519f7683f5033f3ec381f525b397314390",
           "types.mbt": "18678ecc7000e89898c40e7453c87ff51a585228ddf266661380cc26abb30bd0",
-          "moon.mod": "1258f5b39af1c94851e7aa2ef25a5295120f804eedf9f72b15743454ff308486",
+          "moon.mod": "da3c264821af819f261aa76218d62b96abd9b358e9c4e59979076742970df57d",
           "moon.pkg": "0c821463a2c851988325605fcb25d1601ab896502ce1f646dd4cb2664393d14a",
           "cmd/interop/main.mbt": "20c74f1aad4fc964ea1ae9a4eadf2295d137f5b56d800c72fbd404b2c54c4e39",
           "cmd/interop/moon.pkg": "098cc2ccedac974995a03b38b8a5834afd59c9cb94508d206e3c9ea86827c21e"
         },
-        "git_head": "105a663054e39bfed50875f36e61bd526c4b9b7e",
+        "git_head": "4fb52e04833ce28b0e22f6a24f8ea4d29eb22c0b",
         "note": "File hashes include local uncommitted baseline implementation; git HEAD alone is not the tested revision."
       },
       "source_unchanged_during_run": true,
       "tools": {
         "platform": "Windows-11-10.0.26300-SP0",
         "python": "3.13.7",
-        "moon": "moon 0.1.20261021 (a4f8933 2026-10-21) ~\\.moon\\bin\\moon.exe\nmoonc v0.10.17+093cb8f9c (2026-10-21) ~\\.moon\\bin\\moonc.exe\nmoonrun 0.1.20261021 (a4f8933 2026-10-21) ~\\.moon\\bin\\moonrun.exe\n\nFeature flags enabled: rr_moon_mod,rr_moon_pkg",
+        "moon": "moon 0.1.20261021 (a4f8933 2026-10-21) ~\\.moon\\bin\\moon.exe\nmoonc v0.10.17+093cb8f9c (2026-10-21) \\\\?\\~\\.moon\\bin\\moonc.exe\nmoonrun 0.1.20261021 (a4f8933 2026-10-21) \\\\?\\~\\.moon\\bin\\moonrun.exe\n\nFeature flags enabled: rr_moon_mod,rr_moon_pkg",
         "node": "v24.22.3"
       },
       "reference": {
@@ -3507,7 +3548,7 @@
       ]
     },
     "T87_PARAMETER_VALIDATION.json": {
-      "recorded_at": "2026-12-11T14:37:07.118168+08:00",
+      "recorded_at": "2026-12-11T15:05:10.715800+08:00",
       "result": "PASS_LIVE_BIDIRECTIONAL",
       "reference": {
         "name": "ITU-T T.87 accompanying JPEG-LS Reference Software V1.00X (1999-03-04)",
@@ -3531,7 +3572,7 @@
         ]
       },
       "source": {
-        "production_source_sha256": "c1e4e29a02faedc1a1f1fd2676c6914ac2235ec5907bf8b23d80ccff92d4e022",
+        "production_source_sha256": "63d712037a1799af3d2d31baa16eb58342ae9248975cbf965b5ca96f576fe802",
         "files": {
           "baseline_compat.mbt": "0193bccf5e6297f98873cd17e85463fd8beeb951d6979fa64aecd445c4fa70f3",
           "baseline_container.mbt": "f9799b4d8d1fbb3e84fd28b515722bb2d0bd2f173ce249e1b97d9cbbcda8f13e",
@@ -3562,19 +3603,19 @@
           "rows.mbt": "29cbe19512149fef42d975060509b7acfa97b7b6fa0b73cdbf4a83cbef8744df",
           "scan.mbt": "7e27ada0c34d92c597f15ac2e68b7b519f7683f5033f3ec381f525b397314390",
           "types.mbt": "18678ecc7000e89898c40e7453c87ff51a585228ddf266661380cc26abb30bd0",
-          "moon.mod": "1258f5b39af1c94851e7aa2ef25a5295120f804eedf9f72b15743454ff308486",
+          "moon.mod": "da3c264821af819f261aa76218d62b96abd9b358e9c4e59979076742970df57d",
           "moon.pkg": "0c821463a2c851988325605fcb25d1601ab896502ce1f646dd4cb2664393d14a",
           "cmd/interop/main.mbt": "20c74f1aad4fc964ea1ae9a4eadf2295d137f5b56d800c72fbd404b2c54c4e39",
           "cmd/interop/moon.pkg": "098cc2ccedac974995a03b38b8a5834afd59c9cb94508d206e3c9ea86827c21e"
         },
-        "git_head": "105a663054e39bfed50875f36e61bd526c4b9b7e",
+        "git_head": "4fb52e04833ce28b0e22f6a24f8ea4d29eb22c0b",
         "note": "File hashes include local uncommitted baseline implementation; git HEAD alone is not the tested revision."
       },
       "source_unchanged_during_run": true,
       "tools": {
         "platform": "Windows-11-10.0.26300-SP0",
         "python": "3.13.7",
-        "moon": "moon 0.1.20261021 (a4f8933 2026-10-21) ~\\.moon\\bin\\moon.exe\nmoonc v0.10.17+093cb8f9c (2026-10-21) ~\\.moon\\bin\\moonc.exe\nmoonrun 0.1.20261021 (a4f8933 2026-10-21) ~\\.moon\\bin\\moonrun.exe\n\nFeature flags enabled: rr_moon_mod,rr_moon_pkg",
+        "moon": "moon 0.1.20261021 (a4f8933 2026-10-21) ~\\.moon\\bin\\moon.exe\nmoonc v0.10.17+093cb8f9c (2026-10-21) \\\\?\\~\\.moon\\bin\\moonc.exe\nmoonrun 0.1.20261021 (a4f8933 2026-10-21) \\\\?\\~\\.moon\\bin\\moonrun.exe\n\nFeature flags enabled: rr_moon_mod,rr_moon_pkg",
         "node": "v24.22.3"
       },
       "source_fixture_sha256": "6f75db78469290bc5dc4bbdc875404234ef5cc0b8f3f036a6e22133c59650af3",
@@ -5016,10 +5057,10 @@
       ]
     },
     "T87_PARTIAL_DEFAULTS_VALIDATION.json": {
-      "recorded_at": "2026-12-11T14:37:09.690515+08:00",
+      "recorded_at": "2026-12-11T15:05:13.714776+08:00",
       "result": "PASS_LIVE_BIDIRECTIONAL",
       "source": {
-        "production_source_sha256": "c1e4e29a02faedc1a1f1fd2676c6914ac2235ec5907bf8b23d80ccff92d4e022",
+        "production_source_sha256": "63d712037a1799af3d2d31baa16eb58342ae9248975cbf965b5ca96f576fe802",
         "files": {
           "baseline_compat.mbt": "0193bccf5e6297f98873cd17e85463fd8beeb951d6979fa64aecd445c4fa70f3",
           "baseline_container.mbt": "f9799b4d8d1fbb3e84fd28b515722bb2d0bd2f173ce249e1b97d9cbbcda8f13e",
@@ -5050,19 +5091,19 @@
           "rows.mbt": "29cbe19512149fef42d975060509b7acfa97b7b6fa0b73cdbf4a83cbef8744df",
           "scan.mbt": "7e27ada0c34d92c597f15ac2e68b7b519f7683f5033f3ec381f525b397314390",
           "types.mbt": "18678ecc7000e89898c40e7453c87ff51a585228ddf266661380cc26abb30bd0",
-          "moon.mod": "1258f5b39af1c94851e7aa2ef25a5295120f804eedf9f72b15743454ff308486",
+          "moon.mod": "da3c264821af819f261aa76218d62b96abd9b358e9c4e59979076742970df57d",
           "moon.pkg": "0c821463a2c851988325605fcb25d1601ab896502ce1f646dd4cb2664393d14a",
           "cmd/interop/main.mbt": "20c74f1aad4fc964ea1ae9a4eadf2295d137f5b56d800c72fbd404b2c54c4e39",
           "cmd/interop/moon.pkg": "098cc2ccedac974995a03b38b8a5834afd59c9cb94508d206e3c9ea86827c21e"
         },
-        "git_head": "105a663054e39bfed50875f36e61bd526c4b9b7e",
+        "git_head": "4fb52e04833ce28b0e22f6a24f8ea4d29eb22c0b",
         "note": "File hashes include local uncommitted baseline implementation; git HEAD alone is not the tested revision."
       },
       "source_unchanged_during_run": true,
       "tools": {
         "platform": "Windows-11-10.0.26300-SP0",
         "python": "3.13.7",
-        "moon": "moon 0.1.20261021 (a4f8933 2026-10-21) ~\\.moon\\bin\\moon.exe\nmoonc v0.10.17+093cb8f9c (2026-10-21) ~\\.moon\\bin\\moonc.exe\nmoonrun 0.1.20261021 (a4f8933 2026-10-21) ~\\.moon\\bin\\moonrun.exe\n\nFeature flags enabled: rr_moon_mod,rr_moon_pkg",
+        "moon": "moon 0.1.20261021 (a4f8933 2026-10-21) ~\\.moon\\bin\\moon.exe\nmoonc v0.10.17+093cb8f9c (2026-10-21) \\\\?\\~\\.moon\\bin\\moonc.exe\nmoonrun 0.1.20261021 (a4f8933 2026-10-21) \\\\?\\~\\.moon\\bin\\moonrun.exe\n\nFeature flags enabled: rr_moon_mod,rr_moon_pkg",
         "node": "v24.22.3"
       },
       "fixture_sha256": "446ade28e6889048866ee20c1352571e4a97daf0a227f72bea8c0b689898aee5",
@@ -5202,7 +5243,7 @@
       ]
     },
     "BASELINE_FILE_VALIDATION.json": {
-      "recorded_at": "2026-12-11T14:37:44.709845+08:00",
+      "recorded_at": "2026-12-11T15:05:53.152663+08:00",
       "result": "PASS",
       "cases": 7,
       "results": [
@@ -5274,7 +5315,7 @@
   },
   "archive_evidence": {
     "ARCHIVE_UPSTREAM_VALIDATION.json": {
-      "recorded_at": "2026-12-11T14:38:09.150798+08:00",
+      "recorded_at": "2026-12-11T15:06:26.778287+08:00",
       "result": "PASS",
       "reuse": {
         "module": "ZSY2221/moon_jpegls",
@@ -5298,19 +5339,21 @@
           "archive/mask.mbt": "1ed6d636c5a9c629ca3ff88ccf99f6bf3c2bab28c4c7b5d639f775f278884b92",
           "archive/reader.mbt": "c550152034bfe7cbd71f1809ff96a5591aed910dbf58528348a521682207c559",
           "archive/regions.mbt": "5fdba99314392822d1e8718e41e085613722259561c7898c614bb7318547616c",
+          "archive/stream.mbt": "27a29644e50564b4eb1c780fb84e170447570a4e2f9844f6ae5df374d337a2c6",
+          "archive/summary.mbt": "0f33b12d9905357b2f09c9694848dd84331207b13d660b218ff2c48ced52e12d",
           "archive/types.mbt": "df11c6332da955436dfa6c93ea37ab72336def958239ccba5572d632b2d8fe21",
           "archive/writer.mbt": "f672c0dc98b096274e10765dcee7111b2748ca35d8a1f05d08f4c798300c5bd8",
           "integrations/zsy_archive/adapter/codec.mbt.template": "ce399c8373d35be7a26a7f7ee41942bfb917c7ba62afffd76bb4c8047566fa5c",
           "integrations/zsy_archive/adapter/moon.pkg.template": "adae2239b0a26652b7c76c4810224ac379da36116570c207c473e217aab3104e",
-          "integrations/zsy_archive/cmd/driver/main.mbt.template": "8dab1eaae22c955b26aa3c3a4b41c192e5dab4b6c0ed2e76e366169516b63d8a",
+          "integrations/zsy_archive/cmd/driver/main.mbt.template": "493083ff8f44d5b815750cd853cc54852f961a38898e75fb374389d6107b83f2",
           "integrations/zsy_archive/cmd/driver/moon.pkg.template": "f648d0f872cc49a713eebe3f10d31e3d8cea1dcb76681ac69cc93776b86fbbc6",
           "integrations/zsy_archive/cmd/regions/main.mbt.template": "d9d7154da89d34b73d0b612a4bc5d76ea2549e4cbb4ccc17bd9cae2d37773a1d",
           "integrations/zsy_archive/cmd/regions/moon.pkg.template": "692b805971a2177abfda28f0bf8c40988c2936b368745ca1729a69cd47bd1070",
           "integrations/zsy_archive/moon.mod.template": "495f57e0412d868ecdfece1551dcd4038e92620f2ec5feb64459c1c7777f2e5c",
           "integrations/zsy_archive/smoke/moon.pkg.template": "0c5ece01d4af1cf2503eca53ef207aafffd016e08d2643a7731ab6780b105f64",
-          "integrations/zsy_archive/smoke/smoke_test.mbt.template": "2ccf0237897a682d9ac411d83aeb39d66ce9a899dc5853fd21e026b421190637"
+          "integrations/zsy_archive/smoke/smoke_test.mbt.template": "4744fac474fbbc8ca7de3939d8eccd5220788f9313e35b9c6513323a7ab627e5"
         },
-        "driver_sha256": "4eeac7492a860d553d3abe397783d557e8711f80128b2bc6df78097659e90793",
+        "driver_sha256": "3d64ce38e36b34d8c8c5163d6c03f5b3eb8ed057e4847b91d1342d2cf590b28f",
         "current_upstream": {},
         "toolchain": "0.10.22+124d61d05",
         "node": "v24.22.3"
@@ -5333,15 +5376,15 @@
         {
           "target": "wasm-gc",
           "result": "PASS",
-          "total": 4,
-          "passed": 4,
+          "total": 5,
+          "passed": 5,
           "scope": "Pure MoonBit archive plus actual unchanged registry codec adapter; no JavaScript host"
         },
         {
           "target": "js",
           "result": "PASS",
-          "total": 4,
-          "passed": 4,
+          "total": 5,
+          "passed": 5,
           "scope": "Pure MoonBit archive plus actual unchanged registry codec adapter; no JavaScript host"
         }
       ],
@@ -6746,9 +6789,9 @@
       "scope": "Archive composition with actual published ecosystem codec; no claims of new JPEG-LS algorithm"
     },
     "ARCHIVE_FILE_VALIDATION.json": {
-      "recorded_at": "2026-12-11T14:38:24.387311+08:00",
+      "recorded_at": "2026-12-11T15:07:03.132086+08:00",
       "result": "PASS",
-      "cases": 11,
+      "cases": 13,
       "results": [
         {
           "case": "raw-multiframe-rgb-nodata-near3-pack",
@@ -6773,6 +6816,11 @@
           "result": "PASS"
         },
         {
+          "case": "streamed-exact-bands-equal-sorted-crops-including-missing-and-edge",
+          "result": "PASS",
+          "regions": 3
+        },
+        {
           "case": "single-reader-streamed-jsonl-compared-with-three-separate-crops",
           "result": "PASS",
           "opened_bytes": 2692,
@@ -6785,6 +6833,10 @@
         },
         {
           "case": "existing-files-are-not-overwritten",
+          "result": "PASS"
+        },
+        {
+          "case": "damaged-selected-tile-fails-summary-healthy-frame-still-works",
           "result": "PASS"
         },
         {
@@ -6808,7 +6860,5 @@
       "scope": "Actual raw/validity files and range I/O through the MoonBit archive application"
     }
   },
-  "result": "PASS_WITH_LIMITATIONS",
-  "verified_engineering_revision": "105a663054e39bfed50875f36e61bd526c4b9b7e",
-  "test_environment_note": "Fresh clone of the engineering revision with local test dependencies and licensed T.87 reference material. Absolute machine paths are abbreviated. Windows native excluded. Linux native is covered independently in CI."
+  "result": "PASS_WITH_LIMITATIONS"
 }

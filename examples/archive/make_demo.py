@@ -43,6 +43,7 @@ def main() -> None:
     print("node scripts/archive.mjs pack work/archive-demo/manifest.json work/archive-demo/stack.mjar")
     print("node scripts/archive.mjs crop work/archive-demo/stack.mjar 1 14 10 12 9 work/archive-demo/region.json")
     print("node scripts/archive.mjs batch work/archive-demo/stack.mjar work/archive-demo/queries.json work/archive-demo/regions.jsonl")
+    print("node scripts/archive.mjs summarize work/archive-demo/stack.mjar 0 0 0 96 64")
     print("node scripts/archive.mjs verify work/archive-demo/stack.mjar")
 
 

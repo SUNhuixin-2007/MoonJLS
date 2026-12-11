@@ -100,6 +100,7 @@ def main() -> None:
         ("baseline_file_cli", [sys.executable, "scripts/test_baseline_cli.py"]),
         ("archive_upstream_reuse", [sys.executable, "scripts/test_archive_upstream.py"]),
         ("archive_overlap_demo", [sys.executable, "scripts/demo_regions.py"]),
+        ("archive_stream_preview", [sys.executable, "examples/archive/preview.py"]),
         ("archive_file_cli", [sys.executable, "scripts/test_archive_file_cli.py"]),
     ]
     if platform.system() == "Windows" and (ROOT / "work/standards/jlsimgV100/T8SSE0.JLS").is_file():

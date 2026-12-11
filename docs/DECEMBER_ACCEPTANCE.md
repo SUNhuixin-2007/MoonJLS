@@ -4,9 +4,17 @@
 
 **申请人**　孙卉欣 · [SUNhuixin-2007/MoonJLS](https://github.com/SUNhuixin-2007/MoonJLS) · [SHX-ai-nb/moonjls](https://mooncakes.io/docs/SHX-ai-nb/moonjls)
 
-**验收范围**　[十二月申报书](../PROPOSAL.md) 中的三个应用场景和同一 Reader 的连续查询。0.3.0 是报名时的基础。0.4.0 的工程提交是 [105a663](https://github.com/SUNhuixin-2007/MoonJLS/commit/105a663054e39bfed50875f36e61bd526c4b9b7e)，对应 [Linux 全目标 CI](https://github.com/SUNhuixin-2007/MoonJLS/actions/runs/48728810983)。
+**验收范围**　[十二月申报书](../PROPOSAL.md) 的三项应用场景和同一 Reader 的连续查询均有逐项记录。报名基础为 0.3.0，0.4.0 完成连续查询与重叠瓦片合并，0.5.0 增加流式读取和有效像素统计。[开发记录与版本](SUBMISSION_STATUS.md) · [Issue #1](https://github.com/SUNhuixin-2007/MoonJLS/issues/1) · [PR #2](https://github.com/SUNhuixin-2007/MoonJLS/pull/2)
 
-**正式发布**　[Mooncakes 0.4.0](https://mooncakes.io/docs/SHX-ai-nb/moonjls@0.4.0) 已构建成功。[空白消费项目](RELEASE_VERIFICATION_0.4.0.json)从注册表安装后，在 JS 与 Wasm-GC 各通过 5/5。发行代码对应 [3ed322d](https://github.com/SUNhuixin-2007/MoonJLS/commit/3ed322d4ff1df83035f0f51c761586a20b4d12d4)。
+## 0.5.0 评审演示
+
+运行 `python examples/archive/preview.py`，打开 `out/MoonJLS-Archive-0.5.0-demo.html`。先选“跨四块”观察交集，再选“缺失区”检查零解码，最后切换“整帧”查看只解码 23 个非空块的统计。离线页面展示三帧合成输入的十二次实测记录。生成时使用真实 JPEG-LS 依赖，分别核对源读取、有效性、重建值及独立排序所得的分位数。
+
+| 评审问题 | 实测与边界 |
+| --- | --- |
+| 能否处理超过整块输出预算的 ROI？ | [增量回调](../archive/stream.mbt)逐块交付，支持提前结束。单个交集受输出限制，整次请求受瓦片数与工作预算限制。全缺失区的[统计](../archive/summary.mbt)按交集面积计数，稀疏索引测试覆盖超过 2³² 像素的区域。 |
+| 实际图像的查询结果是否一致？ | [NASA/SDO 公开预览帧](PUBLIC_DATA.md)共三张、六次无损查询，每种布局核对 19,983 个 RGB 通道值。分块后逻辑读取量从 1,700,268 降至 98,935 字节，归档大小增加 2.03%。预览图不随库发布。 |
+| 大文件测试如何复现？ | [64 MiB 帧栈及 20 次独立实测](ARCHIVE_BENCHMARK.md)中，窗口查询从解码 64 块降到 4 块。整帧统计仍解码 64 块，进程峰值 RSS 中位数从 335.6 降至 134.7 MiB。该测试包含 Node 和 JSON 桥接，结果仅对应所列环境与数据。 |
 
 ## 最短复现
 
@@ -63,13 +71,13 @@ python scripts/check_distribution.py
 python scripts/test_distribution.py
 ```
 
-Linux CI 另行执行 `moon build --target all --deny-warn`、`moon test --target all --deny-warn` 和 `python scripts/test_archive_upstream.py --native`。根工程 JS、Wasm、Wasm-GC、Linux native 各通过 115 项。真实适配器在 JS、Wasm-GC 和 Linux native 通过。经典 Wasm 只覆盖通用核心，上游未声明该目标。Windows native 未在本机运行。
+[0.5.0 工程 CI](https://github.com/SUNhuixin-2007/MoonJLS/actions/runs/48733002066) 在 Linux 另行执行 `moon build --target all --deny-warn`、`moon test --target all --deny-warn` 和 `python scripts/test_archive_upstream.py --native`。根工程 JS、Wasm、Wasm-GC、Linux native 各通过 123 项。真实适配器在 JS、Wasm-GC 和 Linux native 通过。经典 Wasm 只覆盖通用核心，上游未声明该目标。Windows native 未在本机运行。
 
-核验正式发行物可执行 `python scripts/check_archive_consumer.py --version 0.4.0`。它建立新消费目录，直接依赖注册表包，校验安装来源、随包许可及模板，另测跨帧重叠和全缺失瓦片。不会用仓库里的 archive 源码替代安装包。旧版可传 `--version 0.3.0`，只测其已有接口。
+核验正式发行物可执行 `python scripts/check_archive_consumer.py --version 0.5.0`。它建立新消费目录，直接依赖注册表包，校验安装来源、随包许可及模板，另测跨帧重叠和全缺失瓦片。不会用仓库里的 archive 源码替代安装包。旧版可传 `--version 0.3.0`，只测其已有接口。
 
 ## 本期增量与边界
 
-- [十二月变更](SUBMISSION_STATUS.md)保留提交历史。归档生产核心 1,108 行，适配器与文件桥接模板 305 行，共 1,413 行。历史兼容核心另列 5,814 行。统计不含依赖、测试、样例和生成文件。[分项统计](ARCHIVE_SCOPE.json)
+- [十二月变更](SUBMISSION_STATUS.md)保留提交历史。归档生产核心 1,262 行，适配器与文件桥接模板 322 行，共 1,584 行。历史兼容核心另列 5,814 行。统计不含依赖、测试、样例和生成文件。[分项统计](ARCHIVE_SCOPE.json)
 - 归档格式为 [MJLSAR01 v1](ARCHIVE_FORMAT.md)。查小区域仍需解码完整相交瓦片。两组小图的首次读取字节高于整图 JLS。索引驻留内存，CRC-32 用于发现意外损坏，不能恢复坏像素。
-- 输入为可重建的合成整数帧。跨 4 GiB 的验证使用虚拟 Source 和实际 JPEG-LS 瓦片，不代表同等大小的实盘速度。ITU 参考程序和原图集仅限合规测试，未打入发布包。缺少授权参考程序的环境会明确标记未执行的独立核验。
+- 常规回归使用可重建的合成整数帧，另列三张公开预览图的核验。跨 4 GiB 的验证使用虚拟 Source 和实际 JPEG-LS 瓦片，不代表同等大小的实盘速度。ITU 参考程序和原图集仅限合规测试，未打入发布包。缺少授权参考程序的环境会明确标记未执行的独立核验。
 - 资料依据[十二月官方验收说明](https://github.com/moonbitlang/Hackathon2026/blob/7d21879969c2b321d3f5deb37d631028272ef935/src/App.tsx#L213-L236)和报名初审通过通知整理。这里记录工程结果，赛事验收结论由组委会给出。

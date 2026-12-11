@@ -1,5 +1,5 @@
 {
-  "recorded_at": "2026-12-11T14:38:09.150798+08:00",
+  "recorded_at": "2026-12-11T15:06:26.778287+08:00",
   "result": "PASS",
   "reuse": {
     "module": "ZSY2221/moon_jpegls",
@@ -23,19 +23,21 @@
       "archive/mask.mbt": "1ed6d636c5a9c629ca3ff88ccf99f6bf3c2bab28c4c7b5d639f775f278884b92",
       "archive/reader.mbt": "c550152034bfe7cbd71f1809ff96a5591aed910dbf58528348a521682207c559",
       "archive/regions.mbt": "5fdba99314392822d1e8718e41e085613722259561c7898c614bb7318547616c",
+      "archive/stream.mbt": "27a29644e50564b4eb1c780fb84e170447570a4e2f9844f6ae5df374d337a2c6",
+      "archive/summary.mbt": "0f33b12d9905357b2f09c9694848dd84331207b13d660b218ff2c48ced52e12d",
       "archive/types.mbt": "df11c6332da955436dfa6c93ea37ab72336def958239ccba5572d632b2d8fe21",
       "archive/writer.mbt": "f672c0dc98b096274e10765dcee7111b2748ca35d8a1f05d08f4c798300c5bd8",
       "integrations/zsy_archive/adapter/codec.mbt.template": "ce399c8373d35be7a26a7f7ee41942bfb917c7ba62afffd76bb4c8047566fa5c",
       "integrations/zsy_archive/adapter/moon.pkg.template": "adae2239b0a26652b7c76c4810224ac379da36116570c207c473e217aab3104e",
-      "integrations/zsy_archive/cmd/driver/main.mbt.template": "8dab1eaae22c955b26aa3c3a4b41c192e5dab4b6c0ed2e76e366169516b63d8a",
+      "integrations/zsy_archive/cmd/driver/main.mbt.template": "493083ff8f44d5b815750cd853cc54852f961a38898e75fb374389d6107b83f2",
       "integrations/zsy_archive/cmd/driver/moon.pkg.template": "f648d0f872cc49a713eebe3f10d31e3d8cea1dcb76681ac69cc93776b86fbbc6",
       "integrations/zsy_archive/cmd/regions/main.mbt.template": "d9d7154da89d34b73d0b612a4bc5d76ea2549e4cbb4ccc17bd9cae2d37773a1d",
       "integrations/zsy_archive/cmd/regions/moon.pkg.template": "692b805971a2177abfda28f0bf8c40988c2936b368745ca1729a69cd47bd1070",
       "integrations/zsy_archive/moon.mod.template": "495f57e0412d868ecdfece1551dcd4038e92620f2ec5feb64459c1c7777f2e5c",
       "integrations/zsy_archive/smoke/moon.pkg.template": "0c5ece01d4af1cf2503eca53ef207aafffd016e08d2643a7731ab6780b105f64",
-      "integrations/zsy_archive/smoke/smoke_test.mbt.template": "2ccf0237897a682d9ac411d83aeb39d66ce9a899dc5853fd21e026b421190637"
+      "integrations/zsy_archive/smoke/smoke_test.mbt.template": "4744fac474fbbc8ca7de3939d8eccd5220788f9313e35b9c6513323a7ab627e5"
     },
-    "driver_sha256": "4eeac7492a860d553d3abe397783d557e8711f80128b2bc6df78097659e90793",
+    "driver_sha256": "3d64ce38e36b34d8c8c5163d6c03f5b3eb8ed057e4847b91d1342d2cf590b28f",
     "current_upstream": {},
     "toolchain": "0.10.22+124d61d05",
     "node": "v24.22.3"
@@ -58,15 +60,15 @@
     {
       "target": "wasm-gc",
       "result": "PASS",
-      "total": 4,
-      "passed": 4,
+      "total": 5,
+      "passed": 5,
       "scope": "Pure MoonBit archive plus actual unchanged registry codec adapter; no JavaScript host"
     },
     {
       "target": "js",
       "result": "PASS",
-      "total": 4,
-      "passed": 4,
+      "total": 5,
+      "passed": 5,
       "scope": "Pure MoonBit archive plus actual unchanged registry codec adapter; no JavaScript host"
     }
   ],

@@ -1,0 +1,99 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: BSD-3-Clause -->
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MoonJLS Archive · 区域读取实测</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f2;color:#17322f;font:15px/1.65 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:1110px;margin:auto;padding:35px 24px}header,.controls,.row,.key,nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header,.row,.controls{justify-content:space-between}header{padding-bottom:15px;border-bottom:1px solid #cfdad7}
+header b{letter-spacing:-.4px;font-size:19px}small,footer,.hint{color:#526c68;font-size:13px}
+h1{font-size:clamp(24px,4vw,37px);line-height:1.25;letter-spacing:-.8px;margin:30px 0 8px}p{margin:5px 0 20px}
+button{background:#fff;border:1px solid #ced9d6;color:inherit;border-radius:7px;cursor:pointer;font:inherit;padding:6px 14px}
+button:hover{border-color:#277269}button[aria-pressed=true]{background:#174e49;color:white;border-color:#174e49}
+nav span{margin-right:4px}article{display:grid;grid-template-columns:1.7fr 1fr;gap:19px;margin:18px 0}
+section{background:white;border:1px solid #dbe2df;border-radius:14px;padding:22px;min-width:0}
+canvas{display:block;width:100%;height:auto;border-radius:6px;background:#102f38;margin:14px 0}
+.key{gap:16px;font-size:13px}.key span:before{content:"";display:inline-block;margin-right:6px;width:12px;height:10px;background:var(--c);border:1px solid #9aa}
+.key span:nth-child(2):before{border:2px solid #c59132;background:white}
+h2{font-size:17px;margin:0}strong{font-size:29px;font-variant-numeric:tabular-nums;letter-spacing:-.7px}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:16px 0}.metrics div{display:grid}
+.bar{height:8px;background:#e8eeec;border-radius:4px;overflow:hidden;margin:4px 0 8px}
+.bar i{display:block;height:100%;background:#127f73}
+.metrics small,.hint{line-height:1.55}#bins{display:flex;align-items:end;gap:2px;height:76px;border-bottom:1px solid #ccdad7;margin-top:12px}
+#bins i{flex:1;background:#16867c;border-radius:2px 2px 0 0}.divider{border-top:1px solid #e2e9e5;margin:20px 0 12px}
+#situation{min-height:48px;margin:14px 0 0;color:#395854}
+footer{margin-top:18px}code{overflow-wrap:anywhere}button:focus-visible{outline:3px solid #d79020;outline-offset:2px}
+@media(max-width:760px){article{grid-template-columns:1fr}main{padding:16px}section{padding:15px}nav{gap:6px}button{padding:6px 10px}strong{font-size:25px}nav span{font-size:13px}}
+</style>
+<main>
+<header><b>MoonJLS Archive</b><small>0.5.0　/　JPEG-LS 多帧归档</small></header>
+<h1>圈定区域后，实际读取了哪些瓦片？</h1>
+<p>切换帧和窗口，查看 12 次真实查询的离线回放。每次查询都重新打开归档，右侧统计只计算有效像素。</p>
+<div class="controls">
+<nav id="frames" aria-label="帧号"><span>帧号</span><button>0</button><button>1</button><button>2</button></nav>
+<nav id="regions" aria-label="窗口"><button>跨四块</button><button>单块内</button><button>缺失区</button><button>整帧</button></nav>
+</div>
+<article>
+<section><div class="row"><h2>重建帧与瓦片边界</h2><small id="rect"></small></div>
+<canvas width="864" height="576" aria-label="所选帧热图、命中瓦片和查询窗口"></canvas>
+<div class="key"><span style="--c:#169b93">命中瓦片</span><span>查询窗口</span><span style="--c:#182c3b">缺失像素</span></div>
+<div id="situation"></div></section>
+<section aria-live="polite"><h2>读取与解码</h2>
+<div class="metrics"><div><small>命中瓦片 / 24</small><strong id="tiles"></strong></div><div><small>实际解码</small><strong id="decoded"></strong></div></div>
+<div class="row"><small>载荷占该帧的比例</small><b id="ratio"></b></div><div class="bar"><i id="fill"></i></div>
+<div class="hint" id="bytes"></div><div class="divider"></div><h2>有效像素分布</h2>
+<div id="bins" role="img" aria-label="有效像素直方图，每组跨度 128"></div>
+<div class="row"><small>0</small><small>4,095</small></div>
+<div class="metrics"><div><small>有效 / 缺失</small><b id="counts"></b></div><div><small>P50 / P95</small><b id="percentiles"></b></div></div>
+<div class="hint" id="error"></div></section>
+</article>
+<footer>三帧合成的 12 位灰度数据，每帧 144 × 96，瓦片 24 × 24，NEAR = 3。热图颜色仅作显示。分位数由 MoonBit 逐块统计，生成前已用完整裁剪结果独立排序核对。读取量按程序请求的字节计。<br>
+编解码依赖 <code id="codec"></code>　·　复现命令 <code>python examples/archive/preview.py</code></footer>
+</main>
+<script>
+const data=__MEASUREMENTS__;
+const $=id=>document.getElementById(id);
+let f=0,k=0;
+const fmt=n=>n.toLocaleString('en-US');
+const ctx=document.querySelector('canvas').getContext('2d');
+function render(){
+ const frame=data.frames[f],run=frame.runs[k],r=run.region;
+ for(const [id,index] of [['frames',f],['regions',k]]) {
+   $(id).querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
+ }
+ $('rect').textContent='('+r.x+', '+r.y+')　'+r.width+' × '+r.height;
+ const palette=[[15,51,79],[18,108,132],[20,162,151],[142,209,151],[252,213,107]];
+ for(let y=0;y<96;y++)for(let x=0;x<144;x++){
+   const v=frame.values[y*144+x],t=Math.max(0,v)/1024,i=Math.floor(t);
+   const rgb=palette[i].map((a,j)=>Math.round(a+(palette[i+1][j]-a)*(t-i)));
+   ctx.fillStyle=v<0?'#182c3b':'rgb('+rgb.join(',')+')';
+   ctx.fillRect(x*6,y*6,6,6);
+ }
+ for(let y=0;y<96;y+=24)for(let x=0;x<144;x+=24){
+   const hit=x<r.x+r.width&&x+24>r.x&&y<r.y+r.height&&y+24>r.y;
+   if(!hit){ctx.fillStyle='rgba(5,24,40,.48)';ctx.fillRect(x*6,y*6,144,144)}
+   ctx.lineWidth=hit?2:1;ctx.strokeStyle=hit?'#72ffdd':'rgba(236,251,250,.34)';
+   ctx.strokeRect(x*6+1,y*6+1,142,142);
+ }
+ ctx.strokeStyle='#ffcf63';ctx.lineWidth=4;ctx.strokeRect(r.x*6+2,r.y*6+2,r.width*6-4,r.height*6-4);
+ $('tiles').textContent=run.selected;$('decoded').textContent=run.decoded;
+ const ratio=run.payload/frame.runs[3].payload*100;
+ $('ratio').textContent=ratio.toFixed(1)+'%';$('fill').style.width=ratio+'%';
+ $('bytes').textContent='载荷 '+fmt(run.payload)+' B ＋ 打开索引等 '+fmt(run.opened)+' B，共 '+fmt(run.payload+run.opened)+' B。';
+ $('counts').textContent=fmt(run.n)+' / '+fmt(r.width*r.height-run.n);
+ $('percentiles').textContent=run.n?run.p50+' / '+run.p95:'— / —';
+ $('error').textContent=run.n?'与输入相比，最大绝对误差为 '+run.error+'，允许上限为 3。':'没有有效像素，本次没有分位数或误差值。';
+ $('situation').textContent=['窗口跨过行列边界，四块均需要解码。亮区覆盖完整瓦片，金框内的样本才进入统计。','只访问一个瓦片。即使矩形更小，也必须先解码这一整块。','索引已标明这块全部缺失。程序按交集面积计数，不读取压缩载荷。','整帧的 24 块都被选中，其中一块全部缺失。其余 23 块逐一解码并累计频数。'][k];
+ const top=Math.max(1,...run.bins);
+ $('bins').replaceChildren(...run.bins.map((v,i)=>{
+   const el=document.createElement('i');el.style.height=(100*v/top)+'%';el.title=(i*128)+'–'+(i*128+127)+' · '+v+' 个像素';return el;
+ }));
+}
+$('codec').textContent=data.codec;
+for(const id of ['frames','regions'])$(id).querySelectorAll('button').forEach((b,i)=>{
+ b.onclick=()=>{if(id==='frames')f=i;else k=i;render()};
+});
+render();
+</script></html>
