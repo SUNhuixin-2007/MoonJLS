@@ -33,9 +33,16 @@ def main() -> None:
                 "frames": frames}
     output = TARGET / "manifest.json"
     output.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    queries = [
+        {"frame": 1, "region": {"x": 14, "y": 10, "width": 12, "height": 9}},
+        {"frame": 0, "region": {"x": 0, "y": 0, "width": 16, "height": 16}},
+        {"frame": 2, "region": {"x": 94, "y": 62, "width": 2, "height": 2}},
+    ]
+    (TARGET / "queries.json").write_text(json.dumps(queries, indent=2) + "\n", encoding="utf-8")
     print(output)
     print("node scripts/archive.mjs pack work/archive-demo/manifest.json work/archive-demo/stack.mjar")
     print("node scripts/archive.mjs crop work/archive-demo/stack.mjar 1 14 10 12 9 work/archive-demo/region.json")
+    print("node scripts/archive.mjs batch work/archive-demo/stack.mjar work/archive-demo/queries.json work/archive-demo/regions.jsonl")
     print("node scripts/archive.mjs verify work/archive-demo/stack.mjar")
 
 

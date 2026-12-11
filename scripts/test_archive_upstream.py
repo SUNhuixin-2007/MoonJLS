@@ -199,8 +199,12 @@ const request = JSON.parse(fs.readFileSync(requestFile, 'utf8'));
 (async () => {
  const module = await import(pathToFileURL(program).href);
  let inputFd, outputFd, created=false, complete=false;
- const reads=[]; let written=0;
+ const reads=[], lines=[], boundaries=[]; let written=0;
  const host = {
+  result(line) {
+   lines.push(JSON.parse(line));
+   boundaries.push(reads.length);
+  },
   read(offset, length) {
    const start=BigInt(offset); reads.push({offset:String(start),length});
    if (request.virtual) {
@@ -245,6 +249,7 @@ const request = JSON.parse(fs.readFileSync(requestFile, 'utf8'));
   const answer=JSON.parse(module.archive_request(operation,JSON.stringify(request),host));
   if(answer.success){if(outputFd!==undefined)fs.fsyncSync(outputFd);complete=true;}
   answer.host_reads=reads;answer.host_written_bytes=written;
+  if(operation==='batch'){answer.lines=lines;answer.boundaries=boundaries;}
   process.stdout.write(JSON.stringify(answer));
  } finally {
   if(inputFd!==undefined)fs.closeSync(inputFd);
@@ -299,6 +304,87 @@ def expected_region(spec: dict, frames: list[dict], frame: int, region: dict) ->
     return values, valid
 
 
+def check_block(spec: dict, frames: list[dict], query: dict, block: dict) -> int:
+    expected, validity = expected_region(spec, frames, query["frame"], query["region"])
+    assert block["valid"] == validity and len(block["values"]) == len(expected)
+    maximum_error = 0
+    for i, (actual, original) in enumerate(zip(block["values"], expected)):
+        if validity[i // spec["channels"]]:
+            maximum_error = max(maximum_error, abs(actual - original))
+        else:
+            assert actual == spec["nodata"]
+    assert maximum_error <= spec["near"]
+    return maximum_error
+
+
+def repeated_queries(directory: Path, spec: dict, frames: list[dict], source: Path,
+                     frame: int, region: dict, first: dict, opening: list[dict]) -> dict:
+    # Reuse the original ROI twice, switch frame at the lower-right edge, then
+    # select an entirely missing tile. Identical ROIs should still reread payloads.
+    queries = [
+        dict(frame=frame, region=region),
+        dict(frame=frame, region=region),
+        dict(frame=(frame + 1) % spec["frames"],
+             region=dict(x=spec["width"] - 2, y=spec["height"] - 2, width=2, height=2)),
+        dict(frame=0, region=dict(x=0, y=0, width=2, height=2)),
+    ]
+    base = dict(input=str(source), size=str(source.stat().st_size))
+    request = dict(base, queries=json.dumps(queries))
+    result = invoke("batch", request, directory)
+    assert result["success"] and result["queries"] == len(queries), result
+    assert result["open_stats"] == first["open_stats"]
+    assert result["host_reads"][:len(opening)] == opening
+    assert len(result["lines"]) == len(result["boundaries"]) == len(queries)
+    assert len(opening) == first["open_stats"]["range_reads"]
+    open_bytes = sum(row["length"] for row in opening)
+    assert open_bytes == int(first["open_stats"]["compressed_bytes"])
+    cursor, reopened_bytes, reopened_reads = len(opening), 0, 0
+    details, totals = [], {key: 0 for key in first["stats"]}
+    for index, query in enumerate(queries):
+        independent = first if index == 0 else invoke("crop", dict(base, **query), directory / f"reopen-{index}")
+        line = result["lines"][index]
+        end = result["boundaries"][index]
+        observed = result["host_reads"][cursor:end]
+        assert independent["success"] and independent["host_reads"] == opening + observed
+        assert line["index"] == index and line["frame"] == query["frame"]
+        assert all(line[key] == value for key, value in query["region"].items())
+        assert all(line[key] == independent[key] for key in ("channels", "values", "valid", "stats"))
+        error = check_block(spec, frames, query, line)
+        assert len(observed) == line["stats"]["range_reads"]
+        assert sum(row["length"] for row in observed) == int(line["stats"]["compressed_bytes"])
+        for key in totals:
+            totals[key] += int(line["stats"][key])
+        reopened_bytes += sum(row["length"] for row in independent["host_reads"])
+        reopened_reads += len(independent["host_reads"])
+        details.append(dict(**query, payload_ranges=observed, stats=line["stats"],
+                            missing_pixels=line["valid"].count(False), maximum_valid_sample_error=error))
+        cursor = end
+    assert cursor == len(result["host_reads"])
+    assert totals == {key: int(value) for key, value in result["stats"].items()}
+    assert details[0]["payload_ranges"] == details[1]["payload_ranges"] != []
+    assert details[-1]["payload_ranges"] == [] and details[-1]["missing_pixels"] == 4
+    reused_bytes = sum(row["length"] for row in result["host_reads"])
+    assert reused_bytes == open_bytes + totals["compressed_bytes"]
+    assert reopened_bytes - reused_bytes == (len(queries) - 1) * open_bytes
+    assert reopened_reads - cursor == (len(queries) - 1) * len(opening)
+    # Each first query fits independently. Aggregate budgets must reject
+    # before *any* of those individually valid requests reads tile payloads.
+    budgets = {
+        "max_output_samples": region["width"] * region["height"] * spec["channels"],
+        "max_query_tiles": first["stats"]["tiles_selected"],
+        "max_query_work_samples": first["stats"]["decoded_samples"],
+    }
+    for name, limit in budgets.items():
+        blocked = invoke("batch", dict(request, limits={name: limit}), directory / name)
+        assert not blocked["success"] and "cumulative" in blocked["error"], blocked
+        assert blocked["host_reads"] == opening and blocked["lines"] == []
+    return dict(result="PASS", queries=details, once_open_bytes=open_bytes,
+                single_reader_bytes=reused_bytes, reopened_bytes=reopened_bytes,
+                single_reader_ranges=cursor, reopened_ranges=reopened_reads,
+                avoided_reopen_bytes=reopened_bytes - reused_bytes, aggregate_limits_tested=list(budgets),
+                scope="Same Reader, no tile cache. Counted host byte ranges vs four separately opened queries.")
+
+
 def run_scenario(label: str, spec: dict, region: dict, frame: int) -> tuple[dict, list[dict]]:
     directory = WORK / label
     directory.mkdir(parents=True, exist_ok=True)
@@ -322,17 +408,9 @@ def run_scenario(label: str, spec: dict, region: dict, frame: int) -> tuple[dict
     assert all(int(row["offset"]) + row["length"] <= body_start or int(row["offset"]) >= index_offset for row in before_ranges)
     answer = invoke("crop", dict(input=str(destination), size=str(size), frame=frame, region=region), directory)
     assert answer["success"], answer
-    expected, validity = expected_region(spec, frames, frame, region)
-    assert answer["valid"] == validity
-    error = 0
-    for p, present in enumerate(validity):
-        for c in range(spec["channels"]):
-            at = p * spec["channels"] + c
-            if present:
-                error = max(error, abs(answer["values"][at] - expected[at]))
-            else:
-                assert answer["values"][at] == spec["nodata"]
-    assert error <= spec["near"], (label, error)
+    error = check_block(spec, frames, dict(frame=frame, region=region), answer)
+    validity = answer["valid"]
+    repeated = repeated_queries(directory, spec, frames, destination, frame, region, answer, before_ranges)
     selected = [entry for entry in entries if entry["frame"] == frame and
                 entry["x"] < region["x"] + region["width"] and entry["x"] + entry["width"] > region["x"] and
                 entry["y"] < region["y"] + region["height"] and entry["y"] + entry["height"] > region["y"]]
@@ -358,13 +436,25 @@ def run_scenario(label: str, spec: dict, region: dict, frame: int) -> tuple[dict
     decoded = invoke("codec_decode", dict(whole, hex=encoded["hex"]), directory)
     assert decoded["success"] and len(decoded["values"]) == len(normalized)
     assert max(abs(x-y) for x,y in zip(decoded["values"],normalized)) <= spec["near"]
+    # The monolithic JLS has no NoData layer: restore it from the *external*
+    # source validity, crop the decoded frame, and compare the requested pixels.
+    direct_values, direct_mask = expected_region(
+        spec, [dict(values=decoded["values"], valid=frames[frame]["valid"])], 0, region)
+    direct_error = check_block(spec, frames, dict(frame=frame, region=region),
+                               dict(values=direct_values, valid=direct_mask))
+    assert direct_mask == validity
+    if spec["near"] == 0:
+        assert direct_values == answer["values"]
     row = dict(label=label, result="PASS", spec=spec, archive_bytes=size, archive_sha256=sha(destination.read_bytes()),
+               repeated_queries=repeated,
                frame=frame, region=region, index_entries=len(entries), open_stats=answer["open_stats"], query_stats=answer["stats"],
                actual_payload_ranges=requested_payloads, missing_pixels_in_region=validity.count(False), maximum_valid_sample_error=error,
                valid_samples_equal_nodata=sum(present and answer["values"][p * spec["channels"]] == spec["nodata"]
                                               for p, present in enumerate(validity)),
                monolithic_upstream=dict(jls_bytes=len(bytes.fromhex(encoded["hex"])), decoded_samples=len(decoded["values"]),
                                         error_bound=spec["near"], samples_compared=len(normalized),
+                                        roi_samples_compared=len(direct_values), maximum_valid_roi_error=direct_error,
+                                        validity_source="External source mask, not carried by the single JLS",
                                         scope="Same published codec and same source values; complete frame decode, no indexed archive query"))
     return row, entries
 
@@ -510,6 +600,7 @@ def virtual_large_source() -> dict:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--prepare-only", action="store_true")
+    parser.add_argument("--native", action="store_true", help="Also run the real adapter on a native build host")
     parser.add_argument("--moon-home", type=Path)
     args = parser.parse_args()
     if args.prepare_only:
@@ -527,7 +618,12 @@ def main() -> None:
     assert 'supported_targets = "+native+wasm-gc+js"' in dependency_manifest
     backends.append(dict(target="wasm", result="NOT_SUPPORTED_BY_DEPENDENCY",
                          reason="Unchanged upstream 0.10.1 declares supported_targets = +native+wasm-gc+js; archive core itself is tested separately on wasm"))
-    for backend in ("wasm-gc", "js"):
+    targets = ["wasm-gc", "js"]
+    if args.native:
+        subprocess.run([str(moon), "bundle", "--target", "native"],
+                       cwd=Path(env["MOON_HOME"]) / "lib/core", env=env, check=True)
+        targets.append("native")
+    for backend in targets:
         completed = subprocess.run([str(moon), "test", "smoke", "--target", backend, "--deny-warn"],
                                    cwd=CONSUMER, env=env, capture_output=True,
                                    encoding="utf-8", errors="replace")

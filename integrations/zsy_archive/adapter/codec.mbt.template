@@ -22,6 +22,13 @@ fn tile_limits(info : @store.TileInfo) -> @codec.Limits raise @store.ArchiveErro
     info.width.to_int64() * info.height.to_int64() * info.channels.to_int64() <= 4194304L else {
     raise @store.Limit("upstream adapter tile exceeds its deployment budget")
   }
+  // Upstream treats MAXVAL=0 as "use the default". The archive instead
+  // stores the actual domain, including for direct users of this adapter.
+  guard info.bits >= 2 && info.bits <= 16 && info.maximum >= 1 &&
+    info.maximum < (1 << info.bits) && info.near >= 0 &&
+    info.near <= 255 && info.near <= info.maximum / 2 else {
+    raise @store.Invalid("invalid archive tile precision, MAXVAL or NEAR")
+  }
   {
     max_width: info.width,
     max_height: info.height,
@@ -36,6 +43,9 @@ pub fn encode(
   values : Array[Int],
 ) -> Bytes raise @store.ArchiveError {
   let limits = tile_limits(info)
+  guard values.length() == info.sample_count() else {
+    raise @store.Invalid("archive tile has the wrong number of samples")
+  }
   let frame : @codec.FrameInfo = {
     width: info.width,
     height: info.height,
@@ -81,10 +91,13 @@ pub fn decode(
           frame.bits == info.bits && frame.components.length() == info.channels else {
           raise @store.Codec("JPEG-LS tile frame disagrees with archive entry")
         }
-        for c in 0..<frame.components.length() {
-          let component = frame.components[c]
-          guard component.id == c + 1 && component.h_sampling == 1 && component.v_sampling == 1 else {
-            raise @store.Codec("JPEG-LS tile must use canonical equal-resolution components")
+        // JPEG-LS selectors are labels. current_component_index() is the
+        // SOF slot, even for nonconsecutive IDs and out-of-order scans.
+        let first = frame.components[0]
+        for component in frame.components {
+          guard component.h_sampling == first.h_sampling &&
+            component.v_sampling == first.v_sampling else {
+            raise @store.Codec("JPEG-LS tile must use equal-resolution components")
           }
         }
         let c = decoder.current_component_index()

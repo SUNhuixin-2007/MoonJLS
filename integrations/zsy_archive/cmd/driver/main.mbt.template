@@ -19,6 +19,10 @@ extern "js" fn host_tile(host : Host, info : String) -> String =
   #| (host, info) => host.tile(info)
 
 ///|
+extern "js" fn host_result(host : Host, line : String) -> Unit =
+  #| (host, line) => host.result(line)
+
+///|
 fn object(json : Json) -> Map[String, Json] raise @store.ArchiveError {
   match json { Object(value) => value; _ => raise @store.Invalid("expected JSON object") }
 }
@@ -170,6 +174,83 @@ fn validity(value : Json) -> Array[Bool] raise @store.ArchiveError {
 }
 
 ///|
+fn query(value : Map[String, Json]) -> (Int, @store.Region) raise @store.ArchiveError {
+  let region = object(field(value, "region"))
+  let area : @store.Region = {
+    x: integer(field(region, "x")), y: integer(field(region, "y")),
+    width: integer(field(region, "width")), height: integer(field(region, "height")),
+  }
+  (integer(field(value, "frame")), area)
+}
+
+///|
+/// Reuse exactly one checked index. This is a sequential baseline: every query
+/// decodes its own tiles, even when rectangles overlap. Preflight the entire
+/// request before the first payload read and stream one result at a time.
+fn batch(
+  reader : @store.Reader,
+  codec : @store.Codec,
+  limits : @store.Limits,
+  requests : Json,
+  host : Host,
+) -> Json raise @store.ArchiveError {
+  let requests = match requests {
+    Array(items) if items.length() > 0 && items.length() <= 1024 => items
+    _ => raise @store.Invalid("batch requires an array of 1..1024 queries")
+  }
+  let mut tiles_left = limits.max_query_tiles
+  let mut samples_left = limits.max_output_samples
+  let mut work_left = limits.max_query_work_samples
+  let queries = requests.map(item => {
+    let (frame, area) = query(object(item))
+    let entries = reader.plan_region(frame, area)
+    // Individual dimensions and products have already passed plan_region.
+    let samples = area.width * area.height * reader.spec().channels
+    guard samples <= samples_left && entries.length() <= tiles_left else {
+      raise @store.Limit("batch exceeds cumulative output or tile budget")
+    }
+    samples_left -= samples
+    tiles_left -= entries.length()
+    for entry in entries {
+      if entry.mask_kind != 3 {
+        guard entry.sample_count.to_uint64() <= work_left else {
+          raise @store.Limit("batch exceeds cumulative decoded sample-work budget")
+        }
+        work_left -= entry.sample_count.to_uint64()
+      }
+    }
+    (frame, area)
+  })
+  let mut payload_bytes = 0UL
+  let mut payload_reads = 0
+  let mut tiles_decoded = 0
+  for index, query in queries {
+    let (frame, area) = query
+    let block = reader.read_region(frame, area, codec)
+    payload_bytes += block.stats.compressed_bytes
+    payload_reads += block.stats.range_reads
+    tiles_decoded += block.stats.tiles_decoded
+    let line : Json = {
+      "index": index, "frame": frame, "x": area.x, "y": area.y,
+      "width": block.width, "height": block.height, "channels": block.channels,
+      "values": Json::array(block.values.map(value => Json::number(value.to_double()))),
+      "valid": Json::array(block.valid.map(Json::boolean)),
+      "stats": stats_json(block.stats),
+    }
+    host_result(host, line.stringify())
+  }
+  let stats : @store.ReadStats = {
+    range_reads: payload_reads, tiles_decoded,
+    tiles_selected: limits.max_query_tiles - tiles_left,
+    compressed_bytes: payload_bytes,
+    decoded_samples: limits.max_query_work_samples - work_left,
+  }
+  { "success": true, "codec": codec.name, "spec": spec_json(reader.spec()),
+    "queries": queries.length(), "open_stats": stats_json(reader.open_stats()),
+    "stats": stats_json(stats) }
+}
+
+///|
 fn run(operation : String, input : Json, host : Host) -> Json raise @store.ArchiveError {
   let input = object(input)
   let limits = limits_value(input)
@@ -222,13 +303,12 @@ fn run(operation : String, input : Json, host : Host) -> Json raise @store.Archi
     return { "success": true, "codec": codec.name, "spec": spec_json(reader.spec()),
       "open_stats": stats_json(reader.open_stats()), "stats": stats_json(reader.verify(codec)) }
   }
-  guard operation == "crop" else { raise @store.Invalid("unknown archive operation") }
-  let region = object(field(input, "region"))
-  let region : @store.Region = {
-    x: integer(field(region, "x")), y: integer(field(region, "y")),
-    width: integer(field(region, "width")), height: integer(field(region, "height")),
+  if operation == "batch" {
+    return batch(reader, codec, limits, parse_json(string(field(input, "queries"))), host)
   }
-  let block = reader.read_region(integer(field(input, "frame")), region, codec)
+  guard operation == "crop" else { raise @store.Invalid("unknown archive operation") }
+  let (frame, area) = query(input)
+  let block = reader.read_region(frame, area, codec)
   { "success": true, "codec": codec.name, "spec": spec_json(reader.spec()),
     "width": block.width, "height": block.height, "channels": block.channels,
     "values": Json::array(block.values.map(value => Json::number(value.to_double()))),

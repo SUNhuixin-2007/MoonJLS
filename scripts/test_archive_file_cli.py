@@ -106,6 +106,40 @@ def run() -> None:
         assert block['stats']['range_reads'] == block['stats']['tiles_decoded'] == 0
         results.append(dict(case='all-missing-tile-skips-codec-and-payload', result='PASS'))
 
+        # Sequential reads share one validated index. Overlap is intentional:
+        # reusing a Reader does not implicitly cache decoded tiles.
+        jobs = directory / '区域列表.json'
+        lines = directory / '连续结果.jsonl'
+        roi = dict(frame=1, region=dict(x=9, y=9, width=3, height=2))
+        absent = dict(frame=2, region=dict(x=0, y=0, width=8, height=8))
+        jobs.write_text(json.dumps([roi, absent, roi]), encoding='utf-8')
+        batch = command('batch', archive, jobs, lines)
+        records = [json.loads(line) for line in lines.read_text(encoding='utf-8').splitlines()]
+        assert batch['queries'] == len(records) == 3
+        assert [record['index'] for record in records] == [0, 1, 2]
+        assert [record['frame'] for record in records] == [1, 2, 1]
+        for record, single in zip(records, [selected, missing, selected]):
+            reference = json.loads(single.read_text(encoding='utf-8'))
+            assert all(record[k] == reference[k] for k in ('values', 'valid', 'stats', 'width', 'height', 'channels'))
+        opened = int(batch['open_stats']['compressed_bytes'])
+        reopened = int(queried['host_read_bytes']) * 2 + int(no_data['host_read_bytes'])
+        assert reopened - int(batch['host_read_bytes']) == 2 * opened
+        assert batch['host_reads'] == batch['open_stats']['range_reads'] + batch['stats']['range_reads']
+        assert batch['stats']['tiles_selected'] == 3 and batch['stats']['tiles_decoded'] == 2
+        results.append(dict(case='single-reader-streamed-jsonl-compared-with-three-separate-crops', result='PASS',
+                            opened_bytes=opened, reopened_bytes=reopened, single_reader_bytes=int(batch['host_read_bytes'])))
+
+        unchanged = lines.read_bytes()
+        command('batch', archive, jobs, lines, success=False)
+        assert unchanged == lines.read_bytes()
+        partial = directory / 'partial.jsonl'
+        for bad_queries in ['[]', json.dumps([roi, dict(roi, frame=3)]),
+                            json.dumps([roi] * 1025), json.dumps([roi]).replace('"frame":', '"frame":0,"frame":')]:
+            jobs.write_text(bad_queries, encoding='utf-8')
+            command('batch', archive, jobs, partial, success=False)
+            assert not partial.exists()
+        results.append(dict(case='batch-no-overwrite-bounds-order-and-duplicate-key-validation', result='PASS'))
+
         snapshot = selected.read_bytes()
         command('crop', archive, 1, 9, 9, 3, 2, selected, success=False)
         assert selected.read_bytes() == snapshot
@@ -126,6 +160,21 @@ def run() -> None:
         assert 'CRC32' in error and not failed.exists()
         command('verify', bad, success=False)
         results.append(dict(case='unselected-damage-is-isolated-selected-damage-fails-cleanly', result='PASS'))
+
+        jobs.write_text(json.dumps([roi, dict(frame=0, region=dict(x=0, y=0, width=4, height=4))]), encoding='utf-8')
+        assert 'CRC32' in command('batch', bad, jobs, partial, success=False)
+        assert not partial.exists()
+        results.append(dict(case='late-batch-crc-failure-removes-already-written-results', result='PASS'))
+
+        for invalid in ['', '1e0', ' 1', '0x1', '+1', '1.0']:
+            assert 'decimal integer' in command('crop', archive, invalid, 9, 9, 3, 2, failed, success=False)
+            assert not failed.exists()
+        wrong_kind = directory / 'wrong-kind.json'
+        for key, value in [('width', str(width)), ('channels', True), ('near', None), ('nodata', False)]:
+            wrong_kind.write_text(json.dumps(dict(manifest, spec=dict(manifest['spec'], **{key: value}))), encoding='utf-8')
+            assert key + ' must be an integer' in command('pack', wrong_kind, failed, success=False)
+            assert not failed.exists()
+        results.append(dict(case='strict-manifest-integers-and-decimal-cli-arguments', result='PASS'))
 
         invalid_mask = directory / frames[0]['validity']
         previous = invalid_mask.read_bytes()

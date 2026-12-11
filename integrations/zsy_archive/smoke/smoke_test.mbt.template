@@ -109,3 +109,58 @@ test "actual registry adapter two channels nonfull MAXVAL NEAR masks ROI verify"
 test "actual registry adapter four channels nonfull MAXVAL NEAR masks ROI verify" {
   exercise(4)
 }
+
+///|
+test "foreign scan order and component labels reconstruct in SOF channel order" {
+  let ids = [82, 0, 66]
+  let frame : @codec.FrameInfo = {
+    width: 5, height: 3, bits: 8,
+    components: ids.map(id => { id, h_sampling: 2, v_sampling: 1 }),
+  }
+  let order = [2, 0, 1]
+  let scans : Array[@codec.ScanSpec] = order.map(slot => {
+    component_id: ids[slot], near: 0, preset: @codec.Preset::defaults(),
+  })
+  let planar = FixedArray::makei(45, i => order[i / 15] * 50 + i % 15)
+  let encoded = @codec.encode_multicomponent(frame, scans, planar)
+  let info : @store.TileInfo = {
+    index: 0, frame: 0, x: 0, y: 0, width: 5, height: 3,
+    channels: 3, bits: 8, maximum: 255, near: 0, nodata: 65535,
+  }
+  let decoded = @adapter.decode(info, encoded)
+  assert_eq(decoded, Array::makei(45, i => i % 3 * 50 + i / 3))
+  let wrong_near = try {
+    ignore(@adapter.decode({ ..info, near: 1 }, encoded))
+    false
+  } catch {
+    @store.Codec(_) => true
+    other => raise other
+  }
+  assert_true(wrong_near)
+}
+
+///|
+test "direct adapter rejects an implicit maximum and truncated tile samples" {
+  let info : @store.TileInfo = {
+    index: 0, frame: 0, x: 0, y: 0, width: 2, height: 1,
+    channels: 1, bits: 2, maximum: 1, near: 0, nodata: 65535,
+  }
+  let wire = @adapter.encode(info, [0, 1])
+  assert_eq(@adapter.decode(info, wire), [0, 1])
+  let implicit = try {
+    ignore(@adapter.encode({ ..info, maximum: 0 }, [0, 1]))
+    false
+  } catch {
+    @store.Invalid(_) => true
+    other => raise other
+  }
+  assert_true(implicit)
+  let short = try {
+    ignore(@adapter.encode(info, [0]))
+    false
+  } catch {
+    @store.Invalid(_) => true
+    other => raise other
+  }
+  assert_true(short)
+}

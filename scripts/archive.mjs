@@ -11,15 +11,20 @@ const driver = path.join(project,
   'work/archive-upstream-consumer/_build/js/debug/build/cmd/driver/driver.js');
 const usage = 'Usage: node scripts/archive.mjs pack MANIFEST.json OUTPUT.mjar\n'
   + '       node scripts/archive.mjs crop INPUT.mjar FRAME X Y WIDTH HEIGHT OUTPUT.json\n'
+  + '       node scripts/archive.mjs batch INPUT.mjar REQUESTS.json OUTPUT.jsonl\n'
   + '       node scripts/archive.mjs inspect INPUT.mjar\n'
   + '       node scripts/archive.mjs verify INPUT.mjar';
 
 function integer(value, name, minimum = 0) {
-  const number = Number(value);
-  if (!Number.isSafeInteger(number) || number < minimum || number > 2147483647) {
+  if (!Number.isSafeInteger(value) || value < minimum || value > 2147483647) {
     throw new Error(`${name} must be an integer in ${minimum}..2147483647`);
   }
-  return number;
+  return value;
+}
+
+function argument(value, name, minimum = 0) {
+  if (!/^[0-9]+$/.test(value)) throw new Error(name + ' must be a decimal integer');
+  return integer(Number(value), name, minimum);
 }
 
 function readExact(fd, offset, length) {
@@ -38,7 +43,7 @@ function readExact(fd, offset, length) {
 
 async function main() {
   const [operation, inputName, ...args] = process.argv.slice(2);
-  if (!['pack', 'crop', 'inspect', 'verify'].includes(operation) || !inputName) throw new Error(usage);
+  if (!['pack', 'crop', 'batch', 'inspect', 'verify'].includes(operation) || !inputName) throw new Error(usage);
   const input = path.resolve(inputName);
   let output;
   let request;
@@ -47,11 +52,14 @@ async function main() {
     output = path.resolve(args[0]);
   } else if (operation === 'crop') {
     if (args.length !== 6) throw new Error(usage);
-    request = { frame: integer(args[0], 'frame'), region: {
-      x: integer(args[1], 'x'), y: integer(args[2], 'y'),
-      width: integer(args[3], 'width', 1), height: integer(args[4], 'height', 1),
+    request = { frame: argument(args[0], 'frame'), region: {
+      x: argument(args[1], 'x'), y: argument(args[2], 'y'),
+      width: argument(args[3], 'width', 1), height: argument(args[4], 'height', 1),
     } };
     output = path.resolve(args[5]);
+  } else if (operation === 'batch') {
+    if (args.length !== 2) throw new Error(usage);
+    output = path.resolve(args[1]);
   } else if (args.length) throw new Error(usage);
   if (output && output.toLowerCase() === input.toLowerCase()) throw new Error('Input and output paths must differ');
   const prepared = spawnSync('python', ['scripts/test_archive_upstream.py', '--prepare-only'],
@@ -78,6 +86,10 @@ async function main() {
       }
       written += BigInt(done);
       return done;
+    },
+    result(line) {
+      if (outputFd === undefined || operation !== 'batch') throw new Error('No JSONL output was opened');
+      fs.writeFileSync(outputFd, line + '\n', 'utf8');
     },
     tile() { throw new Error('No raw frame inputs were opened'); },
   };
@@ -109,8 +121,8 @@ async function main() {
       }
       if (!Array.isArray(manifest.frames) || manifest.frames.length < 1) throw new Error('Manifest requires frames');
       spec.frames = manifest.frames.length;
-      spec.near = integer(spec.near ?? 0, 'near');
-      spec.nodata = integer(spec.nodata ?? 65535, 'nodata');
+      spec.near = integer(spec.near === undefined ? 0 : spec.near, 'near');
+      spec.nodata = integer(spec.nodata === undefined ? 65535 : spec.nodata, 'nodata');
       spec.metadata_hex = Buffer.from(JSON.stringify(manifest.metadata ?? {}), 'utf8').toString('hex');
       const pixels = BigInt(spec.width) * BigInt(spec.height);
       const frames = manifest.frames.map(frame => {
@@ -154,6 +166,15 @@ async function main() {
         if (at < 0n || at > size || BigInt(length) > size - at) throw new Error('Archive requested a read outside the source');
         return countedRead(fd, at, length);
       };
+      if (operation === 'batch') {
+        const queryFd = openInput(path.resolve(args[0]));
+        const length = fs.fstatSync(queryFd).size;
+        if (length > 1048576) throw new Error('Batch requests exceed 1 MiB');
+        const text = new TextDecoder('utf-8', { fatal: true }).decode(readExact(queryFd, 0n, length));
+        // Preserve the input until MoonBit has checked duplicate keys, nesting
+        // depth, rectangle dimensions and the aggregate resource budgets.
+        request = { queries: text, limits: { max_output_samples: 4194304 } };
+      }
       request = { ...request, size: size.toString() };
     }
     if (output) { outputFd = fs.openSync(output, 'wx'); created = true; }
@@ -171,6 +192,7 @@ async function main() {
       delete report.values; delete report.valid;
       report.output = output;
     }
+    if (operation === 'batch') report.output = output;
     if (operation === 'pack') { report.output = output; report.host_written_bytes = written.toString(); }
     process.stdout.write(`${JSON.stringify(report, null, 2)}\n`);
   } finally {
