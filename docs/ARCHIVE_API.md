@@ -30,9 +30,9 @@ python scripts/test_archive_upstream.py --prepare-only
 python scripts/test_archive_upstream.py
 ```
 
-消费者模块为 `SHX-ai-nb/moonjls_archive_consumer`，其 `moon.mod` 声明固定上游依赖。源码验证脚本将归档源码复制到 `work/archive-upstream-consumer`，保留摘要并运行模板。使用已打包的归档核心时，添加 `SHX-ai-nb/moonjls@0.6.0` 后导入 `SHX-ai-nb/moonjls/archive`。真实适配器还需添加固定上游依赖，并将适配模板中的 `@store` 导入指向这个归档包。 [Mooncakes 包页面](https://mooncakes.io/docs/SHX-ai-nb/moonjls)
+消费者模块为 `SHX-ai-nb/moonjls_archive_consumer`，其 `moon.mod` 声明固定上游依赖。源码验证脚本将归档源码复制到 `work/archive-upstream-consumer`，保留摘要并运行模板。使用已打包的归档核心时，添加 `SHX-ai-nb/moonjls@0.7.0` 后导入 `SHX-ai-nb/moonjls/archive`。真实适配器还需添加固定上游依赖，并将适配模板中的 `@store` 导入指向这个归档包。 [Mooncakes 包页面](https://mooncakes.io/docs/SHX-ai-nb/moonjls)
 
-接入自己的项目时，在模块根目录运行 `moon add SHX-ai-nb/moonjls@0.6.0` 和 `moon add ZSY2221/moon_jpegls@0.10.1`。在工程内创建 `adapter/`，将随包 [codec.mbt.template](../integrations/zsy_archive/adapter/codec.mbt.template) 保存为 `adapter/codec.mbt`，在 `adapter/moon.pkg` 写入以下导入。
+接入自己的项目时，在模块根目录运行 `moon add SHX-ai-nb/moonjls@0.7.0` 和 `moon add ZSY2221/moon_jpegls@0.10.1`。在工程内创建 `adapter/`，将随包 [codec.mbt.template](../integrations/zsy_archive/adapter/codec.mbt.template) 保存为 `adapter/codec.mbt`，在 `adapter/moon.pkg` 写入以下导入。
 
 ```moonbit
 import {
@@ -41,7 +41,7 @@ import {
 }
 ```
 
-若以下示例仅在黑盒测试中使用，请在使用方的 import 块后加 `for "test"`，以免生产包报告未使用的导入。在使用方包中导入 `"SHX-ai-nb/moonjls/archive" @store` 和自己模块下的 `adapter` 包并取别名 `@adapter`。可以运行 `python scripts/check_archive_consumer.py --version 0.6.0` 独立复现正式包消费。脚本从发行物取出适配器并检查安装来源。
+若以下示例仅在黑盒测试中使用，请在使用方的 import 块后加 `for "test"`，以免生产包报告未使用的导入。在使用方包中导入 `"SHX-ai-nb/moonjls/archive" @store` 和自己模块下的 `adapter` 包并取别名 `@adapter`。可以运行 `python scripts/check_archive_consumer.py --version 0.7.0` 独立复现正式包消费。脚本从发行物取出适配器并检查安装来源。
 
 下面示例使用该消费者中的 `@store` 和 `@adapter` 包别名。它可说明完整组合，`pack` 本身会物化整个小归档；大文件使用后述 Writer。
 
@@ -107,7 +107,33 @@ frame 从零开始。Region 必须是帧内非空矩形。plan_region 先检查�
 
 open_stats 与 Block.stats 分开：前者为打开头/索引所花的范围读与字节，后者为本次查询块的成本。`compressed_bytes` 在 open_stats 中统计结构读取，在查询 stats 中统计所选载荷；比较实际文件 I/O 时应将所需的打开成本同时纳入。tiles_selected 包含全缺失块，tiles_decoded 不包含它们，decoded_samples 记录实际交 codec 的块样本数量，不能等同于最终 ROI 样本数。
 
-verify 遍历并解码所有非空块，但不物化整帧；它仍受到 max_query_tiles 和 max_query_work_samples 控制。大归档超过默认全量工作预算时，需要明确调整预算或分区校验，而不是悄悄绕过限制。
+`verify(codec)` 在一批内校验全部瓦片，不分配整帧。若总数超出 `max_query_tiles` 或解码样本超过 `max_query_work_samples`，读取第一块载荷前即报错。
+
+## 大归档分批校验
+
+以下三种方法和命令行选项从 0.7.0 开始提供。块序号从 0 开始，按帧号、块行、块列递增。每次校验都检查所选载荷的 CRC、掩码和可解码性。全缺失块计入选中块数，解码工作量为零。部分缺失块仍须解码全部通道和全部位置。
+
+| 方法 | 用途 | 结果 |
+| --- | --- | --- |
+| `verify_tiles(first, count, codec)` | 精确复查一段。数量必须为正，整个区间必须在档内且能装入一批 | `ReadStats`，越界或超预算则整段失败 |
+| `verify_next(first, codec)` | 从指定序号起，同时按块数和解码预算取能容纳的最长连续区间 | `VerificationBatch` 含 `first`、`next`、`total`、`stats`、`completed` |
+| `verify_batched(codec, max_total_samples=预算)` | 一次调用检查整档。先对索引预检每块和累计预算，再按批遍历 | `(ReadStats, Int)` 返回累计统计与批数。解码预算是 UInt64 样本数 |
+
+`verify_next` 成功覆盖半开区间 `[first, next)`，下一次从 `next` 开始。`completed` 只表示该批到达末尾。跨调用声称完整覆盖，须确保输入版本不变、从 0 开始并连续成功到末尾。若首块就超出预算，调用直接报错，不会返回停在原位的游标。失败时保留原错误类别并附上块号、帧号和左上角坐标。
+
+若业务需要一次性确认整个文件，优先使用 `verify_batched`。默认单批最多 8,192 块、268,435,456 个解码样本。累计预算可按可信的帧数 × 宽 × 高 × 通道数设定上限。实际扣除的是每个非全缺失块的样本数，边缘块按真实尺寸计算。总预算不足时已读取头、尾、元数据和索引，未读取瓦片载荷。
+
+按 [README 文件示例](../README.md#用真实文件归档和裁剪)准备 `stack.mjar`，执行下列命令。
+
+```sh
+node scripts/archive.mjs verify work/archive-demo/stack.mjar --tiles 0 1
+node scripts/archive.mjs verify work/archive-demo/stack.mjar --next 48
+node scripts/archive.mjs verify work/archive-demo/stack.mjar --batched 18176
+```
+
+该三帧样例有 72 块，每块 16 × 16 个单通道样本。第一块全缺失，第一条命令解码 0 块。第二条命令仅核验最后 24 块，`reached_end=true` 且 `fully_verified=false`。第三条命令实际解码 71 × 256 = 18,176 个样本，`fully_verified=true`。预算改为 18,175 时整档检查失败。CLI 每次运行重新打开文件，`host_read_bytes` 包含开档成本。多次运行 `--next` 时应自行固定文件版本。
+
+[8,193 块回归](../scripts/test_archive_verification.py)使用真实编码的单像素载荷和独立构建的稀疏索引，覆盖两批之间的边界、尾块损坏、零工作量和 UInt64 参数范围。
 
 ## 多个区域共用瓦片
 
@@ -175,7 +201,7 @@ Source 是同步回调，不能直接等待 fetch。异步宿主可先取得头�
 | max_tile_samples | 4194304 | 单块解码样本，包含通道 |
 | max_tile_bytes | 16777216 | 单块 JLS 与编码掩码合计 |
 | max_output_samples | 67108864 | 单次 ROI 输出样本，包含通道 |
-| max_query_tiles | 8192 | 一次区域/verify 的块数 |
+| max_query_tiles | 8192 | 一次区域查询或单批校验的块数 |
 | max_query_work_samples | 268435456 | 一次实际块解码样本工作量 |
 | max_archive_bytes | 1099511627776 | 归档字节，1 TiB 的部署上限表示 |
 
@@ -205,8 +231,12 @@ node scripts/archive.mjs verify output.mjar
 
 `summarize` 和 `crop` 接受同样的帧号、原点、宽高。统计结果写到标准输出，不需要文件名。`bands` 中的 min、max、p50、p95 是整数或 null。valid_pixels、missing_pixels 和每通道 sum 用十进制字符串保留 UInt64 精度。open_stats 和 stats 分别记录开档和查询成本。
 
-manifest 包含 spec、metadata 对象和 frames 数组。每项 frame 需要 path，可选 format（u8/u16le/u16be）和 validity（每像素 0/1 字节文件）。相对路径按 manifest 所在目录解释，文件大小必须与几何一致；非法 validity 值拒绝。全通道共用同一像素有效性。
+`pack` 清单使用 UTF-8，大小不超过 1 MiB。顶层字段为 `spec`、`frames` 和可选的 `metadata`。要求非空的帧数组，若另给 `spec.frames`，须与实际长度一致。几何字段使用非负十进制整数字面量，拒绝浮点数和指数写法。清单结构中的未知字段、重复键、非法 UTF-8 和过深嵌套都会被拒绝。自定义属性放在 `metadata` 中。数值词法按原值保留，长整数不会先转换成 JavaScript Number。读取端也应选用能保留整数精度的解析器。
 
-pack 按瓦片源行读取 raw 数据；不要求整帧源数组。crop 输出 JSON 会物化 ROI。目标使用独占创建，已有文件不覆盖，普通失败删除本次创建的输出；意外终止可能留下缺少合法尾部的部分文件，Reader 会拒绝它。输入尺寸或修改时间在操作中改变也报错。
+每帧需要 `path`，可选 `format`（`u8`、`u16le`、`u16be`，默认 `u16le`）和 `validity`（每像素一字节，0 或 1）。相对路径按清单所在目录解释，文件大小必须与几何一致。全通道共用同一像素有效性。
+
+`pack` 预检所有输入路径，按帧打开当前像素文件和可选掩码，按瓦片源行取样。切到下一帧前关闭上一帧。打开、关闭和完成时复查文件标识、大小和时间戳。该检查能发现常见的并发改动，调用方仍需保证源文件稳定。
+
+0.7.0 CLI 为 `crop` 的 JSON 输出设置 4,194,304 个样本的上限，按宽 × 高 × 通道数计算。超过上限可拆成多个窗口，或使用 MoonBit `stream_region`。只需统计时可用 `summarize`。目标文件独占创建，普通失败会删除本次创建的输出，已有文件不覆盖。若写入中断，缺少合法尾部的归档将被 Reader 拒绝。
 
 当前 profile 是同尺寸多帧无符号数据。被选中的单块仍需完整 JPEG-LS 解码；CRC 只检测意外损坏，不恢复坏像素。输入已损坏但未查询的块不自动被发现，全量检测需显式 verify。

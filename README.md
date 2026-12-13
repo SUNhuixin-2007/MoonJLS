@@ -6,7 +6,9 @@
 
 ## 快速体验
 
-[十二月申报书](PROPOSAL.md) · [功能验证与复现](docs/DECEMBER_ACCEPTANCE.md) · [Mooncakes 0.6.0](https://mooncakes.io/docs/SHX-ai-nb/moonjls@0.6.0) · [安装核验](docs/RELEASE_VERIFICATION_0.6.0.json) · [CI](https://github.com/SUNhuixin-2007/MoonJLS/actions/workflows/check.yml)
+**0.7.0 新增[大归档分批校验](docs/ARCHIVE_API.md#大归档分批校验)。** 支持指定块范围、逐批推进和整档累计解码预算。文件导入保留长整数编号，按帧打开像素与掩码文件。原有 MJLSAR01 v1 归档可直接读取。[三轮复测记录](docs/ARCHIVE_REVIEW_LOCAL.md) · [8,320 块实测](docs/ARCHIVE_DENSE.json)
+
+[十二月申报书](PROPOSAL.md) · [功能验证与复现](docs/DECEMBER_ACCEPTANCE.md) · [Mooncakes 0.7.0](https://mooncakes.io/docs/SHX-ai-nb/moonjls@0.7.0) · [安装核验脚本](scripts/check_archive_consumer.py) · [CI](https://github.com/SUNhuixin-2007/MoonJLS/actions/workflows/check.yml)
 
 **0.6.0 支持合并读取、跨帧分析和抽帧导出。** 在一份已有归档上，可以按窗口合并 HTTP Range 请求，跳过缺测像素判断首末观测的变化，也能按指定帧序导出压缩块。已有 MJLSAR01 v1 归档无需转换。[操作示例与限制](docs/ARCHIVE_QUERIES.md)
 
@@ -33,7 +35,7 @@ python scripts/demo_regions.py
 ## 安装归档核心
 
 ```sh
-moon add SHX-ai-nb/moonjls@0.6.0
+moon add SHX-ai-nb/moonjls@0.7.0
 ```
 
 在消费方的 `moon.pkg` 中导入归档包。
@@ -68,7 +70,7 @@ moon test archive --target wasm-gc --deny-warn
 python scripts/test_archive_upstream.py
 ```
 
-归档核心在经典 Wasm、Wasm-GC 和 JS 上各通过 62 项测试。使用固定上游的真实适配器在 Wasm-GC 和 JS 上各通过 7 项。上游 0.10.1 的清单不支持经典 Wasm。Linux native 由[工程 CI](https://github.com/SUNhuixin-2007/MoonJLS/actions/workflows/check.yml)验证，Windows native 需要 MSVC 和 Windows SDK。查看[本地完整记录](docs/LOCAL_VALIDATION.json)、[外部解码与连续查询对照](docs/ARCHIVE_UPSTREAM_VALIDATION.json)及[文件工具测试](docs/ARCHIVE_FILE_VALIDATION.json)。
+本地根工程在经典 Wasm、Wasm-GC 和 JS 上各通过 156 项测试，其中归档核心各 72 项。固定上游的实际适配器另在 Wasm-GC 和 JS 上各通过 8 项。上游 0.10.1 的清单不支持经典 Wasm。本机缺少 MSVC 和 Windows SDK，未运行 Windows native。线上 CI 结果仅对应各自的提交。查看[本地完整记录](docs/LOCAL_VALIDATION.json)、[外部解码与连续查询对照](docs/ARCHIVE_UPSTREAM_VALIDATION.json)及[文件工具测试](docs/ARCHIVE_FILE_VALIDATION.json)。
 
 ## 用真实文件归档和裁剪
 
@@ -83,6 +85,7 @@ node scripts/archive.mjs crop work/archive-demo/stack.mjar 1 14 10 12 9 work/arc
 node scripts/archive.mjs batch work/archive-demo/stack.mjar work/archive-demo/queries.json work/archive-demo/regions.jsonl
 node scripts/archive.mjs summarize work/archive-demo/stack.mjar 0 0 0 96 64
 node scripts/archive.mjs verify work/archive-demo/stack.mjar
+node scripts/archive.mjs verify work/archive-demo/stack.mjar --batched 18176
 ```
 
 `batch` 打开一次索引，按输入顺序写三行 JSONL。第一行应与上面的单次裁剪一致，第二行是全缺失区域，第三行是最后一帧的右下角。它逐请求释放输出，重复访问同一瓦片时会再次解码。文件工具的 [`ranges`、`temporal` 和 `subset`](docs/ARCHIVE_QUERIES.md) 可以直接使用上面生成的样例文件。需要在一次调用内合并瓦片的应用可用 [`Reader::read_regions`](docs/ARCHIVE_API.md#多个区域共用瓦片)，代价是同时保留所有区域的输出。
@@ -114,7 +117,9 @@ node scripts/archive.mjs crop samples.mjar 1 70 40 32 24 region.json
 node scripts/archive.mjs verify samples.mjar
 ```
 
-帧号从 0 开始。`crop` 输出整数样本、validity、所选块数和读取统计；`inspect` 只校验结构与索引，`verify` 才遍历载荷并解码。目标文件必须不存在；普通失败会清理本次创建的输出。文件工具按瓦片源行取样，不把整幅源图转成像素数组；裁剪结果的 JSON 会物化请求区域。
+帧号从 0 开始。`crop` 输出整数样本、有效性、所选块数和读取统计。0.7.0 CLI 的单次 JSON 裁剪上限为 4,194,304 个样本，通道计入总数。只需统计可用 `summarize`。目标文件必须不存在，普通失败会清理本次创建的输出。
+
+`inspect` 只校验结构和索引。`verify` 还会解码每个非空瓦片。归档超过默认的单次 8,192 块限制时，用 `verify 输入文件 --batched 总样本预算` 进行整档校验。用 `--next 起始块号` 只验一批，结果中的 `reached_end` 表示这一批抵达尾部，`fully_verified` 表示本次操作覆盖整档。详见[命令示例和预算计算](docs/ARCHIVE_API.md#大归档分批校验)。
 
 ## 格式、接口和支持范围
 
@@ -130,7 +135,7 @@ node scripts/archive.mjs verify samples.mjar
 
 根目录原 JPEG-LS 实现保留为兼容接口与参考验证，不再将“纯 MoonBit、Wasm、完整 Part 1”作为新增归档层的独有贡献。其标准符合性和限制见 [基线记录](docs/BASELINE_ACCEPTANCE.md) 与 [BASELINE_API.md](docs/BASELINE_API.md)，历史报告对应其记录的源码指纹。
 
-本期新增生产代码按 [ARCHIVE_SCOPE.json](docs/ARCHIVE_SCOPE.json) 分列。归档核心 1,801 行，适配器 97 行，文件桥接 319 行，合计 2,217 行有效 MoonBit 代码。全工程生产 `.mbt` 共 7,615 行，包含归档核心和既有 JPEG-LS 兼容核心 5,814 行。两个口径有重叠，不能相加。统计剔除注释、空行、纯标点、测试、样例、依赖与生成副本。可运行 `python scripts/archive_scope.py` 复算。
+本期新增生产代码按 [ARCHIVE_SCOPE.json](docs/ARCHIVE_SCOPE.json) 分列。归档核心 1,900 行，适配器 97 行，文件桥接 376 行，合计 2,373 行有效 MoonBit 代码。全工程生产 `.mbt` 共 7,714 行，包含归档核心和既有 JPEG-LS 兼容核心 5,814 行。两个口径有重叠，不能相加。统计剔除注释、空行、纯标点、测试、样例、依赖与生成副本。可运行 `python scripts/archive_scope.py` 复算。
 
 原创归档代码适用 [BSD-3-Clause](LICENSE)。实际复用的上游保留 [完整 BSD 许可](LICENSES/moon_jpegls-BSD-3-Clause.txt)，旧 CharLS 来源保留[原许可](docs/CHARLS-LICENSE.md)。三份 MoonDLT 衍生脚本仍适用 [Apache-2.0](LICENSES/Apache-2.0.txt)，分发保留 [NOTICE](NOTICE) 与 [THIRD_PARTY.md](THIRD_PARTY.md)。项目没有把旧 C5 补丁当成运行归档扩展的前提，也未声称上游已经采纳该补丁。
 

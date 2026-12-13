@@ -1,0 +1,48 @@
+{
+  "result": "PASS",
+  "checked_at": "2026-12-13T10:01:31.045285+00:00",
+  "scope": "Synthetic integer data, actual upstream codec, locally produced file",
+  "codec": "ZSY2221/moon_jpegls@0.10.1",
+  "spec": {
+    "width": 1025,
+    "height": 1024,
+    "channels": 1,
+    "bits": 12,
+    "maximum": 4095,
+    "near": 0,
+    "tile_width": 16,
+    "tile_height": 16
+  },
+  "frames": 2,
+  "bytes": 3341770,
+  "sha256": "7ddab4de83f295065ca557a1ec79e3a6f530c368680fe35395bf0b8ce8efca83",
+  "sample_count": 2099200,
+  "tile_crc_checked": 8320,
+  "batches": [
+    {
+      "range_reads": 8192,
+      "tiles_decoded": 8192,
+      "tiles_selected": 8192,
+      "compressed_bytes": "2830231",
+      "decoded_samples": "2066912"
+    },
+    {
+      "range_reads": 128,
+      "tiles_decoded": 128,
+      "tiles_selected": 128,
+      "compressed_bytes": "45509",
+      "decoded_samples": "32288"
+    }
+  ],
+  "full": {
+    "range_reads": 8320,
+    "tiles_decoded": 8320,
+    "tiles_selected": 8320,
+    "compressed_bytes": "2875740",
+    "decoded_samples": "2099200"
+  },
+  "host_read_bytes": "3341770",
+  "budget_one_short_rejected": true,
+  "decoded_roi_samples_compared": 567,
+  "damaged_tail": "archive integrity error: tile 8319 (frame=1, x=1024, y=1008): JPEG-LS tile CRC32 differs"
+}

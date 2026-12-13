@@ -1,8 +1,8 @@
 {
-  "recorded_at": "2026-12-11T15:49:08.569271+08:00",
+  "recorded_at": "2026-12-13T12:06:26.155253+08:00",
   "result": "PASS",
   "cases": 82,
-  "fixture_sha256": "1f2aff94ea30a99b3c440ff0622525832ad8055e5adba62094cdc72530e1e7f4",
+  "fixture_sha256": "67265266fdf8c3e6be07b57a5789608234f9cf7f63494661df4e8255bb61408b",
   "source": {
     "production_source_sha256": "30413c35c37ce3a75a72c7cfa3cdf19f20cf4d0461f5f531ab5b4cb117622742",
     "files": {
@@ -40,15 +40,15 @@
       "cmd/interop/main.mbt": "20c74f1aad4fc964ea1ae9a4eadf2295d137f5b56d800c72fbd404b2c54c4e39",
       "cmd/interop/moon.pkg": "098cc2ccedac974995a03b38b8a5834afd59c9cb94508d206e3c9ea86827c21e"
     },
-    "git_head": "b257ebd00ef93767f361f50ac8a9db8932d81ba3",
+    "git_head": "eefc6a194807a993ad9a5d041d076ab21b5dcc22",
     "note": "File hashes include local uncommitted baseline implementation; git HEAD alone is not the tested revision."
   },
   "source_unchanged_during_run": true,
   "tools": {
     "platform": "Windows-11-10.0.26300-SP0",
     "python": "3.13.7",
-    "moon": "moon 0.1.20261021 (a4f8933 2026-10-21) ~\\.moon\\bin\\moon.exe\nmoonc v0.10.17+093cb8f9c (2026-10-21) \\\\?\\C:\\Users\\11619\\.moon\\bin\\moonc.exe\nmoonrun 0.1.20261021 (a4f8933 2026-10-21) \\\\?\\C:\\Users\\11619\\.moon\\bin\\moonrun.exe\n\nFeature flags enabled: rr_moon_mod,rr_moon_pkg",
-    "node": "v24.22.3"
+    "moon": "moon 0.1.20261021 (a4f8933 2026-10-21) ~\\.moon\\bin\\moon.exe\nmoonc v0.10.17+093cb8f9c (2026-10-21) ~\\.moon\\bin\\moonc.exe\nmoonrun 0.1.20261021 (a4f8933 2026-10-21) ~\\.moon\\bin\\moonrun.exe\n\nFeature flags enabled: rr_moon_mod,rr_moon_pkg",
+    "node": "v24.24.0"
   },
   "reference": {
     "name": "ITU-T T.87 accompanying JPEG-LS Reference Software V1.00X (1999-03-04)",

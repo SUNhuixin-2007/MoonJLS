@@ -10,7 +10,18 @@ python scripts/validate.py
 
 脚本执行格式、全目标严格静态检查、Wasm/Wasm-GC/JS 测试、示例、接口生成、有效代码统计、分发许可及其回归、独立互操作和文件工具验证。若本机缺少 Windows MSVC 编译器与 SDK，native 记录为 NOT_RUN，不将静态检查当作原生运行通过。原有云端 native 记录属于当时源码，新增实现的远程状态另见 [SUBMISSION_STATUS.md](SUBMISSION_STATUS.md)。
 
-报告开头写入 RUNNING，结束检查源码指纹未变。缺命令或失败会记录非零退出码，不能借用旧 PASS。源码规模排除测试、示例、依赖、生成接口和构建输出，并同时公开物理行、非空非注释行和严格有效行。
+报告开头写入 RUNNING，结束检查源码指纹未变。每个产生验证报告的步骤必须成功退出，并在本次执行期间写入与验证模式相符的成功报告。输出缺失、未更新、无法解析或模式不符均按失败处理。只回放黄金输入时，MAXVAL、参数和部分默认值的报告写到 `work/validation/`，历史现场结果不进入本次汇总。缺少官方图集时 Annex E 会标为未运行。请保留 Python 断言，勿使用 `-O`。源码规模排除测试、示例、依赖、生成接口和构建输出，并同时公开物理行、非空非注释行和严格有效行。
+
+## 0.7.0 专项回归
+
+```sh
+python scripts/test_archive_inputs.py
+python scripts/test_archive_verification.py
+python scripts/test_archive_preparation.py
+python scripts/test_validation_evidence.py
+```
+
+前两项调用实际文件工具和 JPEG-LS 适配器。后两项可离线执行，分别检查依赖缓存、源码和构建清单，以及每次验证的报告来源和结果。四项均已加入一键复验和 CI 工作流文件。CI 另执行 `python scripts/test_archive_dense.py`，检查 8,320 个非空瓦片，单独运行会在 `work/validation/archive-dense.json` 保存结果。各项输入和验收条件见[三轮复测记录](ARCHIVE_REVIEW_LOCAL.md)。
 
 ## 0.5.0 逐块统计与应用实测
 
@@ -20,9 +31,9 @@ python scripts/validate.py
 
 归档层和原编解码器的证据分列。`archive/` 单元测试覆盖独立字节黄金、CRC、掩码、UInt64 范围、重入与失败状态、全部截断前缀以及资源预算；其中可控测试 codec 只用于隔离归档逻辑，不能替代实际 JPEG-LS 互操作。
 
-`python scripts/test_archive_upstream.py` 在隔离消费者中安装真实 `ZSY2221/moon_jpegls@0.10.1`，检查注册表 ZIP 摘要和依赖源文件未变，并逐字节复制本项目归档生产源码。五组实际依赖场景覆盖科研帧栈、RGB 近无损/NoData、局部范围访问、二通道和四通道；十个真实瓦片交根目录参考解码器及可用的官方程序核对重建。另有十五项损坏隔离/预算测试，以及逻辑长度超过 4 GiB 的有效虚拟 Source。虚拟 Source 重复使用真实 JLS，不写入或分配 4 GiB，不是物理文件测速。
+`python scripts/test_archive_upstream.py` 在隔离消费者中安装真实 `ZSY2221/moon_jpegls@0.10.1`，检查注册表 ZIP 摘要、9 个生产源文件以及 `moon.mod` 和 `core/moon.pkg`，并逐字节复制本项目归档生产源码和包清单。构建前检查参与编译的目录，发现额外源码时保留原件并报错。下载缓存仅在摘要通过后替换。五组实际依赖场景覆盖科研帧栈、RGB 近无损/NoData、局部范围访问、二通道和四通道；十个真实瓦片交根目录参考解码器及可用的官方程序核对重建。另有十五项损坏隔离/预算测试，以及逻辑长度超过 4 GiB 的有效虚拟 Source。虚拟 Source 重复使用真实 JLS，不写入或分配 4 GiB，不是物理文件测速。
 
-实际未修改依赖的纯 MoonBit 组合 smoke 另在 Wasm-GC、JS 各运行 5 项，覆盖二/四通道、非满范围 MAXVAL、NEAR、NoData、跨块 ROI 和全量核验。上游原始清单不支持经典 wasm，报告记录 `NOT_SUPPORTED_BY_DEPENDENCY`；该目标的归档核心测试通过不代表实际适配器支持它。本地未运行 Windows native，Linux native 的结果以对应提交的 CI 为准。准备脚本显式增量构建隔离标准库的 JS/Wasm-GC bundle，避免已有缓存掩盖干净环境错误。
+本地源码与未修改的真实依赖组合后，纯 MoonBit 测试另在 Wasm-GC、JS 各运行 8 项，覆盖二/四通道、非满范围 MAXVAL、NEAR、NoData、跨块 ROI、区间合并、时序、子档和分批校验。上游原始清单不支持经典 wasm，报告记录 `NOT_SUPPORTED_BY_DEPENDENCY`；该目标的归档核心测试通过不代表实际适配器支持它。本地未运行 Windows native，Linux native 的结果以对应提交的 CI 为准。准备脚本显式增量构建隔离标准库的 JS/Wasm-GC bundle，避免已有缓存掩盖干净环境错误。
 
 同一源帧的单幅 JLS 作为 codec 对照。报告保留 `open_stats` 和 `query_stats`，首次查询字节必须相加；打开读取整个索引，之后同一 Reader 查询可摊销该成本。单幅 JLS 不含多帧归档、NoData 掩码与索引，不能拿其单帧大小和多帧归档总量宣称压缩率胜出。
 

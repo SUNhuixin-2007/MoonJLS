@@ -4,7 +4,13 @@
 
 孙卉欣申报的 **MoonJLS Archive——复用 JPEG-LS 的多帧分块归档与区域读取库** 已通过十二月黑客松报名初审。依据为申请人提供的组委会通知。此处只记录初审结果，最终验收须另看组委会通知。公开仓库为 [SUNhuixin-2007/MoonJLS](https://github.com/SUNhuixin-2007/MoonJLS)，主分支为 `main`。
 
-[报名时的八项申报书](../PROPOSAL.md)保留 0.3.0 当时的指标与待复验事项。[十二月验收说明](DECEMBER_ACCEPTANCE.md)汇总 0.6.0 的功能、复现命令、连续查询数据和平台限制。[发布历史](https://mooncakes.io/docs/SHX-ai-nb/moonjls)沿用账号改名前注册的包名。
+[报名时的八项申报书](../PROPOSAL.md)保留 0.3.0 当时的指标与待复验事项。[十二月验收说明](DECEMBER_ACCEPTANCE.md)汇总 0.7.0 的功能、复现命令、连续查询数据和平台限制。[发布历史](https://mooncakes.io/docs/SHX-ai-nb/moonjls)沿用账号改名前注册的包名。
+
+## 归档版本 0.7.0
+
+`Reader` 新增指定瓦片、逐批和整档分批验证。文件工具改进长整数元数据处理和逐帧读取，单次 `crop` 最多输出 4,194,304 个样本。三帧演示、稀疏索引和 8,320 个非空瓦片的检查方法见[复测记录](ARCHIVE_REVIEW_LOCAL.md)。沿用 `SHX-ai-nb/moonjls` 包名，GitHub 仓库所有者为 `SUNhuixin-2007`。
+
+可通过[注册表](https://mooncakes.io/docs/SHX-ai-nb/moonjls@0.7.0)核对发行状态。运行 `python scripts/check_archive_consumer.py --version 0.7.0` 可在空白项目中验证分发包、上游依赖和 JS、Wasm-GC 的调用结果。
 
 ## 归档版本 0.6.0
 

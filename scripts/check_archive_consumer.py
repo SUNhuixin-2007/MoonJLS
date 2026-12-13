@@ -4,8 +4,8 @@
 
 Examples:
   python scripts/check_archive_consumer.py --version 0.3.0
-  python scripts/check_archive_consumer.py --version 0.6.0 --local-zip work/candidate.zip
-  python scripts/check_archive_consumer.py --version 0.6.0
+  python scripts/check_archive_consumer.py --version 0.7.0 --local-zip work/candidate.zip
+  python scripts/check_archive_consumer.py --version 0.7.0
 
 The consumer has no pre-existing .mooncakes or build tree. The pinned toolchain's
 registry index and package cache may be warm. Independent downloads are compared
@@ -191,13 +191,17 @@ def verify(args: argparse.Namespace, directory: Path) -> dict:
     original_tests = (project / "smoke/smoke_test.mbt").read_text(encoding="utf-8")
     expected = len(re.findall(r'^test\s+"', original_tests, re.MULTILINE))
     require(expected >= 2, "The two published smoke cases must be included")
-    if args.version in ("0.5.0", "0.6.0"):
+    if args.version in ("0.5.0", "0.6.0", "0.7.0"):
         require("reader.stream_region(" in original_tests and "reader.summarize_region(" in original_tests,
                 "Missing streaming tests in the consumer")
-    if args.version == "0.6.0":
+    if args.version in ("0.6.0", "0.7.0"):
         for method in ("plan_ranges", "read_regions_coalesced", "temporal_region",
                        "stream_temporal_region", "copy_subset"):
             require(f"reader.{method}(" in original_tests, f"Missing installed {method} test")
+    if args.version == "0.7.0":
+        for method in ("verify_tiles", "verify_next", "verify_batched"):
+            require(f"reader.{method}(" in original_tests, f"Missing installed {method} test")
+        require(expected >= 8, "Missing 0.7.0 verification cases")
     if args.version != "0.3.0":
         expected += 1
     results = {}
@@ -215,13 +219,14 @@ def verify(args: argparse.Namespace, directory: Path) -> dict:
             "scope": "Empty project and dependency directory. Shared toolchain caches may be warm.",
             "verified_archive_files": archive_files, "verified_upstream_core_files": codec_files,
             "distributed_templates_sha256": hashes, "read_regions_tested": args.version != "0.3.0",
-            "stream_and_summary_tested": args.version in ("0.5.0", "0.6.0"),
-            "ranges_temporal_subset_tested": args.version == "0.6.0", "backends": results}
+            "stream_and_summary_tested": args.version in ("0.5.0", "0.6.0", "0.7.0"),
+            "ranges_temporal_subset_tested": args.version in ("0.6.0", "0.7.0"),
+            "bounded_verification_tested": args.version == "0.7.0", "backends": results}
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--version", required=True, choices=["0.3.0", "0.4.0", "0.5.0", "0.6.0"])
+    parser.add_argument("--version", required=True, choices=["0.3.0", "0.4.0", "0.5.0", "0.6.0", "0.7.0"])
     parser.add_argument("--local-zip", type=Path, help="Rehearse an unpublished Mooncakes package")
     parser.add_argument("--moon-home", type=Path, help="Use an existing pinned toolchain")
     args = parser.parse_args()

@@ -1,5 +1,5 @@
 {
-  "recorded_at": "2026-12-11T15:49:32.173569+08:00",
+  "recorded_at": "2026-12-13T12:09:15.446824+08:00",
   "result": "PASS_LIVE_BIDIRECTIONAL",
   "reference": {
     "name": "ITU-T T.87 accompanying JPEG-LS Reference Software V1.00X (1999-03-04)",
@@ -59,20 +59,20 @@
       "cmd/interop/main.mbt": "20c74f1aad4fc964ea1ae9a4eadf2295d137f5b56d800c72fbd404b2c54c4e39",
       "cmd/interop/moon.pkg": "098cc2ccedac974995a03b38b8a5834afd59c9cb94508d206e3c9ea86827c21e"
     },
-    "git_head": "b257ebd00ef93767f361f50ac8a9db8932d81ba3",
+    "git_head": "eefc6a194807a993ad9a5d041d076ab21b5dcc22",
     "note": "File hashes include local uncommitted baseline implementation; git HEAD alone is not the tested revision."
   },
   "source_unchanged_during_run": true,
   "tools": {
     "platform": "Windows-11-10.0.26300-SP0",
     "python": "3.13.7",
-    "moon": "moon 0.1.20261021 (a4f8933 2026-10-21) ~\\.moon\\bin\\moon.exe\nmoonc v0.10.17+093cb8f9c (2026-10-21) \\\\?\\C:\\Users\\11619\\.moon\\bin\\moonc.exe\nmoonrun 0.1.20261021 (a4f8933 2026-10-21) \\\\?\\C:\\Users\\11619\\.moon\\bin\\moonrun.exe\n\nFeature flags enabled: rr_moon_mod,rr_moon_pkg",
-    "node": "v24.22.3"
+    "moon": "moon 0.1.20261021 (a4f8933 2026-10-21) ~\\.moon\\bin\\moon.exe\nmoonc v0.10.17+093cb8f9c (2026-10-21) ~\\.moon\\bin\\moonc.exe\nmoonrun 0.1.20261021 (a4f8933 2026-10-21) ~\\.moon\\bin\\moonrun.exe\n\nFeature flags enabled: rr_moon_mod,rr_moon_pkg",
+    "node": "v24.24.0"
   },
-  "source_fixture_sha256": "6f75db78469290bc5dc4bbdc875404234ef5cc0b8f3f036a6e22133c59650af3",
+  "source_fixture_sha256": "dbef24d784d7f3b3e8144a8009dd20400ffe3518983a3a2c68816aa4581d4011",
   "historical_failure_receipt": {
     "path": "fixtures/t87-baseline-parameters/large-reset-regression-before-fix.json",
-    "sha256": "884c41fa7ffed6cc0148ddb4325d2f8cbaf62e14883fe8fc08f064b2268f0668",
+    "sha256": "1a47793210cc8e828f3327c599f6b49014865aa59f2594c9b54fe4c680c06d6f",
     "case": "max65535-near0-reset65535-gray-long-noise"
   },
   "cases": 79,

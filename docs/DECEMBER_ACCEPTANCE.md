@@ -6,6 +6,10 @@
 
 **验收范围**　[十二月申报书](../PROPOSAL.md) 的三项应用场景和同一 Reader 的连续查询均有逐项记录。报名基础为 0.3.0，0.4.0 完成连续查询与重叠瓦片合并，0.5.0 增加流式读取和有效像素统计，0.6.0 支持 HTTP 合并读取、跨帧分析和无重编码抽帧。[开发记录与版本](SUBMISSION_STATUS.md) · [Issue #1](https://github.com/SUNhuixin-2007/MoonJLS/issues/1) · [PR #2](https://github.com/SUNhuixin-2007/MoonJLS/pull/2)
 
+## 0.7.0 大归档校验
+
+[三轮检查及复测](ARCHIVE_REVIEW_LOCAL.md)覆盖清单数字精度、逐帧读取、分批校验和报告来源。运行 `python scripts/test_archive_dense.py` 可生成两帧 12 位合成图，校验 8,320 个非空瓦片，再破坏最后一块检查定位结果。两批共解码 2,099,200 个样本。[命令与预算](ARCHIVE_API.md#大归档分批校验) · [实测记录](ARCHIVE_DENSE.json) · [0.7.0 安装页](https://mooncakes.io/docs/SHX-ai-nb/moonjls@0.7.0)
+
 ## 0.6.0 评审演示
 
 2026 年 12 月 11 日，[Mooncakes 0.6.0](https://mooncakes.io/docs/SHX-ai-nb/moonjls@0.6.0) 发布成功。注册表构建通过，下载包与本地上传包逐字节一致。在空白项目安装后，JS 和 Wasm-GC 各通过 8/8，覆盖新区间、时序和子档接口。[PR #3](https://github.com/SUNhuixin-2007/MoonJLS/pull/3) · [发行源码](https://github.com/SUNhuixin-2007/MoonJLS/commit/476380c6886ab0bfd2afd1371b36ff5ca80cc7ce) · [CI](https://github.com/SUNhuixin-2007/MoonJLS/actions/runs/48740012337) · [安装与校验回执](RELEASE_VERIFICATION_0.6.0.json)
@@ -86,6 +90,11 @@ moon test --target js,wasm,wasm-gc --deny-warn
 moon info
 python scripts/test_archive_upstream.py
 python scripts/test_archive_file_cli.py
+python scripts/test_archive_inputs.py
+python scripts/test_archive_verification.py
+python scripts/test_archive_dense.py
+python scripts/test_archive_preparation.py
+python scripts/test_validation_evidence.py
 python scripts/test_archive_http.py
 python examples/archive/queries.py
 python scripts/check_distribution.py
@@ -94,11 +103,11 @@ python scripts/test_distribution.py
 
 [0.6.0 工程 CI](https://github.com/SUNhuixin-2007/MoonJLS/actions/runs/48739127217) 在 Linux 另行执行 `moon build --target all --deny-warn`、`moon test --target all --deny-warn` 和 `python scripts/test_archive_upstream.py --native`。根工程 JS、Wasm、Wasm-GC、Linux native 各通过 146 项。真实适配器在 JS、Wasm-GC 和 Linux native 通过。经典 Wasm 只覆盖通用核心，上游未声明该目标。Windows native 未在本机运行。
 
-核验正式发行物可执行 `python scripts/check_archive_consumer.py --version 0.6.0`。它建立新消费目录，直接依赖注册表包，校验安装来源、随包许可及模板，另测合并读取、跨帧误差区间、子档导出和全缺失瓦片。不会用仓库里的 archive 源码替代安装包。旧版可传 `--version 0.3.0`，只测其已有接口。
+核验正式发行物可执行 `python scripts/check_archive_consumer.py --version 0.7.0`。它建立新消费目录，直接依赖注册表包，校验安装来源、随包许可及模板，另测合并读取、跨帧误差区间、子档导出、全缺失瓦片和三种分批校验入口。不会用仓库里的 archive 源码替代安装包。旧版可传 `--version 0.3.0`，只测其已有接口。
 
 ## 本期增量与边界
 
-- [十二月变更](SUBMISSION_STATUS.md)保留提交历史。归档生产核心 1,801 行，适配器与文件桥接模板 416 行，共 2,217 行。历史兼容核心另列 5,814 行。全工程生产 `.mbt` 共 7,615 行，其中包含归档生产核心，不含模板。统计不含依赖、测试、样例和生成文件。[分项统计](ARCHIVE_SCOPE.json)
+- [十二月变更](SUBMISSION_STATUS.md)保留提交历史。归档生产核心 1,900 行，适配器与文件桥接模板 473 行，共 2,373 行。历史兼容核心另列 5,814 行。全工程生产 `.mbt` 共 7,714 行，其中包含归档生产核心，不含模板。统计不含依赖、测试、样例和生成文件。[分项统计](ARCHIVE_SCOPE.json)
 - 归档格式为 [MJLSAR01 v1](ARCHIVE_FORMAT.md)。查小区域仍需解码完整相交瓦片。两组小图的首次读取字节高于整图 JLS。索引驻留内存，CRC-32 用于发现意外损坏，不能恢复坏像素。
 - 常规回归使用可重建的合成整数帧，另列三张公开预览图的核验。跨 4 GiB 的验证使用虚拟 Source 和实际 JPEG-LS 瓦片，不代表同等大小的实盘速度。ITU 参考程序和原图集仅限合规测试，未打入发布包。缺少授权参考程序的环境会明确标记未执行的独立核验。
 - 资料依据[十二月官方验收说明](https://github.com/moonbitlang/Hackathon2026/blob/7d21879969c2b321d3f5deb37d631028272ef935/src/App.tsx#L213-L236)和报名初审通过通知整理。这里记录工程结果，赛事验收结论由组委会给出。
