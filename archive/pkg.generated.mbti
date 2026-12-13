@@ -149,6 +149,9 @@ pub fn Reader::stream_temporal_region(Self, Array[Int32], Region, Codec, (Region
 pub fn Reader::summarize_region(Self, Int32, Region, Codec) -> RegionSummary raise ArchiveError
 pub fn Reader::temporal_region(Self, Array[Int32], Region, Codec) -> TemporalBlock raise ArchiveError
 pub fn Reader::verify(Self, Codec) -> ReadStats raise ArchiveError
+pub fn Reader::verify_batched(Self, Codec, max_total_samples~ : UInt64) -> (ReadStats, Int32) raise ArchiveError
+pub fn Reader::verify_next(Self, Int32, Codec) -> VerificationBatch raise ArchiveError
+pub fn Reader::verify_tiles(Self, Int32, Int32, Codec) -> ReadStats raise ArchiveError
 
 pub(all) struct Region {
   x : Int32
@@ -256,6 +259,14 @@ pub(all) struct TileInfo {
 }
 pub fn TileInfo::pixel_count(Self) -> Int32 raise ArchiveError
 pub fn TileInfo::sample_count(Self) -> Int32 raise ArchiveError
+
+pub(all) struct VerificationBatch {
+  first : Int32
+  next : Int32
+  total : Int32
+  stats : ReadStats
+  completed : Bool
+}
 
 pub struct Writer {
   spec : Spec

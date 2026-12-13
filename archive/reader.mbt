@@ -95,7 +95,7 @@ fn archive_entry_shape(
 
 ///|
 /// Opens only the checked header, metadata, footer and index. No tile payload is
-/// read or decoded until a region is requested or verify() is called.
+/// read or decoded until an operation requests or verifies tile data.
 pub fn Reader::open(
   source : Source,
   limits~ : Limits = Limits::default(),
@@ -420,31 +420,12 @@ pub fn Reader::read_region(
 
 ///|
 /// Checks every payload and decodes each nonempty tile without allocating full
-/// frames. Query tile and sample-work budgets also bound this explicit scan.
+/// frames. Query tile and sample-work budgets bound this entire scan.
+/// For larger archives use verify_batched with an explicit total sample cap,
+/// or verify_next to control when each successive batch runs.
 pub fn Reader::verify(
   self : Reader,
   codec : Codec,
 ) -> ReadStats raise ArchiveError {
-  guard self.entries.length() <= self.limits.max_query_tiles else {
-    raise Limit("full verification exceeds tile query budget")
-  }
-  let mut remaining = self.limits.max_query_work_samples
-  for entry in self.entries {
-    if entry.mask_kind != 3 {
-      guard entry.sample_count.to_uint64() <= remaining else {
-        raise Limit("full verification exceeds decoded sample-work budget")
-      }
-      remaining -= entry.sample_count.to_uint64()
-    }
-  }
-  let mut stats = archive_empty_stats()
-  for i in 0..<self.entries.length() {
-    if self.entries[i].mask_kind == 3 {
-      stats = { ..stats, tiles_selected: stats.tiles_selected + 1, }
-    } else {
-      let (_, _, measured) = self.load_tile(i, codec)
-      stats = archive_add_stats(stats, measured)
-    }
-  }
-  stats
+  self.verify_tiles(0, self.entries.length(), codec)
 }

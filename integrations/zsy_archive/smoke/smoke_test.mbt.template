@@ -268,3 +268,57 @@ test "published subset preserves masked JPEG-LS reconstruction across frame reor
     assert_eq(part.values, orig.values)
   }
 }
+
+///|
+test "published codec validates the same masked tiles through full, exact and bounded scans" {
+  let spec : @store.Spec = {
+    width: 5, height: 3, frames: 2, channels: 1, bits: 10, maximum: 1000,
+    near: 3, tile_width: 3, tile_height: 2, nodata: 65535, metadata: b"verification",
+  }
+  let codec = @adapter.codec()
+  let wire = @store.pack(spec, codec, t => {
+    let n = t.pixel_count()
+    let values = Array::makei(n, i => t.index * 100 + i * 7)
+    let valid = Array::makei(n, i => t.index != 2 && (t.index != 4 || i != 0))
+    (values, valid)
+  })
+  let full = @store.Reader::from_bytes(wire).verify(codec)
+  assert_eq(full.tiles_selected, 8)
+  assert_eq(full.tiles_decoded, 7)
+  assert_eq(full.decoded_samples, 27UL)
+  let limits = { ..@store.Limits::default(), max_query_tiles: 3, max_query_work_samples: 6UL }
+  let reader = @store.Reader::from_bytes(wire, limits~)
+  let insufficient = try {
+    ignore(reader.verify_batched(codec, max_total_samples=26UL))
+    false
+  } catch {
+    @store.Limit(_) => true
+    other => raise other
+  }
+  assert_true(insufficient)
+  let (stats, batches) = reader.verify_batched(codec, max_total_samples=27UL)
+  assert_eq(batches, 5)
+  assert_eq(stats.tiles_selected, full.tiles_selected)
+  assert_eq(stats.tiles_decoded, full.tiles_decoded)
+  assert_eq(stats.decoded_samples, full.decoded_samples)
+  assert_eq(stats.range_reads, full.range_reads)
+  assert_eq(stats.compressed_bytes, full.compressed_bytes)
+  // Tile costs [6, 4, 0, 2, 6, 4, 3, 2] include a missing tile and an edge.
+  let mut first = 0
+  let mut transferred = 0UL
+  for end in [1, 4, 5, 6, 8] {
+    let batch = reader.verify_next(first, codec)
+    assert_eq(batch.first, first)
+    assert_eq(batch.next, end)
+    assert_eq(batch.completed, end == 8)
+    let exact = reader.verify_tiles(first, end - first, codec)
+    assert_eq(batch.stats.tiles_selected, exact.tiles_selected)
+    assert_eq(batch.stats.tiles_decoded, exact.tiles_decoded)
+    assert_eq(batch.stats.decoded_samples, exact.decoded_samples)
+    assert_eq(batch.stats.range_reads, exact.range_reads)
+    assert_eq(batch.stats.compressed_bytes, exact.compressed_bytes)
+    transferred += exact.compressed_bytes
+    first = batch.next
+  }
+  assert_eq(transferred, full.compressed_bytes)
+}
