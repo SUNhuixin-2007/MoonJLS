@@ -18,7 +18,7 @@ const usage = 'Usage: node scripts/archive.mjs pack MANIFEST.json OUTPUT.mjar\n'
   + '       node scripts/archive.mjs temporal INPUT.mjar OPTIONS.json OUTPUT.json\n'
   + '       node scripts/archive.mjs subset INPUT.mjar OPTIONS.json OUTPUT.mjar\n'
   + '       node scripts/archive.mjs inspect INPUT.mjar\n'
-  + '       node scripts/archive.mjs verify INPUT.mjar';
+  + '       node scripts/archive.mjs verify INPUT.mjar [--tiles FIRST COUNT | --next FIRST | --batched MAX_TOTAL_SAMPLES]';
 
 function integer(value, name, minimum = 0) {
   if (!Number.isSafeInteger(value) || value < minimum || value > 2147483647) {
@@ -65,7 +65,22 @@ async function main() {
       x: argument(args[1], 'x'), y: argument(args[2], 'y'),
       width: argument(args[3], 'width', 1), height: argument(args[4], 'height', 1),
     } };
-    if (operation === 'crop') output = path.resolve(args[5]);
+    if (operation === 'crop') {
+      output = path.resolve(args[5]);
+      // Values and validity are both materialized as JSON in the CLI.
+      request.limits = { max_output_samples: 4194304 };
+    }
+  } else if (operation === 'verify' && args.length) {
+    if (args[0] === '--tiles' && args.length === 3) {
+      request = { mode: 'tiles', first: argument(args[1], 'first'), count: argument(args[2], 'count', 1) };
+    } else if (args[0] === '--next' && args.length === 2) {
+      request = { mode: 'next', first: argument(args[1], 'first') };
+    } else if (args[0] === '--batched' && args.length === 2) {
+      if (!/^[0-9]{1,20}$/.test(args[1]) || BigInt(args[1]) > 0xffffffffffffffffn) {
+        throw new Error('max_total_samples must be an unsigned 64-bit decimal integer');
+      }
+      request = { mode: 'batched', max_total_samples: BigInt(args[1]).toString() };
+    } else throw new Error(usage);
   } else if (multiple) {
     if (args.length !== 2) throw new Error(usage);
     output = path.resolve(args[1]);
@@ -102,14 +117,31 @@ async function main() {
     },
     tile() { throw new Error('No raw frame inputs were opened'); },
   };
-  function openInput(file, expectedSize) {
-    const fd = fs.openSync(file, 'r');
-    const info = fs.fstatSync(fd, { bigint: true });
-    inputs.push({ fd, file, info });
+  // Keep only snapshots for inactive frames. Recheck both file identity and
+  // contents metadata on first use, after reading, and before committing.
+  const snapshots = new Map();
+  function remember(file, info, expectedSize) {
     if (!info.isFile() || (expectedSize !== undefined && info.size !== expectedSize)) {
       throw new Error(`Input file size does not match the declared raster: ${file}`);
     }
+    const old = snapshots.get(file);
+    if (old && (info.dev !== old.dev || info.ino !== old.ino || info.size !== old.size ||
+        info.mtimeNs !== old.mtimeNs || info.ctimeNs !== old.ctimeNs)) {
+      throw new Error('Source changed during operation');
+    }
+    if (!old) snapshots.set(file, info);
+  }
+  function openInput(file) {
+    const fd = fs.openSync(file, 'r');
+    inputs.push({ fd, file });
+    remember(file, fs.fstatSync(fd, { bigint: true }));
     return fd;
+  }
+  function closeLastInput(check) {
+    const { fd, file } = inputs.pop();
+    try {
+      if (check) remember(file, fs.fstatSync(fd, { bigint: true }));
+    } finally { fs.closeSync(fd); }
   }
   function countedRead(fd, offset, length) {
     const bytes = readExact(fd, offset, length);
@@ -122,32 +154,38 @@ async function main() {
       const manifestFd = openInput(input);
       const manifestSize = fs.fstatSync(manifestFd).size;
       if (manifestSize > 1048576) throw new Error('Manifest exceeds 1 MiB');
-      const manifest = JSON.parse(readExact(manifestFd, 0n, manifestSize).toString('utf8'));
+      const text = new TextDecoder('utf-8', { fatal: true }).decode(readExact(manifestFd, 0n, manifestSize));
+      const manifest = JSON.parse(library.archive_request('manifest', text, host));
+      if (!manifest.success) throw new Error(manifest.error ?? 'Invalid archive manifest');
+      closeLastInput(true);
       const directory = path.dirname(input);
-      const spec = { ...manifest.spec };
-      for (const key of ['width', 'height', 'channels', 'bits', 'maximum', 'tile_width', 'tile_height']) {
-        spec[key] = integer(spec[key], key, 1);
-      }
-      if (!Array.isArray(manifest.frames) || manifest.frames.length < 1) throw new Error('Manifest requires frames');
-      spec.frames = manifest.frames.length;
-      spec.near = integer(spec.near === undefined ? 0 : spec.near, 'near');
-      spec.nodata = integer(spec.nodata === undefined ? 65535 : spec.nodata, 'nodata');
-      spec.metadata_hex = Buffer.from(JSON.stringify(manifest.metadata ?? {}), 'utf8').toString('hex');
+      const spec = manifest.spec;
+      spec.metadata_hex = Buffer.from(manifest.metadata_json, 'utf8').toString('hex');
       const pixels = BigInt(spec.width) * BigInt(spec.height);
+      function describe(name, size) {
+        const file = path.resolve(directory, name);
+        remember(file, snapshots.get(file) ?? fs.statSync(file, { bigint: true }), size);
+        return file;
+      }
       const frames = manifest.frames.map(frame => {
-        if (!frame || typeof frame.path !== 'string') throw new Error('Every frame requires a raw file path');
         const format = frame.format ?? 'u16le';
-        if (!['u8', 'u16le', 'u16be'].includes(format)) throw new Error('Raw format must be u8, u16le or u16be');
         const step = format === 'u8' ? 1 : 2;
-        const fd = openInput(path.resolve(directory, frame.path), pixels * BigInt(spec.channels * step));
-        const mask = frame.validity === undefined ? undefined
-          : openInput(path.resolve(directory, frame.validity), pixels);
-        return { fd, mask, format, step };
+        const path = describe(frame.path, pixels * BigInt(spec.channels * step));
+        const validity = frame.validity === undefined ? undefined : describe(frame.validity, pixels);
+        return { path, validity, format, step };
       });
+      let active = -1;
+      let frame;
       host.tile = rawInfo => {
         const info = JSON.parse(rawInfo);
-        const frame = frames[info.frame];
-        if (!frame) throw new Error('Requested frame does not exist');
+        if (active !== info.frame) {
+          while (inputs.length) closeLastInput(true);
+          const source = frames[info.frame];
+          if (!source) throw new Error('Requested frame does not exist');
+          frame = { ...source, fd: openInput(source.path),
+            mask: source.validity === undefined ? undefined : openInput(source.validity) };
+          active = info.frame;
+        }
         const values = [];
         const valid = [];
         for (let row = 0; row < info.height; row++) {
@@ -197,10 +235,8 @@ async function main() {
     if (output) { outputFd = fs.openSync(output, 'wx'); created = true; }
     const answer = JSON.parse(library.archive_request(operation, JSON.stringify(request), host));
     if (answer.success !== true) throw new Error(answer.error ?? 'Archive operation failed');
-    for (const source of inputs) {
-      const now = fs.fstatSync(source.fd, { bigint: true });
-      if (now.size !== source.info.size || now.mtimeNs !== source.info.mtimeNs) throw new Error('Source changed during operation');
-    }
+    while (inputs.length) closeLastInput(true);
+    for (const file of snapshots.keys()) remember(file, fs.statSync(file, { bigint: true }));
     if (operation === 'crop' || operation === 'temporal') fs.writeFileSync(outputFd, `${JSON.stringify(answer)}\n`);
     if (outputFd !== undefined) fs.fsyncSync(outputFd);
     completed = true;
@@ -218,7 +254,7 @@ async function main() {
     if (remote) report.transport = 'http-range';
     process.stdout.write(`${JSON.stringify(report, null, 2)}\n`);
   } finally {
-    for (const source of inputs) fs.closeSync(source.fd);
+    while (inputs.length) closeLastInput(false);
     if (outputFd !== undefined) fs.closeSync(outputFd);
     if (created && !completed) fs.unlinkSync(output);
   }

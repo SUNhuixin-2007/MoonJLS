@@ -1,0 +1,33 @@
+// SPDX-License-Identifier: BSD-3-Clause
+
+///|
+fn verification(
+  reader : @store.Reader,
+  input : Map[String, Json],
+  codec : @store.Codec,
+) -> Json raise @store.ArchiveError {
+  let total = reader.spec().tile_count()
+  let (first, next, stats, batches) = match input.get("mode") {
+    None => (0, total, reader.verify(codec), 1)
+    Some(String("tiles")) => {
+      let start = integer(field(input, "first"))
+      let count = integer(field(input, "count"))
+      let stats = reader.verify_tiles(start, count, codec)
+      (start, start + count, stats, 1)
+    }
+    Some(String("next")) => {
+      let part = reader.verify_next(integer(field(input, "first")), codec)
+      (part.first, part.next, part.stats, 1)
+    }
+    Some(String("batched")) => {
+      let max_total_samples = unsigned(field(input, "max_total_samples"))
+      let (stats, n) = reader.verify_batched(codec, max_total_samples~)
+      (0, total, stats, n)
+    }
+    _ => raise @store.Invalid("unknown verification mode")
+  }
+  { "success": true, "codec": codec.name, "spec": spec_json(reader.spec()),
+    "open_stats": stats_json(reader.open_stats()), "stats": stats_json(stats),
+    "first": first, "next": next, "total": total, "batches": batches,
+    "reached_end": next == total, "fully_verified": first == 0 && next == total }
+}

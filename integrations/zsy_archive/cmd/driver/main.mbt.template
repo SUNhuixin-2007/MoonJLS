@@ -275,6 +275,7 @@ fn batch(
 ///|
 fn run(operation : String, input : Json, host : Host) -> Json raise @store.ArchiveError {
   let input = object(input)
+  if operation == "manifest" { return manifest_value(input) }
   let limits = limits_value(input)
   let codec = @adapter.codec()
   if operation == "pack" {
@@ -321,10 +322,7 @@ fn run(operation : String, input : Json, host : Host) -> Json raise @store.Archi
       })),
     }
   }
-  if operation == "verify" {
-    return { "success": true, "codec": codec.name, "spec": spec_json(reader.spec()),
-      "open_stats": stats_json(reader.open_stats()), "stats": stats_json(reader.verify(codec)) }
-  }
+  if operation == "verify" { return verification(reader, input, codec) }
   if operation == "batch" {
     return batch(reader, codec, limits, parse_json(string(field(input, "queries")), strict_numbers=true), host)
   }
@@ -364,7 +362,7 @@ fn run(operation : String, input : Json, host : Host) -> Json raise @store.Archi
 
 ///|
 pub fn archive_request(operation : String, input : String, host : Host) -> String {
-  let result = run(operation, parse_json(input), host) catch {
+  let result = run(operation, parse_json(input, strict_numbers=true), host) catch {
     error => return Json::object({ "success": false, "error": error.describe() }).stringify()
   }
   result.stringify()

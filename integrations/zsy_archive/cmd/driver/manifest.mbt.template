@@ -1,0 +1,52 @@
+// SPDX-License-Identifier: BSD-3-Clause
+
+///|
+/// Validate geometry before opening any raw files. In particular, a numeric
+/// token that rounded to an integer in Double must never become a dimension.
+fn manifest_value(input : Map[String, Json]) -> Json raise @store.ArchiveError {
+  checked_fields(input, ["spec", "metadata", "frames"])
+  let fields = object(field(input, "spec"))
+  let required = ["width", "height", "channels", "bits", "maximum", "tile_width", "tile_height"]
+  let frames = match field(input, "frames") {
+    Array(items) if items.length() > 0 => items
+    _ => raise @store.Invalid("Manifest requires frames")
+  }
+  for name in required {
+    ignore(field(fields, name))
+  }
+  for name, value in fields {
+    guard required.contains(name) || name == "near" || name == "nodata" || name == "frames" else {
+      raise @store.Invalid("unknown spec field " + name)
+    }
+    let n = integer(value) catch {
+      _ => raise @store.Invalid(name + " must be an integer written in unsigned decimal digits")
+    }
+    if name == "frames" && n != frames.length() {
+      raise @store.Invalid("spec.frames disagrees with frame list")
+    }
+  }
+  fields["frames"] = Json::number(frames.length().to_double())
+  let spec = spec_value(Json::object(fields))
+  spec.validate()
+  for frame in frames {
+    let item = object(frame)
+    checked_fields(item, ["path", "format", "validity"])
+    guard !string(field(item, "path")).is_empty() else { raise @store.Invalid("empty frame path") }
+    if item.get("validity") is Some(path) {
+      guard !string(path).is_empty() else { raise @store.Invalid("empty validity path") }
+    }
+    if item.get("format") is Some(format) {
+      guard ["u8", "u16le", "u16be"].contains(string(format)) else {
+        raise @store.Invalid("Raw format must be u8, u16le or u16be")
+      }
+    }
+  }
+  // Return the metadata as JSON text inside a string. Parsing it again as JS
+  // Numbers would lose large acquisition IDs, exponent ranges and precision.
+  let metadata = match input.get("metadata") {
+    None | Some(Null) => "{}"
+    Some(value) => value.stringify()
+  }
+  { "success": true, "spec": spec_json(spec), "frames": Json::array(frames),
+    "metadata_json": metadata }
+}
