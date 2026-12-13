@@ -33,6 +33,8 @@ jobs:
       - name: Distribution regression tests and GitHub archive
         run: |
           python scripts/test_distribution.py
+          python scripts/test_validation_evidence.py
+          python scripts/test_archive_preparation.py
           mkdir -p work
           git archive --format=zip --prefix=MoonJLS-source/ --output=work/distribution-source.zip HEAD
           python scripts/check_distribution.py --archive work/distribution-source.zip
@@ -53,6 +55,9 @@ jobs:
           python scripts/demo_regions.py
           python examples/archive/preview.py
           python scripts/test_archive_file_cli.py
+          python scripts/test_archive_inputs.py
+          python scripts/test_archive_verification.py
+          python scripts/test_archive_dense.py
           python scripts/test_archive_http.py
           python examples/archive/queries.py
       - name: Generated interface drift

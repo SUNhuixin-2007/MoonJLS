@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: Apache-2.0
 # Portions derived from MoonDLT, distributed under Apache-2.0.
 # Source: https://github.com/Bzdsrw-05/MoonDLT/blob/62a43f95125f39ed752f205c87a57d213f0d671c/scripts/validate.py
-# Modifications for MoonJLS: adapted targets, checks, fingerprints and evidence for MoonJLS.
+# Modifications for MoonJLS: adapted targets, fingerprints and per-run evidence collection.
 # License: ../LICENSES/Apache-2.0.txt; attribution: ../NOTICE.
 """Reproduce local checks and save evidence, without publishing or network writes."""
 from __future__ import annotations
@@ -23,7 +23,61 @@ ROOT = Path(__file__).resolve().parents[1]
 LOGS = ROOT / "work" / "validation"
 
 
-def run(name: str, command: list[str]) -> dict:
+# Keep the public aggregate's document keys stable. A golden-only check
+# writes under work/validation, independently of any historical live report.
+BASELINE_REPORTS = {
+    "t87_conformance": "T87_BASELINE_CONFORMANCE.json",
+    "t87_syntax": "T87_SYNTAX_VALIDATION.json",
+    "t87_parameters": "T87_PARAMETER_VALIDATION.json",
+    "t87_partial_defaults": "T87_PARTIAL_DEFAULTS_VALIDATION.json",
+    "baseline_file_cli": "BASELINE_FILE_VALIDATION.json",
+}
+ARCHIVE_REPORTS = {
+    "archive_upstream_reuse": "ARCHIVE_UPSTREAM_VALIDATION.json",
+    "archive_file_cli": "ARCHIVE_FILE_VALIDATION.json",
+    "archive_http": "ARCHIVE_HTTP.json",
+}
+GOLDEN_REPORTS = {
+    "t87_maxval": ("t87-maxval.json", "PASS_GOLDEN_INPUT_ONLY"),
+    "t87_parameters": ("t87-parameters-golden.json", "PASS_GOLDEN_INCOMING_ONLY"),
+    "t87_partial_defaults": ("t87-partial-defaults-golden.json", "PASS_GOLDEN_INPUT_AND_ENTROPY"),
+}
+
+
+def evidence_output(name: str, command: list[str]) -> tuple[Path, tuple[str, ...]] | None:
+    if name in GOLDEN_REPORTS and "--golden-only" in command:
+        filename, status = GOLDEN_REPORTS[name]
+        return LOGS / filename, (status,)
+    outputs = {
+        "independent_interop": LOGS / "interop.json",
+        "t87_maxval": LOGS / "t87-maxval.json",
+        "file_cli": LOGS / "file_cli.json",
+        "archive_overlap_demo": ROOT / "work/archive-upstream/demo_regions.json",
+        **{k: ROOT / "docs" / v for k, v in (BASELINE_REPORTS | ARCHIVE_REPORTS).items()},
+    }
+    if name not in outputs:
+        return None
+    statuses = {
+        "t87_parameters": ("PASS_LIVE_BIDIRECTIONAL",),
+        "t87_partial_defaults": ("PASS_LIVE_BIDIRECTIONAL",),
+        "t87_conformance": ("PASS_ALL_12",),
+    }
+    return outputs[name], statuses.get(name, ("PASS",))
+
+
+def file_stamp(path: Path) -> tuple[int, int, int] | None:
+    # Identical reruns can produce byte-identical files. Observe the actual
+    # write or replacement, without deleting earlier tracked reports.
+    try:
+        stat = path.stat()
+    except FileNotFoundError:
+        return None
+    return stat.st_ino, stat.st_size, stat.st_mtime_ns
+
+
+def run(name: str, command: list[str], evidence: dict) -> dict:
+    output = evidence_output(name, command)
+    previous = file_stamp(output[0]) if output else None
     try:
         result = subprocess.run(command, cwd=ROOT, capture_output=True, encoding="utf-8",
                                 errors="replace")
@@ -37,10 +91,37 @@ def run(name: str, command: list[str]) -> dict:
     match = re.search(r"Total tests: (\d+), passed: (\d+), failed: (\d+)", result.stdout)
     if match:
         check["tests"] = dict(zip(("total", "passed", "failed"), map(int, match.groups())))
+    if output and result.returncode == 0:
+        path, expected = output
+        check["evidence_path"] = path.relative_to(ROOT).as_posix()
+        try:
+            written = file_stamp(path)
+            if written is None or written == previous:
+                raise ValueError("missing or unchanged report")
+            data = json.loads(path.read_text(encoding="utf-8"))
+            if not isinstance(data, dict) or data.get("result") not in expected:
+                raise ValueError("unexpected report result for this validation mode")
+            evidence[name] = data
+        except (OSError, ValueError) as error:
+            check.update(status="FAIL", evidence_error=str(error))
+            print(f"Rejected {check['evidence_path']}: {error}", flush=True)
     print(f"{check['status']}: {name}", flush=True)
     if result.returncode:
         print((result.stdout + result.stderr)[-6000:], flush=True)
     return check
+
+
+def report_fields(evidence: dict) -> dict:
+    # Use snapshots taken directly after successful producers. A later
+    # command cannot retroactively alter the result of an earlier check.
+    return {
+        "interop": evidence.get("independent_interop"),
+        "t87_maxval": evidence.get("t87_maxval"),
+        "file_cli": evidence.get("file_cli"),
+        "baseline_evidence": {v: evidence[k] for k, v in BASELINE_REPORTS.items() if k in evidence},
+        "archive_overlap_demo": evidence.get("archive_overlap_demo"),
+        "archive_evidence": {v: evidence[k] for k, v in ARCHIVE_REPORTS.items() if k in evidence},
+    }
 
 
 def fingerprint() -> dict:
@@ -71,13 +152,23 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--native", action="store_true", help="Require a native runtime test")
     arguments = parser.parse_args()
+    if not __debug__:
+        parser.error("Validation requires Python assertions. Disable -O and PYTHONOPTIMIZE.")
+    from t87_interop import BINARY_HASHES
+
     target = ROOT / "docs" / "LOCAL_VALIDATION.json"
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(json.dumps({"result": "RUNNING", "started_at": datetime.now(timezone(timedelta(hours=8))).isoformat()}, indent=2) + "\n", encoding="utf-8")
     before = fingerprint()
     checks = []
-    for name in ("interop.json", "file_cli.json", "t87-maxval.json"):
-        (LOGS / name).unlink(missing_ok=True)
+    evidence = {}
+    standards = ROOT / "work/standards"
+    # Each producer independently checks the binary digests before use.
+    live = platform.system() == "Windows" and all(
+        (standards / "jlsrefV100" / binary).is_file() for binary in BINARY_HASHES)
+    parameters = [] if live else ["--golden-only"]
+    partial = [] if live else ["--golden-only", "--report",
+                               "work/validation/" + GOLDEN_REPORTS["t87_partial_defaults"][0]]
     commands = [
         ("format", ["moon", "fmt", "--check"]),
         ("compile_all", ["moon", "check", "--target", "all", "--deny-warn"]),
@@ -91,26 +182,34 @@ def main() -> None:
         ("archive_contribution_scale", [sys.executable, "scripts/archive_scope.py"]),
         ("distribution_license", [sys.executable, "scripts/check_distribution.py"]),
         ("distribution_regressions", [sys.executable, "scripts/test_distribution.py"]),
+        ("validation_evidence_regressions", [sys.executable, "scripts/test_validation_evidence.py"]),
         ("independent_interop", [sys.executable, "scripts/interop.py"]),
-        ("t87_maxval", [sys.executable, "scripts/t87_interop.py"]),
+        ("t87_maxval", [sys.executable, "scripts/t87_interop.py",
+                        "--require-reference" if live else "--golden-only"]),
         ("t87_syntax", [sys.executable, "scripts/t87_syntax_vectors.py", "--check"]),
-        ("t87_parameters", [sys.executable, "scripts/t87_parameter_matrix.py"] if platform.system() == "Windows" and (ROOT / "work/standards/jlsrefV100/locod.exe").is_file() else [sys.executable, "scripts/t87_parameter_matrix.py", "--golden-only"]),
-        ("t87_partial_defaults", [sys.executable, "scripts/t87_partial_defaults.py"] if platform.system() == "Windows" and (ROOT / "work/standards/jlsrefV100/locod.exe").is_file() else [sys.executable, "scripts/t87_partial_defaults.py", "--golden-only"]),
+        ("t87_parameters", [sys.executable, "scripts/t87_parameter_matrix.py", *parameters]),
+        ("t87_partial_defaults", [sys.executable, "scripts/t87_partial_defaults.py", *partial]),
         ("file_cli", [sys.executable, "scripts/test_file_cli.py"]),
         ("baseline_file_cli", [sys.executable, "scripts/test_baseline_cli.py"]),
+        ("archive_preparation", [sys.executable, "scripts/test_archive_preparation.py"]),
         ("archive_upstream_reuse", [sys.executable, "scripts/test_archive_upstream.py"]),
         ("archive_overlap_demo", [sys.executable, "scripts/demo_regions.py"]),
         ("archive_stream_preview", [sys.executable, "examples/archive/preview.py"]),
         ("archive_file_cli", [sys.executable, "scripts/test_archive_file_cli.py"]),
+        ("archive_raw_inputs", [sys.executable, "scripts/test_archive_inputs.py"]),
+        ("archive_verification", [sys.executable, "scripts/test_archive_verification.py"]),
         ("archive_http", [sys.executable, "scripts/test_archive_http.py"]),
         ("archive_queries_preview", [sys.executable, "examples/archive/queries.py"]),
     ]
-    if platform.system() == "Windows" and (ROOT / "work/standards/jlsimgV100/T8SSE0.JLS").is_file():
+    if live and (standards / "jlsimgV100/T8SSE0.JLS").is_file() and (standards / "jlsimgV100.zip").is_file():
         commands.append(("t87_conformance", [sys.executable, "scripts/t87_conformance.py"]))
+    else:
+        checks.append({"name": "t87_conformance", "status": "NOT_RUN",
+                       "reason": "Annex E requires the Windows reference programs and official image set with ZIP."})
     for name, command in commands:
-        checks.append(run(name, command))
+        checks.append(run(name, command, evidence))
     if arguments.native or platform.system() != "Windows" or shutil.which("cl") or shutil.which("clang-cl"):
-        checks.append(run("test_native", ["moon", "test", "--target", "native", "--deny-warn"]))
+        checks.append(run("test_native", ["moon", "test", "--target", "native", "--deny-warn"], evidence))
     else:
         checks.append({"name": "test_native", "status": "NOT_RUN",
                        "reason": "Windows MSVC C++ compiler/linker and SDK are unavailable in this environment"})
@@ -132,7 +231,7 @@ def main() -> None:
         "source_scale": json.loads(scale.stdout),
         "source_fingerprint": after,
         "limitations": [
-            "Native execution is not validated on this Windows host without MSVC C++ compiler and SDK",
+            *[c["reason"] for c in checks if c["status"] == "NOT_RUN"],
             "The imagecodecs/CharLS wrapper rejects two-component interleave and cannot verify sample interleave with custom RESET; separate official-reference evidence is recorded in T87_PARAMETER_VALIDATION.json",
             "Arbitrary MAXVAL live independent evidence is stratified grayscale; MAXVAL 1/2 use standard-derived vectors because the official reference rejects them",
             "The full baseline API uses component planes, mapped bytes and inverse point outputs; legacy Image/row and PNM/PAM conveniences retain their documented representation limits",
@@ -145,21 +244,7 @@ def main() -> None:
             "First ROI reads include header/metadata/footer/index bytes; per-query tile metrics alone are not the whole-file I/O cost",
             "The actual unchanged upstream 0.10.1 adapter runs on wasm-gc and js; its dependency manifest excludes classic wasm. Archive-only wasm core tests use controlled codecs and are reported separately.",
         ],
-        "interop": json.loads((LOGS / "interop.json").read_text(encoding="utf-8")) if (LOGS / "interop.json").exists() else None,
-        "t87_maxval": json.loads((LOGS / "t87-maxval.json").read_text(encoding="utf-8")) if (LOGS / "t87-maxval.json").exists() else None,
-        "file_cli": json.loads((LOGS / "file_cli.json").read_text(encoding="utf-8")) if (LOGS / "file_cli.json").exists() else None,
-        "baseline_evidence": {
-            name: json.loads((ROOT / "docs" / name).read_text(encoding="utf-8"))
-            for name in ("T87_BASELINE_CONFORMANCE.json", "T87_SYNTAX_VALIDATION.json", "T87_PARAMETER_VALIDATION.json", "T87_PARTIAL_DEFAULTS_VALIDATION.json", "BASELINE_FILE_VALIDATION.json")
-            if (ROOT / "docs" / name).is_file()
-        },
-        "archive_overlap_demo": json.loads((ROOT / "work/archive-upstream/demo_regions.json").read_text(encoding="utf-8"))
-        if any(c["name"] == "archive_overlap_demo" and c["status"] == "PASS" for c in checks) else None,
-        "archive_evidence": {
-            name: json.loads((ROOT / "docs" / name).read_text(encoding="utf-8"))
-            for name in ("ARCHIVE_UPSTREAM_VALIDATION.json", "ARCHIVE_FILE_VALIDATION.json", "ARCHIVE_HTTP.json")
-            if (ROOT / "docs" / name).is_file()
-        },
+        **report_fields(evidence),
     }
     report["result"] = "FAIL" if any(check["status"] == "FAIL" for check in checks) else "PASS_WITH_LIMITATIONS"
     target.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

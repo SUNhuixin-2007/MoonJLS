@@ -16,7 +16,6 @@ import os
 from pathlib import Path
 import platform
 import re
-import shutil
 import stat
 import struct
 import subprocess
@@ -26,6 +25,9 @@ import tempfile
 import urllib.request
 import zipfile
 import zlib
+
+if not __debug__:
+    raise RuntimeError("Archive verification requires assertions. Disable -O and PYTHONOPTIMIZE.")
 
 ROOT = Path(__file__).resolve().parents[1]
 WORK = ROOT / "work/archive-upstream"
@@ -52,20 +54,39 @@ def read_url(url: str) -> bytes:
         return response.read()
 
 
-def download(url: str, path: Path, expected: str) -> bytes:
+def download(url: str, path: Path, expected: str, fallback: Path | None = None) -> bytes:
+    """Reuse only a verified cache entry. Publish new bytes after verification."""
     path.parent.mkdir(parents=True, exist_ok=True)
-    if not path.is_file():
-        path.write_bytes(read_url(url))
-    data = path.read_bytes()
-    assert sha(data) == expected, f"Hash mismatch for {path.name}"
+    if path.is_file():
+        data = path.read_bytes()
+        if sha(data) == expected:
+            return data
+    data = fallback.read_bytes() if fallback and fallback.is_file() else None
+    if data is None or sha(data) != expected:
+        data = read_url(url)
+    if sha(data) != expected:
+        raise RuntimeError(f"Hash mismatch for {path.name}")
+    # Use a sibling file so replacement stays on one filesystem, even when
+    # the process or an interrupted update left an invalid entry behind.
+    tmp = tempfile.NamedTemporaryFile(dir=path.parent, delete=False)
+    pending = Path(tmp.name)
+    try:
+        with tmp:
+            tmp.write(data)
+        pending.replace(path)
+    finally:
+        pending.unlink(missing_ok=True)
     return data
 
 
 def toolchain(moon_home: Path | None) -> tuple[Path, dict]:
     old = ROOT / "work/overlap-audit/toolchain"
-    home = moon_home.resolve() if moon_home else old if (old / "bin/moon.exe").is_file() else WORK / "toolchain"
-    executable = home / "bin" / ("moon.exe" if os.name == "nt" else "moon")
-    if not executable.is_file():
+    binary_name = "moon.exe" if os.name == "nt" else "moon"
+    cached = old if (old / "bin" / binary_name).is_file() else WORK / "toolchain"
+    home = moon_home.resolve() if moon_home else cached
+    executable = home / "bin" / binary_name
+    installing = not executable.is_file()
+    if installing:
         home.mkdir(parents=True, exist_ok=True)
         base_url = "https://cli.moonbitlang.com/binaries/0.10.22%2B124d61d05/"
         if platform.system() == "Windows":
@@ -80,10 +101,16 @@ def toolchain(moon_home: Path | None) -> tuple[Path, dict]:
                 archive.extractall(home, filter="data")
         else:
             raise RuntimeError("Supply --moon-home with the pinned toolchain on this platform")
+    # A failed core download can leave a perfectly usable compiler executable.
+    # Retry the missing component independently on automatically managed homes.
+    core_files = (home / "lib/core/moon.mod", home / "lib/core/builtin/moon.pkg")
+    if installing or (moon_home is None and not all(p.is_file() for p in core_files)):
         core = download("https://cli.moonbitlang.com/cores/core-0.10.22%2B124d61d05.tar.gz", WORK / "core.tar.gz", CORE_SHA)
         (home / "lib").mkdir(exist_ok=True)
         with tarfile.open(fileobj=io.BytesIO(core)) as archive:
             archive.extractall(home / "lib", filter="data")
+    if not all(p.is_file() for p in core_files):
+        raise RuntimeError(f"Incomplete MoonBit core sources under {home / 'lib/core'}")
     if platform.system() == "Linux":
         # The pinned official Linux tar stores its ELF tools as mode 0664,
         # including bin/internal/tcc. Repair first installs and existing caches
@@ -104,55 +131,80 @@ def toolchain(moon_home: Path | None) -> tuple[Path, dict]:
     return executable, env
 
 
+def sync_consumer_sources() -> dict[str, str]:
+    """Check the generated source set before refreshing any consumer file."""
+    inputs = {Path("archive/moon.pkg"): ROOT / "archive/moon.pkg"}
+    for path in sorted((ROOT / "archive").glob("*.mbt")):
+        if path.name.endswith(("_wbtest.mbt", "_test.mbt", "_bench.mbt")):
+            continue
+        inputs[Path("archive") / path.name] = path
+    for path in sorted(TEMPLATES.rglob("*.template")):
+        inputs[path.relative_to(TEMPLATES).with_suffix("")] = path
+    expected = set(inputs) | {Path("moon.pkg")}
+    # Only direct children of the generated packages participate in the build.
+    # An older, independent cmd package may coexist with cmd/driver and cmd/regions.
+    for folder in sorted({name.parent for name in expected}):
+        for path in (CONSUMER / folder).glob("*"):
+            if not path.is_file():
+                continue
+            filename = path.name
+            name = path.relative_to(CONSUMER)
+            manifest = filename in {"moon.mod", "moon.mod.json", "moon.pkg", "moon.pkg.json", "moon.work"}
+            if name not in expected and (manifest or filename.endswith((".mbt", ".mbt.md"))):
+                raise RuntimeError(f"Unexpected consumer source {name}. Move it outside {CONSUMER} and retry.")
+    source_hashes = {}
+    for name, path in inputs.items():
+        destination = CONSUMER / name
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        data = path.read_bytes()
+        destination.write_bytes(data)
+        if destination.read_bytes() != data:
+            raise RuntimeError(f"Consumer copy differs from {path}")
+        source_hashes[path.relative_to(ROOT).as_posix()] = sha(data)
+    (CONSUMER / "moon.pkg").write_text("", encoding="utf-8")
+    return source_hashes
+
+
+def verify_dependency(data: bytes, installed: Path) -> tuple[dict[str, str], dict[str, str]]:
+    """Keep the nine production sources separate from the build manifests."""
+    with zipfile.ZipFile(io.BytesIO(data)) as archive:
+        sources = {name for name in archive.namelist() if name.startswith("core/")
+                   and name.endswith(".mbt") and not name.endswith(("_wbtest.mbt", "_test.mbt"))}
+        present = {p.relative_to(installed).as_posix() for p in (installed / "core").glob("*.mbt")
+                   if not p.name.endswith(("_wbtest.mbt", "_test.mbt"))}
+        if len(sources) != 9 or sources != present:
+            raise RuntimeError("Pinned dependency must have exactly the nine published production core sources")
+        hashes = {}
+        for name in [*sorted(sources), "moon.mod", "core/moon.pkg"]:
+            content = (installed / name).read_bytes()
+            if content != archive.read(name):
+                raise RuntimeError("Installed dependency differs from published package: " + name)
+            hashes[name] = sha(content)
+    manifests = {name: hashes.pop(name) for name in ("moon.mod", "core/moon.pkg")}
+    return hashes, manifests
+
+
 def prepare(moon_home: Path | None = None) -> dict:
     WORK.mkdir(parents=True, exist_ok=True)
     CONSUMER.mkdir(parents=True, exist_ok=True)
+    source_hashes = sync_consumer_sources()
     moon, env = toolchain(moon_home)
     # Official core archives contain source, not prebuilt backend bundles.
     # Build incrementally so a warm cache cannot hide a clean-checkout failure.
     subprocess.run([str(moon), "bundle", "--target", "js"],
                    cwd=Path(env["MOON_HOME"]) / "lib/core", env=env, check=True)
-    source_hashes = {}
-    for path in sorted((ROOT / "archive").glob("*.mbt")):
-        if path.name.endswith(("_wbtest.mbt", "_test.mbt", "_bench.mbt")):
-            continue
-        destination = CONSUMER / "archive" / path.name
-        destination.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(path, destination)
-        source_hashes["archive/" + path.name] = sha(path.read_bytes())
-        assert destination.read_bytes() == path.read_bytes()
-    shutil.copyfile(ROOT / "archive/moon.pkg", CONSUMER / "archive/moon.pkg")
-    for path in sorted(TEMPLATES.rglob("*.template")):
-        name = path.relative_to(TEMPLATES).with_suffix("")
-        destination = CONSUMER / name
-        destination.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(path, destination)
-        source_hashes["integrations/zsy_archive/" + path.relative_to(TEMPLATES).as_posix()] = sha(path.read_bytes())
-    (CONSUMER / "moon.pkg").write_text("", encoding="utf-8")
     installed = CONSUMER / ".mooncakes" / MODULE
     if not (installed / "moon.mod").is_file():
         subprocess.run([str(moon), "update"], cwd=CONSUMER, env=env, check=True)
     package_url = f"https://download.mooncakes.io/user/{MODULE}/{VERSION}.zip"
     package_cache = WORK / f"upstream-{VERSION}.zip"
     previous_cache = ROOT / "work/overlap-audit" / f"upstream-{VERSION}.zip"
-    if not package_cache.is_file() and previous_cache.is_file() and sha(previous_cache.read_bytes()) == PACKAGE_SHA:
-        shutil.copyfile(previous_cache, package_cache)
-    data = download(package_url, package_cache, PACKAGE_SHA)
+    data = download(package_url, package_cache, PACKAGE_SHA, fallback=previous_cache)
     # In this CLI version update refreshes the index; the first build installs
     # module files. Compile first, then verify installed sources before running
     # any codec or smoke test. This also repairs manifest-only partial caches.
     subprocess.run([str(moon), "build", "cmd/driver", "--target", "js", "--deny-warn"], cwd=CONSUMER, env=env, check=True)
-    dependency_hashes = {}
-    with zipfile.ZipFile(io.BytesIO(data)) as archive:
-        for path in sorted((installed / "core").glob("*.mbt")):
-            if path.name.endswith(("_wbtest.mbt", "_test.mbt")):
-                continue
-            name = "core/" + path.name
-            names = [n for n in archive.namelist() if n == name or n.endswith("/" + name)]
-            assert len(names) == 1, name
-            assert path.read_bytes() == archive.read(names[0]), "Installed dependency differs from published package: " + name
-            dependency_hashes[name] = sha(path.read_bytes())
-    assert len(dependency_hashes) == 9, "Pinned dependency must have all nine verified production core files"
+    dependency_hashes, manifest_hashes = verify_dependency(data, installed)
     for directory in (CONSUMER / "core", CONSUMER / "reference"):
         assert not directory.exists(), "A copied reference codec must not replace the registry dependency"
     current = {}
@@ -164,7 +216,8 @@ def prepare(moon_home: Path | None = None) -> dict:
                    for name, row in current.items()}
     receipt = dict(module=MODULE, version=VERSION, package_url=package_url, package_sha256=PACKAGE_SHA,
                    kind="real MoonBit registry dependency; no vendored codec", dependency_files=dependency_hashes,
-                   archive_source_files=source_hashes, driver_sha256=sha(DRIVER.read_bytes()), current_upstream=current,
+                   dependency_manifests=manifest_hashes, archive_source_files=source_hashes,
+                   driver_sha256=sha(DRIVER.read_bytes()), current_upstream=current,
                    toolchain=TOOLCHAIN_VERSION, node=subprocess.check_output(["node", "--version"], text=True).strip())
     (WORK / "reuse-receipt.json").write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
     return receipt
