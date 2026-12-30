@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: BSD-3-Clause
 
 ///|
+#derive(Eq, @debug.Debug)
 pub(all) struct BaselineScanOptions {
   components : Array[Int32]
   near : Int32
@@ -10,7 +11,7 @@ pub(all) struct BaselineScanOptions {
   mapping_selectors : Array[Int32]
   restart_interval : UInt64
   tables : Array[MappingTable]
-} derive(Eq, @debug.Debug)
+}
 
 ///|
 pub fn BaselineScanOptions::new(
@@ -36,6 +37,7 @@ pub fn BaselineScanOptions::new(
 }
 
 ///|
+#derive(Eq, @debug.Debug)
 pub(all) struct BaselineEncodeOptions {
   scans : Array[BaselineScanOptions]
   tables : Array[MappingTable]
@@ -45,7 +47,7 @@ pub(all) struct BaselineEncodeOptions {
   dimension_bytes : Int32
   restart_bytes : Int32
   dnl_bytes : Int32
-} derive(Eq, @debug.Debug)
+}
 
 ///|
 pub fn BaselineEncodeOptions::default() -> BaselineEncodeOptions {
@@ -114,12 +116,12 @@ pub fn encode_mapping_tables(
 ) -> Bytes raise JlsError {
   let cache = MappingTables::new(limits~)
   let out = @buffer.Buffer::Buffer()
-  out.write_bytes(b"\xff\xd8"[:])
+  out.write_bytesview(b"\xff\xd8"[:])
   baseline_write_tables(out, tables, cache, limits, true)
   guard out.length() <= limits.compressed_bytes - 2 else {
     raise Limit(0, "table stream exceeds budget")
   }
-  out.write_bytes(b"\xff\xd9"[:])
+  out.write_bytesview(b"\xff\xd9"[:])
   let bytes = out.to_bytes()
   ignore(inspect_baseline(bytes[:], limits~))
   bytes
@@ -140,7 +142,7 @@ pub fn encode_baseline(
   }
   let cache = MappingTables::new(limits~)
   let out = @buffer.Buffer::Buffer()
-  out.write_bytes(b"\xff\xd8"[:])
+  out.write_bytesview(b"\xff\xd8"[:])
   baseline_write_tables(
     out,
     options.tables,
@@ -178,8 +180,8 @@ pub fn encode_baseline(
     )
     dimension_payload.write_byte(b'\x04')
     dimension_payload.write_byte(width.length().to_byte())
-    dimension_payload.write_bytes(height[:])
-    dimension_payload.write_bytes(width[:])
+    dimension_payload.write_bytesview(height[:])
+    dimension_payload.write_bytesview(width[:])
   }
   if extended && options.dimensions_before_frame {
     append_segment(
@@ -314,7 +316,7 @@ pub fn encode_baseline(
     guard entropy.length() <= limits.compressed_bytes - out.length() else {
       raise Limit(0, "scan entropy exceeds byte budget")
     }
-    out.write_bytes(entropy[:])
+    out.write_bytesview(entropy[:])
     if options.deferred_height && scan_index == 0 {
       let dnl = baseline_write_unsigned(
         frame.height.to_uint64(),
@@ -329,7 +331,7 @@ pub fn encode_baseline(
   guard out.length() <= limits.compressed_bytes - 2 else {
     raise Limit(0, "EOI exceeds output budget")
   }
-  out.write_bytes(b"\xff\xd9"[:])
+  out.write_bytesview(b"\xff\xd9"[:])
   let bytes = out.to_bytes()
   // Inspection of abbreviated output needs the same supplied external tables.
   ignore(

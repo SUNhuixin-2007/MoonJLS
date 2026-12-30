@@ -1,6 +1,6 @@
 import {
   "SHX-ai-nb/moonjls_archive_consumer/archive" @store,
-  "SHX-ai-nb/moonjls_archive_consumer/adapter" @adapter,
+  "SHX-ai-nb/moonjls_archive_consumer/adapter",
 }
 
 pkgtype(kind: "executable")

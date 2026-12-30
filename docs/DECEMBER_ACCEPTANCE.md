@@ -6,6 +6,21 @@
 
 **验收范围**　[十二月申报书](../PROPOSAL.md) 的三项应用场景和同一 Reader 的连续查询均有逐项记录。报名基础为 0.3.0，0.4.0 完成连续查询与重叠瓦片合并，0.5.0 增加流式读取和有效像素统计，0.6.0 支持 HTTP 合并读取、跨帧分析和无重编码抽帧。[开发记录与版本](SUBMISSION_STATUS.md) · [Issue #1](https://github.com/SUNhuixin-2007/MoonJLS/issues/1) · [PR #2](https://github.com/SUNhuixin-2007/MoonJLS/pull/2)
 
+## 0.7.1 编译器兼容与复验
+
+报名时的三项场景、归档格式和对外 API 保持不变。编译器及标准库统一固定到 `1.0.0-rc3+59b6157b9`。旧版 JS 与 Wasm-GC 的检查摘要分别为 95、94 个警告，另有命令行包清单诊断。迁移使用前置 `#derive`、`write_bytesview`、`foreign_library` 和源文件中的 `#export_name`，移除了原 `moon.mod` 的警告豁免。兼容工具与真实适配器的 JSON 入口共同执行 16 层容器限额，保留重复键拒绝、数字原文和字符串转义处理。
+
+| 范围 | 复核方法与通过条件 |
+| --- | --- |
+| 主工程 | JS、Wasm、Wasm-GC、Native 分别在 Debug、Release 严格检查、构建、测试，每组至少 156 项且无失败。格式及生成接口无漂移 |
+| 真实上游 | 从注册表安装固定的 0.10.1，逐字节核对 9 份生产文件及两份清单。JS、Wasm-GC、Native 各模式 8 项。上游清单未声明经典 Wasm |
+| 独立消费 | 从打包文件或注册表安装，各自新建空消费项目，在上游支持的三个后端分别跑两种模式，每组 9 项。工作区候选包与正式发布包的回执分开保留 |
+| 区域和缺测 | [同输入报告](ARCHIVE_UPSTREAM_VALIDATION.json)覆盖 5 组输入。灰度窗口 96 个有效位置和 3 个缺测位置。RGB 窗口 6 个缺测像素，另有 5 个有效像素的第一通道等于 NoData，最大有效误差为 3 |
+| 真实压缩块和损坏 | [合成整数帧](ARCHIVE_DENSE.json)编码出 8,320 个非空块，按 8,192 与 128 分批校验，累计解码 2,099,200 个样本。损坏末块定位到编号 8319、帧号 1、坐标 (1024, 1008)。前缀仍可单独验证，少一个样本的总预算会被拒绝 |
+| HTTP Range | [回环测试](ARCHIVE_HTTP.json)核查强 ETag、If-Match、范围和字节数。7 次 GET 共 5,736 字节，检查错误范围、变化的对象、短响应和损坏载荷 |
+
+[公开 CI](https://github.com/SUNhuixin-2007/MoonJLS/actions/workflows/check.yml)在每次推送后运行，产物名带完整提交 SHA。核对时匹配运行记录中的提交、随附 `rc3.json` 的 commit 和所检出的源码。CI 产物含候选包和安装结果，正式发行物由下方的注册表命令单独验证。旧版报告仅代表各自的版本。
+
 ## 0.7.0 大归档校验
 
 [三轮检查及复测](ARCHIVE_REVIEW_LOCAL.md)覆盖清单数字精度、逐帧读取、分批校验和报告来源。运行 `python scripts/test_archive_dense.py` 可生成两帧 12 位合成图，校验 8,320 个非空瓦片，再破坏最后一块检查定位结果。两批共解码 2,099,200 个样本。[命令与预算](ARCHIVE_API.md#大归档分批校验) · [实测记录](ARCHIVE_DENSE.json) · [0.7.0 安装页](https://mooncakes.io/docs/SHX-ai-nb/moonjls@0.7.0)
@@ -80,15 +95,13 @@ python scripts/demo_regions.py
 
 ## 检查命令
 
-主工程使用 moonc 0.10.17，实际适配器使用脚本固定的 0.10.22。下列命令分别检查主工程、真实上游、文件工具和许可。
+Python 3.13、Node.js 22 或 24、Windows x64 或 Linux x64 及本机 C 编译环境。Windows 使用 x64 MSVC 和 Windows SDK。第一条命令为各后端准备 RC3 工具链并检查主工程，第二条命令独立构建上游适配器及示例驱动。首次运行需联网。可直接在仓库根目录执行。
 
 ```sh
-moon fmt --check
-moon check --target all --deny-warn
-moon build --target js,wasm,wasm-gc --deny-warn
-moon test --target js,wasm,wasm-gc --deny-warn
-moon info
-python scripts/test_archive_upstream.py
+python scripts/check_rc3.py
+python scripts/test_archive_upstream.py --native
+node scripts/test_bridge_exports.mjs
+python scripts/demo_regions.py
 python scripts/test_archive_file_cli.py
 python scripts/test_archive_inputs.py
 python scripts/test_archive_verification.py
@@ -101,13 +114,11 @@ python scripts/check_distribution.py
 python scripts/test_distribution.py
 ```
 
-[0.6.0 工程 CI](https://github.com/SUNhuixin-2007/MoonJLS/actions/runs/48739127217) 在 Linux 另行执行 `moon build --target all --deny-warn`、`moon test --target all --deny-warn` 和 `python scripts/test_archive_upstream.py --native`。根工程 JS、Wasm、Wasm-GC、Linux native 各通过 146 项。真实适配器在 JS、Wasm-GC 和 Linux native 通过。经典 Wasm 只覆盖通用核心，上游未声明该目标。Windows native 未在本机运行。
-
-核验正式发行物可执行 `python scripts/check_archive_consumer.py --version 0.7.0`。它建立新消费目录，直接依赖注册表包，校验安装来源、随包许可及模板，另测合并读取、跨帧误差区间、子档导出、全缺失瓦片和三种分批校验入口。不会用仓库里的 archive 源码替代安装包。旧版可传 `--version 0.3.0`，只测其已有接口。
+正式包独立核验命令为 `python scripts/check_archive_consumer.py --version 0.7.1 --native`。脚本从公开分发包提取实际适配器和测试，核对安装文件及许可证。依赖目录初始为空，允许工具链共用下载缓存。验证未发布的候选包时另加 `--local-zip 候选包路径`。少于全部后端的结果只作为对应平台的单独证据。
 
 ## 本期增量与边界
 
-- [十二月变更](SUBMISSION_STATUS.md)保留提交历史。归档生产核心 1,900 行，适配器与文件桥接模板 473 行，共 2,373 行。历史兼容核心另列 5,814 行。全工程生产 `.mbt` 共 7,714 行，其中包含归档生产核心，不含模板。统计不含依赖、测试、样例和生成文件。[分项统计](ARCHIVE_SCOPE.json)
+- [十二月变更](SUBMISSION_STATUS.md)中独立实现的是归档索引、区域调度、有效性掩码、统计、子档导出和校验。`archive/` 的生产实现为 1,900 行，与 0.7.0 相同。旧兼容核心另计 5,814 行。RC3 格式化后适配器 126 行，宿主桥接模板 619 行。[分项统计](ARCHIVE_SCOPE.json)中归档核心加模板为 2,645 行，较 0.7.0 的 2,373 行变化包含格式化和导出迁移，不据此申报新功能。主工程 7,714 行已包含归档核心，不能再次相加。
 - 归档格式为 [MJLSAR01 v1](ARCHIVE_FORMAT.md)。查小区域仍需解码完整相交瓦片。两组小图的首次读取字节高于整图 JLS。索引驻留内存，CRC-32 用于发现意外损坏，不能恢复坏像素。
 - 常规回归使用可重建的合成整数帧，另列三张公开预览图的核验。跨 4 GiB 的验证使用虚拟 Source 和实际 JPEG-LS 瓦片，不代表同等大小的实盘速度。ITU 参考程序和原图集仅限合规测试，未打入发布包。缺少授权参考程序的环境会明确标记未执行的独立核验。
 - 资料依据[十二月官方验收说明](https://github.com/moonbitlang/Hackathon2026/blob/7d21879969c2b321d3f5deb37d631028272ef935/src/App.tsx#L213-L236)和报名初审通过通知整理。这里记录工程结果，赛事验收结论由组委会给出。

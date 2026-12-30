@@ -346,7 +346,7 @@ fn append_segment(
   out.write_byte(b'\xff')
   out.write_byte(marker.to_byte())
   marker_write_u16(out, payload.length() + 2)
-  out.write_bytes(payload)
+  out.write_bytesview(payload)
 }
 
 ///|
@@ -428,7 +428,7 @@ pub fn encode(
   }
   check_encoding_budget(image.frame, options, preset, limits)
   let out = @buffer.Buffer::Buffer()
-  out.write_bytes(b"\xff\xd8"[:])
+  out.write_bytesview(b"\xff\xd8"[:])
   write_frame(out, image.frame, limits)
   let default = Preset::defaults(
     (1 << image.frame.bits_per_sample) - 1,
@@ -455,12 +455,12 @@ pub fn encode(
     guard entropy.length() <= limits.compressed_bytes - out.length() else {
       raise Limit(out.length(), "codestream entropy exceeds budget")
     }
-    out.write_bytes(entropy[:])
+    out.write_bytesview(entropy[:])
   }
   guard out.length() <= limits.compressed_bytes - 2 else {
     raise Limit(out.length(), "codestream end exceeds budget")
   }
-  out.write_bytes(b"\xff\xd9"[:])
+  out.write_bytesview(b"\xff\xd9"[:])
   out.to_bytes()
 }
 

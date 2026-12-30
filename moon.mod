@@ -1,6 +1,6 @@
 name = "SHX-ai-nb/moonjls"
 
-version = "0.7.0"
+version = "0.7.1"
 
 license = "BSD-3-Clause AND Apache-2.0"
 
@@ -13,5 +13,3 @@ description = "Indexed multi-frame JPEG-LS archives with NoData-aware region rea
 keywords = [ "jpeg-ls", "charls", "image", "compression", "wasm" ]
 
 preferred_target = "wasm-gc"
-
-warnings = "-implicit_impl_as_method"

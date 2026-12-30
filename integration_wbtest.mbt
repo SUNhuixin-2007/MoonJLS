@@ -54,7 +54,7 @@ test "row pull and push encoders agree with complete-image coding" {
           let out = @buffer.Buffer::Buffer()
           let encoder = RowEncoder::new(
             image.frame,
-            b => out.write_bytes(b[:]),
+            b => out.write_bytesview(b[:]),
             options~,
           )
           for y in 0..<image.frame.height {
@@ -202,8 +202,8 @@ test "codestream framing survives every boundary and concatenation" {
     interleave: Line,
   })
   let combined = @buffer.Buffer::Buffer()
-  combined.write_bytes(first[:])
-  combined.write_bytes(second[:])
+  combined.write_bytesview(first[:])
+  combined.write_bytesview(second[:])
   let bytes = combined.to_bytes()
   for size in 1..<=bytes.length() {
     let framer = CodestreamFramer::new()
@@ -263,7 +263,7 @@ test "PAM handles alpha, big endian, binary separators and incremental writes" {
       assert_eq(parsed.encode(), bytes)
       let out = @buffer.Buffer::Buffer()
       let length = write_pam_rows(image.frame, y => image.row(y), b => {
-        out.write_bytes(b[:])
+        out.write_bytesview(b[:])
       })
       assert_eq(length, bytes.length().to_uint64())
       assert_eq(out.to_bytes(), bytes)
@@ -395,7 +395,7 @@ test "complete decoder rejects all truncations, trailing bytes and small budgets
     expect_jls_error(() => ignore(decode(bytes[:end])))
   }
   let extra = @buffer.Buffer::Buffer()
-  extra.write_bytes(bytes[:])
+  extra.write_bytesview(bytes[:])
   extra.write_byte(b'\x00')
   expect_jls_error(() => ignore(decode(extra.to_bytes()[:])))
   expect_jls_error(() => {
@@ -476,7 +476,7 @@ test "sample custom RESET has explicit local reconstruction evidence" {
   let out = @buffer.Buffer::Buffer()
   let encoder = RowEncoder::new(
     image.frame,
-    b => out.write_bytes(b[:]),
+    b => out.write_bytesview(b[:]),
     options~,
   )
   for y in 0..<image.frame.height {

@@ -123,7 +123,7 @@ pub fn encode_restarted(
     restart_interval=interval,
   )
   let out = @buffer.Buffer::Buffer()
-  out.write_bytes(b"\xff\xd8"[:])
+  out.write_bytesview(b"\xff\xd8"[:])
   write_frame(out, frame, limits)
   let defaults = Preset::defaults(
     (1 << frame.bits_per_sample) - 1,
@@ -166,7 +166,7 @@ pub fn encode_restarted(
       guard bytes.length() <= limits.compressed_bytes - out.length() else {
         raise Limit(0, "restart output exceeds byte budget")
       }
-      out.write_bytes(bytes[:])
+      out.write_bytesview(bytes[:])
       start_row += rows
       if start_row < frame.height {
         guard 2 <= limits.compressed_bytes - out.length() else {
@@ -181,6 +181,6 @@ pub fn encode_restarted(
   guard 2 <= limits.compressed_bytes - out.length() else {
     raise Limit(0, "EOI exceeds byte budget")
   }
-  out.write_bytes(b"\xff\xd9"[:])
+  out.write_bytesview(b"\xff\xd9"[:])
   out.to_bytes()
 }

@@ -17,13 +17,14 @@ pub fn JlsError::describe(self : JlsError) -> String {
 }
 
 ///|
+#derive(Eq, @debug.Debug)
 pub(all) struct Limits {
   pixels : Int32
   samples : Int32
   compressed_bytes : Int32
   metadata_bytes : Int32
   segments : Int32
-} derive(Eq, @debug.Debug)
+}
 
 ///|
 pub fn Limits::default() -> Limits {
@@ -37,37 +38,41 @@ pub fn Limits::default() -> Limits {
 }
 
 ///|
+#derive(Eq, @debug.Debug)
 pub(all) enum Interleave {
   None
   Line
   Sample
-} derive(Eq, @debug.Debug)
+}
 
 ///|
+#derive(Eq, @debug.Debug)
 pub(all) struct Frame {
   width : Int32
   height : Int32
   bits_per_sample : Int32
   components : Int32
-} derive(Eq, @debug.Debug)
+}
 
 ///|
 /// Canonical row-major, pixel-interleaved unsigned samples, regardless of the
 /// codestream's interleave mode. Values stay exact up to unsigned 16 bits.
+#derive(Eq, @debug.Debug)
 pub(all) struct Image {
   frame : Frame
   samples : Array[Int32]
-} derive(Eq, @debug.Debug)
+}
 
 ///|
 /// A zero field selects its standard default; resolved presets contain no zeros.
+#derive(Eq, @debug.Debug)
 pub(all) struct Preset {
   maximum : Int32
   threshold1 : Int32
   threshold2 : Int32
   threshold3 : Int32
   reset : Int32
-} derive(Eq, @debug.Debug)
+}
 
 ///|
 pub fn Preset::automatic() -> Preset {
@@ -75,11 +80,12 @@ pub fn Preset::automatic() -> Preset {
 }
 
 ///|
+#derive(Eq, @debug.Debug)
 pub(all) struct EncodeOptions {
   near : Int32
   interleave : Interleave
   preset : Preset
-} derive(Eq, @debug.Debug)
+}
 
 ///|
 pub fn EncodeOptions::default() -> EncodeOptions {
@@ -87,13 +93,15 @@ pub fn EncodeOptions::default() -> EncodeOptions {
 }
 
 ///|
+#derive(Eq, @debug.Debug)
 pub(all) struct Segment {
   marker : Int32
   offset : Int32
   data : Bytes
-} derive(Eq, @debug.Debug)
+}
 
 ///|
+#derive(Eq, @debug.Debug)
 pub(all) struct ScanInfo {
   components : Array[Int32]
   near : Int32
@@ -102,12 +110,13 @@ pub(all) struct ScanInfo {
   entropy_offset : Int32
   entropy_end : Int32
   restart_interval : Int32
-} derive(Eq, @debug.Debug)
+}
 
 ///|
+#derive(Eq, @debug.Debug)
 pub(all) struct Info {
   frame : Frame
   scans : Array[ScanInfo]
   metadata : Array[Segment]
   consumed : Int32
-} derive(Eq, @debug.Debug)
+}

@@ -10,21 +10,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: hustcer/setup-moonbit@v1
-        with:
-          version: '0.10.17+093cb8f9c'
-          core-version: '0.10.17+093cb8f9c'
-      - run: moon version --all
       - uses: actions/setup-node@v4
         with:
           node-version: 22
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13'
-      - run: moon fmt --check
-      - run: moon check --target all --deny-warn
-      - run: moon build --target all --deny-warn
-      - run: moon test --target all --deny-warn
+      - name: Pinned MoonBit 1.0.0-rc3+59b6157b9 · fmt, info, strict check/build/test in Debug and Release
+        run: python scripts/check_rc3.py --github
+      - name: Install the candidate in a fresh workspace before any report is regenerated
+        run: |
+          moon package
+          python scripts/check_distribution.py --archive _build/publish/SHX-ai-nb-moonjls-0.7.1.zip
+          python scripts/check_archive_consumer.py --version 0.7.1 --native --local-zip _build/publish/SHX-ai-nb-moonjls-0.7.1.zip
       - run: moon run cmd/demo --target js --deny-warn
       - run: python scripts/count_loc.py --minimum 4000
       - run: python scripts/archive_scope.py
@@ -52,11 +50,14 @@ jobs:
       - name: Real ecosystem codec reuse and indexed archive files
         run: |
           python scripts/test_archive_upstream.py --native
+          node scripts/test_bridge_exports.mjs
           python scripts/demo_regions.py
           python examples/archive/preview.py
           python scripts/test_archive_file_cli.py
           python scripts/test_archive_inputs.py
           python scripts/test_archive_verification.py
+      - name: Verify 8,320 nonempty tiles, corrupt tail and HTTP ranges
+        run: |
           python scripts/test_archive_dense.py
           python scripts/test_archive_http.py
           python examples/archive/queries.py
@@ -64,3 +65,19 @@ jobs:
         run: |
           moon info
           git diff --exit-code -- '*.mbti'
+          test -z "$(git ls-files --others --exclude-standard -- '*.mbti')"
+      - name: Preserve the candidate and acceptance evidence for this revision
+        uses: actions/upload-artifact@v4
+        with:
+          name: moonjls-0.7.1-${{ github.sha }}
+          if-no-files-found: error
+          path: |
+            _build/publish/SHX-ai-nb-moonjls-0.7.1.zip
+            work/validation/rc3.json
+            work/validation/archive-dense.json
+            work/archive-consumer/local-0.7.1.json
+            work/archive-upstream/demo_regions.json
+            docs/ARCHIVE_HTTP.json
+            docs/ARCHIVE_SCOPE.json
+            docs/ARCHIVE_FILE_VALIDATION.json
+            docs/ARCHIVE_UPSTREAM_VALIDATION.json

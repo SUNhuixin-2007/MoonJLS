@@ -1,13 +1,14 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "SHX-ai-nb/moonjls"
 
 import {
   "moonbitlang/core/buffer",
   "moonbitlang/core/debug",
+  "moonbitlang/core/json",
 }
 
 // Values
-pub fn baseline_bridge(String, Json, limits? : Limits) -> Json raise JlsError
+pub fn baseline_bridge(String, @json.Json, limits? : Limits) -> @json.Json raise JlsError
 
 pub fn compare_images(Image, Image, limits? : Limits) -> ErrorMetrics raise JlsError
 
@@ -85,19 +86,21 @@ pub(all) suberror JlsError {
 pub fn JlsError::describe(Self) -> String
 
 // Types and methods
+#derive(Eq, @debug.Debug)
 pub(all) struct BaselineComponent {
   id : Int32
   horizontal_sampling : Int32
   vertical_sampling : Int32
-} derive(Eq, @debug.Debug)
+}
 
+#derive(Eq, @debug.Debug)
 pub(all) struct BaselineDecoded {
   coded_image : BaselineImage
   planes : Array[BaselineOutput]
   info : BaselineInfo
-} derive(Eq, @debug.Debug)
+}
 pub fn BaselineDecoded::to_image(Self, limits? : Limits) -> Image raise JlsError
-pub fn BaselineDecoded::to_json(Self) -> Json
+pub fn BaselineDecoded::to_json(Self) -> @json.Json
 
 pub struct BaselineDecoder {
   mut tables : MappingTables
@@ -108,6 +111,7 @@ pub fn BaselineDecoder::inspect(Self, BytesView) -> BaselineInfo raise JlsError
 pub fn BaselineDecoder::install(Self, BytesView) -> Unit raise JlsError
 pub fn BaselineDecoder::new(limits? : Limits) -> Self raise JlsError
 
+#derive(Eq, @debug.Debug)
 pub(all) struct BaselineEncodeOptions {
   scans : Array[BaselineScanOptions]
   tables : Array[MappingTable]
@@ -117,42 +121,47 @@ pub(all) struct BaselineEncodeOptions {
   dimension_bytes : Int32
   restart_bytes : Int32
   dnl_bytes : Int32
-} derive(Eq, @debug.Debug)
+}
 pub fn BaselineEncodeOptions::default() -> Self
-pub fn BaselineEncodeOptions::from_json(Json, limits? : Limits) -> Self raise JlsError
+pub fn BaselineEncodeOptions::from_json(@json.Json, limits? : Limits) -> Self raise JlsError
 
+#derive(Eq, @debug.Debug)
 pub(all) struct BaselineFrame {
   width : Int32
   height : Int32
   bits_per_sample : Int32
   components : Array[BaselineComponent]
-} derive(Eq, @debug.Debug)
-pub fn BaselineFrame::from_json(Json, limits? : Limits) -> Self raise JlsError
+}
+pub fn BaselineFrame::from_json(@json.Json, limits? : Limits) -> Self raise JlsError
 pub fn BaselineFrame::plane_dimensions(Self, Int32) -> (Int32, Int32) raise JlsError
-pub fn BaselineFrame::to_json(Self) -> Json
+pub fn BaselineFrame::to_json(Self) -> @json.Json
 pub fn BaselineFrame::validate(Self, limits? : Limits) -> Unit raise JlsError
 
+#derive(Eq, @debug.Debug)
 pub(all) struct BaselineImage {
   frame : BaselineFrame
   planes : Array[Plane]
-} derive(Eq, @debug.Debug)
-pub fn BaselineImage::from_json(Json, limits? : Limits) -> Self raise JlsError
-pub fn BaselineImage::to_json(Self) -> Json
+}
+pub fn BaselineImage::from_json(@json.Json, limits? : Limits) -> Self raise JlsError
+pub fn BaselineImage::to_json(Self) -> @json.Json
 pub fn BaselineImage::validate(Self, maximum? : Int32, limits? : Limits) -> Unit raise JlsError
 
+#derive(Eq, @debug.Debug)
 pub(all) struct BaselineInfo {
   frame : BaselineFrame?
   scans : Array[BaselineScan]
   metadata : Array[Segment]
   consumed : Int32
-} derive(Eq, @debug.Debug)
-pub fn BaselineInfo::to_json(Self) -> Json
+}
+pub fn BaselineInfo::to_json(Self) -> @json.Json
 
+#derive(Eq, @debug.Debug)
 pub(all) enum BaselineOutput {
   Samples(Plane)
   Mapped(MappedPlane)
-} derive(Eq, @debug.Debug)
+}
 
+#derive(Eq, @debug.Debug)
 pub(all) struct BaselineScan {
   components : Array[Int32]
   mapping_selectors : Array[Int32]
@@ -164,8 +173,9 @@ pub(all) struct BaselineScan {
   entropy_offset : Int32
   entropy_end : Int32
   restart_interval : UInt64
-} derive(Eq, @debug.Debug)
+}
 
+#derive(Eq, @debug.Debug)
 pub(all) struct BaselineScanOptions {
   components : Array[Int32]
   near : Int32
@@ -175,7 +185,7 @@ pub(all) struct BaselineScanOptions {
   mapping_selectors : Array[Int32]
   restart_interval : UInt64
   tables : Array[MappingTable]
-} derive(Eq, @debug.Debug)
+}
 pub fn BaselineScanOptions::new(Array[Int32], near? : Int32, interleave? : Interleave, preset? : Preset, point_transform? : Int32, mapping_selectors? : Array[Int32], restart_interval? : UInt64, tables? : Array[MappingTable]) -> Self
 
 pub struct ByteSource {
@@ -188,6 +198,7 @@ pub fn ByteSource::read(Self, UInt64, Int32) -> Bytes raise JlsError
 pub fn ByteSource::size(Self) -> UInt64
 pub fn ByteSource::slice(Self, UInt64, UInt64) -> Self raise JlsError
 
+#derive(Eq, @debug.Debug)
 pub(all) struct ChannelMetrics {
   component : Int32
   samples : Int32
@@ -195,7 +206,7 @@ pub(all) struct ChannelMetrics {
   mean_error : Double
   mean_absolute_error : Double
   mean_squared_error : Double
-} derive(Eq, @debug.Debug)
+}
 
 pub struct CodestreamFramer {
   limits : Limits
@@ -218,30 +229,34 @@ pub fn CodestreamFramer::input_bytes(Self) -> UInt64
 pub fn CodestreamFramer::new(limits? : Limits, batch_images? : Int32) -> Self raise JlsError
 pub fn CodestreamFramer::reset(Self) -> Unit
 
+#derive(Eq, @debug.Debug)
 pub(all) enum ColorTransform {
   Identity
   Hp1
   Hp2
   Hp3
-} derive(Eq, @debug.Debug)
+}
 pub fn ColorTransform::code(Self) -> Int32
 pub fn ColorTransform::from_code(Int32) -> Self raise JlsError
 
+#derive(Eq, @debug.Debug)
 pub(all) struct EncodeOptions {
   near : Int32
   interleave : Interleave
   preset : Preset
-} derive(Eq, @debug.Debug)
+}
 pub fn EncodeOptions::default() -> Self
-pub fn EncodeOptions::from_json(Json) -> Self raise JlsError
-pub fn EncodeOptions::to_json(Self) -> Json
+pub fn EncodeOptions::from_json(@json.Json) -> Self raise JlsError
+pub fn EncodeOptions::to_json(Self) -> @json.Json
 
+#derive(Eq, @debug.Debug)
 pub(all) struct EncodingChoice {
   point : RatePoint
   codestream : Bytes
   attempts : Int32
-} derive(Eq, @debug.Debug)
+}
 
+#derive(Eq, @debug.Debug)
 pub(all) struct ErrorMetrics {
   samples : Int32
   maximum_error : Int32
@@ -249,82 +264,89 @@ pub(all) struct ErrorMetrics {
   mean_absolute_error : Double
   mean_squared_error : Double
   channels : Array[ChannelMetrics]
-} derive(Eq, @debug.Debug)
+}
 pub fn ErrorMetrics::psnr(Self, Int32) -> Double? raise JlsError
-pub fn ErrorMetrics::to_json(Self) -> Json
+pub fn ErrorMetrics::to_json(Self) -> @json.Json
 pub fn ErrorMetrics::within_near(Self, Int32) -> Bool raise JlsError
 
+#derive(Eq, @debug.Debug)
 pub(all) struct Frame {
   width : Int32
   height : Int32
   bits_per_sample : Int32
   components : Int32
-} derive(Eq, @debug.Debug)
-pub fn Frame::from_json(Json, limits? : Limits) -> Self raise JlsError
+}
+pub fn Frame::from_json(@json.Json, limits? : Limits) -> Self raise JlsError
 pub fn Frame::packed_size(Self, PixelLayout, limits? : Limits) -> Int32 raise JlsError
 pub fn Frame::sample_count(Self, limits? : Limits) -> Int32 raise JlsError
-pub fn Frame::to_json(Self) -> Json
+pub fn Frame::to_json(Self) -> @json.Json
 
 type FramingState
 
+#derive(Eq, @debug.Debug)
 pub(all) struct Image {
   frame : Frame
   samples : Array[Int32]
-} derive(Eq, @debug.Debug)
+}
 pub fn Image::color_transform(Self, ColorTransform, inverse? : Bool, limits? : Limits) -> Self raise JlsError
 pub fn Image::copy_row_into(Self, Int32, Array[Int32], components? : Array[Int32], limits? : Limits) -> Unit raise JlsError
 pub fn Image::crop(Self, Int32, Int32, Int32, Int32, limits? : Limits) -> Self raise JlsError
-pub fn Image::from_json(Json, limits? : Limits) -> Self raise JlsError
+pub fn Image::from_json(@json.Json, limits? : Limits) -> Self raise JlsError
 pub fn Image::from_packed(Frame, BytesView, layout? : PixelLayout, limits? : Limits) -> Self raise JlsError
 pub fn Image::plane(Self, Int32, limits? : Limits) -> Self raise JlsError
 pub fn Image::row(Self, Int32, limits? : Limits) -> Array[Int32] raise JlsError
 pub fn Image::sample(Self, Int32, Int32, component? : Int32, limits? : Limits) -> Int32 raise JlsError
 pub fn Image::to_baseline(Self, limits? : Limits) -> BaselineImage raise JlsError
-pub fn Image::to_json(Self) -> Json
+pub fn Image::to_json(Self) -> @json.Json
 pub fn Image::to_packed(Self, layout? : PixelLayout, limits? : Limits) -> Bytes raise JlsError
 pub fn Image::validate(Self, maximum? : Int32, limits? : Limits) -> Unit raise JlsError
 pub fn Image::with_plane(Self, Int32, Self, limits? : Limits) -> Self raise JlsError
 
+#derive(Eq, @debug.Debug)
 pub(all) struct Info {
   frame : Frame
   scans : Array[ScanInfo]
   metadata : Array[Segment]
   consumed : Int32
-} derive(Eq, @debug.Debug)
+}
 pub fn Info::color_transform(Self) -> ColorTransform raise JlsError
 pub fn Info::spiff_header(Self, limits? : Limits) -> SpiffHeader? raise JlsError
-pub fn Info::to_json(Self, include_metadata? : Bool, limits? : Limits) -> Json raise JlsError
+pub fn Info::to_json(Self, include_metadata? : Bool, limits? : Limits) -> @json.Json raise JlsError
 
+#derive(Eq, @debug.Debug)
 pub(all) enum Interleave {
   None
   Line
   Sample
-} derive(Eq, @debug.Debug)
+}
 pub fn Interleave::code(Self) -> Int32
 
+#derive(Eq, @debug.Debug)
 pub(all) struct Limits {
   pixels : Int32
   samples : Int32
   compressed_bytes : Int32
   metadata_bytes : Int32
   segments : Int32
-} derive(Eq, @debug.Debug)
+}
 pub fn Limits::default() -> Self
 
+#derive(Eq, @debug.Debug)
 pub(all) struct MappedPlane {
   width : Int32
   height : Int32
   entry_width : Int32
   data : Bytes
-} derive(Eq, @debug.Debug)
+}
 
 type MappingAssembly
 
+#derive(Eq, @debug.Debug)
 pub(all) struct MappingTable {
   id : Int32
   entry_width : Int32
   data : Bytes
-} derive(Eq, @debug.Debug)
+}
 pub fn MappingTable::map_samples(Self, Array[Int32], maximum_bytes? : Int32) -> Bytes raise JlsError
 pub fn MappingTable::to_lse_payloads(Self) -> Array[Bytes] raise JlsError
 
@@ -343,40 +365,45 @@ pub fn MappingTables::new(limits? : Limits) -> Self raise JlsError
 pub fn MappingTables::require(Self, Int32, Int32, at? : Int32) -> MappingTable raise JlsError
 pub fn MappingTables::tables(Self) -> Array[MappingTable]
 
+#derive(Eq, @debug.Debug)
 pub(all) struct PamImage {
   image : Image
   maximum : Int32
   tuple_type : String
-} derive(Eq, @debug.Debug)
+}
 pub fn PamImage::encode(Self, limits? : Limits) -> Bytes raise JlsError
 pub fn PamImage::validate(Self, limits? : Limits) -> Unit raise JlsError
 
+#derive(Eq, @debug.Debug)
 pub(all) struct PixelLayout {
   order : PixelOrder
   storage : SampleStorage
   row_stride : Int32
   plane_stride : Int32
-} derive(Eq, @debug.Debug)
-pub fn PixelLayout::from_json(Json) -> Self raise JlsError
+}
+pub fn PixelLayout::from_json(@json.Json) -> Self raise JlsError
 pub fn PixelLayout::tight(storage? : SampleStorage, order? : PixelOrder) -> Self
-pub fn PixelLayout::to_json(Self) -> Json
+pub fn PixelLayout::to_json(Self) -> @json.Json
 
+#derive(Eq, @debug.Debug)
 pub(all) enum PixelOrder {
   Interleaved
   Planar
-} derive(Eq, @debug.Debug)
+}
 
+#derive(Eq, @debug.Debug)
 pub(all) struct Plane {
   width : Int32
   height : Int32
   samples : Array[Int32]
-} derive(Eq, @debug.Debug)
-pub fn Plane::to_json(Self) -> Json
+}
+pub fn Plane::to_json(Self) -> @json.Json
 
+#derive(Eq, @debug.Debug)
 pub(all) struct PnmImage {
   image : Image
   maximum : Int32
-} derive(Eq, @debug.Debug)
+}
 pub fn PnmImage::encode(Self, ascii? : Bool, limits? : Limits) -> Bytes raise JlsError
 
 pub struct PnmSource {
@@ -395,38 +422,41 @@ pub fn PnmSource::open(ByteSource, start? : UInt64, limits? : Limits) -> Self ra
 pub fn PnmSource::raster_offset(Self) -> UInt64
 pub fn PnmSource::row(Self, Int32, components? : Array[Int32]) -> Array[Int32] raise JlsError
 
+#derive(Eq, @debug.Debug)
 pub(all) struct Preset {
   maximum : Int32
   threshold1 : Int32
   threshold2 : Int32
   threshold3 : Int32
   reset : Int32
-} derive(Eq, @debug.Debug)
+}
 pub fn Preset::automatic() -> Self
 pub fn Preset::defaults(Int32, Int32) -> Self raise JlsError
-pub fn Preset::from_json(Json) -> Self raise JlsError
+pub fn Preset::from_json(@json.Json) -> Self raise JlsError
 pub fn Preset::resolve(Self, Int32, Int32) -> Self raise JlsError
-pub fn Preset::to_json(Self) -> Json
+pub fn Preset::to_json(Self) -> @json.Json
 
+#derive(Eq, @debug.Debug)
 pub(all) struct RatePoint {
   near : Int32
   interleave : Interleave
   compressed_bytes : Int32
   maximum_error : Int32
   mean_squared_error : Double
-} derive(Eq, @debug.Debug)
-pub fn RatePoint::to_json(Self) -> Json
+}
+pub fn RatePoint::to_json(Self) -> @json.Json
 
+#derive(Eq, @debug.Debug)
 pub(all) struct Region {
   x : Int32
   y : Int32
   width : Int32
   height : Int32
-} derive(Eq, @debug.Debug)
-pub fn Region::from_json(Json, Frame) -> Self raise JlsError
+}
+pub fn Region::from_json(@json.Json, Frame) -> Self raise JlsError
 pub fn Region::full(Frame) -> Self
 pub fn Region::intersection(Self, Self) -> Self? raise JlsError
-pub fn Region::to_json(Self) -> Json
+pub fn Region::to_json(Self) -> @json.Json
 pub fn Region::validate(Self, Frame) -> Unit raise JlsError
 
 pub struct RowEncoder {
@@ -460,13 +490,15 @@ pub fn SampleHistogram::sample_count(Self) -> Int32
 pub fn SampleHistogram::subtract(Self, Self) -> Unit raise JlsError
 pub fn SampleHistogram::summary(Self, Int32) -> SampleSummary raise JlsError
 
+#derive(Eq, @debug.Debug)
 pub(all) enum SampleStorage {
   U8
   U16Big
   U16Little
-} derive(Eq, @debug.Debug)
+}
 pub fn SampleStorage::bytes(Self) -> Int32
 
+#derive(Eq, @debug.Debug)
 pub(all) struct SampleSummary {
   samples : Int32
   minimum : Int32
@@ -476,9 +508,10 @@ pub(all) struct SampleSummary {
   mean : Double
   variance : Double
   entropy_bits : Double
-} derive(Eq, @debug.Debug)
-pub fn SampleSummary::to_json(Self) -> Json
+}
+pub fn SampleSummary::to_json(Self) -> @json.Json
 
+#derive(Eq, @debug.Debug)
 pub(all) struct ScanInfo {
   components : Array[Int32]
   near : Int32
@@ -487,24 +520,26 @@ pub(all) struct ScanInfo {
   entropy_offset : Int32
   entropy_end : Int32
   restart_interval : Int32
-} derive(Eq, @debug.Debug)
-pub fn ScanInfo::to_json(Self) -> Json
+}
+pub fn ScanInfo::to_json(Self) -> @json.Json
 
+#derive(Eq, @debug.Debug)
 pub(all) struct Segment {
   marker : Int32
   offset : Int32
   data : Bytes
-} derive(Eq, @debug.Debug)
+}
 
+#derive(Eq, @debug.Debug)
 pub(all) struct SpiffHeader {
   frame : Frame
   color_space : Int32
   resolution_units : Int32
   vertical_resolution : UInt32
   horizontal_resolution : UInt32
-} derive(Eq, @debug.Debug)
+}
 pub fn SpiffHeader::default(Frame) -> Self
-pub fn SpiffHeader::to_json(Self) -> Json
+pub fn SpiffHeader::to_json(Self) -> @json.Json
 pub fn SpiffHeader::validate(Self, limits? : Limits) -> Unit raise JlsError
 
 // Type aliases

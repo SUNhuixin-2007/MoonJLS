@@ -3,15 +3,19 @@
 // No JavaScript Host, reference codec or stand-in tile encoding is involved.
 
 ///|
-fn sample(frame : Int, x : Int, y : Int, c : Int) -> Int {
-  if x == 0 && y == 0 { 1000 } else {
+fn sample(frame : Int32, x : Int32, y : Int32, c : Int32) -> Int32 {
+  if x == 0 && y == 0 {
+    1000
+  } else {
     (frame * 107 + x * 13 + y * 19 + c * 71) % 1001
   }
 }
 
 ///|
-fn valid(frame : Int, x : Int, y : Int) -> Bool {
-  if frame == 1 && x < 8 && y < 7 { false } else {
+fn valid(frame : Int32, x : Int32, y : Int32) -> Bool {
+  if frame == 1 && x < 8 && y < 7 {
+    false
+  } else {
     (x == 0 && y == 0) || (x + y + frame) % 11 != 3
   }
 }
@@ -20,8 +24,8 @@ fn valid(frame : Int, x : Int, y : Int) -> Bool {
 fn check_region(
   reader : @store.Reader,
   codec : @store.Codec,
-  channels : Int,
-  frame : Int,
+  channels : Int32,
+  frame : Int32,
   region : @store.Region,
 ) -> @store.Block raise {
   let block = reader.read_region(frame, region, codec)
@@ -38,7 +42,10 @@ fn check_region(
       assert_eq(block.valid[p], expected_valid)
       for c in 0..<channels {
         if expected_valid {
-          assert_true((block.values[p * channels + c] - sample(frame, sx, sy, c)).abs() <= 3)
+          assert_true(
+            (block.values[p * channels + c] - sample(frame, sx, sy, c)).abs() <=
+            3,
+          )
         } else {
           assert_eq(block.values[p * channels + c], 1000)
         }
@@ -49,11 +56,19 @@ fn check_region(
 }
 
 ///|
-fn exercise(channels : Int) -> Unit raise {
+fn exercise(channels : Int32) -> Unit raise {
   let spec : @store.Spec = {
-    width: 31, height: 19, frames: 3, channels, bits: 10,
-    maximum: 1000, tile_width: 8, tile_height: 7, near: 3,
-    nodata: 1000, metadata: b"actual upstream cross-backend smoke",
+    width: 31,
+    height: 19,
+    frames: 3,
+    channels,
+    bits: 10,
+    maximum: 1000,
+    tile_width: 8,
+    tile_height: 7,
+    near: 3,
+    nodata: 1000,
+    metadata: b"actual upstream cross-backend smoke",
   }
   let codec = @adapter.codec()
   assert_eq(codec.name, "ZSY2221/moon_jpegls@0.10.1")
@@ -64,8 +79,15 @@ fn exercise(channels : Int) -> Unit raise {
     let values = Array::makei(info.sample_count(), i => {
       let p = i / channels
       if mask[p] {
-        sample(info.frame, info.x + p % info.width, info.y + p / info.width, i % channels)
-      } else { 65535 }
+        sample(
+          info.frame,
+          info.x + p % info.width,
+          info.y + p / info.width,
+          i % channels,
+        )
+      } else {
+        65535
+      }
     })
     (values, mask)
   })
@@ -75,29 +97,44 @@ fn exercise(channels : Int) -> Unit raise {
   assert_eq(reader.entries().length(), 36)
   assert_eq(reader.open_stats().tiles_decoded, 0)
   let roi = check_region(reader, codec, channels, 0, {
-    x: 7, y: 5, width: 17, height: 11,
+    x: 7,
+    y: 5,
+    width: 17,
+    height: 11,
   })
   assert_eq(roi.stats.tiles_selected, 9)
   assert_eq(roi.stats.tiles_decoded, 9)
   let missing = check_region(reader, codec, channels, 1, {
-    x: 0, y: 0, width: 8, height: 7,
+    x: 0,
+    y: 0,
+    width: 8,
+    height: 7,
   })
   assert_eq(missing.stats.tiles_selected, 1)
   assert_eq(missing.stats.tiles_decoded, 0)
   assert_eq(missing.stats.range_reads, 0)
   assert_eq(missing.stats.compressed_bytes, 0UL)
   let collision = check_region(reader, codec, channels, 0, {
-    x: 0, y: 0, width: 1, height: 1,
+    x: 0,
+    y: 0,
+    width: 1,
+    height: 1,
   })
   assert_eq(collision.valid, [true])
   let edge = check_region(reader, codec, channels, 2, {
-    x: 30, y: 18, width: 1, height: 1,
+    x: 30,
+    y: 18,
+    width: 1,
+    height: 1,
   })
   assert_eq(edge.stats.tiles_decoded, 1)
   let verified = reader.verify(codec)
   assert_eq(verified.tiles_selected, 36)
   assert_eq(verified.tiles_decoded, 35)
-  assert_eq(verified.decoded_samples, ((31 * 19 * 3 - 8 * 7) * channels).to_uint64())
+  assert_eq(
+    verified.decoded_samples,
+    ((31 * 19 * 3 - 8 * 7) * channels).to_uint64(),
+  )
 }
 
 ///|
@@ -114,23 +151,36 @@ test "actual registry adapter four channels nonfull MAXVAL NEAR masks ROI verify
 test "foreign scan order and component labels reconstruct in SOF channel order" {
   let ids = [82, 0, 66]
   let frame : @codec.FrameInfo = {
-    width: 5, height: 3, bits: 8,
-    components: ids.map(id => { id, h_sampling: 2, v_sampling: 1 }),
+    width: 5,
+    height: 3,
+    bits: 8,
+    components: ids.map(id => { id, h_sampling: 2, v_sampling: 1, }),
   }
   let order = [2, 0, 1]
   let scans : Array[@codec.ScanSpec] = order.map(slot => {
-    component_id: ids[slot], near: 0, preset: @codec.Preset::defaults(),
+    component_id: ids[slot],
+    near: 0,
+    preset: @codec.Preset::defaults(),
   })
   let planar = FixedArray::makei(45, i => order[i / 15] * 50 + i % 15)
   let encoded = @codec.encode_multicomponent(frame, scans, planar)
   let info : @store.TileInfo = {
-    index: 0, frame: 0, x: 0, y: 0, width: 5, height: 3,
-    channels: 3, bits: 8, maximum: 255, near: 0, nodata: 65535,
+    index: 0,
+    frame: 0,
+    x: 0,
+    y: 0,
+    width: 5,
+    height: 3,
+    channels: 3,
+    bits: 8,
+    maximum: 255,
+    near: 0,
+    nodata: 65535,
   }
   let decoded = @adapter.decode(info, encoded)
   assert_eq(decoded, Array::makei(45, i => i % 3 * 50 + i / 3))
   let wrong_near = try {
-    ignore(@adapter.decode({ ..info, near: 1 }, encoded))
+    ignore(@adapter.decode({ ..info, near: 1, }, encoded))
     false
   } catch {
     @store.Codec(_) => true
@@ -142,13 +192,22 @@ test "foreign scan order and component labels reconstruct in SOF channel order" 
 ///|
 test "direct adapter rejects an implicit maximum and truncated tile samples" {
   let info : @store.TileInfo = {
-    index: 0, frame: 0, x: 0, y: 0, width: 2, height: 1,
-    channels: 1, bits: 2, maximum: 1, near: 0, nodata: 65535,
+    index: 0,
+    frame: 0,
+    x: 0,
+    y: 0,
+    width: 2,
+    height: 1,
+    channels: 1,
+    bits: 2,
+    maximum: 1,
+    near: 0,
+    nodata: 65535,
   }
   let wire = @adapter.encode(info, [0, 1])
   assert_eq(@adapter.decode(info, wire), [0, 1])
   let implicit = try {
-    ignore(@adapter.encode({ ..info, maximum: 0 }, [0, 1]))
+    ignore(@adapter.encode({ ..info, maximum: 0, }, [0, 1]))
     false
   } catch {
     @store.Invalid(_) => true
@@ -168,9 +227,17 @@ test "direct adapter rejects an implicit maximum and truncated tile samples" {
 ///|
 test "real JPEG-LS streaming summary fits a single tile and supports stopping" {
   let spec : @store.Spec = {
-    width: 7, height: 5, channels: 1, bits: 16, maximum: 65535,
-    near: 0, frames: 2, tile_width: 3, tile_height: 2,
-    nodata: 103, metadata: b"stream",
+    width: 7,
+    height: 5,
+    channels: 1,
+    bits: 16,
+    maximum: 65535,
+    near: 0,
+    frames: 2,
+    tile_width: 3,
+    tile_height: 2,
+    nodata: 103,
+    metadata: b"stream",
   }
   let codec = @adapter.codec()
   let wire = @store.pack(spec, codec, t => {
@@ -180,9 +247,9 @@ test "real JPEG-LS streaming summary fits a single tile and supports stopping" {
     })
     (values, values.map(v => v != 104))
   })
-  let limits = { ..@store.Limits::default(), max_output_samples: 6 }
+  let limits = { ..@store.Limits::default(), max_output_samples: 6, }
   let reader = @store.Reader::from_bytes(wire, limits~)
-  let area : @store.Region = { x: 0, y: 0, width: 7, height: 5 }
+  let area : @store.Region = { x: 0, y: 0, width: 7, height: 5, }
   let first = reader.stream_region(1, area, codec, (_, _) => false)
   assert_false(first.completed)
   assert_eq(first.output_samples, 6UL)
@@ -200,8 +267,17 @@ test "real JPEG-LS streaming summary fits a single tile and supports stopping" {
 ///|
 test "published codec shares HTTP-sized reads and bounds temporal differences" {
   let spec : @store.Spec = {
-    width: 9, height: 5, frames: 3, channels: 1, bits: 10, maximum: 1000,
-    near: 3, tile_width: 4, tile_height: 3, nodata: 42, metadata: b"capture",
+    width: 9,
+    height: 5,
+    frames: 3,
+    channels: 1,
+    bits: 10,
+    maximum: 1000,
+    near: 3,
+    tile_width: 4,
+    tile_height: 3,
+    nodata: 42,
+    metadata: b"capture",
   }
   let codec = @adapter.codec()
   let wire = @store.pack(spec, codec, t => {
@@ -213,11 +289,13 @@ test "published codec shares HTTP-sized reads and bounds temporal differences" {
     (values, Array::makei(n, i => t.frame != 1 || t.x + i % t.width != 0))
   })
   let reader = @store.Reader::from_bytes(wire)
-  let region : @store.Region = { x: 0, y: 0, width: 9, height: 5 }
+  let region : @store.Region = { x: 0, y: 0, width: 9, height: 5, }
   let requests : Array[@store.RegionRequest] = [
-    { frame: 2, region }, { frame: 0, region }, { frame: 2, region },
+    { frame: 2, region, },
+    { frame: 0, region, },
+    { frame: 2, region, },
   ]
-  let policy = { ..@store.RangePolicy::default(), max_range_bytes: 17 }
+  let policy = { ..@store.RangePolicy::default(), max_range_bytes: 17, }
   let plan = reader.plan_ranges(requests, policy~)
   let batch = reader.read_regions_coalesced(requests, codec, policy~)
   assert_eq(batch.stats.tiles_decoded, 12)
@@ -229,7 +307,10 @@ test "published codec shares HTTP-sized reads and bounds temporal differences" {
   assert_eq(block.counts[1], 3)
   let change = block.change(0, 0).unwrap()
   assert_true(change.lower <= 200 && change.upper >= 200)
-  let streamed = reader.stream_temporal_region([0, 1, 2], region, codec, (part, chunk) => {
+  let streamed = reader.stream_temporal_region([0, 1, 2], region, codec, (
+    part,
+    chunk,
+  ) => {
     guard chunk.first_values[0] == block.first_values[part.y * 9 + part.x] else {
       raise @store.Invalid("streamed temporal sample differs from full block")
     }
@@ -242,20 +323,38 @@ test "published codec shares HTTP-sized reads and bounds temporal differences" {
 ///|
 test "published subset preserves masked JPEG-LS reconstruction across frame reorder" {
   let spec : @store.Spec = {
-    width: 7, height: 5, frames: 2, channels: 1, bits: 10, maximum: 1000,
-    near: 3, tile_width: 4, tile_height: 3, nodata: 65535, metadata: b"old order",
+    width: 7,
+    height: 5,
+    frames: 2,
+    channels: 1,
+    bits: 10,
+    maximum: 1000,
+    near: 3,
+    tile_width: 4,
+    tile_height: 3,
+    nodata: 65535,
+    metadata: b"old order",
   }
   let codec = @adapter.codec()
   let wire = @store.pack(spec, codec, t => {
     let n = t.pixel_count()
-    (Array::makei(n, i => t.frame * 200 + t.index + i), Array::makei(n, i => i != 2))
+    (
+      Array::makei(n, i => t.frame * 200 + t.index + i),
+      Array::makei(n, i => i != 2),
+    )
   })
   let reader = @store.Reader::from_bytes(wire)
   let out : Array[Byte] = []
-  let region : @store.Region = { x: 4, y: 0, width: 3, height: 5 }
-  let result = reader.copy_subset([1, 0], bytes => {
-    for byte in bytes { out.push(byte) }
-  }, region~)
+  let region : @store.Region = { x: 4, y: 0, width: 3, height: 5, }
+  let result = reader.copy_subset(
+    [1, 0],
+    bytes => {
+      for byte in bytes {
+        out.push(byte)
+      }
+    },
+    region~,
+  )
   assert_eq(result.stats.tiles_decoded, 0)
   assert_eq(result.written_bytes, out.length().to_uint64())
   let copy = @store.Reader::from_bytes(Bytes::from_array(out))
@@ -263,7 +362,7 @@ test "published subset preserves masked JPEG-LS reconstruction across frame reor
   assert_eq(copy.verify(codec).tiles_decoded, 4)
   for f in 0..<2 {
     let orig = reader.read_region(1 - f, region, codec)
-    let part = copy.read_region(f, { ..region, x: 0 }, codec)
+    let part = copy.read_region(f, { ..region, x: 0, }, codec)
     assert_eq(part.valid, orig.valid)
     assert_eq(part.values, orig.values)
   }
@@ -272,8 +371,17 @@ test "published subset preserves masked JPEG-LS reconstruction across frame reor
 ///|
 test "published codec validates the same masked tiles through full, exact and bounded scans" {
   let spec : @store.Spec = {
-    width: 5, height: 3, frames: 2, channels: 1, bits: 10, maximum: 1000,
-    near: 3, tile_width: 3, tile_height: 2, nodata: 65535, metadata: b"verification",
+    width: 5,
+    height: 3,
+    frames: 2,
+    channels: 1,
+    bits: 10,
+    maximum: 1000,
+    near: 3,
+    tile_width: 3,
+    tile_height: 2,
+    nodata: 65535,
+    metadata: b"verification",
   }
   let codec = @adapter.codec()
   let wire = @store.pack(spec, codec, t => {
@@ -286,7 +394,11 @@ test "published codec validates the same masked tiles through full, exact and bo
   assert_eq(full.tiles_selected, 8)
   assert_eq(full.tiles_decoded, 7)
   assert_eq(full.decoded_samples, 27UL)
-  let limits = { ..@store.Limits::default(), max_query_tiles: 3, max_query_work_samples: 6UL }
+  let limits = {
+    ..@store.Limits::default(),
+    max_query_tiles: 3,
+    max_query_work_samples: 6UL,
+  }
   let reader = @store.Reader::from_bytes(wire, limits~)
   let insufficient = try {
     ignore(reader.verify_batched(codec, max_total_samples=26UL))

@@ -1,10 +1,11 @@
 ///|
+#derive(Eq, @debug.Debug)
 pub(all) struct Region {
   x : Int32
   y : Int32
   width : Int32
   height : Int32
-} derive(Eq, @debug.Debug)
+}
 
 ///|
 pub fn Region::full(frame : Frame) -> Region {

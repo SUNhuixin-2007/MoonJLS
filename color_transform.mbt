@@ -4,12 +4,13 @@
 ///|
 /// Reversible HP transforms are a common CharLS extension, not part of T.87.
 /// They are restricted here to lossless, full-range 8/16-bit three-channel RGB.
+#derive(Eq, @debug.Debug)
 pub(all) enum ColorTransform {
   Identity
   Hp1
   Hp2
   Hp3
-} derive(Eq, @debug.Debug)
+}
 
 ///|
 pub fn ColorTransform::code(self : ColorTransform) -> Int32 {
@@ -179,14 +180,14 @@ pub fn encode_transformed(
   let transformed = image.color_transform(transform, limits~)
   let wire = encode(transformed, options~, limits~)
   let payload = @buffer.Buffer::Buffer()
-  payload.write_bytes(b"mrfx"[:])
+  payload.write_bytesview(b"mrfx"[:])
   payload.write_byte(transform.code().to_byte())
   let out = @buffer.Buffer::Buffer()
-  out.write_bytes(wire[:2])
+  out.write_bytesview(wire[:2])
   append_segment(out, 0xE8, payload.to_bytes()[:], limits.compressed_bytes)
   guard wire.length() - 2 <= limits.compressed_bytes - out.length() else {
     raise Limit(0, "transformed output exceeds byte budget")
   }
-  out.write_bytes(wire[2:])
+  out.write_bytesview(wire[2:])
   out.to_bytes()
 }

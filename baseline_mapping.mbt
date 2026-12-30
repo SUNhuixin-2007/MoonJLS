@@ -3,11 +3,12 @@
 
 ///|
 /// Mapping entries are uninterpreted byte sequences, not integer colour values.
+#derive(Eq, @debug.Debug)
 pub(all) struct MappingTable {
   id : Int32
   entry_width : Int32
   data : Bytes
-} derive(Eq, @debug.Debug)
+}
 
 ///|
 struct MappingAssembly {
@@ -195,8 +196,8 @@ pub fn MappingTables::consume(
       raise Limit(offset, "mapping tables exceed metadata byte budget")
     }
     let out = @buffer.Buffer::Buffer()
-    out.write_bytes(table.data[:])
-    out.write_bytes(payload[3:])
+    out.write_bytesview(table.data[:])
+    out.write_bytesview(payload[3:])
     table.data = out.to_bytes()
     table.chunk_entries.push(count)
     self.used_bytes += bytes
@@ -257,7 +258,7 @@ pub fn MappingTable::to_lse_payloads(
     out.write_byte(self.id.to_byte())
     out.write_byte(self.entry_width.to_byte())
     let first = start * self.entry_width
-    out.write_bytes(self.data[first:first + entries * self.entry_width])
+    out.write_bytesview(self.data[first:first + entries * self.entry_width])
     payloads.push(out.to_bytes())
     start += entries
   }
@@ -284,7 +285,7 @@ pub fn MappingTable::map_samples(
       raise Invalid(0, "decoded sample exceeds selected mapping table")
     }
     let start = value * self.entry_width
-    out.write_bytes(self.data[start:start + self.entry_width])
+    out.write_bytesview(self.data[start:start + self.entry_width])
   }
   out.to_bytes()
 }

@@ -15,18 +15,28 @@ fn describe(error : @codec.CodecError) -> String {
 }
 
 ///|
-fn tile_limits(info : @store.TileInfo) -> @codec.Limits raise @store.ArchiveError {
-  guard info.width > 0 && info.width <= 65535 &&
-    info.height > 0 && info.height <= 65535 &&
-    info.channels >= 1 && info.channels <= 4 &&
-    info.width.to_int64() * info.height.to_int64() * info.channels.to_int64() <= 4194304L else {
+fn tile_limits(
+  info : @store.TileInfo,
+) -> @codec.Limits raise @store.ArchiveError {
+  guard info.width > 0 &&
+    info.width <= 65535 &&
+    info.height > 0 &&
+    info.height <= 65535 &&
+    info.channels >= 1 &&
+    info.channels <= 4 &&
+    info.width.to_int64() * info.height.to_int64() * info.channels.to_int64() <=
+    4194304L else {
     raise @store.Limit("upstream adapter tile exceeds its deployment budget")
   }
   // Upstream treats MAXVAL=0 as "use the default". The archive instead
   // stores the actual domain, including for direct users of this adapter.
-  guard info.bits >= 2 && info.bits <= 16 && info.maximum >= 1 &&
-    info.maximum < (1 << info.bits) && info.near >= 0 &&
-    info.near <= 255 && info.near <= info.maximum / 2 else {
+  guard info.bits >= 2 &&
+    info.bits <= 16 &&
+    info.maximum >= 1 &&
+    info.maximum < 1 << info.bits &&
+    info.near >= 0 &&
+    info.near <= 255 &&
+    info.near <= info.maximum / 2 else {
     raise @store.Invalid("invalid archive tile precision, MAXVAL or NEAR")
   }
   {
@@ -40,7 +50,7 @@ fn tile_limits(info : @store.TileInfo) -> @codec.Limits raise @store.ArchiveErro
 ///|
 pub fn encode(
   info : @store.TileInfo,
-  values : Array[Int],
+  values : Array[Int32],
 ) -> Bytes raise @store.ArchiveError {
   let limits = tile_limits(info)
   guard values.length() == info.sample_count() else {
@@ -51,18 +61,29 @@ pub fn encode(
     height: info.height,
     bits: info.bits,
     components: Array::makei(info.channels, c => {
-      id: c + 1, h_sampling: 1, v_sampling: 1,
+      id: c + 1,
+      h_sampling: 1,
+      v_sampling: 1,
     }),
   }
-  let scans : Array[@codec.MultiScanSpec] = [{
-    component_ids: Array::makei(info.channels, c => c + 1),
-    interleave: if info.channels == 1 { 0 } else { 2 },
-    near: info.near,
-    point_transform: 0,
-    preset: { maxval: info.maximum, t1: 0, t2: 0, t3: 0, reset: 0, },
-  }]
+  let scans : Array[@codec.MultiScanSpec] = [
+    {
+      component_ids: Array::makei(info.channels, c => c + 1),
+      interleave: if info.channels == 1 {
+        0
+      } else {
+        2
+      },
+      near: info.near,
+      point_transform: 0,
+      preset: { maxval: info.maximum, t1: 0, t2: 0, t3: 0, reset: 0, },
+    },
+  ]
   @codec.encode_scans(
-    frame, scans, FixedArray::makei(values.length(), i => values[i]), limits~,
+    frame,
+    scans,
+    FixedArray::makei(values.length(), i => values[i]),
+    limits~,
   ) catch {
     error => raise @store.Codec(describe(error))
   }
@@ -72,7 +93,7 @@ pub fn encode(
 pub fn decode(
   info : @store.TileInfo,
   wire : Bytes,
-) -> Array[Int] raise @store.ArchiveError {
+) -> Array[Int32] raise @store.ArchiveError {
   let limits = tile_limits(info)
   let decoder = @codec.Decoder::new(limits)
   let values = Array::make(info.width * info.height * info.channels, 0)
@@ -85,10 +106,15 @@ pub fn decode(
       RowReady => {
         let frame = match decoder.frame_info() {
           Some(frame) => frame
-          None => raise @store.Codec("upstream decoder produced a row without a frame")
+          None =>
+            raise @store.Codec(
+              "upstream decoder produced a row without a frame",
+            )
         }
-        guard frame.width == info.width && frame.height == info.height &&
-          frame.bits == info.bits && frame.components.length() == info.channels else {
+        guard frame.width == info.width &&
+          frame.height == info.height &&
+          frame.bits == info.bits &&
+          frame.components.length() == info.channels else {
           raise @store.Codec("JPEG-LS tile frame disagrees with archive entry")
         }
         // JPEG-LS selectors are labels. current_component_index() is the
@@ -97,14 +123,19 @@ pub fn decode(
         for component in frame.components {
           guard component.h_sampling == first.h_sampling &&
             component.v_sampling == first.v_sampling else {
-            raise @store.Codec("JPEG-LS tile must use equal-resolution components")
+            raise @store.Codec(
+              "JPEG-LS tile must use equal-resolution components",
+            )
           }
         }
         let c = decoder.current_component_index()
         let y = decoder.current_row()
         let row = decoder.row()
-        guard c >= 0 && c < info.channels && y == rows[c] &&
-          y < info.height && row.length() == info.width else {
+        guard c >= 0 &&
+          c < info.channels &&
+          y == rows[c] &&
+          y < info.height &&
+          row.length() == info.width else {
           raise @store.Codec("upstream tile row order or width is invalid")
         }
         for x in 0..<info.width {
@@ -119,13 +150,18 @@ pub fn decode(
         let scans = decoder.scans()
         for s in 0..<scans.length() {
           let scan = scans[s]
-          guard scan.near == info.near && scan.preset.maxval == info.maximum &&
+          guard scan.near == info.near &&
+            scan.preset.maxval == info.maximum &&
             scan.point_transform == 0 else {
-            raise @store.Codec("JPEG-LS tile coding parameters disagree with archive profile")
+            raise @store.Codec(
+              "JPEG-LS tile coding parameters disagree with archive profile",
+            )
           }
           for slot in 0..<scan.component_ids.length() {
             guard decoder.scan_mapping_selector(s, slot) == 0 else {
-              raise @store.Codec("archive tile profile does not permit mapping tables")
+              raise @store.Codec(
+                "archive tile profile does not permit mapping tables",
+              )
             }
           }
         }

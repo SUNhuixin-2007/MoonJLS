@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: BSD-3-Clause
 
 ///|
+#derive(Eq, @debug.Debug)
 pub(all) struct BaselineScan {
   components : Array[Int32]
   mapping_selectors : Array[Int32]
@@ -13,36 +14,40 @@ pub(all) struct BaselineScan {
   entropy_offset : Int32
   entropy_end : Int32
   restart_interval : UInt64
-} derive(Eq, @debug.Debug)
+}
 
 ///|
+#derive(Eq, @debug.Debug)
 pub(all) struct BaselineInfo {
   frame : BaselineFrame?
   scans : Array[BaselineScan]
   metadata : Array[Segment]
   consumed : Int32
-} derive(Eq, @debug.Debug)
+}
 
 ///|
+#derive(Eq, @debug.Debug)
 pub(all) struct MappedPlane {
   width : Int32
   height : Int32
   entry_width : Int32
   data : Bytes
-} derive(Eq, @debug.Debug)
+}
 
 ///|
+#derive(Eq, @debug.Debug)
 pub(all) enum BaselineOutput {
   Samples(Plane)
   Mapped(MappedPlane)
-} derive(Eq, @debug.Debug)
+}
 
 ///|
+#derive(Eq, @debug.Debug)
 pub(all) struct BaselineDecoded {
   coded_image : BaselineImage
   planes : Array[BaselineOutput]
   info : BaselineInfo
-} derive(Eq, @debug.Debug)
+}
 
 ///|
 pub struct BaselineDecoder {

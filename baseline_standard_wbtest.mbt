@@ -3,9 +3,9 @@
 ///|
 fn standard_insert(wire : Bytes, position : Int32, extra : Bytes) -> Bytes {
   let out = @buffer.Buffer::Buffer()
-  out.write_bytes(wire[:position])
-  out.write_bytes(extra[:])
-  out.write_bytes(wire[position:])
+  out.write_bytesview(wire[:position])
+  out.write_bytesview(extra[:])
+  out.write_bytesview(wire[position:])
   out.to_bytes()
 }
 

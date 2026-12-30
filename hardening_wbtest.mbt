@@ -90,7 +90,7 @@ test "HP output honors both segment and metadata payload budgets" {
 test "PNM readers and writers agree on the full header budget including separators" {
   for header in [b"P5\n1 1\n255\n", b"P5\r\n1 1\r\n255\r\n"] {
     let out = @buffer.Buffer::Buffer()
-    out.write_bytes(header[:])
+    out.write_bytesview(header[:])
     out.write_byte(b'\x23')
     let data = out.to_bytes()
     let limits = { ..Limits::default(), metadata_bytes: header.length() - 1, }
@@ -179,7 +179,7 @@ test "info JSON preserves an explicit expanded limit for SPIFF metadata" {
   }
   let limits = { ..Limits::default(), pixels: 20000000, samples: 20000000, }
   let out = @buffer.Buffer::Buffer()
-  out.write_bytes(b"\xff\xd8"[:])
+  out.write_bytesview(b"\xff\xd8"[:])
   append_segment(
     out,
     0xE8,
@@ -194,7 +194,7 @@ test "info JSON preserves an explicit expanded limit for SPIFF metadata" {
   )
   write_frame(out, frame, limits)
   write_scan_header(out, [0], EncodeOptions::default(), limits)
-  out.write_bytes(b"\x80\xff\xd9"[:])
+  out.write_bytesview(b"\x80\xff\xd9"[:])
   let info = inspect(out.to_bytes()[:], limits~)
   // This stream is inspected only: no large image allocation or entropy decode.
   assert_true(info.spiff_header(limits~) is Some(_))
@@ -247,11 +247,11 @@ test "exact marker budgets remain usable for presets, planar scans and restarts"
 ///|
 test "header budgets stop long PNM comments and missing ASCII separators" {
   let buffer = @buffer.Buffer::Buffer()
-  buffer.write_bytes(b"P5\n#"[:])
+  buffer.write_bytesview(b"P5\n#"[:])
   for _ in 0..<1000 {
     buffer.write_byte(b'x')
   }
-  buffer.write_bytes(b"\n1 1\n255\n\x00"[:])
+  buffer.write_bytesview(b"\n1 1\n255\n\x00"[:])
   expect_jls_error(() => {
     ignore(
       parse_pnm(buffer.to_bytes()[:], limits={

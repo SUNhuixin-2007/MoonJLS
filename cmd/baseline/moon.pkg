@@ -1,10 +1,12 @@
 import {
+  "SHX-ai-nb/moonjls/cmd/bridge",
   "SHX-ai-nb/moonjls" @jls,
-  "moonbitlang/core/json",
 }
 
 supported_targets = "js"
 
+pkgtype(kind: "foreign_library")
+
 options(
-  link: { "js": { "exports": [ "process_request" ], "format": "esm" } },
+  link: { "js": { "format": "esm" } },
 )

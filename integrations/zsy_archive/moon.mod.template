@@ -1,6 +1,9 @@
 name = "SHX-ai-nb/moonjls_archive_consumer"
+
 version = "0.0.0"
+
 license = "BSD-3-Clause"
+
 preferred_target = "js"
 
 import {

@@ -6,7 +6,9 @@
 fn manifest_value(input : Map[String, Json]) -> Json raise @store.ArchiveError {
   checked_fields(input, ["spec", "metadata", "frames"])
   let fields = object(field(input, "spec"))
-  let required = ["width", "height", "channels", "bits", "maximum", "tile_width", "tile_height"]
+  let required = [
+    "width", "height", "channels", "bits", "maximum", "tile_width", "tile_height",
+  ]
   let frames = match field(input, "frames") {
     Array(items) if items.length() > 0 => items
     _ => raise @store.Invalid("Manifest requires frames")
@@ -15,11 +17,17 @@ fn manifest_value(input : Map[String, Json]) -> Json raise @store.ArchiveError {
     ignore(field(fields, name))
   }
   for name, value in fields {
-    guard required.contains(name) || name == "near" || name == "nodata" || name == "frames" else {
+    guard required.contains(name) ||
+      name == "near" ||
+      name == "nodata" ||
+      name == "frames" else {
       raise @store.Invalid("unknown spec field " + name)
     }
     let n = integer(value) catch {
-      _ => raise @store.Invalid(name + " must be an integer written in unsigned decimal digits")
+      _ =>
+        raise @store.Invalid(
+          name + " must be an integer written in unsigned decimal digits",
+        )
     }
     if name == "frames" && n != frames.length() {
       raise @store.Invalid("spec.frames disagrees with frame list")
@@ -31,9 +39,13 @@ fn manifest_value(input : Map[String, Json]) -> Json raise @store.ArchiveError {
   for frame in frames {
     let item = object(frame)
     checked_fields(item, ["path", "format", "validity"])
-    guard !string(field(item, "path")).is_empty() else { raise @store.Invalid("empty frame path") }
+    guard !string(field(item, "path")).is_empty() else {
+      raise @store.Invalid("empty frame path")
+    }
     if item.get("validity") is Some(path) {
-      guard !string(path).is_empty() else { raise @store.Invalid("empty validity path") }
+      guard !string(path).is_empty() else {
+        raise @store.Invalid("empty validity path")
+      }
     }
     if item.get("format") is Some(format) {
       guard ["u8", "u16le", "u16be"].contains(string(format)) else {
@@ -47,6 +59,10 @@ fn manifest_value(input : Map[String, Json]) -> Json raise @store.ArchiveError {
     None | Some(Null) => "{}"
     Some(value) => value.stringify()
   }
-  { "success": true, "spec": spec_json(spec), "frames": Json::array(frames),
-    "metadata_json": metadata }
+  {
+    "success": true,
+    "spec": spec_json(spec),
+    "frames": Json::array(frames),
+    "metadata_json": metadata,
+  }
 }

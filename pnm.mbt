@@ -1,10 +1,11 @@
 ///|
 /// Netpbm image plus the exact PNM MAXVAL. The Image precision is the smallest
 /// JPEG-LS-supported precision that represents MAXVAL; values are never scaled.
+#derive(Eq, @debug.Debug)
 pub(all) struct PnmImage {
   image : Image
   maximum : Int32
-} derive(Eq, @debug.Debug)
+}
 
 ///|
 priv struct PnmCursor {
@@ -234,7 +235,7 @@ pub fn encode_pnm(
       guard bytes.length() <= limits.compressed_bytes - out.length() else {
         raise Limit(i, "PNM output exceeds byte budget")
       }
-      out.write_bytes(bytes[:])
+      out.write_bytesview(bytes[:])
     }
   } else {
     let bytes_per_sample = if maxval < 256 { 1 } else { 2 }

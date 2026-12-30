@@ -1,18 +1,20 @@
 ///|
+#derive(Eq, @debug.Debug)
 pub(all) struct RatePoint {
   near : Int32
   interleave : Interleave
   compressed_bytes : Int32
   maximum_error : Int32
   mean_squared_error : Double
-} derive(Eq, @debug.Debug)
+}
 
 ///|
+#derive(Eq, @debug.Debug)
 pub(all) struct EncodingChoice {
   point : RatePoint
   codestream : Bytes
   attempts : Int32
-} derive(Eq, @debug.Debug)
+}
 
 ///|
 fn validate_rate_candidates(

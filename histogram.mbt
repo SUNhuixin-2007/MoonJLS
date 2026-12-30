@@ -1,4 +1,5 @@
 ///|
+#derive(Eq, @debug.Debug)
 pub(all) struct SampleSummary {
   samples : Int32
   minimum : Int32
@@ -8,7 +9,7 @@ pub(all) struct SampleSummary {
   mean : Double
   variance : Double
   entropy_bits : Double
-} derive(Eq, @debug.Debug)
+}
 
 ///|
 /// Incremental exact integer histograms. Marginal entropy is descriptive; it is

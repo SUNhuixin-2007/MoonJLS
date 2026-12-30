@@ -22,6 +22,7 @@ import subprocess
 import sys
 import tarfile
 import tempfile
+import urllib.parse
 import urllib.request
 import zipfile
 import zlib
@@ -36,10 +37,11 @@ TEMPLATES = ROOT / "integrations/zsy_archive"
 MODULE = "ZSY2221/moon_jpegls"
 VERSION = "0.10.1"
 PACKAGE_SHA = "1e94666b88c09654f7d2eb31bfe58962a1833a5ac745764998714dd90779ccaa"
-CORE_SHA = "a22977f3d346e4a189fe521b2d265b2fbb6c00e3ff80342246fb6f8f26c9f156"
-WINDOWS_SHA = "8e552848a5c06dcce6bab725687562a689397948b7144e9087e9ffa4c1d38be4"
-LINUX_SHA = "aeb78ded1d5e25185ed788328cacef5e843a9ab923145523b7652e8d082f74fb"
-TOOLCHAIN_VERSION = "0.10.22+124d61d05"
+CORE_SHA = "29b5deb23d0deee17dfac59f71a68e74df41d5c6fc3a94a8029a50404c88c5e8"
+WINDOWS_SHA = "185e2d51d0e8f64fbd08b78927f5f3ef10c88b7207adcb3771ecd3222edae1b2"
+LINUX_SHA = "578dae6dfa7abb5d2a3e7c5072457daeacfeb0ae025623a987a576d43cc10e74"
+TOOLCHAIN_VERSION = "1.0.0-rc3+59b6157b9"
+SDK_VERSION = urllib.parse.quote(TOOLCHAIN_VERSION)
 DRIVER = CONSUMER / "_build/js/debug/build/cmd/driver/driver.js"
 REPORT = ROOT / "docs/ARCHIVE_UPSTREAM_VALIDATION.json"
 
@@ -80,15 +82,14 @@ def download(url: str, path: Path, expected: str, fallback: Path | None = None) 
 
 
 def toolchain(moon_home: Path | None) -> tuple[Path, dict]:
-    old = ROOT / "work/overlap-audit/toolchain"
     binary_name = "moon.exe" if os.name == "nt" else "moon"
-    cached = old if (old / "bin" / binary_name).is_file() else WORK / "toolchain"
+    cached = WORK / f"toolchain-{TOOLCHAIN_VERSION}"
     home = moon_home.resolve() if moon_home else cached
     executable = home / "bin" / binary_name
     installing = not executable.is_file()
     if installing:
         home.mkdir(parents=True, exist_ok=True)
-        base_url = "https://cli.moonbitlang.com/binaries/0.10.22%2B124d61d05/"
+        base_url = f"https://cli.moonbitlang.com/binaries/{SDK_VERSION}/"
         if platform.system() == "Windows":
             data = download(base_url + "moonbit-windows-x86_64.zip", WORK / "windows.zip", WINDOWS_SHA)
             with zipfile.ZipFile(io.BytesIO(data)) as archive:
@@ -105,7 +106,7 @@ def toolchain(moon_home: Path | None) -> tuple[Path, dict]:
     # Retry the missing component independently on automatically managed homes.
     core_files = (home / "lib/core/moon.mod", home / "lib/core/builtin/moon.pkg")
     if installing or (moon_home is None and not all(p.is_file() for p in core_files)):
-        core = download("https://cli.moonbitlang.com/cores/core-0.10.22%2B124d61d05.tar.gz", WORK / "core.tar.gz", CORE_SHA)
+        core = download(f"https://cli.moonbitlang.com/cores/core-{SDK_VERSION}.tar.gz", WORK / "core.tar.gz", CORE_SHA)
         (home / "lib").mkdir(exist_ok=True)
         with tarfile.open(fileobj=io.BytesIO(core)) as archive:
             archive.extractall(home / "lib", filter="data")
@@ -127,13 +128,17 @@ def toolchain(moon_home: Path | None) -> tuple[Path, dict]:
     env = dict(os.environ, MOON_HOME=str(home))
     env["PATH"] = str(home / "bin") + os.pathsep + env.get("PATH", "")
     result = subprocess.run([str(executable), "version", "--all"], env=env, capture_output=True, text=True, check=True)
-    assert "moonc v" + TOOLCHAIN_VERSION in result.stdout, result.stdout
+    if not re.search(r"(?m)^moonc v" + re.escape(TOOLCHAIN_VERSION) + r"(?:\s|$)", result.stdout):
+        raise RuntimeError("Unexpected compiler: " + result.stdout)
+    if not re.search(r'(?m)^version\s*=\s*"' + re.escape(TOOLCHAIN_VERSION) + r'"\s*$',
+                     core_files[0].read_text(encoding="utf-8")):
+        raise RuntimeError("Core version does not match " + TOOLCHAIN_VERSION)
     return executable, env
 
 
 def sync_consumer_sources() -> dict[str, str]:
     """Check the generated source set before refreshing any consumer file."""
-    inputs = {Path("archive/moon.pkg"): ROOT / "archive/moon.pkg"}
+    inputs = {Path(name): ROOT / name for name in ("archive/moon.pkg", "cmd/bridge/moon.pkg", "cmd/bridge/json.mbt")}
     for path in sorted((ROOT / "archive").glob("*.mbt")):
         if path.name.endswith(("_wbtest.mbt", "_test.mbt", "_bench.mbt")):
             continue
@@ -161,7 +166,7 @@ def sync_consumer_sources() -> dict[str, str]:
         if destination.read_bytes() != data:
             raise RuntimeError(f"Consumer copy differs from {path}")
         source_hashes[path.relative_to(ROOT).as_posix()] = sha(data)
-    (CONSUMER / "moon.pkg").write_text("", encoding="utf-8")
+    (CONSUMER / "moon.pkg").write_bytes(b"\n")
     return source_hashes
 
 
@@ -194,7 +199,8 @@ def prepare(moon_home: Path | None = None) -> dict:
     subprocess.run([str(moon), "bundle", "--target", "js"],
                    cwd=Path(env["MOON_HOME"]) / "lib/core", env=env, check=True)
     installed = CONSUMER / ".mooncakes" / MODULE
-    if not (installed / "moon.mod").is_file():
+    index = Path(env["MOON_HOME"]) / "registry/index"
+    if not (installed / "moon.mod").is_file() or not index.is_dir():
         subprocess.run([str(moon), "update"], cwd=CONSUMER, env=env, check=True)
     package_url = f"https://download.mooncakes.io/user/{MODULE}/{VERSION}.zip"
     package_cache = WORK / f"upstream-{VERSION}.zip"
@@ -236,6 +242,10 @@ def cold_consumer(moon_home: Path | None) -> dict:
         assert not (directory / ".mooncakes").exists()
         receipt = prepare(moon_home)
         assert len(receipt["dependency_files"]) == 9
+        # Inspect the complete isolated consumer, free of unrelated local packages.
+        moon, env = toolchain(moon_home)
+        subprocess.run([moon, "fmt", "--check"], cwd=directory, env=env, check=True)
+        subprocess.run([moon, "info"], cwd=directory, env=env, check=True)
         return dict(result="PASS", initially_empty_dependency_directory=True,
                     production_core_files_verified=9, driver_built=True,
                     module=MODULE, version=VERSION,
@@ -513,7 +523,7 @@ def run_scenario(label: str, spec: dict, region: dict, frame: int) -> tuple[dict
 
 
 
-def independent_tiles(label: str, spec: dict, entries: list[dict]) -> dict:
+def independent_tiles(label: str, spec: dict, entries: list[dict], bridge: Path) -> dict:
     directory = WORK / label
     wire = (directory / "stack.mjlsar").read_bytes()
     frames = synthetic(spec)
@@ -522,8 +532,6 @@ def independent_tiles(label: str, spec: dict, entries: list[dict]) -> dict:
     import t87_conformance as conformance
     import t87_interop as reference
     import t87_parameter_matrix as parameters
-    bridge = ROOT / "_build/js/debug/build/cmd/interop/interop.js"
-    subprocess.run(["moon", "build", "cmd/interop", "--target", "js", "--deny-warn"], cwd=ROOT, check=True)
     results = []
     live = reference.verified_reference()
     for entry in selected:
@@ -676,16 +684,29 @@ def main() -> None:
         subprocess.run([str(moon), "bundle", "--target", "native"],
                        cwd=Path(env["MOON_HOME"]) / "lib/core", env=env, check=True)
         targets.append("native")
-    for backend in targets:
-        completed = subprocess.run([str(moon), "test", "smoke", "--target", backend, "--deny-warn"],
-                                   cwd=CONSUMER, env=env, capture_output=True,
-                                   encoding="utf-8", errors="replace")
-        output = completed.stdout + completed.stderr
-        counts = re.search(r"Total tests: (\d+), passed: (\d+), failed: (\d+)", output)
-        assert completed.returncode == 0 and counts and int(counts[1]) > 0 and int(counts[3]) == 0, output
-        backends.append(dict(target=backend, result="PASS", total=int(counts[1]), passed=int(counts[2]),
-                             scope="Pure MoonBit archive plus actual unchanged registry codec adapter; no JavaScript host"))
-        print("PASS: real upstream archive backend", backend, flush=True)
+    # Exercise the public codec on every backend it declares. The JS-only
+    # driver is also built in each profile and called by the boundary checks.
+    for mode in ("debug", "release"):
+        for backend in targets:
+            for command in ("check", "build", "test"):
+                packages = ["smoke"] if command == "test" else []
+                completed = subprocess.run(
+                    [str(moon), command, *packages, "--target", backend, "--" + mode, "--deny-warn"],
+                    cwd=CONSUMER, env=env, capture_output=True, encoding="utf-8", errors="replace")
+                output = completed.stdout + completed.stderr
+                if completed.returncode or re.search(r"(?im)^\s*warning:|:\s+warning [A-Z]+\d+:", output):
+                    raise RuntimeError(f"{command} {backend}/{mode}:\n{output}")
+            counts = re.search(r"Total tests: (\d+), passed: (\d+), failed: (\d+)", output)
+            assert counts and int(counts[1]) >= 8 and counts[1] == counts[2] and counts[3] == "0", output
+            backends.append(dict(target=backend, profile=mode, result="PASS", total=int(counts[1]),
+                                 passed=int(counts[2]), scope="Unmodified upstream codec with archive adapter"))
+            print(f"PASS: real upstream archive {backend}/{mode} {counts[2]}/{counts[1]}", flush=True)
+    # Rebuilding the shared root CLI while a separate conformance run imports
+    # it can expose a partly written JS file. Build the oracle once, in isolation.
+    reference_build = WORK / "reference-build"
+    subprocess.run([moon, "build", "cmd/interop", "--target", "js", "--debug", "--deny-warn",
+                    "--target-dir", reference_build], cwd=ROOT, env=env, check=True)
+    bridge = reference_build / "js/debug/build/cmd/interop/interop.js"
     specs = [
         ("scientific-stack-small-roi", dict(width=256,height=192,frames=4,channels=1,bits=16,maximum=65535,tile_width=32,tile_height=32,near=0,nodata=65535,metadata_hex="736369656e6365"), dict(x=70,y=69,width=11,height=9), 2),
         ("industrial-rgb-nodata-near", dict(width=129,height=97,frames=3,channels=3,bits=12,maximum=4095,tile_width=32,tile_height=24,near=3,nodata=1000,metadata_hex="696e647573747279"), dict(x=27,y=19,width=14,height=16), 1),
@@ -694,14 +715,14 @@ def main() -> None:
     results=[]; independent=[]; isolation=[]
     for label,spec,region,frame in specs:
         result,entries=run_scenario(label,spec,region,frame);results.append(result)
-        independent.append(independent_tiles(label,spec,entries))
+        independent.append(independent_tiles(label,spec,entries,bridge))
         isolation.append(failure_isolation(label,spec,entries,region,frame))
         print("PASS:",label,flush=True)
     for channels in (2,4):
         label=f"channel-profile-{channels}"
         spec=dict(width=33,height=21,frames=2,channels=channels,bits=16,maximum=65535,tile_width=16,tile_height=12,near=1,nodata=65535,metadata_hex="")
         result,entries=run_scenario(label,spec,dict(x=14,y=10,width=7,height=5),1)
-        results.append(result);independent.append(independent_tiles(label,spec,entries))
+        results.append(result);independent.append(independent_tiles(label,spec,entries,bridge))
     virtual=virtual_large_source()
     report=dict(recorded_at=datetime.now(timezone(timedelta(hours=8))).isoformat(),result="PASS",reuse=receipt,
                 cold_consumer=cold,backend_tests=backends,scenarios=results,independent_tiles=independent,failure_isolation=isolation,virtual_large_source=virtual,scope="Archive composition with actual published ecosystem codec; no claims of new JPEG-LS algorithm")

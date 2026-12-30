@@ -85,48 +85,48 @@
     "files": [
       {
         "path": "integrations/zsy_archive/adapter/codec.mbt.template",
-        "physical": 144,
-        "code_nonblank": 127,
-        "effective_strict": 97
+        "physical": 180,
+        "code_nonblank": 163,
+        "effective_strict": 126
       }
     ],
     "totals": {
-      "physical": 144,
-      "code_nonblank": 127,
-      "effective_strict": 97
+      "physical": 180,
+      "code_nonblank": 163,
+      "effective_strict": 126
     }
   },
   "moonbit_host_bridge": {
     "files": [
       {
         "path": "integrations/zsy_archive/cmd/driver/main.mbt.template",
-        "physical": 369,
-        "code_nonblank": 301,
-        "effective_strict": 235
+        "physical": 601,
+        "code_nonblank": 533,
+        "effective_strict": 415
       },
       {
         "path": "integrations/zsy_archive/cmd/driver/manifest.mbt.template",
-        "physical": 52,
-        "code_nonblank": 45,
-        "effective_strict": 33
+        "physical": 68,
+        "code_nonblank": 61,
+        "effective_strict": 43
       },
       {
         "path": "integrations/zsy_archive/cmd/driver/queries.mbt.template",
-        "physical": 122,
-        "code_nonblank": 105,
-        "effective_strict": 83
+        "physical": 183,
+        "code_nonblank": 166,
+        "effective_strict": 129
       },
       {
         "path": "integrations/zsy_archive/cmd/driver/verify.mbt.template",
-        "physical": 33,
-        "code_nonblank": 30,
-        "effective_strict": 25
+        "physical": 42,
+        "code_nonblank": 39,
+        "effective_strict": 32
       }
     ],
     "totals": {
-      "physical": 576,
-      "code_nonblank": 481,
-      "effective_strict": 376
+      "physical": 894,
+      "code_nonblank": 799,
+      "effective_strict": 619
     }
   },
   "retained_codec_reference": {
@@ -139,14 +139,14 @@
       },
       {
         "path": "baseline_container.mbt",
-        "physical": 652,
-        "code_nonblank": 599,
+        "physical": 657,
+        "code_nonblank": 604,
         "effective_strict": 477
       },
       {
         "path": "baseline_encode.mbt",
-        "physical": 347,
-        "code_nonblank": 324,
+        "physical": 349,
+        "code_nonblank": 326,
         "effective_strict": 263
       },
       {
@@ -157,14 +157,14 @@
       },
       {
         "path": "baseline_mapping.mbt",
-        "physical": 369,
-        "code_nonblank": 305,
+        "physical": 370,
+        "code_nonblank": 306,
         "effective_strict": 243
       },
       {
         "path": "baseline_planes.mbt",
-        "physical": 506,
-        "code_nonblank": 475,
+        "physical": 510,
+        "code_nonblank": 479,
         "effective_strict": 381
       },
       {
@@ -181,8 +181,8 @@
       },
       {
         "path": "color_transform.mbt",
-        "physical": 192,
-        "code_nonblank": 172,
+        "physical": 193,
+        "code_nonblank": 173,
         "effective_strict": 137
       },
       {
@@ -205,8 +205,8 @@
       },
       {
         "path": "histogram.mbt",
-        "physical": 295,
-        "code_nonblank": 259,
+        "physical": 296,
+        "code_nonblank": 260,
         "effective_strict": 205
       },
       {
@@ -217,8 +217,8 @@
       },
       {
         "path": "image_ops.mbt",
-        "physical": 526,
-        "code_nonblank": 470,
+        "physical": 531,
+        "code_nonblank": 475,
         "effective_strict": 383
       },
       {
@@ -235,14 +235,14 @@
       },
       {
         "path": "metadata.mbt",
-        "physical": 307,
-        "code_nonblank": 270,
+        "physical": 308,
+        "code_nonblank": 271,
         "effective_strict": 220
       },
       {
         "path": "pam.mbt",
-        "physical": 304,
-        "code_nonblank": 280,
+        "physical": 305,
+        "code_nonblank": 281,
         "effective_strict": 220
       },
       {
@@ -253,8 +253,8 @@
       },
       {
         "path": "pnm.mbt",
-        "physical": 262,
-        "code_nonblank": 237,
+        "physical": 263,
+        "code_nonblank": 238,
         "effective_strict": 185
       },
       {
@@ -265,14 +265,14 @@
       },
       {
         "path": "rate_control.mbt",
-        "physical": 161,
-        "code_nonblank": 143,
+        "physical": 163,
+        "code_nonblank": 145,
         "effective_strict": 112
       },
       {
         "path": "region.mbt",
-        "physical": 178,
-        "code_nonblank": 159,
+        "physical": 179,
+        "code_nonblank": 160,
         "effective_strict": 126
       },
       {
@@ -301,14 +301,14 @@
       },
       {
         "path": "types.mbt",
-        "physical": 113,
-        "code_nonblank": 83,
+        "physical": 122,
+        "code_nonblank": 92,
         "effective_strict": 75
       }
     ],
     "totals": {
-      "physical": 8171,
-      "code_nonblank": 7329,
+      "physical": 8205,
+      "code_nonblank": 7363,
       "effective_strict": 5814
     }
   },
@@ -322,5 +322,5 @@
     "Documentation"
   ],
   "interpretation": "Retained codec source contributes to total project scale, not archive net contribution. Template counts are separate from the .mbt-only project metric.",
-  "new_archive_moonbit_effective_strict": 2373
+  "new_archive_moonbit_effective_strict": 2645
 }

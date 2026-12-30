@@ -1,25 +1,28 @@
 ///|
+#derive(Eq, @debug.Debug)
 pub(all) enum PixelOrder {
   Interleaved
   Planar
-} derive(Eq, @debug.Debug)
+}
 
 ///|
+#derive(Eq, @debug.Debug)
 pub(all) enum SampleStorage {
   U8
   U16Big
   U16Little
-} derive(Eq, @debug.Debug)
+}
 
 ///|
 /// A zero stride selects tight packing. For planar buffers plane_stride selects
 /// the distance between channel starts; all byte offsets are nonnegative.
+#derive(Eq, @debug.Debug)
 pub(all) struct PixelLayout {
   order : PixelOrder
   storage : SampleStorage
   row_stride : Int32
   plane_stride : Int32
-} derive(Eq, @debug.Debug)
+}
 
 ///|
 pub fn PixelLayout::tight(
@@ -364,6 +367,7 @@ pub fn Image::with_plane(
 }
 
 ///|
+#derive(Eq, @debug.Debug)
 pub(all) struct ChannelMetrics {
   component : Int32
   samples : Int32
@@ -371,9 +375,10 @@ pub(all) struct ChannelMetrics {
   mean_error : Double
   mean_absolute_error : Double
   mean_squared_error : Double
-} derive(Eq, @debug.Debug)
+}
 
 ///|
+#derive(Eq, @debug.Debug)
 pub(all) struct ErrorMetrics {
   samples : Int32
   maximum_error : Int32
@@ -381,7 +386,7 @@ pub(all) struct ErrorMetrics {
   mean_absolute_error : Double
   mean_squared_error : Double
   channels : Array[ChannelMetrics]
-} derive(Eq, @debug.Debug)
+}
 
 ///|
 /// Exact integer differences are accumulated as binary64 sums; the maximum

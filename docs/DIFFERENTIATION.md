@@ -14,6 +14,8 @@
 
 实际可执行比较固定注册表 **0.10.1**，对应已核查源码 `dfdfaa9e05ecef1a77bdb8e80ac04f0880c97b25`。双方流程使用相同发布包、相同隔离 moonc `0.10.22+124d61d05`、同一 Node 主机和相同输入值。固定版本是复现选择，不意味着它是当前最新，也不以其旧缺口证明生态缺位。
 
+0.7.1 复验时重新查询了上游公开元数据，注册表显示 `0.13.0`，GitHub 主分支为 [657045c3](https://github.com/ZSY2221/moon_jpegls/commit/657045c32f715a97ee6e26595ad6fa01948e27cc)。[复验记录](ARCHIVE_UPSTREAM_VALIDATION.json)中的 `reuse.version` 是实际运行的锁定依赖 `0.10.1`。此处仅记录上游版本变化，未对 `0.13.0` 做功能或性能比较。下文保留申报期间的对照依据。
+
 2026 年 12 月 3 日 15:12（北京时间）另做最新公开材料只读核查：注册表为 **0.12.5**，GitHub main 为 `9e983a22c339498b6ea1e69ae2d50bccd0795467`。该主线的 [README](https://github.com/ZSY2221/moon_jpegls/blob/9e983a22c339498b6ea1e69ae2d50bccd0795467/README.md)、[API](https://github.com/ZSY2221/moon_jpegls/blob/9e983a22c339498b6ea1e69ae2d50bccd0795467/docs/API.md) 与[科研栅格交换说明](https://github.com/ZSY2221/moon_jpegls/blob/9e983a22c339498b6ea1e69ae2d50bccd0795467/docs/RASTER_EXCHANGE.md)已有多分量交换、物理量误差预算、scan planner、按行恢复、磁盘预算和 Linux/WSL 任务恢复。它们是已有成果，不能改名后列为本项目原创。
 
 上述特定 physical exchange profile 明确排除 special NoData；本项目新增显式 validity 与声明的 NoData 恢复。对公开 README/API 的核查没有证明上游或整个生态绝对不存在其他归档方案，也没有执行 0.12.5 的运行比较。只读来源、时间和响应摘要见 [ARCHIVE_ECOSYSTEM_SNAPSHOT.json](ARCHIVE_ECOSYSTEM_SNAPSHOT.json)；测试回执 `current_upstream` 字段来自本地只读缓存，不代表运行时最新版；最新公开材料核查以独立带时间/SHA快照为准。

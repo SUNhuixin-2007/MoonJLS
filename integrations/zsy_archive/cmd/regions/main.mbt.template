@@ -3,21 +3,29 @@
 // Count reads at the Source boundary independently of the archive statistics.
 
 ///|
-fn sample(frame : Int, x : Int, y : Int, c : Int) -> Int {
+fn sample(frame : Int32, x : Int32, y : Int32, c : Int32) -> Int32 {
   (frame * 79 + x * 13 + y * 37 + c * 257) % 1001
 }
 
 ///|
-fn present(frame : Int, x : Int, y : Int) -> Bool {
+fn present(frame : Int32, x : Int32, y : Int32) -> Bool {
   !(frame == 1 && x < 8 && y < 8) && (x + y * 3) % 11 != 3
 }
 
 ///|
 fn run() -> Unit raise {
   let spec : @store.Spec = {
-    width: 35, height: 26, frames: 3, channels: 3,
-    bits: 10, maximum: 1000, near: 3, nodata: 65535,
-    tile_width: 8, tile_height: 8, metadata: b"sensor",
+    width: 35,
+    height: 26,
+    frames: 3,
+    channels: 3,
+    bits: 10,
+    maximum: 1000,
+    near: 3,
+    nodata: 65535,
+    tile_width: 8,
+    tile_height: 8,
+    metadata: b"sensor",
   }
   let codec = @adapter.codec()
   let wire = @store.pack(spec, codec, tile => {
@@ -26,7 +34,12 @@ fn run() -> Unit raise {
     })
     let samples = Array::makei(tile.sample_count(), i => {
       let p = i / tile.channels
-      sample(tile.frame, tile.x + p % tile.width, tile.y + p / tile.width, i % tile.channels)
+      sample(
+        tile.frame,
+        tile.x + p % tile.width,
+        tile.y + p / tile.width,
+        i % tile.channels,
+      )
     })
     (samples, valid)
   })
@@ -42,10 +55,10 @@ fn run() -> Unit raise {
     },
   }
   let requests : Array[@store.RegionRequest] = [
-    { frame: 2, region: { x: 6, y: 6, width: 9, height: 8 } },
-    { frame: 2, region: { x: 7, y: 7, width: 8, height: 8 } },
-    { frame: 1, region: { x: 0, y: 0, width: 8, height: 8 } },
-    { frame: 0, region: { x: 33, y: 24, width: 2, height: 2 } },
+    { frame: 2, region: { x: 6, y: 6, width: 9, height: 8, }, },
+    { frame: 2, region: { x: 7, y: 7, width: 8, height: 8, }, },
+    { frame: 1, region: { x: 0, y: 0, width: 8, height: 8, }, },
+    { frame: 0, region: { x: 33, y: 24, width: 2, height: 2, }, },
   ]
   let reader = @store.Reader::open(source)
   let opened = total
@@ -76,12 +89,17 @@ fn run() -> Unit raise {
     let block = batch.blocks[i]
     assert_eq(block.valid, singles[i].valid)
     assert_eq(block.values, singles[i].values)
-    assert_eq(block.values.length(), q.region.width * q.region.height * spec.channels)
+    assert_eq(
+      block.values.length(),
+      q.region.width * q.region.height * spec.channels,
+    )
     for p in 0..<(q.region.width * q.region.height) {
       let x = q.region.x + p % q.region.width
       let y = q.region.y + p / q.region.width
       assert_eq(block.valid[p], present(q.frame, x, y))
-      if !block.valid[p] { missing += 1 }
+      if !block.valid[p] {
+        missing += 1
+      }
       for c in 0..<spec.channels {
         let v = block.values[p * spec.channels + c]
         if block.valid[p] {

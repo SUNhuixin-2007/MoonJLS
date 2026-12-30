@@ -30,9 +30,9 @@ python scripts/test_archive_upstream.py --prepare-only
 python scripts/test_archive_upstream.py
 ```
 
-消费者模块为 `SHX-ai-nb/moonjls_archive_consumer`，其 `moon.mod` 声明固定上游依赖。源码验证脚本将归档源码复制到 `work/archive-upstream-consumer`，保留摘要并运行模板。使用已打包的归档核心时，添加 `SHX-ai-nb/moonjls@0.7.0` 后导入 `SHX-ai-nb/moonjls/archive`。真实适配器还需添加固定上游依赖，并将适配模板中的 `@store` 导入指向这个归档包。 [Mooncakes 包页面](https://mooncakes.io/docs/SHX-ai-nb/moonjls)
+消费者模块为 `SHX-ai-nb/moonjls_archive_consumer`，其 `moon.mod` 声明固定上游依赖。源码验证脚本将归档源码复制到 `work/archive-upstream-consumer`，保留摘要并运行模板。使用已打包的归档核心时，添加 `SHX-ai-nb/moonjls@0.7.1` 后导入 `SHX-ai-nb/moonjls/archive`。真实适配器还需添加固定上游依赖，并将适配模板中的 `@store` 导入指向这个归档包。 [Mooncakes 包页面](https://mooncakes.io/docs/SHX-ai-nb/moonjls)
 
-接入自己的项目时，在模块根目录运行 `moon add SHX-ai-nb/moonjls@0.7.0` 和 `moon add ZSY2221/moon_jpegls@0.10.1`。在工程内创建 `adapter/`，将随包 [codec.mbt.template](../integrations/zsy_archive/adapter/codec.mbt.template) 保存为 `adapter/codec.mbt`，在 `adapter/moon.pkg` 写入以下导入。
+接入自己的项目时，在模块根目录运行 `moon add SHX-ai-nb/moonjls@0.7.1` 和 `moon add ZSY2221/moon_jpegls@0.10.1`。在工程内创建 `adapter/`，将随包 [codec.mbt.template](../integrations/zsy_archive/adapter/codec.mbt.template) 保存为 `adapter/codec.mbt`，在 `adapter/moon.pkg` 写入以下导入。
 
 ```moonbit
 import {
@@ -41,7 +41,7 @@ import {
 }
 ```
 
-若以下示例仅在黑盒测试中使用，请在使用方的 import 块后加 `for "test"`，以免生产包报告未使用的导入。在使用方包中导入 `"SHX-ai-nb/moonjls/archive" @store` 和自己模块下的 `adapter` 包并取别名 `@adapter`。可以运行 `python scripts/check_archive_consumer.py --version 0.7.0` 独立复现正式包消费。脚本从发行物取出适配器并检查安装来源。
+若以下示例仅在黑盒测试中使用，请在使用方的 import 块后加 `for "test"`，以免生产包报告未使用的导入。在使用方包中导入 `"SHX-ai-nb/moonjls/archive" @store` 和自己模块下的 `adapter` 包并取别名 `@adapter`。可以运行 `python scripts/check_archive_consumer.py --version 0.7.1` 独立复现正式包消费。脚本从发行物取出适配器并检查安装来源。
 
 下面示例使用该消费者中的 `@store` 和 `@adapter` 包别名。它可说明完整组合，`pack` 本身会物化整个小归档；大文件使用后述 Writer。
 
@@ -237,6 +237,6 @@ node scripts/archive.mjs verify output.mjar
 
 `pack` 预检所有输入路径，按帧打开当前像素文件和可选掩码，按瓦片源行取样。切到下一帧前关闭上一帧。打开、关闭和完成时复查文件标识、大小和时间戳。该检查能发现常见的并发改动，调用方仍需保证源文件稳定。
 
-0.7.0 CLI 为 `crop` 的 JSON 输出设置 4,194,304 个样本的上限，按宽 × 高 × 通道数计算。超过上限可拆成多个窗口，或使用 MoonBit `stream_region`。只需统计时可用 `summarize`。目标文件独占创建，普通失败会删除本次创建的输出，已有文件不覆盖。若写入中断，缺少合法尾部的归档将被 Reader 拒绝。
+当前 CLI 为 `crop` 的 JSON 输出设置 4,194,304 个样本的上限，按宽 × 高 × 通道数计算。超过上限可拆成多个窗口，或使用 MoonBit `stream_region`。只需统计时可用 `summarize`。目标文件独占创建，普通失败会删除本次创建的输出，已有文件不覆盖。若写入中断，缺少合法尾部的归档将被 Reader 拒绝。
 
 当前 profile 是同尺寸多帧无符号数据。被选中的单块仍需完整 JPEG-LS 解码；CRC 只检测意外损坏，不恢复坏像素。输入已损坏但未查询的块不自动被发现，全量检测需显式 verify。

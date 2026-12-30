@@ -4,7 +4,13 @@
 
 孙卉欣申报的 **MoonJLS Archive——复用 JPEG-LS 的多帧分块归档与区域读取库** 已通过十二月黑客松报名初审。依据为申请人提供的组委会通知。此处只记录初审结果，最终验收须另看组委会通知。公开仓库为 [SUNhuixin-2007/MoonJLS](https://github.com/SUNhuixin-2007/MoonJLS)，主分支为 `main`。
 
-[报名时的八项申报书](../PROPOSAL.md)保留 0.3.0 当时的指标与待复验事项。[十二月验收说明](DECEMBER_ACCEPTANCE.md)汇总 0.7.0 的功能、复现命令、连续查询数据和平台限制。[发布历史](https://mooncakes.io/docs/SHX-ai-nb/moonjls)沿用账号改名前注册的包名。
+[报名时的八项申报书](../PROPOSAL.md)保留 0.3.0 当时的指标与待复验事项。[十二月验收说明](DECEMBER_ACCEPTANCE.md)汇总 0.7.1 的功能、复现命令、连续查询数据和平台限制。[发布历史](https://mooncakes.io/docs/SHX-ai-nb/moonjls)沿用账号改名前注册的包名。
+
+## 归档版本 0.7.1
+
+兼容性维护版本。编译器及标准库固定为 `1.0.0-rc3+59b6157b9`，真实适配器继续使用 `ZSY2221/moon_jpegls@0.10.1`。归档核心和格式沿用 0.7.0。项目的审核范围与报名时的 [PROPOSAL.md](../PROPOSAL.md) 一致。
+
+核验时先在[公开 CI](https://github.com/SUNhuixin-2007/MoonJLS/actions/workflows/check.yml)选择本次提交。工作流在生成测试报告之前打包，并在全新消费目录测试候选包。正式版可通过 [Mooncakes](https://mooncakes.io/docs/SHX-ai-nb/moonjls@0.7.1) 查询，运行 `python scripts/check_archive_consumer.py --version 0.7.1 --native` 可独立核对发行包、许可和调用结果。
 
 ## 归档版本 0.7.0
 

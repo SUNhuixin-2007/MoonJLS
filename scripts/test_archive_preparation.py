@@ -77,6 +77,8 @@ class ArchivePreparationTests(unittest.TestCase):
 
     def make_sources(self):
         store(self.root / "archive/moon.pkg", b"archive manifest")
+        store(self.root / "cmd/bridge/moon.pkg")
+        store(self.root / "cmd/bridge/json.mbt")
         store(self.root / "archive/example.mbt")
         store(self.root / "archive/example_test.mbt")
         store(self.templates / "moon.mod.template")
@@ -131,13 +133,16 @@ class ArchivePreparationTests(unittest.TestCase):
             upstream.verify_dependency(data.getvalue(), installed)
 
     def test_incomplete_automatic_toolchain_retries_only_core(self):
-        home = upstream.WORK / "toolchain"
+        home = upstream.WORK / f"toolchain-{upstream.TOOLCHAIN_VERSION}"
         executable = store(home / "bin" / ("moon.exe" if os.name == "nt" else "moon"))
         store(home / "lib/core/moon.mod")
         package = io.BytesIO()
         with tarfile.open(fileobj=package, mode="w:gz") as archive:
             for name in ["core/moon.mod", "core/builtin/moon.pkg"]:
-                archive.addfile(tarfile.TarInfo(name))
+                item = tarfile.TarInfo(name)
+                data = f'version = "{upstream.TOOLCHAIN_VERSION}"\n'.encode() if name.endswith(".mod") else b""
+                item.size = len(data)
+                archive.addfile(item, io.BytesIO(data))
         with patch.object(upstream, "download", return_value=package.getvalue()) as download, \
                 patch.object(upstream.subprocess, "run") as run:
             run.return_value.stdout = "moonc v" + upstream.TOOLCHAIN_VERSION
@@ -149,6 +154,13 @@ class ArchivePreparationTests(unittest.TestCase):
             download.assert_called_once()
             self.assertEqual(download.call_args.args[1:], (upstream.WORK / "core.tar.gz", upstream.CORE_SHA))
             self.assertTrue((home / "lib/core/builtin/moon.pkg").is_file())
+            run.return_value.stdout = "moonc v" + upstream.TOOLCHAIN_VERSION + "extra"
+            with self.assertRaisesRegex(RuntimeError, "Unexpected compiler"):
+                upstream.toolchain(home)
+            run.return_value.stdout = "moonc v" + upstream.TOOLCHAIN_VERSION
+            store(home / "lib/core/moon.mod", b'version = "0.10.22"')
+            with self.assertRaisesRegex(RuntimeError, "Core version does not match"):
+                upstream.toolchain(home)
 
 
 if __name__ == "__main__":

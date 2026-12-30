@@ -43,7 +43,7 @@ fn write_extended_dimensions(
   limits : Limits,
 ) -> Unit raise JlsError {
   let payload = @buffer.Buffer::Buffer()
-  payload.write_bytes(b"\x04\x04"[:])
+  payload.write_bytesview(b"\x04\x04"[:])
   payload.write_uint_be(frame.height.reinterpret_as_uint())
   payload.write_uint_be(frame.width.reinterpret_as_uint())
   append_segment(out, 0xF8, payload.to_bytes()[:], limits.compressed_bytes)

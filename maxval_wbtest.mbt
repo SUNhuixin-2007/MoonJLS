@@ -77,7 +77,7 @@ test "MAXVAL and precision are distinct including a sixteen-bit container for 10
   let out = @buffer.Buffer::Buffer()
   let encoder = RowEncoder::new(
     image.frame,
-    b => out.write_bytes(b[:]),
+    b => out.write_bytesview(b[:]),
     options~,
   )
   for y in 0..<image.frame.height {

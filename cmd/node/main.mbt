@@ -182,6 +182,7 @@ fn convert(
 }
 
 ///|
+#export_name("convert_file")
 pub fn convert_file(
   host : Host,
   size : String,

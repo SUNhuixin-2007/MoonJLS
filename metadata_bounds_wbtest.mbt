@@ -9,10 +9,10 @@ test "SPIFF wrapper after entropy is rejected before decoded rows escape" {
   for move_header in [false, true] {
     let out = @buffer.Buffer::Buffer()
     let start = if move_header { header.offset } else { eod.offset }
-    out.write_bytes(bytes[:start])
-    out.write_bytes(bytes[wrapper_end:bytes.length() - 2])
-    out.write_bytes(bytes[start:wrapper_end])
-    out.write_bytes(b"\xff\xd9"[:])
+    out.write_bytesview(bytes[:start])
+    out.write_bytesview(bytes[wrapper_end:bytes.length() - 2])
+    out.write_bytesview(bytes[start:wrapper_end])
+    out.write_bytesview(b"\xff\xd9"[:])
     let misplaced = out.to_bytes()
     expect_jls_error(() => ignore(decode(misplaced[:])))
     expect_jls_error(() => ignore(inspect(misplaced[:]).spiff_header()))
@@ -29,14 +29,14 @@ test "opaque annotations after a scan remain valid without a SPIFF wrapper" {
   let image = integration_image(5, 2, 8, 1)
   let raw = encode(image)
   let out = @buffer.Buffer::Buffer()
-  out.write_bytes(raw[:raw.length() - 2])
+  out.write_bytesview(raw[:raw.length() - 2])
   append_segment(
     out,
     0xFE,
     b"post-scan annotation"[:],
     Limits::default().compressed_bytes,
   )
-  out.write_bytes(b"\xff\xd9"[:])
+  out.write_bytesview(b"\xff\xd9"[:])
   let bytes = out.to_bytes()
   assert_eq(decode(bytes[:]), image)
   assert_eq(inspect(bytes[:]).spiff_header(), None)

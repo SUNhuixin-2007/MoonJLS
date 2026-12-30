@@ -15,7 +15,7 @@ pub fn encode_rows(
   }
   check_encoding_budget(frame, options, preset, limits)
   let out = @buffer.Buffer::Buffer()
-  out.write_bytes(b"\xff\xd8"[:])
+  out.write_bytesview(b"\xff\xd8"[:])
   write_frame(out, frame, limits)
   let defaults = Preset::defaults(
     (1 << frame.bits_per_sample) - 1,
@@ -43,12 +43,12 @@ pub fn encode_rows(
     guard entropy.length() <= limits.compressed_bytes - out.length() else {
       raise Limit(0, "row encoding exceeds compressed byte budget")
     }
-    out.write_bytes(entropy[:])
+    out.write_bytesview(entropy[:])
   }
   guard out.length() <= limits.compressed_bytes - 2 else {
     raise Limit(0, "no space for EOI")
   }
-  out.write_bytes(b"\xff\xd9"[:])
+  out.write_bytesview(b"\xff\xd9"[:])
   out.to_bytes()
 }
 

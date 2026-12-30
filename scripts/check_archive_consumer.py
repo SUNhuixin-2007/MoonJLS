@@ -4,8 +4,8 @@
 
 Examples:
   python scripts/check_archive_consumer.py --version 0.3.0
-  python scripts/check_archive_consumer.py --version 0.7.0 --local-zip work/candidate.zip
-  python scripts/check_archive_consumer.py --version 0.7.0
+  python scripts/check_archive_consumer.py --version 0.7.1 --local-zip work/candidate.zip
+  python scripts/check_archive_consumer.py --version 0.7.1
 
 The consumer has no pre-existing .mooncakes or build tree. The pinned toolchain's
 registry index and package cache may be warm. Independent downloads are compared
@@ -175,11 +175,12 @@ def verify(args: argparse.Namespace, directory: Path) -> dict:
         result = subprocess.run([str(moon), *command], cwd=cwd, env=env, capture_output=True,
                                 encoding="utf-8", errors="replace", timeout=240)
         output = result.stdout + result.stderr
-        if result.returncode:
+        if result.returncode or re.search(r"(?im)^\s*warning:|:\s+warning [A-Z]+\d+:", output):
             raise RuntimeError(f"moon {' '.join(command)} failed:\n{output[-3500:]}")
         return output
 
-    for target in ("wasm-gc", "js"):
+    targets = ["wasm-gc", "js"] + (["native"] if args.native else [])
+    for target in targets:
         run("bundle", "--target", target, cwd=Path(env["MOON_HOME"]) / "lib/core")
     installed = (directory if args.local_zip else project) / ".mooncakes"
     require(not installed.exists(), "Consumer dependencies were not empty")
@@ -191,27 +192,35 @@ def verify(args: argparse.Namespace, directory: Path) -> dict:
     original_tests = (project / "smoke/smoke_test.mbt").read_text(encoding="utf-8")
     expected = len(re.findall(r'^test\s+"', original_tests, re.MULTILINE))
     require(expected >= 2, "The two published smoke cases must be included")
-    if args.version in ("0.5.0", "0.6.0", "0.7.0"):
+    version = tuple(map(int, args.version.split(".")))
+    supports_streams = version >= (0, 5, 0)
+    supports_ranges = version >= (0, 6, 0)
+    supports_batches = version >= (0, 7, 0)
+    if supports_streams:
         require("reader.stream_region(" in original_tests and "reader.summarize_region(" in original_tests,
                 "Missing streaming tests in the consumer")
-    if args.version in ("0.6.0", "0.7.0"):
+    if supports_ranges:
         for method in ("plan_ranges", "read_regions_coalesced", "temporal_region",
                        "stream_temporal_region", "copy_subset"):
             require(f"reader.{method}(" in original_tests, f"Missing installed {method} test")
-    if args.version == "0.7.0":
+    if supports_batches:
         for method in ("verify_tiles", "verify_next", "verify_batched"):
             require(f"reader.{method}(" in original_tests, f"Missing installed {method} test")
         require(expected >= 8, "Missing 0.7.0 verification cases")
     if args.version != "0.3.0":
         expected += 1
     results = {}
-    for target in ("wasm-gc", "js"):
-        output = run("test", "smoke", "--target", target, "--deny-warn")
-        counts = re.search(r"Total tests: (\d+), passed: (\d+), failed: (\d+)", output)
-        if not counts or int(counts[1]) != expected or counts[1] != counts[2] or counts[3] != "0":
-            raise RuntimeError(f"Unexpected {target} consumer test result:\n{output[-1500:]}")
-        results[target] = {"passed": int(counts[2]), "total": int(counts[1])}
-        print(f"PASS: {target} consumer {counts[2]}/{counts[1]}", flush=True)
+    for target in targets:
+        profiles = {}
+        for mode in ("debug", "release"):
+            for command in ("check", "build", "test"):
+                output = run(command, "smoke", "--target", target, "--" + mode, "--deny-warn")
+            counts = re.search(r"Total tests: (\d+), passed: (\d+), failed: (\d+)", output)
+            if not counts or int(counts[1]) != expected or counts[1] != counts[2] or counts[3] != "0":
+                raise RuntimeError(f"Unexpected {target}/{mode} consumer test result:\n{output[-1500:]}")
+            profiles[mode] = {"passed": int(counts[2]), "total": int(counts[1])}
+            print(f"PASS: {target}/{mode} consumer {counts[2]}/{counts[1]}", flush=True)
+        results[target] = {**profiles["debug"], "profiles": profiles}
     return {"result": "PASS", "verified_at": datetime.now(timezone.utc).isoformat(),
             "package": source, "upstream": {"module": CODEC, "version": CODEC_VERSION,
             "url": codec_url, "sha256": PACKAGE_SHA, "license_identical": True},
@@ -219,14 +228,15 @@ def verify(args: argparse.Namespace, directory: Path) -> dict:
             "scope": "Empty project and dependency directory. Shared toolchain caches may be warm.",
             "verified_archive_files": archive_files, "verified_upstream_core_files": codec_files,
             "distributed_templates_sha256": hashes, "read_regions_tested": args.version != "0.3.0",
-            "stream_and_summary_tested": args.version in ("0.5.0", "0.6.0", "0.7.0"),
-            "ranges_temporal_subset_tested": args.version in ("0.6.0", "0.7.0"),
-            "bounded_verification_tested": args.version == "0.7.0", "backends": results}
+            "stream_and_summary_tested": supports_streams,
+            "ranges_temporal_subset_tested": supports_ranges,
+            "bounded_verification_tested": supports_batches, "backends": results}
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--version", required=True, choices=["0.3.0", "0.4.0", "0.5.0", "0.6.0", "0.7.0"])
+    parser.add_argument("--version", required=True, choices=["0.3.0", "0.4.0", "0.5.0", "0.6.0", "0.7.0", "0.7.1"])
+    parser.add_argument("--native", action="store_true", help="Also require Native in both profiles")
     parser.add_argument("--local-zip", type=Path, help="Rehearse an unpublished Mooncakes package")
     parser.add_argument("--moon-home", type=Path, help="Use an existing pinned toolchain")
     args = parser.parse_args()

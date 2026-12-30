@@ -14,8 +14,8 @@ fn image_test_gray(bits : Int32, values : Array[Int32]) -> Image {
 ///|
 test "binary PNM preserves first whitespace or hash pixel and exact MAXVAL" {
   let out = @buffer.Buffer::Buffer()
-  out.write_bytes(b"P5\n6 1\n255\n"[:])
-  out.write_bytes(b"\x0a\x20\x23\x00\xff\x0d"[:])
+  out.write_bytesview(b"P5\n6 1\n255\n"[:])
+  out.write_bytesview(b"\x0a\x20\x23\x00\xff\x0d"[:])
   let parsed = parse_pnm(out.to_bytes()[:])
   assert_eq(parsed.image.samples, [10, 32, 35, 0, 255, 13])
   assert_eq(parsed.maximum, 255)
@@ -117,8 +117,8 @@ test "packed image layouts preserve unsigned samples across stride and endian ch
       assert_eq(bytes.length(), image.frame.packed_size(layout))
       assert_eq(Image::from_packed(image.frame, bytes[:], layout~), image)
       let extra = @buffer.Buffer::Buffer()
-      extra.write_bytes(bytes[:])
-      extra.write_bytes(b"\x00\x00\x00"[:])
+      extra.write_bytesview(bytes[:])
+      extra.write_bytesview(b"\x00\x00\x00"[:])
       assert_eq(
         Image::from_packed(image.frame, extra.to_bytes()[:], layout~),
         image,

@@ -3,13 +3,14 @@
 // SPDX-License-Identifier: BSD-3-Clause.
 
 ///|
+#derive(Eq, @debug.Debug)
 pub(all) struct SpiffHeader {
   frame : Frame
   color_space : Int32
   resolution_units : Int32
   vertical_resolution : UInt32
   horizontal_resolution : UInt32
-} derive(Eq, @debug.Debug)
+}
 
 ///|
 pub fn SpiffHeader::default(frame : Frame) -> SpiffHeader {
@@ -158,7 +159,7 @@ pub fn Info::spiff_header(
 ///|
 fn spiff_bytes(header : SpiffHeader) -> Bytes {
   let out = @buffer.Buffer::Buffer()
-  out.write_bytes(b"SPIFF\x00\x02\x00\x00"[:])
+  out.write_bytesview(b"SPIFF\x00\x02\x00\x00"[:])
   out.write_byte(header.frame.components.to_byte())
   out.write_uint_be(header.frame.height.reinterpret_as_uint())
   out.write_uint_be(header.frame.width.reinterpret_as_uint())
@@ -198,11 +199,11 @@ fn copy_metadata_selection(
   let mut at = 0
   for segment in info.metadata {
     if !keep(segment) {
-      out.write_bytes(data[at:segment.offset])
+      out.write_bytesview(data[at:segment.offset])
       at = metadata_segment_end(data, segment.offset)
     }
   }
-  out.write_bytes(data[at:info.consumed])
+  out.write_bytesview(data[at:info.consumed])
   guard out.length() <= limits.compressed_bytes else {
     raise Limit(0, "metadata output exceeds budget")
   }
@@ -238,7 +239,7 @@ pub fn with_metadata(
   }
   let bare = strip_metadata(data, limits~)
   let out = @buffer.Buffer::Buffer()
-  out.write_bytes(bare[:2])
+  out.write_bytesview(bare[:2])
   let mut total = 0
   for segment in metadata {
     guard (
@@ -264,7 +265,7 @@ pub fn with_metadata(
   guard bare.length() - 2 <= limits.compressed_bytes - out.length() else {
     raise Limit(0, "metadata output exceeds compressed budget")
   }
-  out.write_bytes(bare[2:])
+  out.write_bytesview(bare[2:])
   let result = out.to_bytes()
   ignore(inspect(result[:], limits~))
   result
@@ -289,7 +290,7 @@ pub fn with_spiff(
     limits,
   )
   let out = @buffer.Buffer::Buffer()
-  out.write_bytes(bare[:2])
+  out.write_bytesview(bare[:2])
   append_segment(out, 0xE8, spiff_bytes(header)[:], limits.compressed_bytes)
   append_segment(
     out,
@@ -300,7 +301,7 @@ pub fn with_spiff(
   guard bare.length() - 2 <= limits.compressed_bytes - out.length() else {
     raise Limit(0, "SPIFF output exceeds compressed budget")
   }
-  out.write_bytes(bare[2:])
+  out.write_bytesview(bare[2:])
   let result = out.to_bytes()
   ignore(inspect(result[:], limits~).spiff_header(limits~))
   result

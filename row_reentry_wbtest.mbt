@@ -19,7 +19,7 @@ test "row sinks reject recursive push and finish without corrupting the active s
     let encoder = RowEncoder::new(
       image.frame,
       bytes => {
-        out.write_bytes(bytes[:])
+        out.write_bytesview(bytes[:])
         if !attempted && handle is Some(active) {
           attempted = true
           rejected = try {

@@ -48,9 +48,9 @@ fn container_test_splice(
   replacement : Bytes,
 ) -> Bytes {
   let out = @buffer.Buffer::Buffer()
-  out.write_bytes(data[:start])
-  out.write_bytes(replacement[:])
-  out.write_bytes(data[end:])
+  out.write_bytesview(data[:start])
+  out.write_bytesview(replacement[:])
+  out.write_bytesview(data[end:])
   out.to_bytes()
 }
 

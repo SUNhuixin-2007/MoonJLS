@@ -150,7 +150,7 @@ pub fn RowEncoder::new(
   }
   check_encoding_budget(frame, options, preset, limits)
   let header = @buffer.Buffer::Buffer()
-  header.write_bytes(b"\xff\xd8"[:])
+  header.write_bytesview(b"\xff\xd8"[:])
   write_frame(header, frame, limits)
   let defaults = Preset::defaults(
     (1 << frame.bits_per_sample) - 1,

@@ -111,7 +111,7 @@ fn execute(operation : String, input : Json) -> Json raise @jls.JlsError {
               let out = @buffer.Buffer::Buffer()
               let encoder = @jls.RowEncoder::new(
                 image.frame,
-                b => out.write_bytes(b[:]),
+                b => out.write_bytesview(b[:]),
                 options~,
               )
               for y in 0..<image.frame.height {
@@ -165,15 +165,9 @@ fn main {
     println("{\"error\":\"usage: interop OP JSON\"}")
     return
   }
-  let input = @json.parse(
-    args[start + 1][:],
-    max_nesting_depth=16,
-    reject_duplicate_keys=true,
-  ) catch {
-    _ => {
-      println("{\"error\":\"invalid bridge JSON\"}")
-      return
-    }
+  guard @bridge.parse(args[start + 1]) is Some(input) else {
+    println("{\"error\":\"invalid bridge JSON\"}")
+    return
   }
   let result = execute(args[start], input) catch {
     error => {

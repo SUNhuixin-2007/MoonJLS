@@ -1,11 +1,12 @@
 ///|
 /// PAM supplies a raw file interchange for two- and four-component images,
 /// including alpha. Tuple labels describe samples; the codec never color-converts.
+#derive(Eq, @debug.Debug)
 pub(all) struct PamImage {
   image : Image
   maximum : Int32
   tuple_type : String
-} derive(Eq, @debug.Debug)
+}
 
 ///|
 fn pam_trim(bytes : BytesView) -> BytesView {
@@ -280,7 +281,7 @@ pub fn encode_pam(
     write_pam_rows(
       image.frame,
       y => image.row(y, limits~),
-      bytes => output.write_bytes(bytes[:]),
+      bytes => output.write_bytesview(bytes[:]),
       maximum?,
       tuple_type?,
       limits~,

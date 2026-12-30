@@ -3,33 +3,37 @@
 // SPDX-License-Identifier: BSD-3-Clause
 
 ///|
+#derive(Eq, @debug.Debug)
 pub(all) struct BaselineComponent {
   id : Int32
   horizontal_sampling : Int32
   vertical_sampling : Int32
-} derive(Eq, @debug.Debug)
+}
 
 ///|
+#derive(Eq, @debug.Debug)
 pub(all) struct BaselineFrame {
   width : Int32
   height : Int32
   bits_per_sample : Int32
   components : Array[BaselineComponent]
-} derive(Eq, @debug.Debug)
+}
 
 ///|
 /// One component's coded-domain samples in row-major order.
+#derive(Eq, @debug.Debug)
 pub(all) struct Plane {
   width : Int32
   height : Int32
   samples : Array[Int32]
-} derive(Eq, @debug.Debug)
+}
 
 ///|
+#derive(Eq, @debug.Debug)
 pub(all) struct BaselineImage {
   frame : BaselineFrame
   planes : Array[Plane]
-} derive(Eq, @debug.Debug)
+}
 
 ///|
 fn scaled_plane_dimension(
@@ -410,7 +414,7 @@ fn encode_plane_scan(
     guard bytes.length() <= limits.compressed_bytes - out.length() else {
       raise Limit(0, "plane scan exceeds compressed byte budget")
     }
-    out.write_bytes(bytes[:])
+    out.write_bytesview(bytes[:])
     first += amount
     if first < mcus {
       guard out.length() <= limits.compressed_bytes - 2 else {
